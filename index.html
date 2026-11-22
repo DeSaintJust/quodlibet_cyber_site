@@ -3,18 +3,37 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Quodlibet Cyber. Defend first.">
     <meta name="theme-color" content="#000000">
+    <meta name="description" content="Quodlibet Cyber. Defend first.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Quodlibet Cyber — Defend first.">
     <meta property="og:description" content="Quodlibet Cyber. Defend first.">
     <title>Quodlibet Cyber — Defend first.</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=362eb7678f50">
-    <link rel="stylesheet" href="./styles.css?v=9cbb6860f996">
+    <link rel="stylesheet" href="./styles.css?v=0377984ba09a">
+    <script type="importmap">
+      {"imports":{"pixi.js":"./vendor/pixi.min.mjs?v=9352ddece253"}}
+    </script>
+    <script src="./terminal.js?v=9352ddece253" type="module"></script>
   </head>
   <body>
-    <main>
-      <h1><a href="mailto:accelerate@quodlibetcyber.com" aria-label="Defend first. Email Quodlibet Cyber">Defend first.</a></h1>
+    <main class="terminal-page">
+      <header class="terminal-banner">
+        <h1><a href="mailto:accelerate@quodlibetcyber.com" aria-label="Defend first. Email Quodlibet Cyber">Defend first.</a></h1>
+      </header>
+      <figure class="service-animation" id="service-animation" hidden>
+        <canvas id="service-canvas" role="img" aria-label="Service illustration"></canvas>
+      </figure>
+      <section class="terminal-services" aria-label="Services">
+        <p class="terminal-line" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
+        <ul class="service-catalog">
+          <li>Insider Threat Management</li>
+          <li>Threat Informed Investment</li>
+          <li>Critical Operations Protection</li>
+          <li>Emerging Threat Mitigation</li>
+          <li>Adversary Site Disruption</li>
+        </ul>
+      </section>
     </main>
   </body>
 </html>

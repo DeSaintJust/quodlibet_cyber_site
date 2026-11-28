@@ -1,4 +1,4 @@
-import { createMotion } from "./motion.js?v=9352ddece253";
+import { createMotion } from "./motion.js?v=e27370394c03";
 
 const stage = document.querySelector("#service-animation");
 const page = document.querySelector(".terminal-page");

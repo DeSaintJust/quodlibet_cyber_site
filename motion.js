@@ -1,16 +1,18 @@
-import { createScene } from "./motion-particles.js?v=9352ddece253";
-import { createRenderer } from "./motion-renderer.js?v=9352ddece253";
-import { gsap, MotionPathPlugin, createNoise4D } from "./vendor/libraries.js?v=9352ddece253";
+import { createScene } from "./motion-particles.js?v=e27370394c03";
+import { createRenderer } from "./motion-renderer.js?v=e27370394c03";
+import { gsap, MotionPathPlugin, createNoise4D } from "./vendor/libraries.js?v=e27370394c03";
 
-const cycleDuration = 6000;
+const defaultCycleDuration = 6000;
 const serviceDuration = 3000;
 const transitionDuration = 550;
+const inferenceServerHardeningIndex = 5;
 const descriptions = [
   "Illustrative suspicious activity remains confined around one internal source while white traffic continues between unaffected peers.",
   "Illustrative defensive resources flow in response to different threat paths.",
   "Illustrative critical operations continue through a protected core while threatening flows are diverted.",
   "Illustrative emerging threats are detected and met by mitigation flows before reaching a protected asset.",
   "An illustrative adversary hub has its outgoing flows interrupted close to their source.",
+  "Two public management openings close against incoming red pulses. A white request enters the inference opening and emerges as response tokens.",
 ];
 const sceneDependencies = { MotionPathPlugin, createNoise4D };
 
@@ -65,8 +67,10 @@ export function createMotion(stage, { onFrame = () => {} } = {}) {
       transition.progress(progress);
       if (progress === 1) finishTransition();
     }
-    stage.dataset.cycle = String(Math.floor((elapsed - current.start) / cycleDuration));
-    engine.render(layers, (layer) => prefersReducedMotion ? .25 : ((elapsed - layer.start) % cycleDuration) / cycleDuration);
+    stage.dataset.cycle = String(Math.floor((elapsed - current.start) / current.cycleDuration));
+    engine.render(layers, (layer) => prefersReducedMotion
+      ? layer.stillPhase
+      : ((elapsed - layer.start) % layer.cycleDuration) / layer.cycleDuration);
     onFrame({ service: current.service, elapsed: elapsed - current.start, reduced: prefersReducedMotion });
   }
 
@@ -127,6 +131,9 @@ export function createMotion(stage, { onFrame = () => {} } = {}) {
     const previous = [...layers];
     current = engine.createLayer(createScene(index, width, height, sceneDependencies));
     current.service = index;
+    const isInferenceScene = index === inferenceServerHardeningIndex;
+    current.cycleDuration = isInferenceScene ? serviceDuration : defaultCycleDuration;
+    current.stillPhase = isInferenceScene ? .68 : .25;
     current.start = elapsed;
     current.advanceRequested = false;
     layers.push(current);

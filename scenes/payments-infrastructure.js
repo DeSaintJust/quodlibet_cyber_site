@@ -1,200 +1,176 @@
+import { apparatus } from "../cutaway.js?v=1ede7277d6af";
+
 function progress(time, start, end) {
-  const t = Math.max(0, Math.min(1, (time - start) / (end - start)));
-  return t * t * (3 - 2 * t);
+  const fraction = Math.max(0, Math.min(1, (time - start) / (end - start)));
+  return fraction * fraction * (3 - 2 * fraction);
 }
 
-function amountLimit({ edge, line, rail, track, dot, place, updates, WHITE, GREY, RED }) {
-  const lane = 48, review = -86, reader = -edge * .30, tray = edge * .43;
-  track([-edge, lane], [edge, lane], GREY, .40);
-  rail([reader, lane], [reader + 70, lane], [reader + 65, review], [reader + 155, review], GREY, .48);
-  line([[reader + 155, review], [tray - 29, review]], GREY, .48);
-  line([[tray - 28, review - 17], [tray - 28, review - 33], [tray + 28, review - 33],
-    [tray + 28, review + 33], [tray - 28, review + 33], [tray - 28, review + 17]], WHITE, .78, 1.5);
-
-  // The gap at the reader represents the configured amount limit.
-  for (const side of [-1, 1]) {
-    const y = lane + side * 13;
-    line([[reader - 16, y + side * 36], [reader - 16, y], [reader + 16, y],
-      [reader + 16, y + side * 36]], WHITE, .8, 1.5);
+function track(g, y, halfWidth) {
+  g.box(-101, y - halfWidth, 202, halfWidth * 2, 3, "graphite");
+  for (const edge of [y - halfWidth, y + halfWidth]) {
+    g.line([[-99, edge, 3], [99, edge, 3]], "#a9a9a9", 1.6);
   }
-  for (const start of [-.34, .05, .40, .72]) {
-    const units = [-4.5, 4.5].map(() => dot([0, 0], 3.1, WHITE, 0));
-    updates.push((phase) => {
-      const age = (phase - start) / .53;
-      units.forEach((unit, index) => {
-        place(unit, -edge + 2 * edge * age, lane + (index - .5) * 9);
-        unit.alpha = age < 0 || age > 1 ? 0 : 1;
-      });
-    });
+  for (let x = -84; x < 100; x += 24) {
+    g.line([[x, y - halfWidth + 3, 3], [x, y + halfWidth - 3, 3]], "#545454", 1.5);
   }
-  const held = Array.from({ length: 6 }, () => dot([0, 0], 3.5, RED));
-  updates.push((phase) => {
-    const arrive = progress(phase, .04, .32);
-    const switchLane = progress(phase, .36, .60);
-    const park = progress(phase, .60, .74);
-    // Follow the same cubic as the static diversion rail.
-    const rest = 1 - switchLane;
-    const turnX = 3 * rest * rest * switchLane * 70 + 3 * rest * switchLane ** 2 * 65 + switchLane ** 3 * 155;
-    const x = -edge + (reader + edge) * arrive + turnX + (tray - reader - 155) * park;
-    const y = lane + (review - lane) * (3 * rest * switchLane ** 2 + switchLane ** 3);
-    held.forEach((unit, index) => {
-      place(unit, x, y + (index - 2.5) * 8);
-      unit.alpha = progress(phase, .01, .05) * (1 - progress(phase, .96, 1));
-    });
-  });
 }
 
-function dualRelease({ edge, line, rail, place, dot, packet, updates, WHITE, GREY, RED }) {
-  const stop = -56;
-  const receiver = edge * .84;
-  const signatory = -Math.min(240, edge * .54);
-  const travelStart = -edge + 30;
-
-  // Use a double rail with a clear channel for the payment ticket.
-  for (const side of [-1, 1]) {
-    const y = 22 * side;
-    line([[-edge, y], [-edge + 10, y - side * 3], [-25, y - side * 3]], GREY, .36);
-    line([[25, y - side * 3], [receiver - 31, y - side * 3]], GREY, .36);
-    line([[receiver - 32, y - side * 6], [receiver - 25, y],
-      [receiver + 23, y], [receiver + 32, y - side * 8]], WHITE, .73, 1.6);
+function paymentStack(g, x, y, count, held) {
+  for (let index = 0; index < count; index++) {
+    const z = 4 + 5 * index;
+    g.disc(x, y, z, 11, held ? "red" : "white", 3.8);
   }
-
-  // Two independent signatures arrive on separate tracks and stay registered.
-  for (const [side, arrival] of [[-1, .34], [1, .55]]) {
-    const y = side * 116;
-    const outline = side < 0
-      ? [[-22, -11], [-11, -22], [11, -22], [22, -11], [22, 11], [11, 22], [-11, 22], [-22, 11]]
-      : [[-20, -20], [20, -20], [20, 20], [-20, 20]];
-    line(outline.map(([x, offset]) => [signatory + x, y + offset]), WHITE, .80, 1.8, true);
-    line([[signatory - 9, y], [signatory - 3, y + 6], [signatory + 10, y - 8]], WHITE, .76, 1.6);
-    const route = rail([signatory + 23, y], [signatory * .42, y],
-      [0, y], [0, side * 72], WHITE, .43);
-    packet(route, arrival - .21, arrival, WHITE, 5.8, 8);
-
-    // The two teeth withdraw together only after both sockets are occupied.
-    line([[-16, side * 32], [-16, side * 67], [-10, side * 73],
-      [10, side * 73], [16, side * 67], [16, side * 32]], GREY, .76, 1.6);
-    const signature = dot([0, side * 62], 5, WHITE, 0);
-    const teeth = Array.from({ length: 8 }, (_, index) =>
-      dot([0, side * (2 + index * 3.9)], 2.65, RED));
-    updates.push((phase) => {
-      const open = progress(phase, .56, .65) * (1 - progress(phase, .94, 1));
-      signature.alpha = progress(phase, arrival - .01, arrival + .02) * (1 - progress(phase, .94, 1));
-      teeth.forEach((tooth, index) => {
-        place(tooth, 0, side * (2 + index * 3.9 + open * 26));
-        tooth.alpha = .96 - open * .24;
-      });
-    });
-  }
-
-  // A continuous outline and centre seal keep the same ticket identifiable in transit.
-  const corners = [[-17, -10], [13, -10], [18, -5], [18, 10], [-17, 10], [-17, -10]];
-  const ticket = [];
-  for (let side = 1; side < corners.length; side++) {
-    const [x, y] = corners[side - 1];
-    const [endX, endY] = corners[side];
-    const count = Math.ceil(Math.hypot(endX - x, endY - y) / 4.2);
-    for (let index = 0; index < count; index++) {
-      ticket.push({ x: x + (endX - x) * index / count, y: y + (endY - y) * index / count,
-        mark: dot([0, 0], 1.9, WHITE, 0) });
-    }
-  }
-  ticket.push({ x: 0, y: 0, mark: dot([0, 0], 3.9, WHITE, 0) });
-  updates.push((phase) => {
-    const along = travelStart + (stop - travelStart) * progress(phase, .02, .20)
-      + (receiver - stop) * progress(phase, .65, .88);
-    const visible = progress(phase, 0, .035) * (1 - progress(phase, .94, 1));
-    for (const { x, y, mark } of ticket) {
-      place(mark, along + x, y);
-      mark.alpha = visible;
-    }
-  });
 }
 
-function compareAmounts({ edge, line, dot, place, updates, light, WHITE, GREY, RED }) {
-  const half = Math.min(edge * .71, 285);
-  const amounts = [[2, 2], [4, 4], [3, 1], [2, 2]];
-  for (const side of [-1, 1]) {
-    const y = side * 107;
-    line([[-half - 36, y - side * 31], [-half - 36, y], [half + 36, y],
-      [half + 36, y - side * 31]], GREY, .8, 1.5);
+const amountLimit = apparatus((g, t) => {
+  const lane = -18;
+  const reader = 5;
+  const stop = reader - 16;
+  const tray = 61;
+  track(g, lane, 18);
+  // The branch is upstream of the height gauge. It terminates in a walled tray.
+  g.box(stop - 13, lane + 17, 26, tray - lane - 17, 3, "graphite");
+  g.box(stop - 22, tray - 19, 44, 39, 4, "steel");
+  g.box(stop - 19, tray - 16, 38, 32, 1, "dark", 4);
+  g.box(stop - 22, tray - 19, 4, 39, 7, "steel", 4);
+  g.box(stop + 18, tray - 19, 4, 39, 7, "steel", 4);
+
+  // A single-sided measuring head leaves an unobstructed view of the clearance.
+  g.box(reader - 5, lane - 29, 10, 8, 31, "steel");
+  for (const z of [9, 16, 23]) {
+    g.line([[reader - 4, lane - 21, z], [reader + 4, lane - 21, z]], "#282828", 1.8);
   }
-  amounts.forEach((pair, col) => {
-    const x = -half + 2 * half * col / 3;
-    const time = .16 + col * .18;
-    pair.forEach((amount, row) => {
-      const side = row === 0 ? -1 : 1;
-      for (let tick = 0; tick < amount; tick++) {
-        const y = side * (88 - tick * 13);
-        const unmatched = pair[0] !== pair[1] && tick >= Math.min(...pair);
-        line([[x - 17, y], [x + 17, y]], WHITE, .63, 2);
-        for (const dx of [-12, -6, 0, 6, 12]) {
-          light([x + dx, y], time, 1.06, unmatched ? RED : WHITE, 2);
-        }
+  g.box(reader - 5, lane - 25, 10, 36, 5, "steel", 25);
+
+  // Small amounts pass before and after the tall stack has cleared the lane.
+  const payments = [
+    { x: 12 + 80 * progress(t, 0, .31), visible: t < .31 },
+    { x: -87 + 180 * progress(t, .43, .89), visible: t >= .43 && t < .89 },
+    { x: -87 + 84 * progress(t, .79, 1), visible: t >= .79 },
+  ];
+  for (const { x, visible } of payments) {
+    if (visible) paymentStack(g, x, lane, 2, false);
+  }
+  const x = -84 + (stop + 84) * progress(t, .02, .30);
+  const y = lane + (tray - lane) * progress(t, .35, .61);
+  paymentStack(g, x, y, 6, t >= .30);
+  g.box(stop - 22, tray + 17, 44, 3, 5, "steel", 4);
+});
+
+function ticket(g, x, y) {
+  const outline = [[-16, -10], [10, -10], [16, -4], [16, 10], [-16, 10]];
+  g.plate(outline.map(([dx, dy]) => [x + dx, y + dy]), 4, 8, "white");
+  g.line([[x - 11, y - 5, 8.4], [x + 3, y - 5, 8.4]], "#383838", 2.5);
+  g.line([[x - 11, y + 1, 8.4], [x - 1, y + 1, 8.4]], "#383838", 2);
+}
+
+function signatory(g, side, approval) {
+  const y = side * 76;
+  const x = -29;
+  g.box(x - 17, y - 15, 34, 30, 9, "graphite");
+  const z = 9 + 5 * (1 - approval);
+  if (side < 0) g.disc(x, y, 9, 12, approval > .5 ? "white" : "steel", z - 8);
+  else g.plate([[x, y - 15], [x + 15, y], [x, y + 15], [x - 15, y]], 9, z + 1, approval > .5 ? "white" : "steel");
+  if (approval > .5) {
+    g.line([[x - 6, y, z + 1.5], [x - 1, y + 5, z + 1.5], [x + 7, y - 6, z + 1.5]], "#222", 2.8);
+  }
+  const wire = [[x + 17, y, 1], [8, y, 1], [8, side * 33, 1]];
+  g.line(wire, approval > .5 ? "#d5d5d5" : "#686868", 2.8);
+}
+
+const dualRelease = apparatus((g, t) => {
+  const first = progress(t, .23, .34);
+  const second = progress(t, .45, .56);
+  const opening = progress(t, .56, .64);
+  const position = -85 + 58 * progress(t, .01, .2) + 106 * progress(t, .64, .78);
+  track(g, 0, 18);
+  signatory(g, -1, first);
+  signatory(g, 1, second);
+  g.box(59, -16, 39, 32, 1, "steel", 3);
+  g.box(61, -14, 35, 28, 1, "graphite", 4);
+  for (const side of [-1, 1]) {
+    const y = side < 0 ? -48 : 24;
+    g.box(0, y, 17, 24, 14, "steel");
+    g.line([[3, y + 12, 14.3], [14, y + 12, 14.3]], "#444", 2.6);
+    const start = side < 0 ? -24 - 20 * opening : 1 + 20 * opening;
+    g.box(4, start, 9, 23, 5, "red", 6);
+  }
+  ticket(g, position, 0);
+});
+
+const amounts = [[2, 2], [4, 4], [3, 1], [2, 2]];
+
+const compareAmounts = apparatus((g, t) => {
+  const scanner = -92 + 186 * progress(t, .08, .75);
+  for (const y of [-44, 43]) {
+    g.box(-95, y - 25, 190, 50, 7, "graphite");
+    g.box(-95, y - 25, 190, 4, 4, "steel", 7);
+  }
+  for (const y of [-76, 74]) {
+    g.line([[-98, y, 3], [98, y, 3]], "#bcbcbc", 3.5);
+  }
+  for (const [col, pair] of amounts.entries()) {
+    const x = -67.5 + 45 * col;
+    const scanned = scanner >= x;
+    for (const [row, y] of [-44, 43].entries()) {
+      g.box(x - 19, y - 18, 38, 37, 2, "dark", 7);
+      for (let mark = 0; mark < pair[row]; mark++) {
+        const unmatched = mark >= Math.min(...pair);
+        g.box(x - 12, y - 14 + mark * 8, 24, 4.2, 2.4,
+          scanned && unmatched ? "red" : "white", 9);
       }
-    });
-    const span = pair[0] === pair[1] ? 7 : 16;
-    for (const side of [-1, 1]) {
-      line([[x - span, side * 7], [x + span, side * 7]], GREY, .70);
     }
-    if (pair[0] !== pair[1]) {
-      for (let i = -3; i <= 3; i++) light([x + i * 3, -i * 4], time, 1.06, RED, 2.2);
-    }
-  });
-  const scan = Array.from({ length: 33 }, () => dot([0, 0], 1.4, WHITE));
-  updates.push((phase) => {
-    const travel = Math.max(0, Math.min(1, (phase - .10) / .66));
-    const x = -half * 1.2 + 2.4 * half * travel;
-    scan.forEach((lamp, i) => {
-      place(lamp, x, (i - 16) * 6.6);
-      lamp.alpha = .66 * progress(phase, .05, .10) * (1 - progress(phase, .76, .82));
-    });
-  });
+    const unequal = pair[0] !== pair[1];
+    g.line([[x, -17, 1], [x, 16, 1]], "#707070", 2);
+    g.disc(x, 0, 1, 6.5, scanned ? (unequal ? "red" : "white") : "dark", 2);
+  }
+  // The raised carriage scans both rows at the same longitudinal position.
+  g.box(scanner - 5, -81, 10, 10, 24, "steel");
+  g.box(scanner - 4, -77, 8, 152, 4, "steel", 21);
+  g.box(scanner - 5, 70, 10, 10, 24, "steel");
+  g.line([[scanner, -64, 25.3], [scanner, 63, 25.3]], "#454545", 1.7);
+});
+
+function checkMark(g, x, y, z, colour) {
+  g.line([[x - 5, y, z], [x - 1, y + 4.5, z], [x + 6, y - 6, z]], colour, 2.7);
 }
 
-function resumeSettlement({ edge, line, ring, dot, place, updates, track, packet, WHITE, GREY, RED }) {
-  const centre = edge * .22, radius = 112;
-  const at = (angle, distance) => [centre + Math.cos(angle) * distance, Math.sin(angle) * distance];
-  const angles = [140, 200, 260, 320, 380].map((deg) => deg * Math.PI / 180);
-  const arc = Array.from({ length: 55 }, (_, i) => at(angles[0] + i / 54 * (angles[4] - angles[0]), radius));
-  line(arc, GREY, .48);
+const resumeSettlement = apparatus((g, t) => {
+  const centreX = 23, centreY = -20, radius = 59;
+  const angles = [140, 200, 260, 320, 380].map(degrees => degrees * Math.PI / 180);
+  const onDial = (angle, r) => [centreX + Math.cos(angle) * r, centreY + Math.sin(angle) * r];
+  g.disc(centreX, centreY, 0, 79, "steel", 6);
+  g.disc(centreX, centreY, 6, 74, "graphite", 3);
 
-  // The checkpoint carries two posted marks into the recovery journal.
-  const receipt = -edge * .64;
-  line([[receipt - 36, -46], [receipt + 22, -46], [receipt + 36, -32],
-    [receipt + 36, 46], [receipt - 36, 46]], WHITE, .79, 1.5, true);
-  line([[receipt + 22, -46], [receipt + 22, -32], [receipt + 36, -32]], GREY, .65);
-  for (const y of [-14, 13]) {
-    line([[receipt - 23, y], [receipt - 18, y + 5], [receipt - 10, y - 5]], WHITE, .85);
-    line([[receipt - 2, y], [receipt + 22, y]], GREY, .52);
+  // The inset checkpoint card retains the two entries posted before the restart.
+  g.line([[-55, 42, 2], [-38, 42, 2], [centreX, centreY, 2]], "#aaa", 3);
+  const receipt = [[-96, 34], [-64, 34], [-54, 44], [-54, 89], [-96, 89]];
+  g.plate(receipt, 0, 5, "steel");
+  g.line([[-63, 35, 5.3], [-63, 45, 5.3], [-55, 45, 5.3]], "#555", 1.8);
+  for (const y of [51, 70]) {
+    checkMark(g, -85, y, 5.4, "#222");
+    g.line([[-74, y, 5.3], [-59, y, 5.3]], "#444", 2);
   }
-  const read = track([receipt + 39, 0], [centre - 18, 0], GREY, .38);
-  packet(read, .06, .30, WHITE, 4.7, 7);
-  ring(centre, 0, 15, WHITE, .55);
-  const pivot = dot([centre, 0], 4.1, WHITE);
-  const arm = Array.from({ length: 15 }, () => dot([0, 0], 1.9, WHITE));
 
+  const arrival = [.40, .57, .74];
   for (const [index, angle] of angles.entries()) {
-    const [x, y] = at(angle, radius);
-    ring(x, y, 21, index < 2 ? GREY : WHITE, .68);
-    for (const [dx, dy] of [[-8, 0], [-5, 3], [-2, 6], [1, 3], [4, 0], [7, -3], [10, -6]]) {
-      const mark = dot([x + dx, y + dy], 2, WHITE, index < 2 ? .84 : 0);
-      if (index > 1) updates.push((phase) => {
-        const arrival = .42 + (index - 2) * .17;
-        mark.alpha = progress(phase, arrival, arrival + .035) * (1 - progress(phase, .95, 1));
-      });
+    const [x, y] = onDial(angle, radius);
+    const filled = index < 2 ? 1 : progress(t, arrival[index - 2], arrival[index - 2] + .035);
+    g.disc(x, y, 9, 11.5, "steel", 2);
+    g.disc(x, y, 11, 9, "dark", 1);
+    if (filled > 0) {
+      g.disc(x, y, 12, 8.2 * filled, index < 2 ? "steel" : "white", 2.5 * filled);
+      if (filled > .75) checkMark(g, x, y, 14.8, "#333");
     }
   }
-  updates.push((phase) => {
-    const steps = progress(phase, .30, .42) + progress(phase, .47, .59) + progress(phase, .64, .76);
-    const angle = angles[1] + (angles[2] - angles[1]) * steps;
-    pivot.color = phase < .26 ? RED : WHITE;
-    arm.forEach((lamp, i) => {
-      place(lamp, ...at(angle, 18 + i * 5.1));
-      lamp.alpha = .82 * (1 - progress(phase, .95, 1));
-    });
-  });
-}
+  const steps = progress(t, .25, .40) + progress(t, .43, .57) + progress(t, .60, .74);
+  const angle = angles[1] + (angles[2] - angles[1]) * steps;
+  const end = onDial(angle, radius - 12);
+  const left = onDial(angle + Math.PI / 2, 5);
+  const right = onDial(angle - Math.PI / 2, 5);
+  g.plate([right, end, left], 14, 17, "red");
+  g.disc(centreX, centreY, 9, 9, "steel", 10);
+});
 
 export default {
   "payment-anomaly-rules": amountLimit,

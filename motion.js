@@ -1,31 +1,34 @@
-import { createScene } from "./motion-particles.js?v=4e17e164062d";
-import { createRenderer } from "./motion-renderer.js?v=4e17e164062d";
-import { gsap } from "./vendor/libraries.js?v=4e17e164062d";
+import { createCutawayStage } from "./cutaway.js?v=1ede7277d6af";
+import { createRenderer } from "./motion-renderer.js?v=1ede7277d6af";
+import serviceDrawings from "./scenes/services.js?v=1ede7277d6af";
 
 const serviceDuration = 3000;
 const transitionDuration = 550;
 const stillPhase = .78;
-const serviceDescriptions = [
-  "Four arcs close around an internal source. Its red pulses draw back while white traffic continues between six peers.",
+export const serviceDescriptions = [
+  "Two metal half-shells close around the red source. White carriers continue past four peer stations on the outer track.",
   "Six investment tiles start evenly distributed across three threat paths. One tile from each outer path moves to the stronger middle signal.",
   "A shutter isolates a maintenance branch. Jobs keep moving through the processor and a row of lights records their completion.",
-  "A reader records a jagged signal. A filter stops the next matching signal while round packets continue through.",
+  "A reader records the notched profile of a red signal. A filter catches the repeat while round white packets continue through.",
   "A contact opens beside the source. Packets already in flight reach their destinations while new pulses stop at the break.",
 ];
 
+export function createScene(serviceIndex, width, height) {
+  const index = Number.isInteger(serviceIndex) && serviceDrawings[serviceIndex] ? serviceIndex : 0;
+  return createCutawayStage(width, height, serviceDrawings[index], index);
+}
+
 export function createMotion(stage, { onFrame = () => {}, buildScene = createScene, descriptions = serviceDescriptions } = {}) {
-  let canvas = stage.querySelector("canvas");
+  const canvas = stage.querySelector("canvas");
+  const engine = createRenderer(canvas);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let prefersReducedMotion = reduced.matches;
-  let engine = null;
-  let initialising = null;
   let service = null;
   let current = null;
   let layers = [];
   let width = 0, height = 0, resolution = 0;
   let elapsed = 0, lastTick = null, frame = null, playCount = 0;
   let stillTimer = null;
-  let transition = null, transitionStart = 0;
 
   function dispose(layer) {
     engine.destroyLayer(layer);
@@ -33,7 +36,6 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
   }
 
   function finishTransition() {
-    if (transition) { transition.progress(1); transition.kill(); transition = null; }
     for (const layer of [...layers]) if (layer !== current) dispose(layer);
     if (current) {
       current.alpha = 1;
@@ -43,7 +45,6 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
   }
 
   function resize() {
-    if (!engine) return;
     const bounds = stage.getBoundingClientRect();
     const w = Math.max(1, stage.clientWidth);
     const h = Math.max(1, stage.clientHeight);
@@ -58,18 +59,22 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
   }
 
   function paint() {
-    if (!engine || !current) return;
-    if (transition) {
-      const progress = Math.min(1, (elapsed - transitionStart) / transitionDuration);
-      transition.progress(progress);
-      if (progress === 1) finishTransition();
+    if (!current) return;
+    const age = elapsed - current.start;
+    if (layers.length > 1) {
+      const t = Math.min(1, age / transitionDuration);
+      // Cubic ease-in/out preserves the timing of the original dissolve.
+      current.alpha = t < .5 ? 4 * t ** 3 : 1 - 4 * (1 - t) ** 3;
+      for (const layer of layers) {
+        if (layer !== current) layer.alpha = layer.fromAlpha * (1 - current.alpha);
+      }
+      if (t === 1) finishTransition();
     }
-    stage.dataset.cycle = String(Math.floor((elapsed - current.start) / serviceDuration));
-    // Hold the outgoing scene's final frame while its opacity falls.
+    stage.dataset.cycle = String(Math.floor(age / serviceDuration));
     engine.render(layers, (layer) => prefersReducedMotion
       ? stillPhase
-      : Math.min((elapsed - layer.start) / serviceDuration, 1 - Number.EPSILON));
-    onFrame({ service: current.service, elapsed: elapsed - current.start, reduced: prefersReducedMotion });
+      : (layer.heldPhase ?? Math.min(age / serviceDuration, 1 - Number.EPSILON)));
+    onFrame({ service: current.service, elapsed: age, reduced: prefersReducedMotion });
   }
 
   function updateTime(now = performance.now()) {
@@ -86,7 +91,7 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
   }
 
   function scheduleClock() {
-    if (!engine || !current || document.hidden || frame !== null || stillTimer !== null) return;
+    if (!current || document.hidden || frame !== null || stillTimer !== null) return;
     if (lastTick === null) lastTick = performance.now();
     if (prefersReducedMotion) {
       // Still scenes rotate without running a continuous animation loop.
@@ -124,20 +129,20 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
   }
 
   function selectScene(index) {
-    if (transition) { transition.kill(); transition = null; }
-    for (const layer of [...layers]) if (layer.alpha < .005) dispose(layer);
-    const previous = [...layers];
+    for (const layer of [...layers]) {
+      if (layer.alpha === 0) dispose(layer);
+      else {
+        layer.fromAlpha = layer.alpha;
+        layer.heldPhase ??= Math.min((elapsed - layer.start) / serviceDuration, 1 - Number.EPSILON);
+      }
+    }
     current = engine.createLayer(buildScene(index, width, height));
     current.service = index;
     current.start = elapsed;
     current.advanceRequested = false;
     layers.push(current);
-    if (previous.length && !prefersReducedMotion && !document.hidden) {
+    if (layers.length > 1 && !prefersReducedMotion && !document.hidden) {
       current.alpha = 0;
-      transitionStart = elapsed;
-      transition = gsap.timeline({ paused: true });
-      transition.to(previous, { alpha: 0, duration: transitionDuration / 1000, ease: "power2.inOut" }, 0);
-      transition.to(current, { alpha: 1, duration: transitionDuration / 1000, ease: "power2.inOut" }, 0);
       stage.dataset.transition = "true";
     } else finishTransition();
     synchronise();
@@ -149,24 +154,12 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
     stage.hidden = false;
     canvas.setAttribute("aria-label", descriptions[index]);
     stage.dataset.service = String(index);
-    stage.dataset.style = "particles";
+    stage.dataset.style = "cutaway";
     stage.dataset.play = String(++playCount);
     stage.dataset.cycle = "0";
-    if (engine) {
-      selectScene(index);
-      return;
-    }
-    if (!initialising) {
-      initialising = createRenderer(canvas).then((renderer) => {
-        engine = renderer;
-        canvas = engine.canvas;
-        canvas.setAttribute("aria-label", descriptions[service]);
-        stage.dataset.renderer = engine.kind;
-        resize();
-        selectScene(service);
-      });
-    }
-    synchronise();
+    stage.dataset.renderer = engine.kind;
+    resize();
+    selectScene(index);
   }
 
   let resizeFrame = null;

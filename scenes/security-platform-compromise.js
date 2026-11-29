@@ -1,155 +1,188 @@
-function progress(phase, start, end) {
-  const t = Math.max(0, Math.min(1, (phase - start) / (end - start)));
-  return t * t * (3 - 2 * t);
+import { apparatus } from "../cutaway.js?v=1ede7277d6af";
+
+function progress(t, start, end) {
+  const fraction = Math.max(0, Math.min(1, (t - start) / (end - start)));
+  return fraction * fraction * (3 - 2 * fraction);
 }
 
-function audit({ edge, box, line, light, track, packet, dot, updates, WHITE, GREY, RED }) {
-  const span = edge * .65;
-  const xs = [-span, -span / 2, 0, span / 2, span];
-  for (const y of [-63, 63]) {
-    // The same five timestamped events appear on two chronologically aligned strips.
-    line([[-span - 31, y - 27], [span + 31, y - 27], [span + 31, y + 27],
-      [-span - 31, y + 27]], GREY, .68, 1.4, true);
-    for (const [i, x] of xs.entries()) {
-      const count = [1, 2, 4, 3, 2][i];
+const red = "#f80000";
+const paper = "#efefef";
+
+function diamond(g, x, y, z, radius, material) {
+  g.plate([[x, y - radius], [x + radius, y], [x, y + radius], [x - radius, y]],
+    z, z + 3, material);
+}
+
+function record(g, x, y, z, marks) {
+  g.box(x - 12, y - 14, 24, 28, 3, "steel", z);
+  // Identical embossed pips identify the same event on the two strips.
+  const pips = marks === 1 ? [[0, 0]] : [[-5, -6], [5, 6]];
+  if (marks === 3) pips.push([0, 0]);
+  if (marks === 4) pips.push([5, -6], [-5, 6]);
+  for (const [dx, dy] of pips) g.disc(x + dx, y + dy, z + 3, 2.8, "dark", 1);
+}
+
+const audit = apparatus((g, t) => {
+  const events = [1, 2, 4, 3, 2];
+  const removal = progress(t, .25, .42);
+  for (const y of [-54, 6]) {
+    g.box(-94, y - 19, 188, 38, 9, "graphite");
+    for (const [i, marks] of events.entries()) {
+      const x = (i - 2) * 35;
       const missing = i === 2 && y < 0;
-      for (let mark = 0; mark < count; mark++) {
-        const stamp = dot([x + (mark - (count - 1) / 2) * 8, y], 3.5, WHITE);
-        updates.push(phase => {
-          stamp.alpha = .95 * progress(phase, i * .065, i * .065 + .06)
-            * (missing ? 1 - progress(phase, .43, .54) : 1);
-        });
+      g.box(x - 14, y - 16, 28, 32, 1, "dark", 9);
+      if (missing && removal > 0) {
+        g.line([[x - 12, y - 14, 11], [x + 12, y - 14, 11], [x + 12, y + 14, 11],
+          [x - 12, y + 14, 11], [x - 12, y - 14, 11]], red, 2);
       }
-      if (i < xs.length - 1) line([[x + 20, y], [xs[i + 1] - 20, y]], GREY, .27);
+      if (!missing || removal < 1) {
+        record(g, x, y - (missing ? 12 * removal : 0), 10, marks);
+        if (missing && removal > 0) {
+          g.box(x - 13, y - 29, 26, 15 + 25 * removal, 1, "graphite", 14);
+        }
+      }
     }
   }
-  box(0, -63, 45, 37, RED, .68);
-  box(0, 63, 45, 37, WHITE, .62);
-  // A reader outside both strips retrieves the surviving four-mark record.
-  box(0, 142, 82, 36, GREY, .73);
-  const read = track([0, 91], [0, 121], GREY, .63);
-  packet(read, .55, .70, WHITE, 4);
-  for (const offset of [-12, -4, 4, 12]) light([offset, 142], .70, 1, WHITE, 3.8);
-}
-
-function separateChannel({ edge, box, line, ring, track, packet, dot, updates, WHITE, GREY, RED }) {
-  const consoleX = -edge * .80;
-  const devices = [-edge * .32, edge * .18, edge * .68];
-  const target = devices[1];
-  // Disconnect the console from its shared bus before the operator contacts one device.
-  box(consoleX, -85, 61, 41, GREY, .77);
-  line([[consoleX, -64], [consoleX, -57]], GREY, .65);
-  line([[consoleX - 17, -56], [consoleX + 17, -56]], GREY, .72);
-  const breakX = consoleX + 77;
-  line([[consoleX + 31, -85], [breakX - 9, -85]], GREY, .55);
-  line([[breakX + 9, -85], [devices[2], -85]], GREY, .48);
-  const bridge = [-6, -2, 2, 6].map(dx => dot([breakX + dx, -85], 2.2, WHITE));
-  const barrier = [-2, -1, 0, 1, 2].map(i => dot([breakX + i * 4, -85 - i * 4], 2.7, RED, 0));
-
-  for (const x of devices) {
-    line([[x, -85], [x, -35]], GREY, .48);
-    box(x, 0, 80, 69, GREY, .82);
-    line([[x - 25, -12], [x + 23, -12]], GREY, .68);
-    line([[x - 25, -3], [x + 14, -3]], GREY, .49);
-    dot([x + 23, 16], 3.4, GREY, .68);
+  // A separate reader takes a copy. The source record stays in the independent strip.
+  g.line([[-9, 24, 2], [-9, 75, 2]], "#707070", 3);
+  g.line([[9, 24, 2], [9, 75, 2]], "#707070", 3);
+  g.box(-23, 58, 46, 38, 8, "steel");
+  g.box(-15, 62, 30, 30, 2, "dark", 8);
+  if (t >= .43) {
+    const slide = progress(t, .43, .70);
+    record(g, 0, 6 + 71 * slide, 14 + 8 * Math.sin(Math.PI * slide) - 4 * slide, 4);
   }
-  // Only the selected device has a live service port and an acknowledgement circuit.
-  box(target, 28, 24, 13, WHITE, .80);
-  const handset = -edge * .40;
-  box(handset, 108, 63, 45, WHITE, .81);
-  ring(handset, 108, 10, GREY, .63);
-  const send = track([handset + 32, 101], [target, 101], WHITE, .54);
-  const enter = track([target, 101], [target, 35], WHITE, .54);
-  const leave = track([target + 10, 35], [target + 10, 114], GREY, .43);
-  const reply = track([target + 10, 114], [handset + 32, 114], GREY, .43);
-  packet(send, .22, .40, WHITE, 5);
-  packet(enter, .40, .48, WHITE, 5);
-  packet(leave, .50, .58, WHITE, 5);
-  packet(reply, .58, .73, WHITE, 5);
-  const port = dot([target, 28], 3.8, WHITE, 0);
-  const ack = dot([handset, 108], 5, WHITE, 0);
-  updates.push(phase => {
-    const isolated = progress(phase, .07, .19);
-    for (const mark of bridge) mark.alpha = 1 - isolated;
-    for (const mark of barrier) mark.alpha = isolated;
-    port.alpha = progress(phase, .46, .50);
-    ack.alpha = progress(phase, .71, .76);
-  });
+});
+
+function rack(g, x, y, active) {
+  g.box(x - 19, y - 15, 38, 30, 17, "graphite");
+  g.box(x - 17, y - 14, 34, 27, 2, "steel", 17);
+  for (const z of [6, 11]) {
+    g.line([[x - 13, y + 15, z], [x + 7, y + 15, z]], "#141414", 2);
+  }
+  g.disc(x + 10, y + 5, 19, 3.5, active ? "white" : "dark", 1);
 }
 
-function revokeGrant({ edge, box, line, ring, rail, track, dot, packet, updates, WHITE, GREY, RED }) {
-  const issuer = -edge * .65, resource = edge * .66;
-  const pivot = -edge * .16;
-  // Ring and diamond are distinct grants, including in monochrome.
-  ring(issuer, -66, 25, WHITE, .76);
-  ring(issuer, -66, 11, GREY, .61);
-  const cancel = [];
-  for (let i = -4; i <= 4; i++) cancel.push(dot([issuer + i * 4, -66 - i * 4], 2.8, RED, 0));
-  line([[issuer, 73], [issuer + 19, 92], [issuer, 111], [issuer - 19, 92]], WHITE, .70, 1.5, true);
-  const shared = track([issuer + 25, -66], [pivot, -66], GREY, .47);
-  packet(shared, .22, .38, RED, 5);
-  for (const y of [-112, -22, 92]) {
-    box(resource, y, 106, 54, WHITE, .65);
-    line([[resource + 4, y - 6], [resource + 33, y - 6]], GREY, .54);
-    line([[resource + 4, y + 6], [resource + 23, y + 6]], GREY, .54);
-    const socket = resource - 25;
-    if (y < 0) {
-      ring(socket, y, 10, GREY, .68);
-      const notice = rail([pivot, -66], [0, -66], [resource * .32, y], [resource - 53, y], GREY, .43);
-      packet(notice, .38, .57, RED);
-      const previous = dot([socket, y], 4.3, WHITE);
-      const barred = [-2, -1, 0, 1, 2].map(i => dot([socket + i * 3.6, y - i * 3.6], 2.6, RED, 0));
-      updates.push(phase => {
-        const withdrawn = progress(phase, .55, .61);
-        previous.alpha = 1 - withdrawn;
-        for (const mark of barred) mark.alpha = withdrawn;
-      });
-    } else {
-      line([[socket, y - 9], [socket + 9, y], [socket, y + 9], [socket - 9, y]], WHITE, .83, 1.4, true);
-      const permitted = track([issuer + 20, y], [resource - 53, y], GREY, .53);
-      for (const start of [.02, .38, .69]) packet(permitted, start, start + .27, WHITE, 4.2);
-      dot([socket, y], 3.5, WHITE, .9);
+const separateChannel = apparatus((g, t) => {
+  const unplug = progress(t, .08, .23);
+  const devices = [-64, 0, 64];
+  // The socket stays on the shared bus as the console's plug retracts.
+  g.line([[-43, -64, 3], [-23, -64, 3], [-23, -39, 3], [64, -39, 3]],
+    "#767676", 4);
+  g.line([[-64, -39, 3], [-23, -39, 3]], "#767676", 4);
+  for (const x of devices) g.line([[x, -39, 3], [x, -13, 3]], "#767676", 4);
+  g.box(-96, -86, 36, 35, 5, "steel");
+  g.box(-92, -82, 28, 5, 23, "graphite", 5);
+  g.line([[-88, -76, 12], [-83, -76, 12], [-79, -76, 20], [-74, -76, 15], [-68, -76, 15]],
+    unplug > .5 ? red : paper, 2.5);
+  g.box(-59, -68, 16 - 10 * unplug, 8, 4, "steel");
+  g.box(-42, -70, 7, 12, 6, "graphite");
+  if (unplug > .7) g.line([[-51, -72, 2], [-46, -56, 2]], red, 3);
+
+  g.line([[0, 15, 3], [0, 60, 3], [-25, 60, 3], [-25, 76, 3]], "#b8b8b8", 5);
+  const portLit = t >= .46;
+  for (const x of devices) rack(g, x, 3, x === 0 && portLit);
+  g.box(-5, 18, 10, 7, 5, portLit ? "white" : "steel");
+  // A keyed service handset returns an acknowledgement on the same dedicated cable.
+  g.box(-50, 72, 49, 26, 8, "graphite");
+  g.box(-45, 72, 39, 13, 2, "dark", 8);
+  if (t >= .72) g.line([[-39, 79, 11], [-34, 81, 11], [-23, 74, 11]], paper, 4);
+  for (const x of [-38, -28, -18]) g.disc(x, 91, 8, 2.6, "steel", 2);
+  if (t >= .22 && t < .72) {
+    const p = t < .46 ? progress(t, .22, .46) : 1 - progress(t, .46, .72);
+    const distance = 78 * p;
+    const x = -25 + Math.max(0, Math.min(25, distance - 15));
+    const y = 75 - Math.min(15, distance) - Math.max(0, distance - 40);
+    g.disc(x, y, 5, 5, "white", 3);
+  }
+});
+
+function seal(g, x, y, z, barred) {
+  g.disc(x, y, z, 12, "steel", 4);
+  g.disc(x, y, z + 4, 7, "dark", 1);
+  if (barred > 0) g.line([[x, y - 14, z + 6],
+    [x, y - 14 + 28 * barred, z + 6]], red, 4.5);
+}
+
+const revokeGrant = apparatus((g, t) => {
+  const sharedY = -37;
+  const independentY = 69;
+  const destinations = [-68, -9];
+  g.line([[-62, sharedY, 2], [-13, sharedY, 2]], "#8d8d8d", 4);
+  for (const y of destinations) {
+    g.line([[-13, sharedY, 2], [-13, y, 2], [59, y, 2]], "#8d8d8d", 4);
+  }
+  g.line([[-62, independentY, 2], [62, independentY, 2]], "#bcbcbc", 4);
+  g.box(-91, sharedY - 20, 37, 40, 9, "graphite");
+  seal(g, -73, sharedY, 9, progress(t, .10, .26));
+  if (t >= .24 && t < .57) {
+    const travel = progress(t, .24, .57) * 135;
+    for (const y of destinations) {
+      const branchLength = Math.abs(y - sharedY);
+      const x = -60 + Math.min(47, travel) + Math.max(0, travel - 47 - branchLength);
+      const packetY = sharedY + Math.sign(y - sharedY) * Math.min(branchLength, Math.max(0, travel - 47));
+      g.disc(x, packetY, 3, 4, "red", 3);
     }
   }
-  updates.push(phase => {
-    for (const mark of cancel) mark.alpha = progress(phase, .12, .22);
-  });
+  for (const y of destinations) {
+    g.box(43, y - 19, 43, 38, 12, "graphite");
+    seal(g, 64, y, 12, progress(t, .55, .66));
+  }
+  g.box(-91, independentY - 17, 37, 34, 8, "graphite");
+  diamond(g, -72, independentY, 8, 11, "white");
+  for (let i = 0; i < 2; i++) {
+    const x = -51 + 89 * ((2 * t + i / 2) % 1);
+    diamond(g, x, independentY, 3, 4.5, "white");
+  }
+  g.box(43, independentY - 17, 43, 34, 12, "graphite");
+  diamond(g, 64, independentY, 12, 12, "white");
+});
+
+function cartridge(g, x, y, z, suspect = false) {
+  const w = 15, d = 15;
+  g.plate([[x - w, y - d], [x + w - 4, y - d], [x + w, y - d + 4],
+    [x + w, y + d], [x - w, y + d]], z, z + 4, suspect ? "graphite" : "white");
+  if (suspect) {
+    g.line([[x - 9, y - 8, z + 5], [x + 9, y + 8, z + 5]], red, 3.5);
+    g.line([[x + 9, y - 8, z + 5], [x - 9, y + 8, z + 5]], red, 3.5);
+  } else {
+    for (const dx of [-8, -2, 7]) g.line([[x + dx, y - 9, z + 4.5], [x + dx, y + 9, z + 4.5]],
+      "#333", dx === -2 ? 3.6 : 2);
+  }
 }
 
-function cleanBoot({ edge, box, line, rail, track, packet, dot, updates, WHITE, GREY, RED }) {
-  const vault = -edge * .64, target = edge * .58;
-  const y = 48;
-  // A sealed archive contains a second copy of the image. A verifier reads its seal first.
-  box(vault, y, 112, 108, WHITE, .70);
-  box(vault, y, 91, 87, GREY, .48);
-  const signature = [-17, -4, 14];
-  for (const x of signature) line([[vault + x, y - 17], [vault + x, y + 17]], WHITE, .73, 2.5);
-  const verifier = -edge * .18;
-  line([[verifier - 14, y], [verifier, y - 14], [verifier + 14, y], [verifier, y + 14]], WHITE, .72, 1.3, true);
-  const check = track([vault + 57, y], [verifier - 15, y], GREY, .42);
-  packet(check, .06, .27);
-  const verified = dot([verifier, y], 4.6, WHITE, 0);
-  // The disconnected upper bay keeps the suspect image visible throughout the rebuild.
-  box(target, -67, 111, 48, GREY, .56);
-  line([[target - 17, -78], [target + 5, -56]], RED, .78, 1.8);
-  line([[target + 5, -78], [target - 17, -56]], RED, .78, 1.8);
-  box(target, y, 111, 56, WHITE, .77);
-  line([[target + 56, -67], [target + 84, -67], [target + 84, -38]], GREY, .37);
-  line([[target + 77, -22], [target + 91, -32]], GREY, .68);
-  const transfer = track([verifier + 15, y], [target - 56, y], GREY, .42);
-  for (const [i, x] of signature.entries()) {
-    packet(transfer, .31 + i * .065, .48 + i * .065, WHITE);
-    for (let dotY = -12; dotY <= 12; dotY += 6) {
-      const row = dot([target + x, y + dotY], 2.3, WHITE, 0);
-      updates.push(phase => { row.alpha = progress(phase, .48 + i * .065, .53 + i * .065); });
-    }
+const cleanBoot = apparatus((g, t) => {
+  const lane = 25;
+  const bay = 63;
+  g.box(bay - 23, -82, 46, 44, 11, "graphite");
+  cartridge(g, bay, -60, 11, true);
+  g.line([[bay, -38, 6], [bay, -23, 6]], "#888", 4);
+  g.line([[bay - 9, -12, 6], [bay - 2, -17, 6]], "#888", 4);
+
+  g.box(-95, lane - 26, 43, 52, 8, "graphite");
+  g.box(-94, lane - 25, 41, 5, 16, "steel", 8);
+  cartridge(g, -74, lane, 8);
+  g.line([[-49, lane - 12, 2], [bay, lane - 12, 2]], "#777", 3);
+  g.line([[-49, lane + 12, 2], [bay, lane + 12, 2]], "#777", 3);
+  g.box(bay - 26, lane - 22, 53, 44, 9, "steel");
+  g.box(bay - 20, lane - 18, 40, 36, 1, "dark", 9);
+
+  const station = -10;
+  const x = -74 + (station + 74) * progress(t, .08, .30) + (bay - station) * progress(t, .40, .62);
+  const z = 14 - 4 * progress(t, .61, .67);
+  // Between the posts the reader tests the three bars, then releases the image.
+  g.box(station - 4, lane - 23, 8, 6, 23, "steel");
+  cartridge(g, x, lane, z);
+  g.box(station - 4, lane + 17, 8, 6, 23, "steel");
+  g.box(station - 4, lane - 23, 8, 46, 4, "graphite", 23);
+  g.disc(station, lane, 27, 4, t >= .37 ? "white" : "dark", 1);
+  if (t >= .66) {
+    const pulse = (t - .66) * 6 % 1;
+    g.line([[bay, lane + 23, 3], [bay, 83, 3], [88, 83, 3]], "#9e9e9e", 4);
+    const distance = 60 * pulse;
+    g.disc(bay + Math.max(0, distance - 35), 48 + Math.min(35, distance), 4, 4.5, "white", 2);
   }
-  const output = target + 84;
-  line([[target + 56, y], [output, y], [output, 0], [edge * .96, 0]], WHITE, .54);
-  const heartbeat = rail([output, 0], [output + 6, -19], [edge * .90, -19], [edge * .96, 0], GREY, .31);
-  packet(heartbeat, .69, .89, WHITE, 5);
-  updates.push(phase => { verified.alpha = progress(phase, .24, .30); });
-}
+});
 
 export default {
   "independent-audit-logs": audit,

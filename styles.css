@@ -100,7 +100,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   display: block;
   width: 100%;
   height: 100%;
-  /* Keep WebGL painting independent of the terminal text. */
+  /* Keep canvas painting independent of the terminal text. */
   transform: translateZ(0);
 }
 

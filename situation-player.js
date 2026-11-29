@@ -1,5 +1,5 @@
-import { loadSituationScenes } from "./situation-scenes.js?v=4e17e164062d";
-import { startTerminal } from "./terminal.js?v=4e17e164062d";
+import { loadSituationScenes } from "./situation-scenes.js?v=1ede7277d6af";
+import { startTerminal } from "./terminal.js?v=1ede7277d6af";
 
 const situation = document.querySelector(".terminal-page").dataset.situation;
 const multiples = [...document.querySelectorAll(".service-catalog li")];

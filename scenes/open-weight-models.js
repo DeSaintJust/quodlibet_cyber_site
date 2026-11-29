@@ -1,170 +1,150 @@
+import { apparatus } from "../cutaway.js?v=1ede7277d6af";
+
 function progress(phase, start, end) {
   const t = Math.max(0, Math.min(1, (phase - start) / (end - start)));
   return t * t * (3 - 2 * t);
 }
 
-function modelLineage({ edge, line, box, dot, place, light, updates, GREY, RED, WHITE }) {
-  const start = -edge * .57;
-  const spacing = edge * .24;
-  const suspect = start + spacing;
-  const end = edge * .77;
-  const records = [
-    [true, true, false, true],
-    [true, false, true, false],
-    [true, true, true, false],
-    [true, false, false, true],
-  ];
-
-  // Each column is one component. Each strip is one release's list of components.
-  records.forEach((members, row) => {
-    const y = -69 + row * 46;
-    box(start + spacing * 1.5, y, spacing * 3 + 55, 34, GREY, .51);
-    members.forEach((present, column) => {
-      const x = start + column * spacing;
-      if (present) {
-        line([[x - 6, y], [x, y - 6], [x + 6, y], [x, y + 6]], WHITE, .85, 1.4, true);
-      } else {
-        line([[x - 4, y], [x + 4, y]], GREY, .47);
-      }
-    });
-    line([[start + spacing * 3 + 28, y], [end - 18, y]], GREY, .28);
-    box(end, y, 35, 27, GREY, .62);
-    if (members[1]) {
-      const found = .24 + row * .135;
-      light([suspect, y], found, 1, RED, 4.5);
-      const result = dot([suspect, y], 4.2, RED, 0);
-      updates.push((phase) => {
-        const t = progress(phase, found, found + .2);
-        place(result, suspect + (end - suspect) * t, y);
-        result.alpha = phase < found ? 0 : .9;
-      });
-    }
-  });
-  line([[suspect - 12, -119], [suspect, -106], [suspect + 12, -119]], RED, .9, 2);
-  const cursor = dot([suspect, -106], 3.5, WHITE);
-  updates.push((phase) => {
-    place(cursor, suspect, -106 + 203 * progress(phase, .13, .76));
-    cursor.alpha = 1 - progress(phase, .76, .84);
-  });
-}
-
-function releaseSignatures({ edge, box, line, dot, place, updates, WHITE, GREY, RED }) {
-  const gate = edge * .09;
-  const source = -edge * .78;
-  const finish = edge * .79;
-  // The signed manifest carries one mark for the weights and another for configuration.
-  box(gate, -127, 87, 37, WHITE, .7);
-  line([[gate - 14, -128], [gate - 8, -134], [gate - 2, -128], [gate - 8, -122]], WHITE, .86, 1.3, true);
-  line([[gate + 5, -132], [gate + 16, -132], [gate + 16, -122], [gate + 5, -122]], WHITE, .86, 1.3, true);
-  line([[gate, -108], [gate, -92], [gate + 30, -92], [gate + 30, 99]], GREY, .34);
-
-  for (const [row, y] of [[0, -48], [1, 70]]) {
-    const mismatch = row === 1;
-    line([[source - 36, y + 23], [gate - 44, y + 23]], GREY, .35);
-    box(gate, y, 77, 60, GREY, .68);
-    line([[gate + 39, y + 23], [finish + 31, y + 23]], GREY, .31);
-    box(finish, y, 68, 54, GREY, .57);
-    // Draw each bundle as two linked particle glyphs. The lower pair has a triangular config.
-    const marks = [[-25, 0], [-18, -7], [-11, 0], [-18, 7], [-3, 0], [2, 0]];
-    if (mismatch) marks.push([10, 6], [15, -5], [20, 6]);
-    else marks.push([9, -5], [20, -5], [20, 6], [9, 6]);
-    const glyph = marks.map(() => dot([source, y], 3.3, WHITE));
-    updates.push((phase) => {
-      const arrival = progress(phase, .06 + row * .045, .39 + row * .045);
-      const release = mismatch ? 0 : progress(phase, .56, .76);
-      const x = source + (gate - source) * arrival + (finish - gate) * release;
-      glyph.forEach((lamp, index) => {
-        place(lamp, x + marks[index][0], y + marks[index][1]);
-        lamp.color = mismatch && index >= 6 && phase > .51 ? RED : WHITE;
-      });
-    });
-    if (mismatch) {
-      for (let step = -3; step <= 3; step += 1) {
-        const shutter = dot([gate + 39, y + step * 5], 2.5, RED, 0);
-        updates.push((phase) => { shutter.alpha = progress(phase, .46, .55); });
+// Four punched component strips form a release register. The reader follows
+// one column. Its two matches release the corresponding drawer handles.
+const modelLineage = apparatus((g, t) => {
+  const presence = [[1, 1, 0, 1], [1, 0, 1, 0], [1, 1, 1, 0], [1, 0, 0, 1]];
+  const columns = [-61, -33, -5, 23];
+  const rows = [-62, -20, 22, 64];
+  g.box(-92, -86, 174, 170, 5, "graphite");
+  g.box(-44, -101, 22, 12, 10, "red");
+  g.line([[-33, -89, 7], [-33, 87, 7]], "#ef2e2e", 2.8);
+  for (const [row, y] of rows.entries()) {
+    const read = .18 + row * .15;
+    const found = !!presence[row][1] && t >= read;
+    const eject = found ? 16 * progress(t, read, read + .13) : 0;
+    g.box(-85, y - 17, 158, 33, 3, "dark", 5);
+    g.box(-82 + eject, y - 14, 135, 27, 6, "steel", 8);
+    for (const [column, x] of columns.entries()) {
+      g.disc(x + eject, y, 14.2, 8.3, "dark", 1.2);
+      if (presence[row][column]) {
+        g.disc(x + eject, y, 15.5, 5.8, found && column === 1 ? "red" : "white", 2.6);
       }
     }
+    g.box(52 + eject, y - 11, 17, 22, found ? 12 : 7, found ? "red" : "graphite", 8);
+  }
+  const cursor = -82 + 170 * progress(t, .08, .71);
+  g.box(-46, cursor - 2.5, 26, 5, 5, "white", 21);
+  g.box(-46, cursor - 2.5, 4, 5, 8, "steel", 13);
+  g.box(-24, cursor - 2.5, 4, 5, 8, "steel", 13);
+});
+
+function signatureMarks(g, x, y, z, altered, rejected) {
+  g.plate([[x - 15, y], [x - 9, y - 7], [x - 3, y], [x - 9, y + 7]], z, z + 4, "white");
+  if (altered) {
+    g.plate([[x + 2, y + 7], [x + 9, y - 8], [x + 16, y + 7]], z, z + 4, rejected ? "red" : "white");
+  } else {
+    g.box(x + 3, y - 6, 12, 12, 4, "white", z);
   }
 }
 
-function loaderSandbox({ edge, box, line, rail, packet, impact, dot, place, updates, WHITE, GREY, RED }) {
-  const cell = -edge * .25;
-  const rightWall = cell + 113;
-  box(cell, 8, 226, 184, WHITE, .67);
-  line([[cell - 101, 66], [cell - 101, 88], [rightWall - 12, 88], [rightWall - 12, 66]], GREY, .58);
-  const outside = edge * .64;
-  for (const y of [-38, -10, 18]) {
-    box(outside, y, 83, 21, GREY, .72);
-    dot([outside + 27, y], 2.6, WHITE);
+const releaseSignatures = apparatus((g, t) => {
+  // The fixed signed plate supplies the two comparison marks to both readers.
+  g.box(-54, -95, 70, 32, 15, "steel");
+  g.box(-48, -92, 58, 25, 3, "dark", 15);
+  signatureMarks(g, -18, -80, 18, false, false);
+  g.line([[16, -79, 5], [28, -79, 5], [28, 66, 5]], "#8a8a8a", 2);
+  for (const [index, y] of [-23, 55].entries()) {
+    const altered = index === 1;
+    const travel = progress(t, .045 + index * .025, .37 + index * .025);
+    const verify = progress(t, .39, .54);
+    const x = -75 + 70 * travel + (altered ? 0 : 82 * progress(t, .55, .74));
+    g.box(-99, y - 23, 198, 46, 5, "graphite");
+    for (const offset of [-17, 17]) g.line([[-95, y + offset, 6], [95, y + offset, 6]], "#acacac", 2.1);
+    g.box(23, y - 25, 10, 50, 3, "dark", 5);
+    g.box(23, y - 26, 10, 7, 22, "steel", 5);
+    g.box(x - 21, y - 14, 42, 28, 7, "steel", 6);
+    g.box(x - 18, y - 11, 36, 22, 2, "dark", 13);
+    signatureMarks(g, x, y, 15, altered, altered && verify > .55);
+    // The approved arm retracts into its post. The altered bundle waits at a raised red stop.
+    const span = altered ? 39 : 39 - 37 * verify;
+    g.box(25, y - 19, 5.5, span, 7, altered && verify > .55 ? "red" : "steel", 18);
+    g.box(23, y + 19, 10, 7, 9, "steel", 5);
   }
-  const input = rail([-edge * .93, -50], [cell - 129, -50], [cell - 117, 0], [cell - 23, 0], GREY, .38);
-  packet(input, .02, .18, WHITE, 4.3);
-  const reach = rail([cell + 24, -8], [cell + 49, -8], [cell + 68, -32], [rightWall - 4, -32], RED, .32);
-  packet(reach, .23, .47, RED, 4.5);
-  impact(rightWall - 4, -32, .47);
+});
 
-  // The scratch tiles are discarded together at the end of this loading session.
-  for (let row = 0; row < 4; row += 1) {
-    for (let col = 0; col < 5; col += 1) {
-      const x = cell - 32 + col * 16;
-      const y = -28 + row * 16;
-      const tile = dot([x, y], 4.5, WHITE, 0);
-      updates.push((phase) => {
-        const drop = progress(phase, .49 + col * .021, .7 + col * .021);
-        place(tile, x, y + (80 - y) * drop);
-        tile.alpha = progress(phase, .11 + row * .03, .2 + row * .03) * (1 - drop);
-      });
+const loaderSandbox = apparatus((g, t) => {
+  // The front wall is cut down to expose the scratch bed and its sweeping head.
+  g.box(-91, -89, 170, 125, 7, "dark");
+  g.box(-91, -89, 170, 7, 33, "steel", 7);
+  g.box(-91, -82, 7, 117, 23, "steel", 7);
+  const sweep = progress(t, .48, .76);
+  const sweepX = -74 + 137 * sweep;
+  for (let row = 0; row < 2; row++) {
+    const y = -52 + row * 41;
+    for (let column = 0; column < 4; column++) {
+      const x = -54 + column * 31;
+      g.box(x - 9, y - 9, 20, 19, 1, "graphite", 7);
+      const lift = progress(t, .06 + column * .025, .2 + column * .025);
+      const cleared = sweepX >= x;
+      if (lift > 0 && !cleared) g.box(x - 7, y - 7, 16, 15, 9 * lift, "white", 8);
     }
   }
-  const sweep = Array.from({ length: 15 }, () => dot([cell, -61], 2.2, WHITE, 0));
-  updates.push((phase) => {
-    const t = progress(phase, .47, .78);
-    sweep.forEach((lamp, i) => {
-      place(lamp, cell - 84 + i * 12, -61 + 139 * t);
-      lamp.alpha = progress(phase, .47, .52) * (1 - progress(phase, .85, .96));
-    });
-  });
-  const traffic = rail([-edge * .91, 136], [-edge * .28, 136], [edge * .28, 136], [edge * .91, 136], GREY, .42);
-  for (const start of [-.31, .02, .35, .68]) packet(traffic, start, start + .51, WHITE, 4.6);
+  // The attempted outbound signal reaches the inner wall; its stopped mark stays in view.
+  const hit = progress(t, .21, .46);
+  if (t > .21) {
+    g.line([[13, -70, 9], [15 + hit * 53, -70, 9]], "#a12c2c", 2.4);
+    g.box(10 + hit * 55, -75, 8, 10, 6, "red", 9);
+  }
+  g.box(72, -82, 7, 117, 16, "steel", 7);
+  if (t > .45) g.box(72, -77, 7, 15, 3, "red", 23);
+  g.box(sweepX - 3, -65, 6, 81, 7, "steel", 9);
+  g.box(-91, 28, 170, 7, 8, "steel", 7);
+  // A separate host conveyor keeps advancing through the entire session.
+  g.box(-99, 63, 198, 29, 7, "graphite");
+  for (const y of [66, 88]) g.line([[-97, y, 8], [97, y, 8]], "#989898", 2.2);
+  for (let lane = 0; lane < 3; lane++) {
+    const x = -97 + ((lane + t) / 3 % 1) * 186;
+    g.plate([[x, 70], [x + 9, 70], [x + 16, 77], [x + 9, 84], [x, 84]], 8, 13, "white");
+  }
+});
+
+function resultMark(g, x, y, fail) {
+  // Lay screen-readable ticks and crosses on the inclined result tiles.
+  const point = (dx, dy) => [x + dx / 1.82 + dy / .92, y - dx / 1.82 + dy / .92, 11];
+  if (fail) {
+    g.line([point(-5, -4), point(5, 4)], "#f80000", 3.8);
+    g.line([point(-5, 4), point(5, -4)], "#f80000", 3.8);
+  } else {
+    g.line([point(-6, 0), point(-2, 3), point(6, -4)], "#f1f1f1", 3.5);
+  }
 }
 
-function behaviourTests({ edge, box, line, track, packet, dot, light, WHITE, GREY, RED }) {
-  const start = -edge * .81;
-  const model = -edge * .27;
-  const first = edge * .19;
-  const spacing = edge * .26;
-  const results = [-54, 54];
-  for (const [row, y] of results.entries()) {
-    const feed = track([start, y], [model - 34, y], GREY, .37);
-    const output = track([model + 34, y], [first + spacing * 2, y], GREY, .35);
-    box(model, y, 68, 58, WHITE, .7);
-    // Single and double notches identify the reference and the candidate in both orientations.
-    for (let n = 0; n <= row; n += 1) {
-      line([[model - 13 + n * 16, y - 14], [model - 13 + n * 16, y + 14]], WHITE, .8, 2);
-    }
-    for (let test = 0; test < 3; test += 1) {
-      const sent = .03 + test * .19;
-      packet(feed, sent, sent + .14, WHITE, 4.8);
-      const x = first + test * spacing;
-      const stop = (x - model - 34) / (first + 2 * spacing - model - 34);
-      packet((p, t) => output(p, t * stop), sent + .14, sent + .30, WHITE, 4);
-      box(x, y, 38, 38, GREY, .55);
-      const discordant = row === 1 && test === 2;
-      const marks = discordant
-        ? [[-6, -6], [-3, -3], [0, 0], [3, 3], [6, 6], [-6, 6], [-3, 3], [3, -3], [6, -6]]
-        : [[-7, 0], [-4, 3], [-1, 6], [2, 3], [5, 0], [8, -3], [11, -6]];
-      for (const [dx, dy] of marks) light([x + dx, y + dy], sent + .295, 1, discordant ? RED : WHITE, 2.4);
+const behaviourTests = apparatus((g, t) => {
+  const lanes = [-38, 39];
+  const columns = [5, 42, 79];
+  // Each case leaves one feeder and reaches the two checkpoint drums together.
+  g.line([[-85, -38, 3], [-85, 39, 3]], "#939393", 3);
+  g.box(-101, -13, 30, 26, 8, "graphite");
+  for (let i = 0; i < 3; i++) g.box(-97 + i * 8, -8, 4, 16, 3, "white", 8);
+  for (const x of columns) g.line([[x, lanes[0], 2], [x, lanes[1], 2]], "#707070", 2.4);
+  for (const [row, y] of lanes.entries()) {
+    g.box(-90, y - 3, 48, 6, 4, "steel");
+    g.box(-40, y - 3, 130, 6, 3, "graphite");
+    g.disc(-43, y, 0, 21, "steel", 16);
+    g.disc(-43, y, 16, 17, "dark", 5);
+    for (let i = 0; i <= row; i++) g.box(-48 + i * 7, y - 7, 3, 14, 2, "white", 21);
+    for (const [i, x] of columns.entries()) {
+      const start = .02 + i * .19;
+      const result = start + .30;
+      g.box(x - 14, y - 15, 28, 30, 6, "steel");
+      g.box(x - 11, y - 12, 22, 24, 4, "dark", 6);
+      if (t >= result) resultMark(g, x, y, row === 1 && i === 2);
+      if (t >= start && t < start + .13) {
+        const travel = progress(t, start, start + .13);
+        g.disc(-85 + 23 * travel, y, 5, 4.5, "white", 3);
+      } else if (t >= start + .13 && t < result) {
+        const travel = progress(t, start + .13, result);
+        g.disc(-24 + (x + 24) * travel, y, 11, 4.5, "white", 3);
+      }
     }
   }
-  for (let column = 0; column < 3; column += 1) {
-    const x = first + spacing * column;
-    line([[x, -34], [x, 34]], GREY, .28);
-  }
-  // Give the failed comparison a margin mark once both answers have arrived.
-  for (const dy of [-7, 0, 7]) light([first + spacing * 2 + 31, 54 + dy], .72, 1, RED, 2.6);
-  dot([start, 0], 5, WHITE);
-  line([[start, -54], [start, 54]], GREY, .54);
-}
+});
 
 export default {
   "model-lineage-records": modelLineage,

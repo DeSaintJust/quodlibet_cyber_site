@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Explore four threat mitigations for Security Platform Compromise with Quodlibet Cyber.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Security Platform Compromise — Quodlibet Cyber">
+    <meta property="og:description" content="Explore four threat mitigations for Security Platform Compromise with Quodlibet Cyber.">
+    <title>Security Platform Compromise — Quodlibet Cyber</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../styles.css?v=7b0342e2685f">
+    <script type="importmap">
+      {"imports":{"pixi.js":"../vendor/pixi.min.mjs?v=de6664314912"}}
+    </script>
+    <script src="../situations-picker.js?v=de6664314912" type="module"></script>
+    <script src="../situation-player.js?v=de6664314912" type="module"></script>
+  </head>
+  <body>
+    <main class="terminal-page layout-page" data-situation="security-platform-compromise">
+      <header class="terminal-banner situation-masthead">
+        <h1><a href="mailto:accelerate@quodlibetcyber.com" aria-label="Defend first. Email Quodlibet Cyber">Defend first.</a></h1>
+        <div class="situations-picker"></div>
+      </header>
+      <section class="services-panel" aria-label="Security Platform Compromise threat mitigation multiples">
+        <figure class="service-animation" id="service-animation" hidden>
+          <canvas id="service-canvas" role="img" aria-label="Threat mitigation illustration"></canvas>
+        </figure>
+        <section class="terminal-services">
+          <p class="terminal-line" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
+          <ul class="service-catalog">
+            <li data-description="Copies of administrative and endpoint events held outside the platform’s control give responders evidence even if the console’s records change.">Independent audit logs</li>
+            <li data-description="Separately administered consoles and management networks let responders reach affected devices when the security platform is untrusted.">Out-of-band management channels</li>
+            <li data-description="Invalidating exposed connector tokens and administrator credentials at their issuers cuts the compromised platform’s access to other systems.">Credential revocations</li>
+            <li data-description="Verified system images kept outside the platform give responders a clean starting point for rebuilding its management servers.">Trusted recovery images</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

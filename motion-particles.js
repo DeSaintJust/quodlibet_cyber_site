@@ -297,8 +297,12 @@ export function createScene(serviceIndex, width, height, { MotionPathPlugin, cre
   return scene.update(0);
 }
 
-// In portrait the request travels down the stage, keeping the response in view.
 export function createInferenceServerScene(width, height, compose = closeDoors) {
+  return createParticleStage(width, height, compose, INFERENCE_SERVER);
+}
+
+// Rotate the entire coordinate system in portrait so the flow uses the long axis.
+export function createParticleStage(width, height, compose, sceneIndex) {
   const portrait = height > width * 1.05;
   const length = portrait ? height : width;
   const breadth = portrait ? width : height;
@@ -384,7 +388,7 @@ export function createInferenceServerScene(width, height, compose = closeDoors) 
 
   compose({ edge, line, rail, place, dot, packet, tokens, impact, updates });
   const scene = {
-    width, height, serviceIndex: INFERENCE_SERVER, shapes, particles,
+    width, height, serviceIndex: sceneIndex, shapes, particles,
     usesMotionPath: false, usesSimplexNoise: false,
     update(phase) {
       const t = wrap(Number.isFinite(phase) ? phase : 0);

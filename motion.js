@@ -1,12 +1,12 @@
-import { createScene } from "./motion-particles.js?v=e27370394c03";
-import { createRenderer } from "./motion-renderer.js?v=e27370394c03";
-import { gsap, MotionPathPlugin, createNoise4D } from "./vendor/libraries.js?v=e27370394c03";
+import { createScene } from "./motion-particles.js?v=de6664314912";
+import { createRenderer } from "./motion-renderer.js?v=de6664314912";
+import { gsap, MotionPathPlugin, createNoise4D } from "./vendor/libraries.js?v=de6664314912";
 
 const defaultCycleDuration = 6000;
 const serviceDuration = 3000;
 const transitionDuration = 550;
 const inferenceServerHardeningIndex = 5;
-const descriptions = [
+const serviceDescriptions = [
   "Illustrative suspicious activity remains confined around one internal source while white traffic continues between unaffected peers.",
   "Illustrative defensive resources flow in response to different threat paths.",
   "Illustrative critical operations continue through a protected core while threatening flows are diverted.",
@@ -16,7 +16,8 @@ const descriptions = [
 ];
 const sceneDependencies = { MotionPathPlugin, createNoise4D };
 
-export function createMotion(stage, { onFrame = () => {} } = {}) {
+export function createMotion(stage, { onFrame = () => {}, buildScene, descriptions = serviceDescriptions } = {}) {
+  const makeScene = buildScene ?? ((index, w, h) => createScene(index, w, h, sceneDependencies));
   let canvas = stage.querySelector("canvas");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let prefersReducedMotion = reduced.matches;
@@ -55,7 +56,7 @@ export function createMotion(stage, { onFrame = () => {} } = {}) {
     width = w; height = h; resolution = ratio;
     engine.resize(width, height, resolution);
     for (const layer of layers) {
-      engine.rebuildLayer(layer, createScene(layer.service, width, height, sceneDependencies));
+      engine.rebuildLayer(layer, makeScene(layer.service, width, height));
     }
     paint();
   }
@@ -129,11 +130,12 @@ export function createMotion(stage, { onFrame = () => {} } = {}) {
     if (transition) { transition.kill(); transition = null; }
     for (const layer of [...layers]) if (layer.alpha < .005) dispose(layer);
     const previous = [...layers];
-    current = engine.createLayer(createScene(index, width, height, sceneDependencies));
+    current = engine.createLayer(makeScene(index, width, height));
     current.service = index;
-    const isInferenceScene = index === inferenceServerHardeningIndex;
-    current.cycleDuration = isInferenceScene ? serviceDuration : defaultCycleDuration;
-    current.stillPhase = isInferenceScene ? .68 : .25;
+    // Custom illustrations and the inference scene each complete in one slot.
+    const singleSlot = buildScene !== undefined || index === inferenceServerHardeningIndex;
+    current.cycleDuration = singleSlot ? serviceDuration : defaultCycleDuration;
+    current.stillPhase = singleSlot ? .68 : .25;
     current.start = elapsed;
     current.advanceRequested = false;
     layers.push(current);

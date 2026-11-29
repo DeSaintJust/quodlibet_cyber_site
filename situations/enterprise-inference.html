@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Explore four threat mitigations for Enterprise Inference with Quodlibet Cyber.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Enterprise Inference — Quodlibet Cyber">
+    <meta property="og:description" content="Explore four threat mitigations for Enterprise Inference with Quodlibet Cyber.">
+    <title>Enterprise Inference — Quodlibet Cyber</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../styles.css?v=7b0342e2685f">
+    <script type="importmap">
+      {"imports":{"pixi.js":"../vendor/pixi.min.mjs?v=de6664314912"}}
+    </script>
+    <script src="../situations-picker.js?v=de6664314912" type="module"></script>
+    <script src="../situation-player.js?v=de6664314912" type="module"></script>
+  </head>
+  <body>
+    <main class="terminal-page layout-page" data-situation="enterprise-inference">
+      <header class="terminal-banner situation-masthead">
+        <h1><a href="mailto:accelerate@quodlibetcyber.com" aria-label="Defend first. Email Quodlibet Cyber">Defend first.</a></h1>
+        <div class="situations-picker"></div>
+      </header>
+      <section class="services-panel" aria-label="Enterprise Inference threat mitigation multiples">
+        <figure class="service-animation" id="service-animation" hidden>
+          <canvas id="service-canvas" role="img" aria-label="Threat mitigation illustration"></canvas>
+        </figure>
+        <section class="terminal-services">
+          <p class="terminal-line" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
+          <ul class="service-catalog">
+            <li data-description="Caller authentication and endpoint permissions determine which model operations each application can invoke.">Inference gateways</li>
+            <li data-description="Private routes and access rules keep model administration and worker traffic separate from client inference requests.">Management networks</li>
+            <li data-description="Tenant-specific cache keys or separate serving instances keep one tenant’s requests from reusing another’s cached prompt data.">Tenant cache partitions</li>
+            <li data-description="Per-caller token budgets and concurrency limits bound the compute one workload can consume while others are waiting.">Request quotas</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

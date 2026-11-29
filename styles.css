@@ -114,3 +114,82 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
 @media (prefers-reduced-motion: reduce) {
   .terminal-caret { animation: none; }
 }
+
+.layout-page {
+  --inset: clamp(1.25rem, 4vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  font-weight: 400;
+}
+.situation-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 2vw, 2rem) var(--inset);
+}
+.situation-masthead h1 { font-size: clamp(2rem, 5vw, 5.5rem); }
+.services-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.layout-page .service-animation { flex: 1; }
+.layout-page .terminal-services {
+  padding: clamp(1rem, 1.8vw, 2rem) var(--inset);
+}
+.layout-page .terminal-line {
+  min-height: 1.6em;
+  font-size: clamp(1rem, 1.8vw, 1.65rem);
+}
+
+.situations-picker {
+  position: relative;
+  width: 10.25rem;
+  max-width: 100%;
+}
+.situations-picker select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: .65rem 2.4rem .65rem 1rem;
+  border: 1px solid #636363;
+  border-radius: 0;
+  background: #090909;
+  color: var(--text);
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.situations-picker::after {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  width: .5rem;
+  height: .5rem;
+  margin-top: -.4rem;
+  border: solid var(--text);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  content: "";
+  pointer-events: none;
+}
+.situations-picker select:hover { border-color: #bdbdbd; }
+.situations-picker select:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+@media (forced-colors: active) {
+  .situations-picker select { appearance: auto; }
+  .situations-picker::after { display: none; }
+}
+
+@media (max-width: 30rem) {
+  .situations-picker { width: 9rem; }
+  .situations-picker select { padding-left: .75rem; font-size: 1rem; }
+}
+@media (max-width: 22rem) {
+  .layout-page .terminal-line { min-height: 3.2em; }
+}
+@media (max-width: 19rem) {
+  .situation-masthead { grid-template-columns: minmax(0, 1fr); }
+}

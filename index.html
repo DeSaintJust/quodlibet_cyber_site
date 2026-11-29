@@ -10,30 +10,34 @@
     <meta property="og:description" content="Quodlibet Cyber. Defend first.">
     <title>Quodlibet Cyber — Defend first.</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=362eb7678f50">
-    <link rel="stylesheet" href="./styles.css?v=0377984ba09a">
+    <link rel="stylesheet" href="./styles.css?v=7b0342e2685f">
     <script type="importmap">
-      {"imports":{"pixi.js":"./vendor/pixi.min.mjs?v=e27370394c03"}}
+      {"imports":{"pixi.js":"./vendor/pixi.min.mjs?v=de6664314912"}}
     </script>
-    <script src="./terminal.js?v=e27370394c03" type="module"></script>
+    <script src="./situations-picker.js?v=de6664314912" type="module"></script>
+    <script src="./terminal.js?v=de6664314912" type="module"></script>
   </head>
   <body>
-    <main class="terminal-page">
-      <header class="terminal-banner">
+    <main class="terminal-page layout-page">
+      <header class="terminal-banner situation-masthead">
         <h1><a href="mailto:accelerate@quodlibetcyber.com" aria-label="Defend first. Email Quodlibet Cyber">Defend first.</a></h1>
+        <div class="situations-picker"></div>
       </header>
-      <figure class="service-animation" id="service-animation" hidden>
-        <canvas id="service-canvas" role="img" aria-label="Service illustration"></canvas>
-      </figure>
-      <section class="terminal-services" aria-label="Services">
-        <p class="terminal-line" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
-        <ul class="service-catalog">
-          <li>Insider Threat Management</li>
-          <li>Threat Informed Investment</li>
-          <li>Critical Operations Protection</li>
-          <li>Emerging Threat Mitigation</li>
-          <li>Adversary Site Disruption</li>
-          <li>Inference Server Hardening</li>
-        </ul>
+      <section class="services-panel" aria-label="Services">
+        <figure class="service-animation" id="service-animation" hidden>
+          <canvas id="service-canvas" role="img" aria-label="Service illustration"></canvas>
+        </figure>
+        <section class="terminal-services">
+          <p class="terminal-line" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
+          <ul class="service-catalog">
+            <li>Insider Threat Management</li>
+            <li>Threat Informed Investment</li>
+            <li>Critical Operations Protection</li>
+            <li>Emerging Threat Mitigation</li>
+            <li>Adversary Site Disruption</li>
+            <li>Inference Server Hardening</li>
+          </ul>
+        </section>
       </section>
     </main>
   </body>

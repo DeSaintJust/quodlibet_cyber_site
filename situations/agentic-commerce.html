@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Explore four threat mitigations for Agentic Commerce with Quodlibet Cyber.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Agentic Commerce — Quodlibet Cyber">
+    <meta property="og:description" content="Explore four threat mitigations for Agentic Commerce with Quodlibet Cyber.">
+    <title>Agentic Commerce — Quodlibet Cyber</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../styles.css?v=7b0342e2685f">
+    <script type="importmap">
+      {"imports":{"pixi.js":"../vendor/pixi.min.mjs?v=de6664314912"}}
+    </script>
+    <script src="../situations-picker.js?v=de6664314912" type="module"></script>
+    <script src="../situation-player.js?v=de6664314912" type="module"></script>
+  </head>
+  <body>
+    <main class="terminal-page layout-page" data-situation="agentic-commerce">
+      <header class="terminal-banner situation-masthead">
+        <h1><a href="mailto:accelerate@quodlibetcyber.com" aria-label="Defend first. Email Quodlibet Cyber">Defend first.</a></h1>
+        <div class="situations-picker"></div>
+      </header>
+      <section class="services-panel" aria-label="Agentic Commerce threat mitigation multiples">
+        <figure class="service-animation" id="service-animation" hidden>
+          <canvas id="service-canvas" role="img" aria-label="Threat mitigation illustration"></canvas>
+        </figure>
+        <section class="terminal-services">
+          <p class="terminal-line" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
+          <ul class="service-catalog">
+            <li data-description="The buyer’s permitted merchants, spending limits and expiry dates define which purchases an agent can authorise on their behalf.">Purchase mandates</li>
+            <li data-description="A merchant signs the items, prices and total it offers so a verifier can detect a substituted checkout.">Merchant signatures</li>
+            <li data-description="The payment processor checks that the credential is valid for this checkout before accepting the charge.">Scoped payment credentials</li>
+            <li data-description="Checkout and payment receipts record acceptance or rejection so a buyer can reconstruct a disputed purchase.">Transaction receipts</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Explore four threat mitigations for Payments Infrastructure with Quodlibet Cyber.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Payments Infrastructure — Quodlibet Cyber">
+    <meta property="og:description" content="Explore four threat mitigations for Payments Infrastructure with Quodlibet Cyber.">
+    <title>Payments Infrastructure — Quodlibet Cyber</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../styles.css?v=7b0342e2685f">
+    <script type="importmap">
+      {"imports":{"pixi.js":"../vendor/pixi.min.mjs?v=de6664314912"}}
+    </script>
+    <script src="../situations-picker.js?v=de6664314912" type="module"></script>
+    <script src="../situation-player.js?v=de6664314912" type="module"></script>
+  </head>
+  <body>
+    <main class="terminal-page layout-page" data-situation="payments-infrastructure">
+      <header class="terminal-banner situation-masthead">
+        <h1><a href="mailto:accelerate@quodlibetcyber.com" aria-label="Defend first. Email Quodlibet Cyber">Defend first.</a></h1>
+        <div class="situations-picker"></div>
+      </header>
+      <section class="services-panel" aria-label="Payments Infrastructure threat mitigation multiples">
+        <figure class="service-animation" id="service-animation" hidden>
+          <canvas id="service-canvas" role="img" aria-label="Threat mitigation illustration"></canvas>
+        </figure>
+        <section class="terminal-services">
+          <p class="terminal-line" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
+          <ul class="service-catalog">
+            <li data-description="Rules for amounts, destinations and payment frequency can hold unusual instructions for review while routine traffic continues.">Payment anomaly rules</li>
+            <li data-description="Two authorised reviewers must agree before a held payment is released, limiting the power of a single compromised account.">Dual release approvals</li>
+            <li data-description="Matching local postings against independent network records can reveal missing, duplicated or altered payments.">Reconciliation checks</li>
+            <li data-description="Failover and contingency procedures tell operators how to establish which obligations remain outstanding and resume settlement after disruption.">Settlement recovery procedures</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

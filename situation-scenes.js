@@ -1,4 +1,4 @@
-import { createParticleStage } from "./motion-particles.js?v=de6664314912";
+import { createParticleStage } from "./motion-particles.js?v=d14798224720";
 
 const WHITE = 0xe4e4e4;
 const GREY = 0xa3a3a3;
@@ -35,11 +35,11 @@ function drawingTools(stage) {
 }
 
 const sceneModules = {
-  "agentic-commerce": () => import("./scenes/agentic-commerce.js?v=de6664314912"),
-  "payments-infrastructure": () => import("./scenes/payments-infrastructure.js?v=de6664314912"),
-  "security-platform-compromise": () => import("./scenes/security-platform-compromise.js?v=de6664314912"),
-  "open-weight-models": () => import("./scenes/open-weight-models.js?v=de6664314912"),
-  "enterprise-inference": () => import("./scenes/enterprise-inference.js?v=de6664314912"),
+  "agentic-commerce": () => import("./scenes/agentic-commerce.js?v=d14798224720"),
+  "payments-infrastructure": () => import("./scenes/payments-infrastructure.js?v=d14798224720"),
+  "security-platform-compromise": () => import("./scenes/security-platform-compromise.js?v=d14798224720"),
+  "open-weight-models": () => import("./scenes/open-weight-models.js?v=d14798224720"),
+  "enterprise-inference": () => import("./scenes/enterprise-inference.js?v=d14798224720"),
 };
 
 export async function loadSituationScenes(situation, names) {

@@ -1,18 +1,16 @@
-import { createScene } from "./motion-particles.js?v=de6664314912";
-import { createRenderer } from "./motion-renderer.js?v=de6664314912";
-import { gsap, MotionPathPlugin, createNoise4D } from "./vendor/libraries.js?v=de6664314912";
+import { createScene } from "./motion-particles.js?v=d14798224720";
+import { createRenderer } from "./motion-renderer.js?v=d14798224720";
+import { gsap, MotionPathPlugin, createNoise4D } from "./vendor/libraries.js?v=d14798224720";
 
 const defaultCycleDuration = 6000;
 const serviceDuration = 3000;
 const transitionDuration = 550;
-const inferenceServerHardeningIndex = 5;
 const serviceDescriptions = [
   "Illustrative suspicious activity remains confined around one internal source while white traffic continues between unaffected peers.",
   "Illustrative defensive resources flow in response to different threat paths.",
   "Illustrative critical operations continue through a protected core while threatening flows are diverted.",
   "Illustrative emerging threats are detected and met by mitigation flows before reaching a protected asset.",
   "An illustrative adversary hub has its outgoing flows interrupted close to their source.",
-  "Two public management openings close against incoming red pulses. A white request enters the inference opening and emerges as response tokens.",
 ];
 const sceneDependencies = { MotionPathPlugin, createNoise4D };
 
@@ -132,10 +130,8 @@ export function createMotion(stage, { onFrame = () => {}, buildScene, descriptio
     const previous = [...layers];
     current = engine.createLayer(makeScene(index, width, height));
     current.service = index;
-    // Custom illustrations and the inference scene each complete in one slot.
-    const singleSlot = buildScene !== undefined || index === inferenceServerHardeningIndex;
-    current.cycleDuration = singleSlot ? serviceDuration : defaultCycleDuration;
-    current.stillPhase = singleSlot ? .68 : .25;
+    current.cycleDuration = buildScene ? serviceDuration : defaultCycleDuration;
+    current.stillPhase = buildScene ? .68 : .25;
     current.start = elapsed;
     current.advanceRequested = false;
     layers.push(current);

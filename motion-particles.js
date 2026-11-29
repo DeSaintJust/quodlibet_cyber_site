@@ -4,7 +4,6 @@ const WHITE = 0xe1e1e1;
 const GREY = 0x7d7d7d;
 const SERVER_WHITE = 0xe4e4e4;
 const STEEL = 0xa3a3a3;
-const INFERENCE_SERVER = 5;
 const TAU = Math.PI * 2;
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const wrap = (n) => ((n % 1) + 1) % 1;
@@ -94,8 +93,7 @@ function curve(anchors, closed, plugin, tension = 0.8) {
 export function createScene(serviceIndex, width, height, { MotionPathPlugin, createNoise4D } = {}) {
   const w = Number.isFinite(width) && width > 0 ? width : 1000;
   const h = Number.isFinite(height) && height > 0 ? height : 300;
-  const service = Number.isInteger(serviceIndex) && serviceIndex >= 0 && serviceIndex <= INFERENCE_SERVER ? serviceIndex : 0;
-  if (service === INFERENCE_SERVER) return createInferenceServerScene(w, h);
+  const service = Number.isInteger(serviceIndex) && serviceIndex >= 0 && serviceIndex <= 4 ? serviceIndex : 0;
   const unit = Math.min(w, h) / 500;
   const portrait = w / h < 1.45;
   const flow = (along, across) => portrait ? [across * w, along * h] : [along * w, across * h];
@@ -297,10 +295,6 @@ export function createScene(serviceIndex, width, height, { MotionPathPlugin, cre
   return scene.update(0);
 }
 
-export function createInferenceServerScene(width, height, compose = closeDoors) {
-  return createParticleStage(width, height, compose, INFERENCE_SERVER);
-}
-
 // Rotate the entire coordinate system in portrait so the flow uses the long axis.
 export function createParticleStage(width, height, compose, sceneIndex) {
   const portrait = height > width * 1.05;
@@ -397,51 +391,6 @@ export function createParticleStage(width, height, compose, sceneIndex) {
     },
   };
   return scene.update(0);
-}
-
-function closeDoors({ edge, line, rail, place, dot, packet, tokens, impact, updates }) {
-  // Cut real gaps in both outlines so an open socket reads as negative space.
-  const ports = [-85, 0, 85];
-  line([[-80, -103], [-80, -128], [-65, -143], [58, -143], [82, -119], [82, -14]], SERVER_WHITE, .74, 1.6);
-  line([[-80, 103], [-80, 128], [-65, 143], [58, 143], [82, 119], [82, 14]], SERVER_WHITE, .74, 1.6);
-  for (const sign of [-1, 1]) {
-    line([[-80, sign * 18], [-80, sign * 67]], SERVER_WHITE, .74, 1.6);
-    line([[60, sign * 135], [72, sign * 120], [72, sign * 32]], STEEL, .35);
-    for (let fin = 0; fin < 4; fin += 1) {
-      const y = sign * (64 + fin * 9);
-      line([[9, y], [43, y]], STEEL, .42);
-    }
-  }
-  for (const y of ports) {
-    for (const side of [-1, 1]) {
-      line([[-88, y + side * 18], [-48, y + side * 18], [-41, y + side * 11]], SERVER_WHITE, .63);
-    }
-  }
-  for (const [index, y] of [-85, 85].entries()) {
-    const incoming = rail([-edge, y * 1.58], [-edge * .57, y * 1.58], [-193, y], [-83, y], RED, .40);
-    const arrival = .42 + index * .16;
-    packet(incoming, .045 + index * .09, arrival, RED, 5);
-    impact(-83, y, arrival);
-    // Two toothed shutters move towards each other until the opening is filled.
-    for (const side of [-1, 1]) {
-      for (let tooth = 0; tooth < 5; tooth += 1) {
-        const item = dot([-80, y], 2.1, SERVER_WHITE);
-        updates.push((phase) => {
-          const closed = smooth((phase - .13 - index * .07) / .19) * smooth((1 - phase) / .10);
-          const distance = 18 - tooth * 4.05 * closed;
-          place(item, -80, y + side * distance);
-          item.alpha = tooth === 0 ? .72 : .83 * closed;
-        });
-      }
-    }
-  }
-  const input = rail([-edge, 0], [-edge * .61, 0], [-151, 0], [12, 0], SERVER_WHITE, .32);
-  const output = rail([12, 0], [104, 0], [edge * .74, 0], [edge, 0], SERVER_WHITE, .28);
-  packet(input, 0, .48, SERVER_WHITE, 4.7);
-  tokens(output, .46, .86);
-  line([[-8, -11], [6, -20], [21, -11], [21, 11], [6, 20], [-8, 11]], SERVER_WHITE, .64, 1.4, true);
-  const signal = dot([6, 0], 4.4, SERVER_WHITE);
-  updates.push((phase) => { signal.alpha = .18 + .82 * smooth((phase - .39) / .09) * smooth((.74 - phase) / .24); });
 }
 
 function cssColour(color, alpha) {

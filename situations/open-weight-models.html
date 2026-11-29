@@ -12,10 +12,10 @@
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
     <link rel="stylesheet" href="../styles.css?v=7b0342e2685f">
     <script type="importmap">
-      {"imports":{"pixi.js":"../vendor/pixi.min.mjs?v=d14798224720"}}
+      {"imports":{"pixi.js":"../vendor/pixi.min.mjs?v=4e17e164062d"}}
     </script>
-    <script src="../situations-picker.js?v=d14798224720" type="module"></script>
-    <script src="../situation-player.js?v=d14798224720" type="module"></script>
+    <script src="../situations-picker.js?v=4e17e164062d" type="module"></script>
+    <script src="../situation-player.js?v=4e17e164062d" type="module"></script>
   </head>
   <body>
     <main class="terminal-page layout-page" data-situation="open-weight-models">
@@ -30,10 +30,10 @@
         <section class="terminal-services">
           <p class="terminal-line" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
           <ul class="service-catalog">
-            <li data-description="Records of base checkpoints, adapters and merges let reviewers trace which derivatives inherit a suspect component.">Model lineage records</li>
-            <li data-description="Verifying a signature against a trusted publisher identity binds the downloaded weights and configuration to the release that publisher signed.">Release signatures</li>
-            <li data-description="A disposable environment with restricted network access and no production credentials limits what untrusted model-loading code can reach.">Loader sandboxes</li>
-            <li data-description="Safety and task tests compare a modified checkpoint with its approved baseline to catch lost safeguards or degraded legitimate use.">Behaviour regression tests</li>
+            <li data-description="A scan of four model release records identifies two releases that contain the suspect component.">Model lineage records</li>
+            <li data-description="Two downloads have matching weights. The publisher’s signed manifest verifies one complete bundle and exposes a change to the other bundle’s configuration.">Release signatures</li>
+            <li data-description="A disposable loader blocks an outbound request at its boundary. The session ends and clears its temporary data while host traffic continues.">Loader sandboxes</li>
+            <li data-description="The same three test cases run against the baseline and candidate checkpoints. Their first two results match. The candidate fails the third case.">Behaviour regression tests</li>
           </ul>
         </section>
       </section>

@@ -1,141 +1,174 @@
-function modelLineageRecords({ edge, line, rail, packet, ring, light, WHITE, RED, GREY }) {
-  function checkpoint(x, y) {
-    line([[x - 23, y], [x, y - 12], [x + 23, y], [x, y + 12]], WHITE, .7, 1.3, true);
-    line([[x - 23, y + 7], [x, y + 19], [x + 23, y + 7]], GREY, .7);
-  }
-  const base = -edge * .82;
-  const branch = -edge * .3;
-  const merge = edge * .24;
-  const release = edge * .8;
-  checkpoint(base, 0);
-  checkpoint(branch, 65);
-  ring(branch, -112, 15, RED, .65);
-  checkpoint(merge, -52);
-  checkpoint(release, -100);
-  checkpoint(release, -12);
-  checkpoint(release, 95);
-
-  const revision = rail([base + 23, 0], [base + 80, 0], [branch - 70, 65], [branch - 23, 65]);
-  const inherited = rail([branch + 23, 65], [branch + 85, 65], [merge - 65, -52], [merge - 23, -52]);
-  const adapter = rail([branch + 15, -112], [branch + 85, -112], [merge - 80, -52], [merge - 23, -52], RED, .34);
-  const cleanBranch = rail([branch + 23, 65], [merge, 100], [release - 86, 95], [release - 23, 95]);
-  packet(revision, .015, .245, WHITE);
-  packet(inherited, .24, .45, WHITE);
-  packet(adapter, .21, .45, RED);
-  light([branch, -112], .12, .93, RED);
-  light([merge, -52], .43, .94, RED, 4.8);
-  for (const y of [-100, -12]) {
-    const derivative = rail([merge + 23, -52], [merge + 85, -52], [release - 86, y], [release - 23, y], RED, .34);
-    packet(derivative, .45, .65, RED);
-    light([release, y], .645, .96, RED, 4.8);
-  }
-  packet(cleanBranch, .28, .66, WHITE);
-  light([release, 95], .645, .96, WHITE, 4.8);
+function progress(phase, start, end) {
+  const t = Math.max(0, Math.min(1, (phase - start) / (end - start)));
+  return t * t * (3 - 2 * t);
 }
 
-function releaseSignatures({ edge, line, ring, rail, track, packet, light, impact, WHITE, RED, GREY }) {
-  const signer = -edge * .71;
-  const files = -edge * .72;
-  const destination = edge * .72;
-  // The publisher seal and the downloaded file bundle arrive independently.
-  ring(signer, -83, 29, WHITE, .75);
-  ring(signer, -83, 21, GREY, .5);
-  line([[signer - 10, -80], [signer - 4, -87], [signer + 2, -77], [signer + 11, -91]], WHITE, .8);
-  for (const shift of [-7, 0]) {
-    line([[files - 24 + shift, 54 + shift], [files + 13 + shift, 54 + shift],
-      [files + 25 + shift, 66 + shift], [files + 25 + shift, 101 + shift],
-      [files - 24 + shift, 101 + shift]], WHITE, .65, 1.3, true);
-  }
-  const trusted = rail([signer + 29, -83], [signer + 105, -83], [-140, -42], [-67, -42]);
-  const download = rail([files + 25, 78], [files + 105, 78], [-141, 42], [-67, 42]);
-  packet(trusted, .025, .255, WHITE);
-  packet(download, .055, .30, WHITE);
+function modelLineage({ edge, line, box, dot, place, light, updates, GREY, RED, WHITE }) {
+  const start = -edge * .57;
+  const spacing = edge * .24;
+  const suspect = start + spacing;
+  const end = edge * .77;
+  const records = [
+    [true, true, false, true],
+    [true, false, true, false],
+    [true, true, true, false],
+    [true, false, false, true],
+  ];
 
-  // Matching marks in the two strips illuminate pair by pair.
-  for (const y of [-42, 42]) {
-    line([[-67, y - 16], [-67, y + 16], [67, y + 16], [67, y - 16]], GREY, .64);
-    for (const [i, height] of [11, 18, 8, 15, 20].entries()) {
-      const x = (i - 2) * 24;
-      line([[x, y + 6], [x, y + 6 - height]], WHITE, .78, 2);
-      light([x, y + 6 - height], .27 + i * .046, .88, WHITE, 3.5);
+  // Each column is one component. Each strip is one release's list of components.
+  records.forEach((members, row) => {
+    const y = -69 + row * 46;
+    box(start + spacing * 1.5, y, spacing * 3 + 55, 34, GREY, .51);
+    members.forEach((present, column) => {
+      const x = start + column * spacing;
+      if (present) {
+        line([[x - 6, y], [x, y - 6], [x + 6, y], [x, y + 6]], WHITE, .85, 1.4, true);
+      } else {
+        line([[x - 4, y], [x + 4, y]], GREY, .47);
+      }
+    });
+    line([[start + spacing * 3 + 28, y], [end - 18, y]], GREY, .28);
+    box(end, y, 35, 27, GREY, .62);
+    if (members[1]) {
+      const found = .24 + row * .135;
+      light([suspect, y], found, 1, RED, 4.5);
+      const result = dot([suspect, y], 4.2, RED, 0);
+      updates.push((phase) => {
+        const t = progress(phase, found, found + .2);
+        place(result, suspect + (end - suspect) * t, y);
+        result.alpha = phase < found ? 0 : .9;
+      });
+    }
+  });
+  line([[suspect - 12, -119], [suspect, -106], [suspect + 12, -119]], RED, .9, 2);
+  const cursor = dot([suspect, -106], 3.5, WHITE);
+  updates.push((phase) => {
+    place(cursor, suspect, -106 + 203 * progress(phase, .13, .76));
+    cursor.alpha = 1 - progress(phase, .76, .84);
+  });
+}
+
+function releaseSignatures({ edge, box, line, dot, place, updates, WHITE, GREY, RED }) {
+  const gate = edge * .09;
+  const source = -edge * .78;
+  const finish = edge * .79;
+  // The signed manifest carries one mark for the weights and another for configuration.
+  box(gate, -127, 87, 37, WHITE, .7);
+  line([[gate - 14, -128], [gate - 8, -134], [gate - 2, -128], [gate - 8, -122]], WHITE, .86, 1.3, true);
+  line([[gate + 5, -132], [gate + 16, -132], [gate + 16, -122], [gate + 5, -122]], WHITE, .86, 1.3, true);
+  line([[gate, -108], [gate, -92], [gate + 30, -92], [gate + 30, 99]], GREY, .34);
+
+  for (const [row, y] of [[0, -48], [1, 70]]) {
+    const mismatch = row === 1;
+    line([[source - 36, y + 23], [gate - 44, y + 23]], GREY, .35);
+    box(gate, y, 77, 60, GREY, .68);
+    line([[gate + 39, y + 23], [finish + 31, y + 23]], GREY, .31);
+    box(finish, y, 68, 54, GREY, .57);
+    // Draw each bundle as two linked particle glyphs. The lower pair has a triangular config.
+    const marks = [[-25, 0], [-18, -7], [-11, 0], [-18, 7], [-3, 0], [2, 0]];
+    if (mismatch) marks.push([10, 6], [15, -5], [20, 6]);
+    else marks.push([9, -5], [20, -5], [20, 6], [9, 6]);
+    const glyph = marks.map(() => dot([source, y], 3.3, WHITE));
+    updates.push((phase) => {
+      const arrival = progress(phase, .06 + row * .045, .39 + row * .045);
+      const release = mismatch ? 0 : progress(phase, .56, .76);
+      const x = source + (gate - source) * arrival + (finish - gate) * release;
+      glyph.forEach((lamp, index) => {
+        place(lamp, x + marks[index][0], y + marks[index][1]);
+        lamp.color = mismatch && index >= 6 && phase > .51 ? RED : WHITE;
+      });
+    });
+    if (mismatch) {
+      for (let step = -3; step <= 3; step += 1) {
+        const shutter = dot([gate + 39, y + step * 5], 2.5, RED, 0);
+        updates.push((phase) => { shutter.alpha = progress(phase, .46, .55); });
+      }
     }
   }
-  const readout = track([67, -42], [destination - 32, -42], WHITE, .38);
-  packet(readout, .50, .76, WHITE, 5);
-  ring(destination, -42, 29, WHITE, .7);
-  line([[destination - 12, -43], [destination - 3, -34], [destination + 13, -52]], WHITE, .9, 2);
-  light([destination, -42], .75, .97, WHITE, 3);
-
-  // A second bundle with a different mark stops at the comparison surface.
-  const substitute = rail([-edge * .48, 134], [-edge * .21, 134], [34, 118], [48, 62], RED, .38);
-  packet(substitute, .43, .65, RED);
-  impact(48, 62, .65);
 }
 
-function loaderSandboxes({ edge, line, box, ring, track, rail, packet, impact, light, WHITE, RED, GREY }) {
-  box(-28, 0, 268, 222, WHITE, .73);
-  box(-28, 0, 250, 204, GREY, .46);
-  // The loader is inside the boundary; the credential remains outside it.
-  line([[-62, -27], [-26, -46], [10, -27], [-26, -8]], WHITE, .75, 1.4, true);
-  for (const offset of [12, 24, 36]) {
-    line([[-62, -27 + offset], [-26, -8 + offset], [10, -27 + offset]], GREY, .8);
+function loaderSandbox({ edge, box, line, rail, packet, impact, dot, place, updates, WHITE, GREY, RED }) {
+  const cell = -edge * .25;
+  const rightWall = cell + 113;
+  box(cell, 8, 226, 184, WHITE, .67);
+  line([[cell - 101, 66], [cell - 101, 88], [rightWall - 12, 88], [rightWall - 12, 66]], GREY, .58);
+  const outside = edge * .64;
+  for (const y of [-38, -10, 18]) {
+    box(outside, y, 83, 21, GREY, .72);
+    dot([outside + 27, y], 2.6, WHITE);
   }
-  const key = edge * .67;
-  ring(key, -8, 18, WHITE, .75);
-  ring(key, -8, 8, GREY, .57);
-  line([[key + 18, -8], [key + 56, -8], [key + 56, 3], [key + 47, 3], [key + 47, -2]], WHITE, .75);
-  const load = track([-edge, 10], [-62, 10], WHITE, .32);
-  packet(load, .015, .30, WHITE, 5);
-  light([-26, -8], .28, .97, WHITE, 4.5);
-  for (const [index, y] of [-50, 0, 55].entries()) {
-    const blocked = rail([10, 0], [44, 0], [61, y], [97, y], RED, .33);
-    const arrival = .48 + index * .14;
-    packet(blocked, arrival - .19, arrival, RED, 4);
-    impact(97, y, arrival);
-  }
-  // Ordinary host traffic can continue outside the disposable environment.
-  const bypass = track([-edge, 146], [edge, 146], WHITE, .24);
-  for (const phase of [.025, .30, .55]) packet(bypass, phase, phase + .42, WHITE, 3.4, 4);
-}
+  const input = rail([-edge * .93, -50], [cell - 129, -50], [cell - 117, 0], [cell - 23, 0], GREY, .38);
+  packet(input, .02, .18, WHITE, 4.3);
+  const reach = rail([cell + 24, -8], [cell + 49, -8], [cell + 68, -32], [rightWall - 4, -32], RED, .32);
+  packet(reach, .23, .47, RED, 4.5);
+  impact(rightWall - 4, -32, .47);
 
-function behaviourRegressionTests({ edge, line, dot, place, updates, light, WHITE, RED, GREY }) {
-  const halfWidth = edge * .82;
-  const xs = Array.from({ length: 8 }, (_, i) => halfWidth * (2 * i / 7 - 1));
-  const baseline = [3, 3, -22, 14, 14, -14, -14, 4];
-  const candidate = [3, 3, -22, 14, 14, 37, -14, 4];
-  for (const x of xs) line([[x, -104], [x, 123]], GREY, .19);
-  for (const y of [-59, 59]) {
-    line([[-halfWidth - 12, y - 33], [-halfWidth - 12, y + 38], [halfWidth + 12, y + 38]], GREY, .52);
+  // The scratch tiles are discarded together at the end of this loading session.
+  for (let row = 0; row < 4; row += 1) {
+    for (let col = 0; col < 5; col += 1) {
+      const x = cell - 32 + col * 16;
+      const y = -28 + row * 16;
+      const tile = dot([x, y], 4.5, WHITE, 0);
+      updates.push((phase) => {
+        const drop = progress(phase, .49 + col * .021, .7 + col * .021);
+        place(tile, x, y + (80 - y) * drop);
+        tile.alpha = progress(phase, .11 + row * .03, .2 + row * .03) * (1 - drop);
+      });
+    }
   }
-  const reference = xs.map((x, i) => [x, -59 + baseline[i]]);
-  const result = xs.map((x, i) => [x, 59 + candidate[i]]);
-  line(reference, WHITE, .8, 1.6);
-  line(result.slice(0, 5), WHITE, .65, 1.6);
-  line(result.slice(4, 7), RED, .75, 1.8);
-  line(result.slice(6), WHITE, .65, 1.6);
-  // A ghost trace on the candidate plot marks the expected response.
-  line(xs.slice(4, 7).map((x, i) => [x, 59 + baseline[i + 4]]), GREY, .55);
-
-  for (const [row, points] of [reference, result].entries()) {
-    const marker = dot(points[0], 5.2, WHITE);
-    updates.push((phase) => {
-      const position = Math.max(0, Math.min(7, (phase - .045) / .85 * 7));
-      const i = Math.min(6, Math.floor(position));
-      const part = position - i;
-      const [ax, ay] = points[i];
-      const [bx, by] = points[i + 1];
-      place(marker, ax + (bx - ax) * part, ay + (by - ay) * part);
-      marker.color = row === 1 && position > 4 && position < 6 ? RED : WHITE;
-      marker.alpha = Math.max(0, Math.min(1, phase / .04, (1 - phase) / .08));
+  const sweep = Array.from({ length: 15 }, () => dot([cell, -61], 2.2, WHITE, 0));
+  updates.push((phase) => {
+    const t = progress(phase, .47, .78);
+    sweep.forEach((lamp, i) => {
+      place(lamp, cell - 84 + i * 12, -61 + 139 * t);
+      lamp.alpha = progress(phase, .47, .52) * (1 - progress(phase, .85, .96));
     });
+  });
+  const traffic = rail([-edge * .91, 136], [-edge * .28, 136], [edge * .28, 136], [edge * .91, 136], GREY, .42);
+  for (const start of [-.31, .02, .35, .68]) packet(traffic, start, start + .51, WHITE, 4.6);
+}
+
+function behaviourTests({ edge, box, line, track, packet, dot, light, WHITE, GREY, RED }) {
+  const start = -edge * .81;
+  const model = -edge * .27;
+  const first = edge * .19;
+  const spacing = edge * .26;
+  const results = [-54, 54];
+  for (const [row, y] of results.entries()) {
+    const feed = track([start, y], [model - 34, y], GREY, .37);
+    const output = track([model + 34, y], [first + spacing * 2, y], GREY, .35);
+    box(model, y, 68, 58, WHITE, .7);
+    // Single and double notches identify the reference and the candidate in both orientations.
+    for (let n = 0; n <= row; n += 1) {
+      line([[model - 13 + n * 16, y - 14], [model - 13 + n * 16, y + 14]], WHITE, .8, 2);
+    }
+    for (let test = 0; test < 3; test += 1) {
+      const sent = .03 + test * .19;
+      packet(feed, sent, sent + .14, WHITE, 4.8);
+      const x = first + test * spacing;
+      const stop = (x - model - 34) / (first + 2 * spacing - model - 34);
+      packet((p, t) => output(p, t * stop), sent + .14, sent + .30, WHITE, 4);
+      box(x, y, 38, 38, GREY, .55);
+      const discordant = row === 1 && test === 2;
+      const marks = discordant
+        ? [[-6, -6], [-3, -3], [0, 0], [3, 3], [6, 6], [-6, 6], [-3, 3], [3, -3], [6, -6]]
+        : [[-7, 0], [-4, 3], [-1, 6], [2, 3], [5, 0], [8, -3], [11, -6]];
+      for (const [dx, dy] of marks) light([x + dx, y + dy], sent + .295, 1, discordant ? RED : WHITE, 2.4);
+    }
   }
-  light(reference[5], .64, .97, WHITE, 4.5);
-  light(result[5], .64, .97, RED, 5.5);
+  for (let column = 0; column < 3; column += 1) {
+    const x = first + spacing * column;
+    line([[x, -34], [x, 34]], GREY, .28);
+  }
+  // Give the failed comparison a margin mark once both answers have arrived.
+  for (const dy of [-7, 0, 7]) light([first + spacing * 2 + 31, 54 + dy], .72, 1, RED, 2.6);
+  dot([start, 0], 5, WHITE);
+  line([[start, -54], [start, 54]], GREY, .54);
 }
 
 export default {
-  "model-lineage-records": modelLineageRecords,
+  "model-lineage-records": modelLineage,
   "release-signatures": releaseSignatures,
-  "loader-sandboxes": loaderSandboxes,
-  "behaviour-regression-tests": behaviourRegressionTests,
+  "loader-sandboxes": loaderSandbox,
+  "behaviour-regression-tests": behaviourTests,
 };

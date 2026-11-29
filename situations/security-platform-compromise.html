@@ -12,10 +12,10 @@
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
     <link rel="stylesheet" href="../styles.css?v=7b0342e2685f">
     <script type="importmap">
-      {"imports":{"pixi.js":"../vendor/pixi.min.mjs?v=d14798224720"}}
+      {"imports":{"pixi.js":"../vendor/pixi.min.mjs?v=4e17e164062d"}}
     </script>
-    <script src="../situations-picker.js?v=d14798224720" type="module"></script>
-    <script src="../situation-player.js?v=d14798224720" type="module"></script>
+    <script src="../situations-picker.js?v=4e17e164062d" type="module"></script>
+    <script src="../situation-player.js?v=4e17e164062d" type="module"></script>
   </head>
   <body>
     <main class="terminal-page layout-page" data-situation="security-platform-compromise">
@@ -30,10 +30,10 @@
         <section class="terminal-services">
           <p class="terminal-line" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
           <ul class="service-catalog">
-            <li data-description="Copies of administrative and endpoint events held outside the platform’s control give responders evidence even if the console’s records change.">Independent audit logs</li>
-            <li data-description="Separately administered consoles and management networks let responders reach affected devices when the security platform is untrusted.">Out-of-band management channels</li>
-            <li data-description="Invalidating exposed connector tokens and administrator credentials at their issuers cuts the compromised platform’s access to other systems.">Credential revocations</li>
-            <li data-description="Verified system images kept outside the platform give responders a clean starting point for rebuilding its management servers.">Trusted recovery images</li>
+            <li data-description="Five events appear in both the console log and an independent log. When the middle console entry disappears, a responder retrieves it from the independent copy.">Independent audit logs</li>
+            <li data-description="The platform console loses contact with three devices. A responder reaches the middle device through a separate management channel and receives its acknowledgement.">Out-of-band management channels</li>
+            <li data-description="An issuer revokes a shared credential. Both systems that accepted it stop granting access, while traffic using a separate credential continues.">Credential revocations</li>
+            <li data-description="A verified image moves from an independent archive into the recovery server, which comes online while the suspect server stays disconnected.">Trusted recovery images</li>
           </ul>
         </section>
       </section>

@@ -12,10 +12,10 @@
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
     <link rel="stylesheet" href="../styles.css?v=7b0342e2685f">
     <script type="importmap">
-      {"imports":{"pixi.js":"../vendor/pixi.min.mjs?v=d14798224720"}}
+      {"imports":{"pixi.js":"../vendor/pixi.min.mjs?v=4e17e164062d"}}
     </script>
-    <script src="../situations-picker.js?v=d14798224720" type="module"></script>
-    <script src="../situation-player.js?v=d14798224720" type="module"></script>
+    <script src="../situations-picker.js?v=4e17e164062d" type="module"></script>
+    <script src="../situation-player.js?v=4e17e164062d" type="module"></script>
   </head>
   <body>
     <main class="terminal-page layout-page" data-situation="agentic-commerce">
@@ -30,10 +30,10 @@
         <section class="terminal-services">
           <p class="terminal-line" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
           <ul class="service-catalog">
-            <li data-description="The buyer’s permitted merchants, spending limits and expiry dates define which purchases an agent can authorise on their behalf.">Purchase mandates</li>
-            <li data-description="A merchant signs the items, prices and total it offers so a verifier can detect a substituted checkout.">Merchant signatures</li>
-            <li data-description="The payment processor checks that the credential is valid for this checkout before accepting the charge.">Scoped payment credentials</li>
-            <li data-description="Checkout and payment receipts record acceptance or rejection so a buyer can reconstruct a disputed purchase.">Transaction receipts</li>
+            <li data-description="The buyer sets a four-unit spending limit. A three-unit order proceeds and a five-unit order is held.">Purchase mandates</li>
+            <li data-description="Two checkouts are compared with the merchant’s signed offer. One matches, while a changed price on the other fails verification.">Merchant signatures</li>
+            <li data-description="The same payment credential reaches two checkouts. The matching checkout accepts the charge and the other rejects it.">Scoped payment credentials</li>
+            <li data-description="Three matching reference marks link a payment receipt to its checkout receipt. A third receipt belongs to a different purchase.">Transaction receipts</li>
           </ul>
         </section>
       </section>

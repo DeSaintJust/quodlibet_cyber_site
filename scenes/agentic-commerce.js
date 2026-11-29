@@ -1,124 +1,142 @@
-function purchaseMandates({ edge, line, rail, track, ring, packet, light, impact, WHITE, GREY, RED }) {
-  // Each term in the mandate controls one aperture on the purchase route.
-  const gates = [-132, 0, 132];
-  for (const [index, x] of gates.entries()) {
-    ring(x, -78, 23, WHITE, .68);
-    line([[x, -55], [x, -27]], GREY, .56);
-    line([[x - 8, -29], [x - 8, -13], [x + 8, -13], [x + 8, -29]], WHITE, .72);
-    line([[x - 8, 29], [x - 8, 13], [x + 8, 13], [x + 8, 29]], WHITE, .72);
-    light([x, -20], .18 + index * .15, .92);
-  }
-  // Merchant, value ceiling and expiry have different dial faces.
-  line([[-145, -82], [-142, -89], [-122, -89], [-119, -82], [-145, -82]], WHITE, .76);
-  line([[-142, -81], [-142, -68], [-122, -68], [-122, -81]], WHITE, .76);
-  for (const [index, top] of [-74, -81, -87].entries()) {
-    const x = -9 + 8 * index;
-    line([[x, -69], [x, top]], WHITE, .76, 2);
-  }
-  line([[-13, -89], [13, -89]], GREY, .65);
-  line([[132, -91], [132, -78], [144, -73]], WHITE, .87, 1.8);
-
-  const order = track([-edge, 0], [edge, 0], GREY, .39);
-  packet(order, .01, .94, WHITE, 5, 8);
-  const overLimit = rail([-edge, 112], [-edge * .55, 112], [-78, 112], [0, 29], RED, .38);
-  packet(overLimit, .08, .55, RED, 5);
-  impact(0, 29, .55);
+function portion(phase, start, end) {
+  const t = Math.max(0, Math.min(1, (phase - start) / (end - start)));
+  return t * t * (3 - 2 * t);
 }
 
-function merchantSignatures({ edge, line, rail, track, packet, ring, light, impact, WHITE, GREY, RED }) {
-  // The merchant and checkout carry the same trace. A substituted value
-  // follows a different trace and stops before the verifier releases the order.
-  const fingerprint = [[-100, 0], [-62, 0], [-48, -17], [-29, 17], [-12, -10],
-    [3, 3], [20, -19], [41, 0], [91, 0]];
-  const lanes = [-56, 56];
-  for (const y of lanes) {
-    line([[-125, y - 31], [94, y - 31], [114, y - 11], [114, y + 31],
-      [-125, y + 31]], WHITE, .67, 1.45, true);
-    line([[94, y - 31], [94, y - 11], [114, y - 11]], GREY, .54);
-    const path = fingerprint.map(([x, offset]) => [x, y + offset]);
-    const offset = y === lanes[0] ? 0 : .06;
-    packet(rail([-edge, y], [-edge * .65, y], [-191, y], [-125, y]), .01 + offset, .22 + offset);
-    for (let i = 1; i < path.length; i += 1) {
-      const segment = track(path[i - 1], path[i], WHITE, .64);
-      packet(segment, .20 + i * .038 + offset, .24 + i * .038 + offset, WHITE, 3.6, 3);
+function purchaseMandates({ edge, line, box, track, packet, light, impact, WHITE, GREY, RED }) {
+  const limit = 90;
+  // Both purchases face the same buyer-set ceiling. Each square is one unit.
+  line([[limit, -123], [limit, 110]], GREY, .76, 1.8);
+  line([[limit - 9, -125], [limit, -114], [limit + 9, -125]], WHITE, .87, 1.8);
+  for (const [row, count] of [3, 5].entries()) {
+    const y = row ? 64 : -56;
+    const start = -edge * .68;
+    const beat = row ? .11 : .035;
+    line([[start - 17, y - 15], [start + 16, y - 15], [start + 23, y - 8],
+      [start + 23, y + 15], [start - 17, y + 15]], WHITE, .72, 1.6, true);
+    packet(track([start + 24, y], [-121, y], GREY, .55), beat, beat + .12);
+    for (let index = 0; index < count; index++) {
+      const x = -91 + index * 50;
+      const colour = index === 4 ? RED : WHITE;
+      box(x, y, 32, 29, index === 4 ? RED : GREY, .78);
+      light([x, y], beat + .12 + index * .077, .99, colour, 6);
     }
-    packet(rail([114, y], [151, y], [147, 0], [170, 0]), .55 + offset, .70 + offset);
-  }
-  const substitute = rail([-edge * .65, 131], [-172, 131], [-88, 132], [-48, 88], RED, .41);
-  packet(substitute, .15, .55, RED, 4.6);
-  impact(-48, 88, .55);
-  ring(187, 0, 16, WHITE, .77);
-  light([187, 0], .70, .98);
-  packet(track([203, 0], [edge, 0]), .76, .99, WHITE, 5.3);
-}
-
-function scopedPaymentCredentials({ edge, line, box, ring, track, rail, packet, light, impact, WHITE, GREY, RED }) {
-  // A credential carries a checkout-specific mark. Of three destination
-  // sockets only the matching socket receives a charge.
-  const card = -edge * .54;
-  line([[card - 61, -48], [card + 43, -48], [card + 61, -30], [card + 61, 48],
-    [card - 61, 48]], WHITE, .78, 1.65, true);
-  line([[card - 61, -22], [card + 61, -22]], GREY, .55);
-  box(card - 33, 8, 24, 18, GREY);
-  line([[card - 44, 8], [card - 21, 8]], GREY, .55);
-  ring(card + 33, 12, 12, WHITE, .77);
-  ring(card + 33, 12, 5, WHITE, .77);
-  light([card + 33, 12], .10, .33);
-
-  const hub = -28;
-  const target = edge * .55;
-  ring(hub, 0, 16, WHITE, .62);
-  packet(rail([card + 61, 12], [card + 89, 12], [hub - 41, 0], [hub - 16, 0]), .08, .34);
-  for (const y of [-95, 0, 95]) {
-    line([[target - 22, y - 23], [target + 21, y - 23], [target + 32, y - 12],
-      [target + 32, y + 22], [target - 22, y + 22]], GREY, .68, 1.3, true);
-  }
-  box(target + 5, -95, 15, 15, GREY);
-  ring(target + 5, 0, 12, WHITE, .82);
-  ring(target + 5, 0, 5, WHITE, .82);
-  line([[target - 3, 101], [target + 5, 87], [target + 13, 101]], GREY, .7, 1.3, true);
-  rail([hub + 13, -8], [52, -8], [61, -95], [target - 23, -95], GREY, .26);
-  packet(track([hub + 16, 0], [target - 23, 0]), .35, .60, WHITE, 4.8);
-  light([target + 5, 0], .60, .94, WHITE, 5);
-  packet(track([target + 32, 0], [edge, 0]), .61, .95, WHITE, 4.8);
-  const wrongSocket = rail([hub + 13, 8], [59, 8], [76, 95], [target - 29, 95], RED, .36);
-  packet(wrongSocket, .35, .63, RED, 4.6);
-  impact(target - 29, 95, .63);
-}
-
-function transactionReceipts({ edge, line, track, rail, packet, ring, light, WHITE, GREY, RED }) {
-  // Both possible outcomes leave a receipt. A return pulse traces the
-  // recorded decision back to the point where the checkout was processed.
-  const checkout = -edge * .53;
-  const archive = edge * .52;
-  const paper = 69;
-  ring(checkout, 0, 24, WHITE, .78);
-  packet(track([-edge, 0], [checkout - 24, 0]), .01, .23, WHITE, 4.8);
-  for (const [index, y] of [-81, 81].entries()) {
-    const colour = index === 0 ? WHITE : RED;
-    const offset = index * .09;
-    const route = rail([checkout + 21, Math.sign(y) * 9], [checkout + 97, y * .38],
-      [paper - 152, y], [paper - 65, y], GREY, .52);
-    packet(route, .19 + offset, .46 + offset, colour, 4.6);
-    line([[paper - 65, y - 47], [paper + 65, y - 47], [paper + 65, y + 46],
-      [paper + 52, y + 39], [paper + 39, y + 46], [paper + 26, y + 39],
-      [paper + 13, y + 46], [paper, y + 39], [paper - 13, y + 46], [paper - 26, y + 39],
-      [paper - 39, y + 46], [paper - 52, y + 39], [paper - 65, y + 46]], WHITE, .72, 1.5, true);
-    for (const [row, length] of [48, 67, 37].entries()) {
-      const start = [paper - 47, y - 22 + row * 16];
-      const end = [start[0] + length, start[1]];
-      packet(track(start, end, GREY, .53), .42 + offset + row * .035, .55 + offset + row * .035, WHITE, 3.1);
+    if (!row) {
+      const order = track([limit + 8, y], [edge * .79, y], GREY, .5);
+      packet(order, .49, .74, WHITE, 5);
+      const x = edge * .81;
+      line([[x - 11, y], [x - 3, y + 8], [x + 12, y - 10]], WHITE, .9, 2);
+      light([x - 3, y + 8], .72, .98, WHITE, 3.5);
+    } else {
+      impact(109, y, .59);
+      line([[137, y - 14], [137, y + 14]], RED, .91, 2);
     }
-    const seal = paper + 43;
-    ring(seal, y + 17, 12, colour, .78);
-    if (index === 0) line([[seal - 6, y + 17], [seal - 2, y + 21], [seal + 6, y + 12]], colour, .92);
-    else line([[seal - 5, y + 17], [seal + 5, y + 17]], colour, .92);
-    light([seal, y + 17], .56 + offset, .93, colour, 3.4);
-    packet(rail([paper + 65, y], [archive, y], [archive, 0], [archive + 36, 0]),
-      .61 + offset, .76 + offset, colour, 3.7);
   }
-  const audit = rail([archive + 36, 0], [archive - 15, 0], [checkout + 70, 0], [checkout + 24, 0], GREY, .26);
-  packet(audit, .80, .99, WHITE, 4.1);
+}
+
+function merchantSignatures({ edge, line, ring, rail, packet, light, dot, place, updates, WHITE, GREY, RED }) {
+  const issuer = -edge * .56;
+  const checkout = edge * .34;
+  const rowHeight = 15;
+  const widths = [52, 79, 63];
+  function offer(x, y, altered) {
+    line([[x - 61, y - 43], [x + 43, y - 43], [x + 61, y - 25],
+      [x + 61, y + 43], [x - 61, y + 43]], WHITE, .72, 1.6, true);
+    line([[x + 43, y - 43], [x + 43, y - 25], [x + 61, y - 25]], GREY, .58);
+    widths.forEach((width, row) => {
+      const base = y - 19 + row * rowHeight;
+      const length = altered && row === 1 ? 45 : width;
+      line([[x - 43, base], [x - 43 + length, base]], altered && row === 1 ? RED : WHITE, .8, 2);
+    });
+  }
+  offer(issuer, 0, false);
+  ring(issuer + 33, 25, 12, WHITE, .86);
+  line([[issuer + 26, 34], [issuer + 25, 49], [issuer + 33, 44], [issuer + 41, 49],
+    [issuer + 40, 34]], GREY, .77);
+  for (const [row, y] of [-84, 84].entries()) {
+    offer(checkout, y, row === 1);
+    const beam = rail([issuer + 62, 0], [issuer + 121, 0], [checkout - 146, y],
+      [checkout - 62, y], GREY, .42);
+    packet(beam, .06 + row * .045, .35 + row * .045, WHITE, 5);
+    // A scan reads all three lines of each offer. Its result stays beside the changed field.
+    const scan = Array.from({ length: 12 }, (_, i) => dot([0, 0], 1.8, WHITE, 0));
+    updates.push((phase) => {
+      const end = .67 + row * .035;
+      const position = -24 + 43 * portion(phase, .33, end);
+      for (const [i, item] of scan.entries()) {
+        place(item, checkout - 44 + i * 7.5, y + position);
+        item.alpha = .78 * portion(phase, .32, .37) * (1 - portion(phase, end, end + .04));
+      }
+    });
+    const result = checkout + 94;
+    if (row) {
+      line([[result - 8, y - 8], [result + 8, y + 8]], RED, .93, 2);
+      line([[result + 8, y - 8], [result - 8, y + 8]], RED, .93, 2);
+    } else {
+      line([[result - 10, y], [result - 3, y + 7], [result + 10, y - 8]], WHITE, .87, 2);
+    }
+    light([result, y + 22], .69 + row * .035, .98, row ? RED : WHITE, 4.8);
+  }
+}
+
+function scopedPaymentCredentials({ edge, line, dot, place, updates, WHITE, GREY, RED }) {
+  const reader = edge * .36;
+  const teeth = [[-18, 0], [-12, 0], [-6, 0], [0, 0], [6, 0], [12, 0], [18, 0],
+    [6, 5], [6, 10], [16, 5], [16, 10]];
+  for (const [row, y] of [-78, 78].entries()) {
+    // The *same* two-tooth profile is presented at both checkouts.
+    const target = row ? reader - 51 : reader;
+    line([[-edge * .78, y + 22], [reader - 40, y + 22]], GREY, .44);
+    const recess = row ? [[-20, 3], [19, 3]] : [[-20, 3], [2, 3], [2, 14], [10, 14],
+      [10, 3], [12, 3], [12, 14], [20, 14], [20, 3]];
+    line(recess.map(([x, h]) => [reader + x, y + h]), row ? GREY : WHITE, .85, 1.8);
+    line([[reader - 26, y - 11], [reader - 26, y - 23], [reader + 27, y - 23],
+      [reader + 33, y - 16], [reader + 33, y + 23], [reader - 26, y + 23],
+      [reader - 26, y + 16]], GREY, .75, 1.6);
+    const key = teeth.map(([x, h]) => ({ x, h, item: dot([0, 0], 3.3, WHITE) }));
+    const stop = dot([reader - 30, y], 5.5, RED, 0);
+    const accepted = dot([reader + 40, y], 4.8, WHITE, 0);
+    updates.push((phase) => {
+      const travel = portion(phase, .06 + row * .08, .58 + row * .08);
+      const along = -edge * .7 + (target + edge * .7) * travel;
+      for (const {x, h, item} of key) place(item, along + x, y + h);
+      stop.alpha = row ? portion(phase, .61, .67) : 0;
+      accepted.alpha = row ? 0 : portion(phase, .58, .61) * (1 - portion(phase, .89, .96));
+      place(accepted, reader + 40 + edge * .4 * portion(phase, .60, .88), y);
+    });
+    if (row) line([[reader - 31, y - 11], [reader - 31, y + 13]], RED, .86, 2.2);
+    else line([[reader + 36, y], [edge * .87, y]], GREY, .44);
+  }
+}
+
+function transactionReceipts({ edge, line, ring, rail, packet, light, WHITE, GREY }) {
+  const span = edge * .64;
+  const positions = [[-span, 0], [0, 55], [span, 0]];
+  for (const [index, [x, y]] of positions.entries()) {
+    const matched = index !== 1;
+    const colour = matched ? WHITE : GREY;
+    const left = x - 52, right = x + 52;
+    line([[left, y - 68], [right, y - 68], [right, y + 54], [x + 39, y + 45],
+      [x + 26, y + 54], [x + 13, y + 45], [x, y + 54], [x - 13, y + 45],
+      [x - 26, y + 54], [x - 39, y + 45], [left, y + 54]], colour, matched ? .78 : .45, 1.6, true);
+    for (const [row, length] of [39, 60, 49].entries()) {
+      const top = y - 42 + row * 13;
+      line([[left + 15, top], [left + 15 + length, top]], GREY, .52);
+    }
+    const code = matched ? [0, 2, 3] : [0, 1, 3];
+    for (const digit of code) {
+      const hole = left + 20 + digit * 20;
+      ring(hole, y + 15, 5.6, colour, .82);
+      if (matched) light([hole, y + 15], index === 0 ? .56 : .17, .99, WHITE, 3.8);
+    }
+  }
+  // The buyer starts at the payment receipt and follows its reference to the checkout.
+  const audit = rail([span, -69], [span, -142], [-span, -142], [-span, -69], GREY, .62);
+  packet(audit, .17, .56, WHITE, 5.9, 9);
+  for (const x of [-span, span]) {
+    const time = x < 0 ? .56 : .17;
+    light([x, -72], time, .99, WHITE, 4.8);
+  }
 }
 
 export default {

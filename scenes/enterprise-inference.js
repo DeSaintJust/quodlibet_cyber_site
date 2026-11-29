@@ -1,127 +1,134 @@
-function inferenceGateways({ edge, line, rail, packet, ring, light, impact, WHITE, RED, GREY }) {
-  // Two permitted operations leave through separate ports of one gateway.
-  const gate = [[-58, 0], [-30, -47], [28, -47], [57, 0], [28, 47], [-30, 47]];
-  line(gate, WHITE, .82, 1.6, true);
-  ring(0, 0, 19, WHITE, .58);
+function gateways({ edge, line, box, ring, rail, track, packet, tokens, light, WHITE, GREY, RED }) {
+  const caller = -edge * .8;
+  const identity = -edge * .38;
+  const policy = edge * .13;
+  const model = edge * .61;
+  ring(caller, 0, 25, WHITE, .8);
+  ring(caller, 0, 16, GREY, .55);
+  packet(track([caller + 25, 0], [identity - 25, 0]), .01, .19);
+  box(identity, 0, 50, 56, WHITE, .8);
+  line([[identity - 12, 0], [identity - 3, 10], [identity + 14, -11]], WHITE, .75, 2);
+  light([identity, 20], .18, .98, WHITE, 4);
+
+  // Both calls originate from the same checked caller. The operation determines
+  // which of the two ports can open.
   for (const side of [-1, 1]) {
-    const callerY = side * 98;
-    const portY = side * 33;
-    const offset = side === -1 ? 0 : .14;
-    const incoming = rail([-edge, callerY], [-edge * .48, callerY],
-      [-143, portY], [-38, portY], WHITE, .30);
-    const outgoing = rail([37, portY], [112, portY], [edge * .53, callerY],
-      [edge - 35, callerY], WHITE, .43);
-    line([[edge - 35, callerY], [edge - 18, callerY - 14], [edge, callerY],
-      [edge - 18, callerY + 14]], WHITE, .66, 1.25, true);
-    packet(incoming, .025 + offset, .36 + offset);
-    light([side * 6, side * 7], .34 + offset, .69 + offset, WHITE, 4);
-    packet(outgoing, .42 + offset, .78 + offset);
-    light([edge - 18, callerY], .77 + offset, .988, WHITE, 4.2);
+    const y = side * 74;
+    const branch = rail([identity + 25, 0], [identity + 75, 0],
+      [policy - 110, y], [policy - 20, y], GREY, .55);
+    packet(branch, side < 0 ? .22 : .32, side < 0 ? .49 : .59, side < 0 ? WHITE : RED);
+    line([[policy - 18, y - 22], [policy + 18, y - 22], [policy + 18, y - 11]], WHITE, .75);
+    line([[policy - 18, y + 22], [policy + 18, y + 22], [policy + 18, y + 11]], WHITE, .75);
   }
-  const denied = rail([-edge, 0], [-edge * .7, 0], [-126, 0], [-58, 0], RED, .36);
-  packet(denied, .16, .53, RED, 5);
-  impact(-58, 0, .53);
-  line([[-70, -13], [-70, 13]], GREY, .72, 1.5);
+  const blocked = 74;
+  line([[policy, blocked - 12], [policy, blocked + 12]], RED, .94, 2.2);
+  light([policy - 7, blocked], .58, .99, RED, 6);
+  const allowed = -74;
+  packet(track([policy + 18, allowed], [model - 33, allowed], WHITE, .56), .5, .68);
+  box(model, allowed, 66, 55, WHITE, .73);
+  for (const dx of [-13, 0, 13]) light([model + dx, allowed], .66, .99, WHITE, 3.6);
+  tokens(track([model + 33, allowed], [edge * .94, allowed], WHITE, .4), .69, .84);
 }
 
-function managementNetworks({ edge, line, rail, box, track, packet, tokens, light, impact, WHITE, RED, GREY }) {
-  // The private control loop and the public request path share no junction.
-  const consoleX = -edge * .7;
-  const workerX = edge * .57;
-  box(consoleX, -86, 58, 42, WHITE);
-  line([[consoleX - 17, -55], [consoleX + 17, -55]], GREY, .72);
-  line([[consoleX, -65], [consoleX, -55]], GREY, .72);
-  const administer = track([consoleX + 29, -86], [workerX - 32, -86], WHITE, .4);
-  const acknowledge = rail([workerX - 15, -106], [workerX - 40, -154],
-    [consoleX + 40, -154], [consoleX + 15, -106], GREY, .52);
-  box(workerX, -86, 64, 40, WHITE);
-  for (const row of [-95, -86, -77]) {
-    line([[workerX - 22, row], [workerX + 8, row]], GREY, .64);
-    light([workerX + 20, row], .40, .89, WHITE, 2.5);
+function networks({ edge, line, box, track, rail, packet, light, WHITE, GREY }) {
+  const left = -edge * .83, right = edge * .83;
+  const consoleX = -edge * .62;
+  const bus = -edge * .31;
+  // The management rail and its endpoints share one enclosing perimeter.
+  line([[left + 18, -151], [right - 18, -151], [right, -133], [right, -14],
+    [right - 18, 4], [left + 18, 4], [left, -14], [left, -133]], GREY, .7, 1.6, true);
+  box(consoleX, -77, 57, 41, WHITE, .82);
+  line([[consoleX, -56], [consoleX, -47], [consoleX - 16, -47], [consoleX + 16, -47]], WHITE, .65);
+  packet(track([consoleX + 29, -77], [bus, -77], WHITE, .48), .02, .2);
+  const rackX = right - 60;
+  for (const [index, y] of [-119, -77, -35].entries()) {
+    box(rackX, y, 62, 28, WHITE, .75);
+    line([[rackX - 20, y], [rackX - 3, y]], GREY, .7);
+    const control = rail([bus, -77], [bus + 45, -77], [bus + 55, y], [rackX - 31, y], GREY, .5);
+    packet(control, .20 + index * .09, .43 + index * .09);
+    light([rackX + 17, y], .43 + index * .09, .99, WHITE, 4);
   }
-  packet(administer, .03, .44);
-  packet(acknowledge, .47, .94);
 
-  for (let x = -edge * .83; x < edge * .83; x += 26) {
-    line([[x, 0], [x + 12, 0]], GREY, .59);
+  // Below the enclosure three independent requests continue through the model.
+  const model = edge * .18, y = 89;
+  line([[model - 34, y], [model, y - 30], [model + 34, y], [model, y + 30]], WHITE, .82, 1.6, true);
+  const input = track([left, y], [model - 34, y], WHITE, .42);
+  const output = track([model + 34, y], [right, y], WHITE, .45);
+  for (const start of [0, .26, .52]) {
+    packet(input, start, start + .20);
+    light([model, y], start + .19, start + .27, WHITE, 5);
+    for (const offset of [0, .035, .07]) packet(output, start + .23 + offset, start + .39 + offset);
   }
-  const clientY = 90;
-  box(workerX, clientY, 64, 44, WHITE);
-  const request = track([-edge, clientY], [workerX - 32, clientY], WHITE, .36);
-  const response = track([workerX + 32, clientY], [edge, clientY], WHITE, .42);
-  packet(request, .05, .49);
-  tokens(response, .5, .845);
-  const blocked = rail([-edge, 132], [-edge * .57, 132], [-91, 65], [-62, 5], RED, .32);
-  packet(blocked, .17, .55, RED);
-  impact(-62, 5, .55);
 }
 
-function tenantCachePartitions({ edge, line, box, rail, track, packet, light, impact, WHITE, RED, GREY }) {
+function partitions({ edge, line, box, ring, track, rail, packet, light, dot, WHITE, GREY }) {
+  const caller = -edge * .82, cache = -edge * .07, model = edge * .53;
   for (const side of [-1, 1]) {
-    const row = side * 79;
-    const offset = side === -1 ? 0 : .11;
-    box(0, row, 260, 92, WHITE, .56);
-    const request = track([-edge, row], [-130, row], WHITE, .35);
-    packet(request, .025 + offset, .30 + offset);
-    for (let slot = 0; slot < 5; slot += 1) {
-      const x = (slot - 2) * 45;
-      box(x, row, 29, 33, GREY, .67);
-      // Matching the same prompt in two tenants lights two separate copies.
-      light([x, row], .30 + offset + slot * .043,
-        slot === 3 ? .96 : .42 + offset + slot * .043, WHITE, slot === 3 ? 5 : 2.8);
+    const y = side * 83;
+    // One tenant carries a round prefix, the other a diamond prefix.
+    const badge = (x) => {
+      if (side < 0) ring(x, y, 14, WHITE, .81);
+      else line([[x - 14, y], [x, y - 14], [x + 14, y], [x, y + 14]], WHITE, .81, 1.5, true);
+    };
+    badge(caller);
+    box(cache, y, 128, 75, WHITE, .62);
+    badge(cache - 39);
+    line([[cache - 15, y - 26], [cache - 15, y + 26]], GREY, .54);
+    packet(track([caller + 15, y], [cache - 65, y]), .02, .29);
+    const pattern = [[2, 8], [20, -8], [38, 8]];
+    for (const [dx, dy] of pattern) {
+      ring(cache + dx, y + dy, 5, GREY, .68);
+      if (side < 0) dot([cache + dx, y + dy], 3.3, WHITE);
+      else light([cache + dx, y + dy], .64, .99, WHITE, 3.3);
     }
-    const cached = rail([45, row], [95, row], [107, row + side * 28],
-      [130, row + side * 28], GREY, .44);
-    const reply = track([130, row + side * 28], [edge, row + side * 28], WHITE, .38);
-    packet(cached, .47 + offset, .60 + offset);
-    packet(reply, .61 + offset, .85 + offset);
+    // A hit returns directly. A miss first runs the computation on its own row.
+    const reply = rail([cache - 30, y + side * 38], [cache - 100, y + side * 76],
+      [caller + 50, y + side * 76], [caller, y + side * 18], WHITE, .38);
+    packet(reply, side < 0 ? .31 : .67, side < 0 ? .60 : .95);
+    light([caller, y], side < 0 ? .59 : .94, .999, WHITE, 4.2);
   }
-  line([[-141, -4], [141, -4]], WHITE, .58);
-  line([[-141, 4], [141, 4]], WHITE, .58);
-  const crossing = track([45, -61], [45, -6], RED, .38);
-  packet(crossing, .36, .57, RED, 4.6);
-  impact(45, -6, .57);
+  const request = track([cache + 64, 75], [model - 32, 75], GREY, .6);
+  const write = track([model - 32, 96], [cache + 64, 96], GREY, .6);
+  box(model, 84, 63, 52, WHITE, .75);
+  for (const dx of [-13, 0, 13]) light([model + dx, 84], .43, .65, WHITE, 4);
+  packet(request, .3, .45);
+  packet(write, .50, .65);
 }
 
-function requestQuotas({ edge, line, box, rail, track, dot, packet, updates, light, impact, WHITE, RED, GREY }) {
-  const gateX = -62;
-  const workerX = edge * .58;
-  const worker = [[workerX - 32, -16], [workerX - 16, -32], [workerX + 16, -32],
-    [workerX + 32, -16], [workerX + 32, 16], [workerX + 16, 32],
-    [workerX - 16, 32], [workerX - 32, 16]];
-  line(worker, WHITE, .78, 1.6, true);
-  for (const side of [-1, 1]) {
-    const row = side * 78;
-    const admissions = side === -1 ? [.17, .29, .41] : [.54, .72];
-    const input = track([-edge, row], [gateX, row], WHITE, .33);
-    const admitted = rail([gateX, row], [49, row], [workerX - 115, side * 12],
-      [workerX - 32, side * 12], WHITE, .47);
-    line([[gateX, row - 15], [gateX, row + 15]], WHITE, .75, 1.7);
-    const meterY = row + side * 33;
-    for (const [index, time] of admissions.entries()) {
-      const x = gateX - (admissions.length - index - 1) * 24;
-      box(x, meterY, 17, 12, GREY, .64);
-      const credit = dot([x, meterY], 3.3, WHITE);
-      updates.push((phase) => {
-        const spent = Math.min(1, Math.max(0, (phase - time) / .045));
-        credit.alpha = .92 - .85 * spent;
-      });
-      packet(input, time - .14, time);
-      packet(admitted, time, time + .19);
-      light([workerX, side * 9], time + .16, time + .25, WHITE, 4.8);
+function quotas({ edge, line, box, ring, rail, track, packet, light, WHITE, GREY, RED }) {
+  const gate = -edge * .31, rack = edge * .48;
+  const busy = -78, quiet = 85;
+  const busyInput = track([-edge * .91, busy], [gate - 16, busy], GREY, .55);
+  const quietInput = track([-edge * .91, quiet], [gate - 16, quiet], GREY, .55);
+  box(rack, 0, 138, 202, WHITE, .6);
+  for (const [index, y] of [-59, 0, 59].entries()) {
+    box(rack, y, 97, 36, GREY, .7);
+    const from = index < 2 ? busy : quiet;
+    const start = [.1, .27, .54][index];
+    const input = index < 2 ? busyInput : quietInput;
+    packet(input, start - .10, start + .05);
+    const assigned = rail([gate, from], [gate + 76, from], [rack - 117, y], [rack - 49, y], WHITE, .45);
+    packet(assigned, start + .05, start + .20);
+    // The same marker occupies a worker until the end of the illustrated interval.
+    for (const x of [-15, 0, 15]) {
+      const py = index === 2 && x === 0 ? y - 8 : y;
+      light([rack + x, py], start + .19, .999, WHITE, 4);
     }
   }
-  const excess = track([-edge, -78], [gateX, -78], RED, .13);
-  packet(excess, .44, .62, RED, 4.7);
-  packet(excess, .65, .83, RED, 4.7);
-  impact(gateX, -78, .62);
-  const result = track([workerX + 32, 0], [edge, 0], WHITE, .44);
-  for (const time of [.37, .49, .61, .74, .92]) packet(result, time, time + .075);
+  for (const [i, arrival] of [.56, .68].entries()) {
+    const stop = gate - 33 - i * 34;
+    packet(track([-edge * .91, busy], [stop, busy], GREY, .06), arrival - .16, arrival, RED, 4.5);
+    ring(stop, busy, 9, GREY, .66);
+    light([stop, busy], arrival, .999, RED, 4.5);
+  }
+  line([[gate - 7, busy - 17], [gate + 7, busy - 17], [gate + 7, busy + 17], [gate - 7, busy + 17]], GREY, .72, 1.4);
+  light([gate, busy], .48, .99, RED, 4.5);
+  ring(gate, quiet, 13, WHITE, .74);
 }
 
 export default {
-  "inference-gateways": inferenceGateways,
-  "management-networks": managementNetworks,
-  "tenant-cache-partitions": tenantCachePartitions,
-  "request-quotas": requestQuotas,
+  "inference-gateways": gateways,
+  "management-networks": networks,
+  "tenant-cache-partitions": partitions,
+  "request-quotas": quotas,
 };

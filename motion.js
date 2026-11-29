@@ -1,21 +1,19 @@
-import { createScene } from "./motion-particles.js?v=d14798224720";
-import { createRenderer } from "./motion-renderer.js?v=d14798224720";
-import { gsap, MotionPathPlugin, createNoise4D } from "./vendor/libraries.js?v=d14798224720";
+import { createScene } from "./motion-particles.js?v=4e17e164062d";
+import { createRenderer } from "./motion-renderer.js?v=4e17e164062d";
+import { gsap } from "./vendor/libraries.js?v=4e17e164062d";
 
-const defaultCycleDuration = 6000;
 const serviceDuration = 3000;
 const transitionDuration = 550;
+const stillPhase = .78;
 const serviceDescriptions = [
-  "Illustrative suspicious activity remains confined around one internal source while white traffic continues between unaffected peers.",
-  "Illustrative defensive resources flow in response to different threat paths.",
-  "Illustrative critical operations continue through a protected core while threatening flows are diverted.",
-  "Illustrative emerging threats are detected and met by mitigation flows before reaching a protected asset.",
-  "An illustrative adversary hub has its outgoing flows interrupted close to their source.",
+  "Four arcs close around an internal source. Its red pulses draw back while white traffic continues between six peers.",
+  "Six investment tiles start evenly distributed across three threat paths. One tile from each outer path moves to the stronger middle signal.",
+  "A shutter isolates a maintenance branch. Jobs keep moving through the processor and a row of lights records their completion.",
+  "A reader records a jagged signal. A filter stops the next matching signal while round packets continue through.",
+  "A contact opens beside the source. Packets already in flight reach their destinations while new pulses stop at the break.",
 ];
-const sceneDependencies = { MotionPathPlugin, createNoise4D };
 
-export function createMotion(stage, { onFrame = () => {}, buildScene, descriptions = serviceDescriptions } = {}) {
-  const makeScene = buildScene ?? ((index, w, h) => createScene(index, w, h, sceneDependencies));
+export function createMotion(stage, { onFrame = () => {}, buildScene = createScene, descriptions = serviceDescriptions } = {}) {
   let canvas = stage.querySelector("canvas");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let prefersReducedMotion = reduced.matches;
@@ -54,7 +52,7 @@ export function createMotion(stage, { onFrame = () => {}, buildScene, descriptio
     width = w; height = h; resolution = ratio;
     engine.resize(width, height, resolution);
     for (const layer of layers) {
-      engine.rebuildLayer(layer, makeScene(layer.service, width, height));
+      engine.rebuildLayer(layer, buildScene(layer.service, width, height));
     }
     paint();
   }
@@ -66,10 +64,11 @@ export function createMotion(stage, { onFrame = () => {}, buildScene, descriptio
       transition.progress(progress);
       if (progress === 1) finishTransition();
     }
-    stage.dataset.cycle = String(Math.floor((elapsed - current.start) / current.cycleDuration));
+    stage.dataset.cycle = String(Math.floor((elapsed - current.start) / serviceDuration));
+    // Hold the outgoing scene's final frame while its opacity falls.
     engine.render(layers, (layer) => prefersReducedMotion
-      ? layer.stillPhase
-      : ((elapsed - layer.start) % layer.cycleDuration) / layer.cycleDuration);
+      ? stillPhase
+      : Math.min((elapsed - layer.start) / serviceDuration, 1 - Number.EPSILON));
     onFrame({ service: current.service, elapsed: elapsed - current.start, reduced: prefersReducedMotion });
   }
 
@@ -128,10 +127,8 @@ export function createMotion(stage, { onFrame = () => {}, buildScene, descriptio
     if (transition) { transition.kill(); transition = null; }
     for (const layer of [...layers]) if (layer.alpha < .005) dispose(layer);
     const previous = [...layers];
-    current = engine.createLayer(makeScene(index, width, height));
+    current = engine.createLayer(buildScene(index, width, height));
     current.service = index;
-    current.cycleDuration = buildScene ? serviceDuration : defaultCycleDuration;
-    current.stillPhase = buildScene ? .68 : .25;
     current.start = elapsed;
     current.advanceRequested = false;
     layers.push(current);

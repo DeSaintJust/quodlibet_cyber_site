@@ -12,10 +12,10 @@
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
     <link rel="stylesheet" href="../styles.css?v=7b0342e2685f">
     <script type="importmap">
-      {"imports":{"pixi.js":"../vendor/pixi.min.mjs?v=d14798224720"}}
+      {"imports":{"pixi.js":"../vendor/pixi.min.mjs?v=4e17e164062d"}}
     </script>
-    <script src="../situations-picker.js?v=d14798224720" type="module"></script>
-    <script src="../situation-player.js?v=d14798224720" type="module"></script>
+    <script src="../situations-picker.js?v=4e17e164062d" type="module"></script>
+    <script src="../situation-player.js?v=4e17e164062d" type="module"></script>
   </head>
   <body>
     <main class="terminal-page layout-page" data-situation="enterprise-inference">
@@ -30,10 +30,10 @@
         <section class="terminal-services">
           <p class="terminal-line" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
           <ul class="service-catalog">
-            <li data-description="Caller authentication and endpoint permissions determine which model operations each application can invoke.">Inference gateways</li>
-            <li data-description="Private routes and access rules keep model administration and worker traffic separate from client inference requests.">Management networks</li>
-            <li data-description="Tenant-specific cache keys or separate serving instances keep one tenant’s requests from reusing another’s cached prompt data.">Tenant cache partitions</li>
-            <li data-description="Per-caller token budgets and concurrency limits bound the compute one workload can consume while others are waiting.">Request quotas</li>
+            <li data-description="An authenticated caller requests two model operations. The gateway allows one to return tokens and blocks the other at its endpoint.">Inference gateways</li>
+            <li data-description="A console sends a change to three workers over a private management network. Each acknowledges it while inference requests continue on a separate route.">Management networks</li>
+            <li data-description="Two tenants submit the same prompt. One gets a cache hit. The other runs the model and stores the result in its own cache partition.">Tenant cache partitions</li>
+            <li data-description="One caller reaches its two-worker concurrency limit. Its next two jobs wait while a second caller uses the third worker.">Request quotas</li>
           </ul>
         </section>
       </section>

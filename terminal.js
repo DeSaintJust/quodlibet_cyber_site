@@ -1,18 +1,21 @@
-import { createMotion } from "./motion.js?v=49a82f795efe";
+import { createMotion } from "./motion.js?v=04da1509a529";
+import { situations } from "./situations.js?v=04da1509a529";
 
 function startTerminal() {
   const stage = document.querySelector("#service-animation");
   const page = document.querySelector(".terminal-page");
   const terminal = document.querySelector(".terminal-services");
   const command = document.querySelector("#service-command");
-  const services = [...document.querySelectorAll(".service-catalog li")].map((item) =>
-    item.textContent.trim().toLowerCase().replace(/[\s-]+/g, " "));
+  const picker = document.querySelector("#situation");
+  const catalogue = document.querySelector(".service-catalog");
+  picker.replaceChildren(...situations.map(({ id, name }) => new Option(name, id)));
+  let situation;
   const typingDuration = 1200;
   let shownService = null;
   let shownCharacters = 0;
 
   function paintTerminal({ service, elapsed, reduced }) {
-    const fullCommand = services[service];
+    const fullCommand = situation.scenes[service].title;
     if (shownService !== service) {
       shownService = service;
       shownCharacters = 0;
@@ -55,13 +58,36 @@ function startTerminal() {
   });
 
   stage.addEventListener("motionadvance", (event) => {
-    motion.start((event.detail.service + 1) % services.length);
+    motion.start((event.detail.service + 1) % situation.scenes.length, situation.scenes);
   });
 
-  const initial = new URLSearchParams(location.search).get("service");
-  const initialIndex = initial !== null && /^\d+$/.test(initial) && Number(initial) < services.length ? Number(initial) : 0;
-  paintTerminal({ service: initialIndex, elapsed: 0, reduced: matchMedia("(prefers-reduced-motion: reduce)").matches });
-  motion.start(initialIndex);
+  function openLoopFromURL() {
+    const query = new URLSearchParams(location.search);
+    situation = situations.find(({ id }) => id === query.get("situation")) ?? situations[0];
+    picker.value = situation.id;
+    catalogue.replaceChildren(...situation.scenes.map(({ title }) => {
+      const item = document.createElement("li");
+      item.textContent = title;
+      return item;
+    }));
+    stage.dataset.situation = situation.id;
+    page.querySelector(".services-panel").setAttribute("aria-label", `${situation.name} animations`);
+    const initial = query.get("service");
+    const index = initial !== null && /^\d+$/.test(initial) && Number(initial) < situation.scenes.length ? Number(initial) : 0;
+    shownService = null;
+    motion.start(index, situation.scenes);
+  }
+
+  picker.addEventListener("change", () => {
+    if (picker.value === situation.id) return;
+    const url = new URL(location.href);
+    url.searchParams.set("situation", picker.value);
+    url.searchParams.delete("service");
+    history.pushState(null, "", url);
+    openLoopFromURL();
+  });
+  window.addEventListener("popstate", openLoopFromURL);
+  openLoopFromURL();
 }
 
 startTerminal();

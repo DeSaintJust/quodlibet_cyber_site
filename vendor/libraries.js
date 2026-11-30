@@ -1,7 +1,7 @@
 // The HTML import map resolves the filters' pixi.js import to this same bundle.
-import * as PIXI from "./pixi.min.mjs?v=49a82f795efe";
-import { AdvancedBloomFilter } from "./pixi-filters.mjs?v=49a82f795efe";
-import { createNoise4D } from "./simplex-noise.js?v=49a82f795efe";
+import * as PIXI from "./pixi.min.mjs?v=04da1509a529";
+import { AdvancedBloomFilter } from "./pixi-filters.mjs?v=04da1509a529";
+import { createNoise4D } from "./simplex-noise.js?v=04da1509a529";
 
 // UMD needs classic-script semantics; importing it as strict ESM makes its
 // window.window assignment fail. Keep upstream bytes unchanged and load locally.
@@ -15,8 +15,8 @@ function loadClassicScript(file) {
   });
 }
 
-await loadClassicScript("./gsap.min.js?v=49a82f795efe");
-await loadClassicScript("./MotionPathPlugin.min.js?v=49a82f795efe");
+await loadClassicScript("./gsap.min.js?v=04da1509a529");
+await loadClassicScript("./MotionPathPlugin.min.js?v=04da1509a529");
 const { gsap, MotionPathPlugin } = globalThis;
 gsap.registerPlugin(MotionPathPlugin);
 

@@ -10,15 +10,19 @@
     <meta property="og:description" content="Quodlibet Cyber. Defend first.">
     <title>Quodlibet Cyber — Defend first.</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=362eb7678f50">
-    <link rel="stylesheet" href="./styles.css?v=b9a5b3cd4171">
-    <script src="./terminal.js?v=49a82f795efe" type="module"></script>
+    <link rel="stylesheet" href="./styles.css?v=14982aafc1ea">
+    <script src="./terminal.js?v=04da1509a529" type="module"></script>
   </head>
   <body>
     <main class="terminal-page layout-page">
       <header class="terminal-banner">
         <h1><a href="mailto:accelerate@quodlibetcyber.com" aria-label="Defend first. Email Quodlibet Cyber">Defend first.</a></h1>
+        <label class="situation-picker" for="situation">
+          Situation
+          <select id="situation"><option value="artex">Artex</option></select>
+        </label>
       </header>
-      <section class="services-panel" aria-label="Seven labelled transition systems in ARTEX">
+      <section class="services-panel" aria-label="Situation animations">
         <figure class="service-animation" id="service-animation" hidden>
           <canvas id="service-canvas" role="img" aria-label="Concept illustration"></canvas>
         </figure>

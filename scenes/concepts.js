@@ -1,4 +1,4 @@
-import { apparatus } from "../cutaway.js?v=49a82f795efe";
+import { apparatus } from "../cutaway.js?v=04da1509a529";
 
 function progress(t, start, end) {
   const u = Math.min(1, Math.max(0, (t - start) / (end - start)));
@@ -311,30 +311,37 @@ const findingReporting = apparatus((g, t) => {
 
 export default [
   {
+    title: "goal decomposition",
     draw: goalDecomposition,
     description: "Three goal cards fan out from one objective. Each settles in a separate tray with its verification box still empty.",
   },
   {
+    title: "intent planning",
     draw: intentPlanning,
     description: "A red observation disc reaches the planner. Its dial turns, lowering the previous intent card and raising the newly selected one.",
   },
   {
+    title: "worker task allocation",
     draw: workerTaskAllocation,
     description: "Three workers face a single intent card. The middle worker extends a fork, grips the card and draws it into its own tray.",
   },
   {
+    title: "shared knowledge graph",
     draw: sharedKnowledgeGraph,
     description: "A red observation disc moves from its cradle to an open socket. Two new links connect it to the existing knowledge graph.",
   },
   {
+    title: "operator review",
     draw: operatorReview,
     description: "A hand presses the approval key. A tick appears on the waiting proposal, and the marked sheet slides into the register.",
   },
   {
+    title: "run termination",
     draw: runTermination,
     description: "A clock reaches its red deadline mark. A barrier stops the carriage after two checked goals, leaving the third box empty.",
   },
   {
+    title: "finding reporting",
     draw: findingReporting,
     description: "A finding card with a red tick stays in its tray as a matching card slides into a report binder. Lines appear beneath it to complete the entry.",
   },

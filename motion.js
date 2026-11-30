@@ -1,15 +1,15 @@
-import { createCutawayStage } from "./cutaway.js?v=49a82f795efe";
-import { createRenderer } from "./motion-renderer.js?v=49a82f795efe";
-import scenes from "./scenes/concepts.js?v=49a82f795efe";
+import { createCutawayStage } from "./cutaway.js?v=04da1509a529";
+import { createRenderer } from "./motion-renderer.js?v=04da1509a529";
+import scenes from "./scenes/concepts.js?v=04da1509a529";
 
 const serviceDuration = 3000;
 const transitionDuration = 550;
 const stillPhase = .78;
 export const serviceDescriptions = scenes.map((scene) => scene.description);
 
-export function createScene(serviceIndex, width, height) {
-  const index = Number.isInteger(serviceIndex) && scenes[serviceIndex] ? serviceIndex : 0;
-  return createCutawayStage(width, height, scenes[index].draw, index);
+export function createScene(serviceIndex, width, height, sceneList = scenes) {
+  const index = Number.isInteger(serviceIndex) && sceneList[serviceIndex] ? serviceIndex : 0;
+  return createCutawayStage(width, height, sceneList[index].draw, index);
 }
 
 export function createMotion(stage, { onFrame = () => {}, buildScene = createScene, descriptions = serviceDescriptions } = {}) {
@@ -18,6 +18,7 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let prefersReducedMotion = reduced.matches;
   let service = null;
+  let activeScenes;
   let current = null;
   let layers = [];
   let width = 0, height = 0, resolution = 0;
@@ -47,7 +48,7 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
     width = w; height = h; resolution = ratio;
     engine.resize(width, height, resolution);
     for (const layer of layers) {
-      engine.rebuildLayer(layer, buildScene(layer.service, width, height));
+      engine.rebuildLayer(layer, buildScene(layer.service, width, height, activeScenes));
     }
     paint();
   }
@@ -130,7 +131,7 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
         layer.heldPhase ??= Math.min((elapsed - layer.start) / serviceDuration, 1 - Number.EPSILON);
       }
     }
-    current = engine.createLayer(buildScene(index, width, height));
+    current = engine.createLayer(buildScene(index, width, height, activeScenes));
     current.service = index;
     current.start = elapsed;
     current.advanceRequested = false;
@@ -142,11 +143,16 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
     synchronise();
   }
 
-  function start(index) {
+  function start(index, sceneList) {
     updateTime();
+    if (sceneList !== activeScenes) {
+      for (const layer of [...layers]) dispose(layer);
+      current = null;
+      activeScenes = sceneList;
+    }
     service = index;
     stage.hidden = false;
-    canvas.setAttribute("aria-label", descriptions[index]);
+    canvas.setAttribute("aria-label", sceneList ? sceneList[index].description : descriptions[index]);
     stage.dataset.service = String(index);
     stage.dataset.style = "cutaway";
     stage.dataset.play = String(++playCount);

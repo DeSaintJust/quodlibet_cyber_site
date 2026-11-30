@@ -1,6 +1,6 @@
-import { createMotion } from "./motion.js?v=1ede7277d6af";
+import { createMotion } from "./motion.js?v=6c081c40106f";
 
-export function startTerminal({ buildScene, descriptions, queryParameter = "service" } = {}) {
+function startTerminal() {
   const stage = document.querySelector("#service-animation");
   const page = document.querySelector(".terminal-page");
   const terminal = document.querySelector(".terminal-services");
@@ -29,7 +29,7 @@ export function startTerminal({ buildScene, descriptions, queryParameter = "serv
     if (terminal.dataset.typing !== typing) terminal.dataset.typing = typing;
   }
 
-  const motion = createMotion(stage, { buildScene, descriptions, onFrame: paintTerminal });
+  const motion = createMotion(stage, { onFrame: paintTerminal });
 
   // Reserve at least half the page for the animation, including on short screens.
   const banner = document.querySelector(".terminal-banner");
@@ -58,12 +58,10 @@ export function startTerminal({ buildScene, descriptions, queryParameter = "serv
     motion.start((event.detail.service + 1) % services.length);
   });
 
-  const initial = new URLSearchParams(location.search).get(queryParameter);
+  const initial = new URLSearchParams(location.search).get("service");
   const initialIndex = initial !== null && /^\d+$/.test(initial) && Number(initial) < services.length ? Number(initial) : 0;
   paintTerminal({ service: initialIndex, elapsed: 0, reduced: matchMedia("(prefers-reduced-motion: reduce)").matches });
   motion.start(initialIndex);
 }
 
-// A direct script entry starts the public page. Other pages import the player
-// and start it after mounting their own catalogue.
-if (Array.from(document.scripts).some((script) => script.src === import.meta.url)) startTerminal();
+startTerminal();

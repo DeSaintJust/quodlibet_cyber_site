@@ -1,21 +1,23 @@
-import { createCutawayStage } from "./cutaway.js?v=1ede7277d6af";
-import { createRenderer } from "./motion-renderer.js?v=1ede7277d6af";
-import serviceDrawings from "./scenes/services.js?v=1ede7277d6af";
+import { createCutawayStage } from "./cutaway.js?v=6c081c40106f";
+import { createRenderer } from "./motion-renderer.js?v=6c081c40106f";
+import conceptDrawings from "./scenes/concepts.js?v=6c081c40106f";
 
 const serviceDuration = 3000;
 const transitionDuration = 550;
 const stillPhase = .78;
 export const serviceDescriptions = [
-  "Two metal half-shells close around the red source. White carriers continue past four peer stations on the outer track.",
-  "Six investment tiles start evenly distributed across three threat paths. One tile from each outer path moves to the stronger middle signal.",
-  "A shutter isolates a maintenance branch. Jobs keep moving through the processor and a row of lights records their completion.",
-  "A reader records the notched profile of a red signal. A filter catches the repeat while round white packets continue through.",
-  "A contact opens beside the source. Packets already in flight reach their destinations while new pulses stop at the break.",
+  "Three task slips separate. A sensor sweeps, a tool presses the workpiece, and a red result travels back to start the next pass.",
+  "A worker with a striped badge collects a toothed key and carries it from a workshop to a records tray.",
+  "A request branches through sealed decision modules. Only the handoffs and the combined result are visible.",
+  "Three agents offer one, three and two coins for compute. The resource slot opens and the winning three coins transfer to the provider.",
+  "One directive branches into two objectives. One grows two round tasks and the other grows three square tasks.",
+  "Four peer panels exchange complementary stripes. Each panel finishes with the same complete pattern.",
+  "An automated actor seals an agreement. A software deployment and a payment are released into separate registers.",
 ];
 
 export function createScene(serviceIndex, width, height) {
-  const index = Number.isInteger(serviceIndex) && serviceDrawings[serviceIndex] ? serviceIndex : 0;
-  return createCutawayStage(width, height, serviceDrawings[index], index);
+  const index = Number.isInteger(serviceIndex) && conceptDrawings[serviceIndex] ? serviceIndex : 0;
+  return createCutawayStage(width, height, conceptDrawings[index], index);
 }
 
 export function createMotion(stage, { onFrame = () => {}, buildScene = createScene, descriptions = serviceDescriptions } = {}) {

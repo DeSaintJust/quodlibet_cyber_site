@@ -1,9 +1,4 @@
-import { apparatus } from "../cutaway.js?v=04da1509a529";
-
-function progress(t, start, end) {
-  const u = Math.min(1, Math.max(0, (t - start) / (end - start)));
-  return u * u * (3 - 2 * u);
-}
+import { apparatus, progress } from "../cutaway.js?v=56ba30058074";
 
 function between(a, b, u) {
   return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];

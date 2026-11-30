@@ -1,3 +1,8 @@
+export function progress(phase, start, end) {
+  const u = Math.min(1, Math.max(0, (phase - start) / (end - start)));
+  return u * u * (3 - 2 * u);
+}
+
 // Coordinates are on the deck of the cutaway. Height is measured above the deck.
 function project(x, y, z = 0) {
   return [(x - y) * .91, (x + y) * .46 - z];

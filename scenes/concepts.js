@@ -1,4 +1,4 @@
-import { apparatus } from "../cutaway.js?v=6c081c40106f";
+import { apparatus } from "../cutaway.js?v=681238922f41";
 
 function progress(t, start, end) {
   const u = Math.min(1, Math.max(0, (t - start) / (end - start)));
@@ -258,5 +258,154 @@ const contractualActors = apparatus((g, t) => {
   }
 });
 
+const checkpointLineages = apparatus((g, t) => {
+  const root = [-64, -57], forkA = [-49, 33], forkB = [36, -58], child = [67, 49];
+  const branches = [[root, forkA, .04, .31], [root, forkB, .16, .43], [forkB, child, .45, .72]];
+  for (const [from, to, start, end] of branches) {
+    rail(g, [from, to]);
+    if (t > start && t < end) packet(g, from, to, progress(t, start, end), "white");
+  }
+
+  // Every copy keeps the red spine. Each new white ridge records a branch change.
+  for (const [point, arrival, ridges] of [[root, 0, []], [forkB, .43, [0]],
+    [forkA, .31, [2]], [child, .72, [0, 1]]]) {
+    const [x, y] = point;
+    g.box(x - 20, y - 18, 40, 36, 3, "graphite");
+    if (t < arrival) continue;
+    const lid = 4 + 6 * progress(t, arrival, arrival + .06);
+    g.box(x - 17, y - 15, 34, 30, lid - 3, "steel", 3);
+    g.box(x - 14, y - 12, 5, 24, 2, "red", lid);
+    for (let i = 0; i < 3; i++) {
+      const inherited = ridges.includes(i);
+      g.box(x - 5 + i * 7, y - 9, 4, inherited ? 18 : 7,
+        inherited ? 4 : 1, inherited ? "white" : "graphite", lid);
+    }
+  }
+});
+
+const trainingTrajectories = apparatus((g, t) => {
+  const profiles = [[18, 6, 9, 21], [14, 10, 15, 18], [9, 16, 20, 14], [7, 21, 23, 11]];
+  // A single carriage records the changing four weights into successive fixed trays.
+  const centres = [[-72, 60], [-24, 20], [24, -20], [72, -60]];
+  const carriage = progress(t, .06, .83) * (centres.length - 1);
+  const track = centres.map(([x, y]) => [x + 24, y + 24]);
+  rail(g, track);
+  for (const [i, [x, y]] of centres.entries()) {
+    g.box(x - 21, y - 18, 42, 36, 5, "graphite");
+    g.box(x - 18, y - 15, 36, 30, 2, "dark", 5);
+    const recorded = i === 0 ? 1 : progress(carriage, i - .5, i);
+    for (const [column, value] of profiles[i].entries()) {
+      g.box(x - 15 + column * 8, y - 10, 6, 20, 1 + value * recorded,
+        recorded > 0 ? "white" : "graphite", 7);
+    }
+    g.disc(x + 24, y + 24, 2, 4, carriage >= i ? "white" : "graphite");
+  }
+  const [x, y] = between(track[0], track[3], carriage / 3);
+  g.disc(x, y, 4, 7, "red", 5);
+});
+
+const taskAdapters = apparatus((g, t) => {
+  const firstDock = [-60, 48], secondDock = [61, -48];
+  rail(g, [firstDock, secondDock]);
+  for (const [x, y] of [firstDock, secondDock]) {
+    g.box(x - 31, y - 26, 62, 52, 7, "graphite");
+    g.box(x - 28, y - 23, 56, 46, 11, "steel", 7);
+    g.box(x - 22, y - 16, 44, 32, 2, "dark", 18);
+    // The connector contacts match the footprint and pitch of the removable module.
+    for (const dx of [-13, -4, 5, 14]) {
+      g.box(x + dx - 2, y - 11, 4, 22, 1, "white", 20);
+    }
+  }
+  const lift = progress(t, .08, .27) - progress(t, .67, .83);
+  const [x, y] = between(firstDock, secondDock, progress(t, .29, .65));
+  const z = 21 + 39 * lift;
+  for (const dx of [-13, -4, 5, 14]) {
+    g.box(x + dx - 2, y - 11, 4, 22, 5, "white", z);
+  }
+  g.box(x - 19, y - 14, 38, 28, 6, "red", z + 5);
+  for (const dx of [-10, 0, 10]) {
+    g.box(x + dx - 3, y - 8, 6, 16, 2, "dark", z + 11);
+  }
+});
+
+const weightBlends = apparatus((g, t) => {
+  const left = [-64, 13], right = [13, -64], result = [48, 48];
+  const first = [32, 8, 22, 10], second = [8, 24, 12, 34];
+  for (const source of [left, right]) {
+    rail(g, [source, result]);
+    const travel = progress(t, .08, .48);
+    if (travel > 0 && travel < 1) packet(g, source, result, travel, "white");
+  }
+
+  function bank([x, y], heights, material, rise) {
+    g.box(x - 21, y - 21, 42, 42, 6, "graphite");
+    for (const [i, height] of heights.entries()) {
+      const offset = -15 + i * 10;
+      g.box(x + offset - 4, y - offset - 4, 8, 8, 2 + height * rise, material, 6);
+    }
+  }
+
+  bank(left, first, "white", 1);
+  bank(right, second, "steel", 1);
+  const blended = first.map((height, i) => (height + second[i]) / 2);
+  bank(result, blended, "red", progress(t, .42, .76));
+});
+
+const quantisedFamilies = apparatus((g, t) => {
+  // The three editions sample the same weights. Only the available levels change.
+  const weights = [0, .13, .38, .63, .87, 1, .87, .63, .5, .38, .25, .38, .63, .75, .5, .25];
+  const editions = [[-63, 256], [0, 8], [63, 4]];
+  for (const [row, [y, levels]] of editions.entries()) {
+    g.box(-84, y - 22, 168, 44, 5, "graphite");
+    g.box(-80, y - 19, 160, 38, 1, "dark", 5);
+    const samples = weights.map((weight) => Math.round(weight * (levels - 1)) / (levels - 1));
+    const lineY = (value) => y + 14 - value * 28;
+    const points = [[-73, lineY(samples[0]), 7]];
+    const sweep = row === 0 ? 1 : progress(t, .05 + row * .09, .56 + row * .09);
+    const end = -73 + sweep * 144;
+    for (const [i, sample] of samples.entries()) {
+      const x = -73 + i * 9;
+      if (x > end) break;
+      points.push([x, lineY(sample), 7], [Math.min(x + 9, end), lineY(sample), 7]);
+    }
+    g.line(points, row === 0 ? "#ededed" : "#f80000", 2.6);
+    if (sweep > 0 && sweep < 1) g.box(end - 1, y - 18, 2, 36, 2, "white", 7);
+  }
+});
+
+const featureAtlases = apparatus((g, t) => {
+  const rows = [
+    { y: -64, z: 44, cells: [1, 3] },
+    { y: -24, z: 26, cells: [0, 1] },
+    { y: 16, z: 8, cells: [0, 2, 3] },
+  ];
+  // Each shelf is one model layer. Its readout has a dedicated row on the map.
+  g.box(-86, 10, 46, 50, 4, "graphite");
+  for (const x of [-81, -46]) g.box(x, 15, 4, 4, 40, "steel", 4);
+  for (const { z } of [...rows].reverse()) {
+    g.box(-86, 10, 46, 50, 4, "steel", z);
+    for (const dx of [0, 9, 18]) g.box(-79 + dx, 19, 5, 30, 1, "dark", z + 4);
+  }
+  g.box(2, -83, 86, 120, 4, "graphite");
+  for (const [i, { y, z, cells }] of rows.entries()) {
+    const read = progress(t, .04 + i * .21, .28 + i * .21);
+    const port = [-40, 16, z + 3], socket = [10, y, 6];
+    const cable = [port, [-30 + i * 6, 16, z + 3], [-30 + i * 6, y, 6], socket];
+    g.line(cable, "#969696", 2);
+    if (read > 0) {
+      const segment = Math.min(2, Math.floor(read * 3));
+      const from = cable[segment], to = cable[segment + 1];
+      const tip = from.map((v, axis) => v + (to[axis] - v) * (read * 3 - segment));
+      g.line([...cable.slice(0, segment + 1), tip], "#f80000", 2);
+    }
+    g.box(8, y - 14, 74, 28, 2, "dark", 4);
+    for (let col = 0; col < 4; col++) {
+      const marked = read === 1 && cells.includes(col);
+      g.box(14 + col * 17, y - 8, 12, 16, marked ? 6 : 2, marked ? "red" : "graphite", 6);
+    }
+  }
+});
+
 export default [executionLoops, softwareWorkers, decisionChains, resourceNegotiators,
-  goalArchitectures, agentSwarms, contractualActors];
+  goalArchitectures, agentSwarms, contractualActors, checkpointLineages, trainingTrajectories,
+  taskAdapters, weightBlends, quantisedFamilies, featureAtlases];

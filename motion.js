@@ -1,6 +1,6 @@
-import { createCutawayStage } from "./cutaway.js?v=6c081c40106f";
-import { createRenderer } from "./motion-renderer.js?v=6c081c40106f";
-import conceptDrawings from "./scenes/concepts.js?v=6c081c40106f";
+import { createCutawayStage } from "./cutaway.js?v=681238922f41";
+import { createRenderer } from "./motion-renderer.js?v=681238922f41";
+import conceptDrawings from "./scenes/concepts.js?v=681238922f41";
 
 const serviceDuration = 3000;
 const transitionDuration = 550;
@@ -13,6 +13,12 @@ export const serviceDescriptions = [
   "One directive branches into two objectives. One grows two round tasks and the other grows three square tasks.",
   "Four peer panels exchange complementary stripes. Each panel finishes with the same complete pattern.",
   "An automated actor seals an agreement. A software deployment and a payment are released into separate registers.",
+  "Two checkpoints inherit a red spine from the same release and acquire different ridges. A later descendant keeps its parent’s ridge and gains another.",
+  "A red carriage moves along one rail, recording four successive weight profiles from one training run.",
+  "A red adapter lifts from one model, crosses the deck and fits the matching contacts on a second model.",
+  "Two banks of weights feed a third. Each red column rises to the average height of its two source columns.",
+  "Two scanners trace the same weight profile using progressively fewer levels, producing two stepped copies.",
+  "Three model layers light up separate rows on a map. Raised red cells mark the features found in each layer.",
 ];
 
 export function createScene(serviceIndex, width, height) {

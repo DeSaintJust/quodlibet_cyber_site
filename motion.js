@@ -1,29 +1,15 @@
-import { createCutawayStage } from "./cutaway.js?v=681238922f41";
-import { createRenderer } from "./motion-renderer.js?v=681238922f41";
-import conceptDrawings from "./scenes/concepts.js?v=681238922f41";
+import { createCutawayStage } from "./cutaway.js?v=49a82f795efe";
+import { createRenderer } from "./motion-renderer.js?v=49a82f795efe";
+import scenes from "./scenes/concepts.js?v=49a82f795efe";
 
 const serviceDuration = 3000;
 const transitionDuration = 550;
 const stillPhase = .78;
-export const serviceDescriptions = [
-  "Three task slips separate. A sensor sweeps, a tool presses the workpiece, and a red result travels back to start the next pass.",
-  "A worker with a striped badge collects a toothed key and carries it from a workshop to a records tray.",
-  "A request branches through sealed decision modules. Only the handoffs and the combined result are visible.",
-  "Three agents offer one, three and two coins for compute. The resource slot opens and the winning three coins transfer to the provider.",
-  "One directive branches into two objectives. One grows two round tasks and the other grows three square tasks.",
-  "Four peer panels exchange complementary stripes. Each panel finishes with the same complete pattern.",
-  "An automated actor seals an agreement. A software deployment and a payment are released into separate registers.",
-  "Two checkpoints inherit a red spine from the same release and acquire different ridges. A later descendant keeps its parent’s ridge and gains another.",
-  "A red carriage moves along one rail, recording four successive weight profiles from one training run.",
-  "A red adapter lifts from one model, crosses the deck and fits the matching contacts on a second model.",
-  "Two banks of weights feed a third. Each red column rises to the average height of its two source columns.",
-  "Two scanners trace the same weight profile using progressively fewer levels, producing two stepped copies.",
-  "Three model layers light up separate rows on a map. Raised red cells mark the features found in each layer.",
-];
+export const serviceDescriptions = scenes.map((scene) => scene.description);
 
 export function createScene(serviceIndex, width, height) {
-  const index = Number.isInteger(serviceIndex) && conceptDrawings[serviceIndex] ? serviceIndex : 0;
-  return createCutawayStage(width, height, conceptDrawings[index], index);
+  const index = Number.isInteger(serviceIndex) && scenes[serviceIndex] ? serviceIndex : 0;
+  return createCutawayStage(width, height, scenes[index].draw, index);
 }
 
 export function createMotion(stage, { onFrame = () => {}, buildScene = createScene, descriptions = serviceDescriptions } = {}) {

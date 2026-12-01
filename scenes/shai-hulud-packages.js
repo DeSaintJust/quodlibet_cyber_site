@@ -1,4 +1,4 @@
-import { apparatus, progress } from "../cutaway.js?v=56ba30058074";
+import { apparatus, progress } from "../cutaway.js?v=17c695f13970";
 
 function wormMark(g, x, y, z, colour = "#f80000") {
   g.line([[x - 10, y - 2, z], [x - 5, y - 7, z], [x + 1, y + 3, z],

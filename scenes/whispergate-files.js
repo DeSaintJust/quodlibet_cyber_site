@@ -1,4 +1,4 @@
-import { apparatus, progress } from "../cutaway.js?v=318551ff44f3";
+import { apparatus, progress } from "../cutaway.js?v=f8888500b176";
 
 // Across runs horizontally on screen. Depth runs towards the viewer.
 function deckPoint(across, depth) {

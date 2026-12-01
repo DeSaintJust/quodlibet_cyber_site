@@ -1,5 +1,5 @@
-import { createMotion } from "./motion.js?v=09832d53a732";
-import { situations } from "./situations.js?v=09832d53a732";
+import { createMotion } from "./motion.js?v=3db0e1491ed5";
+import { prepareSituation, situations } from "./situations.js?v=3db0e1491ed5";
 
 function startTerminal() {
   const stage = document.querySelector("#service-animation");
@@ -8,8 +8,10 @@ function startTerminal() {
   const command = document.querySelector("#service-command");
   const picker = document.querySelector("#situation");
   const catalogue = document.querySelector(".service-catalog");
+  const panel = page.querySelector(".services-panel");
   picker.replaceChildren(...situations.map(({ id, name }) => new Option(name, id)));
   let situation;
+  let selection = 0;
   const typingDuration = 1200;
   let shownService = null;
   let shownCharacters = 0;
@@ -61,17 +63,25 @@ function startTerminal() {
     motion.start((event.detail.service + 1) % situation.scenes.length, situation.scenes);
   });
 
-  function openLoopFromURL() {
+  async function openLoopFromURL() {
     const query = new URLSearchParams(location.search);
-    situation = situations.find(({ id }) => id === query.get("situation")) ?? situations[0];
-    picker.value = situation.id;
+    const requested = situations.find(({ id }) => id === query.get("situation")) ?? situations[0];
+    const request = ++selection;
+    picker.value = requested.id;
+    if (!requested.plate) {
+      panel.setAttribute("aria-busy", "true");
+      await prepareSituation(requested);
+      if (request !== selection) return;
+    }
+    situation = requested;
+    panel.removeAttribute("aria-busy");
     catalogue.replaceChildren(...situation.scenes.map(({ title }) => {
       const item = document.createElement("li");
       item.textContent = title;
       return item;
     }));
     stage.dataset.situation = situation.id;
-    page.querySelector(".services-panel").setAttribute("aria-label", `${situation.name} animations`);
+    panel.setAttribute("aria-label", `${situation.name} animations`);
     const initial = query.get("service");
     const index = initial !== null && /^\d+$/.test(initial) && Number(initial) < situation.scenes.length ? Number(initial) : 0;
     shownService = null;
@@ -79,7 +89,6 @@ function startTerminal() {
   }
 
   picker.addEventListener("change", () => {
-    if (picker.value === situation.id) return;
     const url = new URL(location.href);
     url.searchParams.set("situation", picker.value);
     url.searchParams.delete("service");

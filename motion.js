@@ -1,15 +1,17 @@
-import { createCutawayStage } from "./cutaway.js?v=09832d53a732";
-import { createRenderer } from "./motion-renderer.js?v=09832d53a732";
-import scenes from "./scenes/concepts.js?v=09832d53a732";
+import { createInkScene } from "./ink/painter.js?v=3db0e1491ed5";
+import { createRenderer } from "./motion-renderer.js?v=3db0e1491ed5";
+import { situations } from "./situations.js?v=3db0e1491ed5";
 
 const serviceDuration = 3000;
 const transitionDuration = 550;
 const stillPhase = .78;
+const scenes = situations[0].scenes;
 export const serviceDescriptions = scenes.map((scene) => scene.description);
 
 export function createScene(serviceIndex, width, height, sceneList = scenes) {
   const index = Number.isInteger(serviceIndex) && sceneList[serviceIndex] ? serviceIndex : 0;
-  return createCutawayStage(width, height, sceneList[index].draw, index);
+  const situation = situations.find(entry => entry.scenes === sceneList);
+  return createInkScene(sceneList[index], width, height, situation?.plate);
 }
 
 export function createMotion(stage, { onFrame = () => {}, buildScene = createScene, descriptions = serviceDescriptions } = {}) {
@@ -154,7 +156,7 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
     stage.hidden = false;
     canvas.setAttribute("aria-label", sceneList ? sceneList[index].description : descriptions[index]);
     stage.dataset.service = String(index);
-    stage.dataset.style = "cutaway";
+    stage.dataset.style = "ink-tableau";
     stage.dataset.play = String(++playCount);
     stage.dataset.cycle = "0";
     stage.dataset.renderer = engine.kind;

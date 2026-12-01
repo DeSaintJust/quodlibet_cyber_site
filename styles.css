@@ -156,6 +156,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   flex: 1;
   flex-direction: column;
 }
+.services-panel[aria-busy="true"] { visibility: hidden; }
 .layout-page .service-animation { flex: 1; }
 .layout-page .terminal-services {
   padding: clamp(1rem, 1.8vw, 2rem) var(--inset);

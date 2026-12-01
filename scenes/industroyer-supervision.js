@@ -1,4 +1,4 @@
-import { apparatus, progress } from "../cutaway.js?v=f8888500b176";
+import { apparatus, progress } from "../cutaway.js?v=09832d53a732";
 
 // Keep the face of each instrument legible while showing its depth on the deck.
 function position(across, depth) {

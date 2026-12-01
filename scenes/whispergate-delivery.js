@@ -1,4 +1,4 @@
-import { apparatus, progress } from "../cutaway.js?v=f8888500b176";
+import { apparatus, progress } from "../cutaway.js?v=09832d53a732";
 
 // The equipment faces the viewer. Depth runs towards the front of the deck.
 function footprint(across, depth) {

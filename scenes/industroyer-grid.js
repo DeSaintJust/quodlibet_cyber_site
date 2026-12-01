@@ -1,4 +1,4 @@
-import { apparatus, progress } from "../cutaway.js?v=f8888500b176";
+import { apparatus, progress } from "../cutaway.js?v=09832d53a732";
 
 // Across runs parallel to the viewer, so the gap between the contacts is visible.
 function point(across, depth, height = 0) {
@@ -80,35 +80,5 @@ export const supplyInterruption = {
       g.line([[10, y, 2], [10, y, 19], [6, y, 21], [3, y, 21]], "#999", 2);
       g.line([[2, y, 20], [5, y, 20]], `rgb(${lamp}, ${lamp}, ${lamp})`, 3);
     }
-  }),
-};
-
-export const supplyRestoration = {
-  title: "manual supply restoration",
-  description: "An operator in a hard hat moves a handle at the local switching cabinet. The dark windows across the street light up again.",
-  draw: apparatus((g, t) => {
-    const movement = progress(t, .16, .55);
-    const light = progress(t, .53, .68);
-    building(g, -49, -79, 45, 31, 39, light);
-    building(g, 29, -82, 47, 37, 53, light);
-    building(g, 57, -9, 37, 30, 32, light);
-    // A local cabinet and its operator occupy the foreground.
-    block(g, -108, 12, 93, 31, 0, 5, "steel");
-    block(g, -60, 12, 41, 16, 5, 44, "graphite");
-    block(g, -57, 28, 35, 1, 9, 37, "steel");
-    block(g, -52, 29, 25, 1, 13, 29, "dark");
-    const hand = point(-41 - 11 * Math.sin(movement * Math.PI / 2), 32,
-      27 + 14 * Math.cos(movement * Math.PI / 2));
-    g.line([point(-40, 31, 26), hand], "#bbb", 4.7);
-    const operator = (u, z) => point(-81 + u, 33, z);
-    for (const u of [-6, 6]) {
-      g.line([operator(u, 22), operator(u, 7), operator(u + 2, 7)], "#454545", 6);
-    }
-    g.line([operator(0, 24), operator(0, 36)], "#7b7b7b", 17);
-    g.line([operator(-7, 36), operator(-12, 26), operator(-11, 22)], "#aaa", 5.5);
-    g.line([operator(7, 36), operator(16, 28 + 3 * (1 - movement)), hand], "#ddd", 5.5);
-    g.line([operator(0, 42), operator(0, 47)], "#ddd", 11);
-    g.line([operator(-3, 50), operator(3, 50)], "#f80000", 9);
-    g.line([operator(-7, 48), operator(9, 48)], "#f80000", 3);
   }),
 };

@@ -1,4 +1,4 @@
-import { apparatus, progress } from "../cutaway.js?v=f8888500b176";
+import { apparatus, progress } from "../cutaway.js?v=09832d53a732";
 
 function point(across, depth, height = 0) {
   return [.55 * across + .91 * depth, -.55 * across + .65 * depth, height];

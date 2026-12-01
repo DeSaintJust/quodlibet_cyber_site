@@ -1,5 +1,5 @@
-import { createMotion } from "./motion.js?v=f8888500b176";
-import { situations } from "./situations.js?v=f8888500b176";
+import { createMotion } from "./motion.js?v=09832d53a732";
+import { situations } from "./situations.js?v=09832d53a732";
 
 function startTerminal() {
   const stage = document.querySelector("#service-animation");

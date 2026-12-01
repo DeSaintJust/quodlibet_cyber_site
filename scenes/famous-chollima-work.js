@@ -1,4 +1,4 @@
-import { apparatus, progress } from "../cutaway.js?v=f8888500b176";
+import { apparatus, progress } from "../cutaway.js?v=09832d53a732";
 
 function between([ax, ay], [bx, by], fraction) {
   return [ax + (bx - ax) * fraction, ay + (by - ay) * fraction];

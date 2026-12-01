@@ -1,4 +1,4 @@
-import { apparatus, progress } from "../cutaway.js?v=f8888500b176";
+import { apparatus, progress } from "../cutaway.js?v=09832d53a732";
 
 // The claimed identity wears a red tie in the application, the interview and the staff register.
 function photo(g, x, y, z, size = 1, tie = true) {

@@ -1,4 +1,4 @@
-import { apparatus, progress } from "../cutaway.js?v=17c695f13970";
+import { apparatus, progress } from "../cutaway.js?v=318551ff44f3";
 
 function secretSlip(g, x, y, z) {
   g.plate([[x - 18, y - 12], [x + 12, y - 12], [x + 18, y - 6],

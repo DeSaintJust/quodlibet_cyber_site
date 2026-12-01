@@ -1,4 +1,4 @@
-import { apparatus, progress } from "../cutaway.js?v=17c695f13970";
+import { apparatus, progress } from "../cutaway.js?v=318551ff44f3";
 
 // Across and depth follow the diagonals of the deck so upright markings face the viewer.
 function footprint(across, depth) {

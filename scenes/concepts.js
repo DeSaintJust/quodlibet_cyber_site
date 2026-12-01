@@ -1,4 +1,4 @@
-import { apparatus, progress } from "../cutaway.js?v=17c695f13970";
+import { apparatus, progress } from "../cutaway.js?v=318551ff44f3";
 
 function between(a, b, u) {
   return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];

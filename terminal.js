@@ -1,5 +1,5 @@
-import { createMotion } from "./motion.js?v=e11819092202";
-import { prepareSituation, situations } from "./situations.js?v=e11819092202";
+import { createMotion } from "./motion.js?v=f07b156777ec";
+import { prepareSituation, situations } from "./situations.js?v=f07b156777ec";
 
 function startTerminal() {
   const stage = document.querySelector("#service-animation");
@@ -9,14 +9,7 @@ function startTerminal() {
   const picker = document.querySelector("#situation");
   const catalogue = document.querySelector(".service-catalog");
   const panel = page.querySelector(".services-panel");
-  const hypothetical = document.createElement("optgroup");
-  hypothetical.label = "Hypothetical situations";
-  picker.replaceChildren();
-  for (const situation of situations) {
-    const group = situation.hypothetical ? hypothetical : picker;
-    group.append(new Option(situation.name, situation.id));
-  }
-  picker.append(hypothetical);
+  picker.replaceChildren(...situations.map(({ name, id }) => new Option(name, id)));
   let situation;
   let selection = 0;
   const typingDuration = 1200;
@@ -88,8 +81,7 @@ function startTerminal() {
       return item;
     }));
     stage.dataset.situation = situation.id;
-    panel.setAttribute("aria-label", situation.hypothetical
-      ? `${situation.name} hypothetical scenario animations` : `${situation.name} animations`);
+    panel.setAttribute("aria-label", `${situation.name} animations`);
     const initial = query.get("service");
     const index = initial !== null && /^\d+$/.test(initial) && Number(initial) < situation.scenes.length ? Number(initial) : 0;
     shownService = null;

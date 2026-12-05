@@ -102,7 +102,7 @@ function draw(p, t) {
 
 export default {
   title: "The line trips",
-  caption: "An attacker can take over a factory’s control computer and raise the pressure on the production line. The operator sees the needle cross the safe limit. An automatic safety switch stops the machinery with the tins still on the belt.",
+  caption: "An attacker who takes over a factory controller can drive up the pressure on the canning line. The operator watches the needle cross the safe limit. The safety switch trips. Every tin on the belt stops where it stands.",
   description: "An operator watches a pressure gauge rise into its red range. A trip flag drops beside the dial and the row of tins on the conveyor stops.",
   draw,
 };

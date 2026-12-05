@@ -71,7 +71,7 @@ function draw(p, t) {
 
 export default {
   title: "Cold-Start Paraswarm",
-  caption: "A cloud service starts a fresh copy of a program to handle a request. Malicious code left in shared storage can run in each new copy before monitoring begins. Engineers replace the server. The next copy starts infected.",
+  caption: "Engineers replace an infected cloud server. If the malicious code survives in shared storage, it can reach each fresh copy of the program before monitoring begins. The replacement starts its working life infected.",
   description: "A technician watches a strip recorder above a revolving bank of server cartridges. A torn red crescent on the fixed base appears on each cartridge as its pale face comes into view.",
   draw,
 };

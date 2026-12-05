@@ -85,7 +85,7 @@ function draw(p, t) {
 
 export default {
   title: "Debug-State Resurrection",
-  caption: "When a storage controller restarts, its factory test controls can reopen. An intruder can then change how the device starts. The operator still sees a clean security report. It checks the software on the controller and misses the open factory controls.",
+  caption: "A storage controller restarts. Its factory test controls can reopen, letting an intruder change how the device boots. The security check reads the software, misses the open controls and hands the operator a clean report.",
   description: "A lock record and a signed firmware check hang above a metal controller. A hand presses reset. A shutter below the chip slides back to reveal a row of red contacts.",
   draw,
 };

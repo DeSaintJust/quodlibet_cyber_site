@@ -63,7 +63,7 @@ function calendar(p) {
 
 export default {
   title: "Sleeper Weight Activation",
-  caption: "A hospital approves an AI model to summarise patient records. A detail in a patient’s chart can trigger hidden behaviour that testing missed. The model sends the patient’s information to a calendar outside the hospital. The clinician sees only the usual summary.",
+  caption: "One detail in a patient’s chart can wake a hidden instruction in the hospital’s approved AI model. The clinician gets the usual summary. A calendar outside the hospital gets the patient’s private details.",
   description: "A clinician holds an ordinary patient summary beside an approved model. A buried branch glows red inside the model. A second slip crosses the ward window and lands on an outside appointment calendar.",
   draw(p, t) {
     const read = .5 - .5 * Math.cos(t * Math.PI * 2);

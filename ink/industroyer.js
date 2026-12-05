@@ -120,7 +120,7 @@ function draw(p, t) {
 
 export default {
   title: "the Kyiv substation",
-  caption: "Industroyer sends a Kyiv substation an unauthorised order to open a circuit breaker. The breaker opens and nearby homes lose power. The malware also tries to disable a relay that protects equipment against electrical faults. The relay stays in service.",
+  caption: "Industroyer sends a Kyiv substation an unauthorised order to open a breaker. The contacts part. In the flats on that circuit, the lights go out. The malware tries to disable the protective relay. The relay keeps watch for electrical faults.",
   description: "A paper order rises from a control-room printer. Beyond it a breaker blade lifts clear, then two apartment blocks lose their lights. The neighbouring windows and the lamp on the working protective relay stay lit.",
   draw,
 };

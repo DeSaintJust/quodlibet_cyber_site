@@ -155,7 +155,7 @@ function draw(p, t) {
 
 export default {
   title: "The shared worktable",
-  caption: "An attacker gives Artex’s AI agents a target system to examine. They split the work. A weakness one agent finds changes what the others check next. When time runs out, the attacker has one confirmed weakness in the report and one task still open.",
+  caption: "An attacker sets Artex’s AI agents to work on one system. One finds a weakness and the others change course. Time runs out with a task still open. The attacker already has the confirmed weakness in writing.",
   description: "Under the operator’s hand, a clipped brief feeds three stations on a draughting board. A red evidence pin shifts the threads. A checked slip moves into the report as the clock reaches its mark. An open task remains on the table.",
   draw,
 };

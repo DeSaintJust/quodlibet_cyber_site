@@ -91,7 +91,7 @@ function auditDesk(p, t) {
 
 export default {
   title: "the key in the recovery drawer",
-  caption: "A bank records an old signing key as destroyed. If a copy survives, a forger can sign a payment order today and date it years earlier. The signature checks out. Without a record of who held the key, an auditor can mistake the forgery for the bank’s order.",
+  caption: "The bank records its signing key as destroyed. A surviving copy can sign a payment order today and give it a date years in the past. The signature holds. A gap in the custody record can carry the forgery through audit.",
   description: "On an archive desk, a crossed-out key sits above a signed entry. A red key lies in the open recovery drawer. An auditor moves a glass between the seal on a payment instruction and an empty line in the custody register.",
   draw: auditDesk,
 };

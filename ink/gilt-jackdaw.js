@@ -127,7 +127,7 @@ function draw(p, t) {
 
 export default {
   title: "three counters in a clearing house",
-  caption: "At a bank, an intruder can change a balance and leave the depositor’s funds on hold. At a shop, a forged payment confirmation can persuade a merchant to ship goods before any money arrives. At an insurer, deleting the evidence for an approved claim can delay a payment already due.",
+  caption: "A forged ledger entry can put a depositor’s money on hold. A forged payment notice can send a parcel out the door and leave the shop unpaid. At an insurer, erasing the evidence for an approved claim can leave the claimant waiting for money already due.",
   description: "Three separate incidents share an imagined clearing house. A depositor reaches towards a banknote behind a locked grille. A parcel passes under a forged receipt at a second counter. A claimant holds a docket beside an empty file as the clock turns.",
   draw,
 };

@@ -76,7 +76,7 @@ function draw(p, phase) {
 
 export default {
   title: "the inherited rule",
-  caption: "An attacker can alter the tool that checks whether a compiler translates code safely. The checker builds a copy of itself with the same faulty rule. The copy accepts an invalid proof. Engineers trust its verdict and certify the compiler as safe to use.",
+  caption: "A tampered proof checker can build a copy with its own blind spot. The copy accepts a false proof that a compiler translates code safely. Engineers sign the safety certificate. The error carries their signature.",
   description: "Two linked tools trace the same red kink across a pair of metal dies. At the end of the bench a certifier takes a stamped drawing of an arch that misses its support.",
   draw,
 };

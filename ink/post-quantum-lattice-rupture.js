@@ -96,7 +96,7 @@ function draw(p, phase) {
 
 export default {
   title: "PostQuantum Lattice Rupture",
-  caption: "An eavesdropper records encrypted messages today. A powerful enough quantum computer could one day recover the key and expose years of private conversations. Doubts about the maths behind the replacement encryption can delay the switch. The eavesdropper keeps recording.",
+  caption: "An eavesdropper can keep years of encrypted traffic without reading a word. While reviewers weigh the maths behind the replacement encryption, the archive grows. A quantum computer powerful enough to recover the old key could lay those private conversations open.",
   description: "An archivist guides film beneath a turning reel. A projector casts a stored letter onto the rear screen. A reviewer holds a pencil over a lattice design pinned to the desk.",
   draw,
 };

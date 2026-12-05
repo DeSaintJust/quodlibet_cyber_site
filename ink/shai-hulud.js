@@ -115,7 +115,7 @@ function draw(p, phase) {
 
 export default {
   title: "The dispatch hall",
-  caption: "A developer installs a software update bearing a familiar publisher’s name. It carries Shai-Hulud, a worm that can spread to other projects through infected releases. Some versions also publish copies of private source code where anyone can read them.",
+  caption: "A developer installs an update bearing a familiar publisher’s name. Shai-Hulud runs. The worm can travel on to other projects in infected releases. Some variants publish private source code. The original stays locked. Anyone can read the copy.",
   description: "Wrapped releases marked with a red worm travel down a dispatch line. A press stamps the publisher’s seal on each one. Behind the press, a reader studies a public copy of the page pinned to a locked cabinet.",
   draw,
 };

@@ -122,7 +122,7 @@ function fileMachine(p, t) {
 
 export default {
   title: "WhisperGate",
-  caption: "WhisperGate overwrites files on a running computer and alters the disk’s startup instructions. When the computer next starts from that disk, a ransom demand fills the screen. Paying cannot recover the files the malware has already destroyed.",
+  caption: "While the computer runs, WhisperGate overwrites files and rewrites the start of the disk. On the next boot from that disk, it names its price. The files it promises to give back are the ones it has already destroyed.",
   description: "On a repair bench, a fan turns beside a strip of pictures and writing. The paper feeds under a steel roller and emerges covered in red bands. Further back, a monitor shows a loading bar followed by a coin and the outline of a key.",
   draw(p, t) {
     bench(p);

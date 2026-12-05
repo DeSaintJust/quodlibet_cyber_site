@@ -170,7 +170,7 @@ function tableau(p, phase) {
 
 export default {
   title: "The name on the payroll",
-  caption: "A stand-in takes the interview. A North Korean IT worker gets the job under a false name. The company laptop goes to an accomplice. The worker controls it from elsewhere. Wages can reach North Korea. The worker can also steal the employer’s source code.",
+  caption: "The employer interviews a stand-in, hires a North Korean IT worker under a false name and sends the laptop to an accomplice. The worker controls it from elsewhere. The wages can reach North Korea. The worker can walk away with a copy of the company’s code.",
   description: "A stand-in speaks on the interview screen. The badge hanging beside the company laptop bears a different face. A worker at a distant desk moves both pointers. In the foreground a pay envelope crosses the counter and matching code sheets protrude from a folder.",
   draw: tableau
 };

@@ -92,7 +92,7 @@ function draw(p, t) {
 
 export default {
   title: "The signed consignment",
-  caption: "A software supplier can unknowingly sign and release an update containing a worm. The signature confirms who published it. Projects that install the update run the worm on their own machines and can pass it on in their next release.",
+  caption: "A supplier can sign an infected update in good faith. The signature checks out. A project installs the update and runs the worm on its own machines. Its next release can put the worm on somebody else’s.",
   description: "An inspector’s lens passes over the intact seal on a package. Its cutaway side exposes a jagged red strip. Matching sealed copies travel down two rails to occupied project desks.",
   draw,
 };

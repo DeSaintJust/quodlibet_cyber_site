@@ -101,7 +101,7 @@ function dispatchDesk(p, t) {
 
 export default {
   title: "Agentic Offensive Swarm",
-  caption: "An attacker can send a team of AI agents against three networks at once. Alerts arrive faster than one security analyst can review them. A service goes offline while the analyst waits for approval to isolate the affected systems.",
+  caption: "One team of AI agents can hit three networks at once. Alerts pile up faster than one analyst can read them. A service goes dark with the order to isolate the affected systems still unsigned.",
   description: "Three alarm lamps burn above a row of service windows. The middle shutter is down. Slips spill from a printer into a full tray beside an analyst’s pencil and an unsigned order.",
   draw(p, phase) {
     serviceWindows(p, phase);

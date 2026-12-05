@@ -96,7 +96,7 @@ function draw(p, t) {
 
 export default {
   title: "Chronos Fracture",
-  caption: "A clearing house uses two clocks to check the age of payment instructions. If an attacker makes both clocks run slow, their readings still agree. An expired instruction looks current, and the clearing house can accept the same payment order twice.",
+  caption: "If an attacker slows both clocks at a clearing house, each still vouches for the other. An expired payment order comes round again. The clocks agree. The same order can pass twice.",
   description: "Two clock faces move in step above a clearing-house desk. A paper ribbon carries the same red diamond past the desk twice. A hand stamps the record above an open ledger.",
   draw,
 };

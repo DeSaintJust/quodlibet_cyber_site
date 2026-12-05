@@ -114,7 +114,7 @@ function draw(p, t) {
 
 export default {
   title: "Commercial Zero Day Market",
-  caption: "A spyware company bids for the details of a phone flaw the manufacturer has yet to fix. If it wins, it sells access by subscription. A paying customer can spy on someone who has installed every available update.",
+  caption: "A spyware firm can buy the details of a phone flaw before the maker has a fix, then rent access to its customers. The person under surveillance can have every update installed. The person watching has a subscription.",
   description: "Two bidders raise paddles behind a counter. A renewal coupon leaves its book and feeds a film camera. The reels turn while a red viewfinder follows one person.",
   draw,
 };

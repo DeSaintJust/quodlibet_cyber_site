@@ -1,6 +1,6 @@
-import { createInkScene } from "./ink/painter.js?v=c76d6f781b59";
-import { createRenderer } from "./motion-renderer.js?v=c76d6f781b59";
-import { prepareSituation } from "./situations.js?v=c76d6f781b59";
+import { createInkScene } from "./ink/painter.js?v=5fd039ac7067";
+import { createRenderer } from "./motion-renderer.js?v=5fd039ac7067";
+import { prepareSituation } from "./situations.js?v=5fd039ac7067";
 
 export function sceneTiming(caption) {
   const words = caption.trim().split(/\s+/).length;
@@ -13,7 +13,7 @@ export function createScene(situation, width, height) {
   return createInkScene(situation.portrait, width, height, situation.plate);
 }
 
-export function createMotion(stage, { onFrame = () => {} } = {}) {
+export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
   const canvas = stage.querySelector("canvas");
   const renderer = createRenderer(canvas);
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -32,12 +32,13 @@ export function createMotion(stage, { onFrame = () => {} } = {}) {
   function paint(now = performance.now()) {
     if (!situation) return;
     const age = activeTime(now);
-    const cycle = String(Math.floor(age / timing.duration));
-    if (stage.dataset.cycle !== cycle) stage.dataset.cycle = cycle;
-    const phase = reduced ? .78 : (age % timing.duration) / timing.duration;
+    const progress = age / timing.duration;
+    const cycle = onComplete ? 0 : Math.floor(progress);
+    if (stage.dataset.cycle !== String(cycle)) stage.dataset.cycle = String(cycle);
+    const phase = reduced ? .78 : Math.min(1, progress - cycle);
     if (layer) renderer.render([layer], () => phase);
 
-    // Only the picture repeats. Once revealed, text stays readable for this selection.
+    // The complete caption stays readable until the next portrait starts.
     const caption = situation.portrait.caption;
     const count = reduced ? caption.length : Math.floor(caption.length * Math.min(1, age / timing.typingDuration));
     characters = Math.max(characters, count);
@@ -74,6 +75,11 @@ export function createMotion(stage, { onFrame = () => {} } = {}) {
   }
 
   function tick(now) {
+    if (onComplete && activeTime(now) >= timing.duration) {
+      stopClock();
+      onComplete();
+      return;
+    }
     paint(now);
     frame = requestAnimationFrame(tick);
   }

@@ -1,5 +1,9 @@
-import { createMotion } from "./motion.js?v=c76d6f781b59";
-import { situations } from "./situations.js?v=c76d6f781b59";
+import { createMotion } from "./motion.js?v=5fd039ac7067";
+import { situations, prepareSituation } from "./situations.js?v=5fd039ac7067";
+
+function randomPortrait(choices) {
+  return choices[Math.floor(Math.random() * choices.length)];
+}
 
 function startTerminal() {
   const stage = document.querySelector("#service-animation");
@@ -8,12 +12,13 @@ function startTerminal() {
   const command = document.querySelector("#service-command");
   const accessibleCaption = document.querySelector("#scene-caption");
   const captionMeasure = terminal.querySelector(".caption-measure span");
-  const picker = document.querySelector("#situation");
-  const selectedName = document.querySelector(".situation-name");
   const panel = page.querySelector(".services-panel");
-  picker.replaceChildren(...situations.map(({ name, id }) => new Option(name, id)));
+  const requested = new URLSearchParams(location.search).get("situation");
+  let next = situations.find(({ id }) => id === requested) ?? randomPortrait(situations);
+  let remaining = situations.filter(situation => situation !== next);
 
   const motion = createMotion(stage, {
+    onComplete: playNext,
     onFrame({ text, typing }) {
       if (command.textContent !== text) command.textContent = text;
       if (terminal.dataset.typing !== String(typing)) terminal.dataset.typing = String(typing);
@@ -42,29 +47,24 @@ function startTerminal() {
     }
   });
 
-  function openSituation() {
-    const id = new URLSearchParams(location.search).get("situation");
-    const situation = situations.find(entry => entry.id === id) ?? situations[0];
-    picker.value = situation.id;
-    selectedName.textContent = situation.name;
-    if (stage.dataset.situation === situation.id) return;
+  function playNext() {
+    const situation = next;
     const caption = situation.portrait.caption;
     accessibleCaption.textContent = caption;
     captionMeasure.textContent = caption;
     panel.setAttribute("aria-label", `${situation.name} portrait`);
     measureControls();
     motion.start(situation);
+
+    if (!remaining.length) remaining = [...situations];
+    // At the start of a new round, draw a different portrait first.
+    const choices = remaining.length > 1 ? remaining.filter(entry => entry !== situation) : remaining;
+    next = randomPortrait(choices);
+    remaining.splice(remaining.indexOf(next), 1);
+    if (stage.dataset.state === "playing") prepareSituation(next);
   }
 
-  picker.addEventListener("change", () => {
-    const url = new URL(location.href);
-    url.searchParams.set("situation", picker.value);
-    url.searchParams.delete("service");
-    history.pushState(null, "", url);
-    openSituation();
-  });
-  window.addEventListener("popstate", openSituation);
-  openSituation();
+  playNext();
 }
 
 startTerminal();

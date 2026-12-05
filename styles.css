@@ -68,7 +68,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
-.caption-stack { max-width: 65ch; overflow-wrap: anywhere; }
+.caption-stack { overflow-wrap: anywhere; }
 .caption-display, .caption-measure, .caption-measure > span {
   grid-area: 1 / 1;
   margin: 0;

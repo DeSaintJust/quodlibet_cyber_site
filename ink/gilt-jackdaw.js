@@ -1,5 +1,5 @@
-import marketScenes from "./gilt-jackdaw-markets.js?v=3fdbcca08bad";
-import claimsScenes from "./gilt-jackdaw-claims.js?v=3fdbcca08bad";
+import marketScenes from "./gilt-jackdaw-markets.js?v=552da616496b";
+import claimsScenes from "./gilt-jackdaw-claims.js?v=552da616496b";
 
 function progress(t, start, end) {
   const u = Math.min(1, Math.max(0, (t - start) / (end - start)));

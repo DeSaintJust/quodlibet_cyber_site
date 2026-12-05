@@ -213,16 +213,19 @@ function harvestLater(p, t) {
 export default [
   {
     title: "quantum resource threshold breach",
+    caption: "In one possible future, a quantum computer becomes powerful enough to recover a key that protects an encrypted archive. An attacker can now read records that have been confidential for years.",
     description: "In this hypothetical future a gauge pauses below the estimated resource threshold. Once the needle crosses the red mark, a recovered key turns and previously encrypted records emerge from the archive.",
     draw: resourceThreshold,
   },
   {
     title: "structured lattice confidence collapse",
+    caption: "In this hypothetical scenario, doubts about a mathematical assumption delay adoption of post-quantum encryption. Organisations keep older encryption longer, then resume migration with a design that lets them replace a weakened algorithm.",
     description: "A reviewer examines a lattice proof. In this scenario, uncertainty pauses migration. A second, differently cut cassette slides beside the first and the lever moves forward again, illustrating a hybrid scheme with replaceable parts.",
     draw: confidenceCollapse,
   },
   {
     title: "harvest now decrypt later",
+    caption: "In this hypothetical scenario, an attacker keeps a copy of encrypted communications for years. When quantum computing makes the messages readable, their contents reach the attacker before anyone learns of the breach.",
     description: "An encrypted copy winds onto a film reel. Years pass on the clock before the stored record becomes readable in this hypothetical future. The disclosure notice arrives after the record is exposed.",
     draw: harvestLater,
   },

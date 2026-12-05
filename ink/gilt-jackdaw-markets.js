@@ -234,21 +234,25 @@ function deliveryAttestation(p, t) {
 export default [
   {
     title: "unauthorised order amendment",
+    caption: "In this hypothetical trade, an investor signs an order for two units. Someone changes the quantity to five, and the market executes a trade three units larger than the investor authorises.",
     description: "The investor's signed order shows two units. Three red strokes appear on the live order and the ticker issues a five-unit execution slip.",
     draw: orderAmendment,
   },
   {
     title: "counterfeit margin call",
+    caption: "A clearing member in this scenario receives two demands for collateral, one genuine and one forged. The member holds back payment while it checks both and misses the deadline for the genuine call.",
     description: "A second collateral demand bearing a counterfeit seal arrives beside the genuine one. The member examines both while the clock passes the deadline and the collateral stays in its tray.",
     draw: marginCall,
   },
   {
     title: "custody account takeover",
+    caption: "Suppose an intruder takes over a custody account and transfers securities in the holder’s name. When the holder needs to deliver those securities, too few remain in the account to meet the obligation.",
     description: "A transfer instruction bearing the holder's identity moves a security to another custody pocket. The holder presents a delivery slip to the empty pocket.",
     draw: custodyTakeover,
   },
   {
     title: "falsified delivery attestation",
+    caption: "In this scenario, a false delivery record shows securities in the buyer’s hands while the seller still holds them. The settlement operator suspends the exchange, and the trade misses its deadline.",
     description: "A red tick on a receipt claims delivery. The security remains in the seller's column and the buyer's entry stays empty. The linked exchange is held past its deadline.",
     draw: deliveryAttestation,
   },

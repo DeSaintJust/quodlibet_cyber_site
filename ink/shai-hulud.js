@@ -379,34 +379,42 @@ function misuse(p, t) {
 
 export default [{
   title: 'dependency activation',
+  caption: 'A developer installs a software package that carries Shai-Hulud. What appears to be a routine installation starts the worm on the developer’s machine.',
   description: 'A marked package seats in the consumer’s machine. A red trace rises across its display as the dependency starts running.',
   draw: activation
 }, {
   title: 'credential harvesting',
+  caption: 'Shai-Hulud copies a credential available on an affected machine. Its owner still holds the original, while the worm now has a copy of the same secret.',
   description: 'A duplicate of the key lifts from its hook and drops into a collection bag. The original stays on the board.',
   draw: harvesting
 }, {
   title: 'package propagation',
+  caption: 'A new version of a second software package carries Shai-Hulud. People who install that release can receive the worm through a dependency they already use.',
   description: 'The worm mark on a round-badged parcel appears on a new triangular-badged parcel. The marked release moves above the previous version.',
   draw: propagation
 }, {
   title: 'private source publication',
+  caption: 'Shai-Hulud makes a public copy of a project’s private source code. Anyone can read the copy even though access to the original repository remains restricted.',
   description: 'The original page stays on a locked archive. Its copy arrives on an open reading stand and the public eye opens beneath it.',
   draw: publication
 }, {
   title: 'cross account secret disclosure',
+  caption: 'Shai-Hulud exposes one victim’s secret in a different victim’s public repository. People outside either account can now read a credential that belongs to the first victim.',
   description: 'A slip bearing the round seal of one account is copied into a second account’s triangle-marked window. Its shutters open to public view.',
   draw: disclosure
 }, {
   title: 'runner enrolment',
+  caption: 'Shai-Hulud registers a compromised machine as a runner, making it available for automated jobs. The machine can now receive work assigned through the workflow service.',
   description: 'A marked host connects to a runner register. A matching red entry appears alongside the registered machines, making the host available for jobs.',
   draw: enrolment
 }, {
   title: 'conditional file destruction',
+  caption: 'When its fallback takes effect, Shai-Hulud tries to erase files in the user’s home directory. The attempt puts the user’s work at risk, though its outcome remains uncertain.',
   description: 'A selector turns and the red erasing bar descends towards a stack of files. The frame holds with space above the intact pages and the outcome open.',
   draw: erasure
 }, {
   title: 'release identity misuse',
+  caption: 'A package registry accepts an unauthorised release under a project’s genuine publishing identity. The release reaches the registry even though the project’s intended publication step never takes place.',
   description: 'A genuine publisher’s seal stamps the unauthorised parcel. The registry accepts it while the usual publication gate stays shut.',
   draw: misuse
 }];

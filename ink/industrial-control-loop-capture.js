@@ -195,14 +195,17 @@ function freezerLoss(p, t) {
 
 export default [{
   title: "programmable logic controller hostage",
+  caption: "On this hypothetical production line, a compromised controller drives equipment outside its safe operating range. A safety interlock trips and the line stops, interrupting production.",
   description: "In this hypothetical production line, the recorder traces a departure from the expected range. A safety flag drops and the tins stop on the conveyor. The model also allows a direct interruption.",
   draw: controllerHostage,
 }, {
   title: "physical process disruption cascade",
+  caption: "In this hypothetical outage, a water operator mistakes a malicious change for a routine fluctuation. A pump stops, water pressure falls and residents depend on an emergency tanker.",
   description: "In a hypothetical water outage, the stream from a street tap dwindles. A resident waits with a can as an emergency water tanker arrives.",
   draw: processCascade,
 }, {
   title: "freezer botnet ignition",
+  caption: "In this hypothetical incident, a group of compromised shop freezers starts to thaw at the same time. A fire damages one cabinet, and several shops lose stock they can no longer sell safely.",
   description: "Two shop freezers thaw together in this hypothetical loss. Meltwater pools below one and smoke rises above the fire-damaged cabinet. Fish on both shelves are marked for withdrawal.",
   draw: freezerLoss,
 }];

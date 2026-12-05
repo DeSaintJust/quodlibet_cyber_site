@@ -1,12 +1,26 @@
-import { createInkScene } from "./ink/painter.js?v=a04e3333a5c5";
-import { createRenderer } from "./motion-renderer.js?v=a04e3333a5c5";
-import { situations } from "./situations.js?v=a04e3333a5c5";
+import { createInkScene } from "./ink/painter.js?v=3fdbcca08bad";
+import { createRenderer } from "./motion-renderer.js?v=3fdbcca08bad";
+import { situations } from "./situations.js?v=3fdbcca08bad";
 
-const serviceDuration = 3000;
 const transitionDuration = 550;
 const stillPhase = .78;
 const scenes = situations[0].scenes;
 export const serviceDescriptions = scenes.map((scene) => scene.description);
+
+export function sceneTiming(caption) {
+  const words = caption.trim().split(/\s+/).length;
+  const typingDuration = 4000;
+  const readingDuration = Math.max(6000, Math.ceil(words * 1000 / 3));
+  return { typingDuration, duration: typingDuration + readingDuration };
+}
+
+export function reserveCaptionSpace(container, scenes) {
+  container.replaceChildren(...scenes.map(({ caption }) => {
+    const sample = document.createElement("span");
+    sample.textContent = caption;
+    return sample;
+  }));
+}
 
 export function createScene(serviceIndex, width, height, sceneList = scenes) {
   const index = Number.isInteger(serviceIndex) && sceneList[serviceIndex] ? serviceIndex : 0;
@@ -67,11 +81,16 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
       }
       if (t === 1) finishTransition();
     }
-    stage.dataset.cycle = String(Math.floor(age / serviceDuration));
+    stage.dataset.cycle = String(Math.floor(age / current.timing.duration));
     engine.render(layers, (layer) => prefersReducedMotion
       ? stillPhase
-      : (layer.heldPhase ?? Math.min(age / serviceDuration, 1 - Number.EPSILON)));
-    onFrame({ service: current.service, elapsed: age, reduced: prefersReducedMotion });
+      : (layer.heldPhase ?? Math.min(age / layer.timing.duration, 1 - Number.EPSILON)));
+    onFrame({
+      service: current.service,
+      elapsed: age,
+      reduced: prefersReducedMotion,
+      typingDuration: current.timing.typingDuration,
+    });
   }
 
   function updateTime(now = performance.now()) {
@@ -92,7 +111,8 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
     if (lastTick === null) lastTick = performance.now();
     if (prefersReducedMotion) {
       // Still scenes rotate without running a continuous animation loop.
-      const remaining = current.advanceRequested ? serviceDuration : serviceDuration - (elapsed - current.start);
+      const age = current.advanceRequested ? 0 : elapsed - current.start;
+      const remaining = current.timing.duration - age;
       stillTimer = setTimeout(() => tick(performance.now()), Math.max(1, remaining));
     } else frame = requestAnimationFrame(tick);
   }
@@ -102,7 +122,7 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
     stillTimer = null;
     updateTime(now);
     paint();
-    if (!current.advanceRequested && elapsed - current.start >= serviceDuration) {
+    if (!current.advanceRequested && elapsed - current.start >= current.timing.duration) {
       current.advanceRequested = true;
       stage.dispatchEvent(new CustomEvent("motionadvance", {
         detail: { service: current.service },
@@ -130,11 +150,12 @@ export function createMotion(stage, { onFrame = () => {}, buildScene = createSce
       if (layer.alpha === 0) dispose(layer);
       else {
         layer.fromAlpha = layer.alpha;
-        layer.heldPhase ??= Math.min((elapsed - layer.start) / serviceDuration, 1 - Number.EPSILON);
+        layer.heldPhase ??= Math.min((elapsed - layer.start) / layer.timing.duration, 1 - Number.EPSILON);
       }
     }
     current = engine.createLayer(buildScene(index, width, height, activeScenes));
     current.service = index;
+    current.timing = sceneTiming((activeScenes ?? scenes)[index].caption);
     current.start = elapsed;
     current.advanceRequested = false;
     layers.push(current);

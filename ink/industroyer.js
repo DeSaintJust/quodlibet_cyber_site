@@ -435,38 +435,47 @@ function relay(p, t) {
 
 export default [{
   title: 'scheduled payload activation',
+  caption: 'Industroyer’s launcher waits for a scheduled time. When that time arrives, the launcher attempts to start the part of the malware that interacts with substation equipment.',
   description: 'A clock hand reaches a red deadline. A start slip emerges from the launcher as it attempts to activate the payload.',
   draw: schedule
 }, {
   title: 'substation control point discovery',
+  caption: 'Industroyer identifies a control point in a substation that is new to the malware. The discovery adds to its picture of the equipment at the site.',
   description: 'A magnifying lens moves past anonymous equipment plates. It settles on a previously unidentified control point, whose centre appears in red.',
   draw: discovery
 }, {
   title: 'unauthorised switching request',
+  caption: 'Industroyer issues an unauthorised request to open a substation circuit breaker. Whether the breaker moves or the request affects the local electricity supply remains open.',
   description: 'An unauthorised request to open the breaker arrives in a dispatch tray. The physical contact indicator stays closed throughout the request.',
   draw: switchingRequest
 }, {
   title: 'circuit breaker opening',
+  caption: 'The contacts inside a substation circuit breaker move apart. The breaker is physically open, interrupting the path that carries electric current through those contacts.',
   description: 'The red-tipped contact draws away from its fixed counterpart. Daylight opens between the two surfaces.',
   draw: breaker
 }, {
   title: 'local supply interruption',
+  caption: 'Electricity stops reaching part of the area a substation serves. Homes in the affected neighbourhood lose power while neighbouring buildings continue to receive it.',
   description: 'A group of apartment windows loses its light. Windows in the neighbouring buildings remain lit.',
   draw: supply
 }, {
   title: 'control system configuration loss',
+  caption: 'Investigators assess that Industroyer likely wipes configuration data on the affected computer. Losing those settings leaves its control software without the configuration it needs.',
   description: 'Dark strokes spread across the stored setting marks on three configuration cards. The settings become unreadable.',
   draw: configurationLoss
 }, {
   title: 'loss of remote visibility',
+  caption: 'The control room stops receiving updates from equipment at the substation. Operators lose their remote view even as instruments in the field continue to work.',
   description: 'The field instrument stays active while the last readings disappear from the remote display. Two red dashes mark the missing information.',
   draw: visibility
 }, {
   title: 'loss of remote switching control',
+  caption: 'An operator issues a switching command from the control room, but it fails to reach the equipment. The operator loses the ability to switch it remotely.',
   description: 'A hand presses a control-room key. The command stops at a break in the remote channel while the field selector holds its position.',
   draw: remoteSwitch
 }, {
   title: 'protective relay interference',
+  caption: 'Industroyer attempts to disable a protective relay at the substation. The attempt fails, and the relay stays in service throughout, ready to respond to an electrical fault.',
   description: 'A stroke of red reaches the relay and scatters. The shield stays ticked and the activity lights continue cycling throughout the failed interference attempt.',
   draw: relay
 }];

@@ -153,16 +153,19 @@ function swarmCoordination(p, t) {
 export default [
   {
     title: "agentic reconnaissance escalation loop",
+    caption: "In this hypothetical incident, an automated agent searches for exposed systems across several organisations. Even as defenders investigate the theft of one organisation’s files, the agent continues its search.",
     description: "In this hypothetical incident, a recorder marks repeated sweeps as a copy of a file leaves its cabinet. The drum records another sweep after the data loss.",
     draw: escalationLoop,
   },
   {
     title: "human loop collapse",
+    caption: "In this hypothetical incident, alerts arrive faster than analysts can assess them. While the team waits for authorisation to contain the intrusions, the attacker disrupts a service.",
     description: "In this hypothetical incident, alerts fill a review tray. An analyst lifts the first ticket while the shutter comes down on the service counter.",
     draw: humanLoopCollapse,
   },
   {
     title: "multi agent swarm coordination",
+    caption: "In this hypothetical attack, several software agents act against different targets at the same time. When one agent goes offline, another takes its place and the attacks continue.",
     description: "In this hypothetical incident, one signal becomes three concurrent alarms. A flag falls from the middle window. Its replacement appears while the other two alarms remain visible.",
     draw: swarmCoordination,
   },

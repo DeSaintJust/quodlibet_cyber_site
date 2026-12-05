@@ -10,8 +10,8 @@
     <meta property="og:description" content="Quodlibet Cyber. Defend first.">
     <title>Quodlibet Cyber — Defend first.</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=362eb7678f50">
-    <link rel="stylesheet" href="./styles.css?v=95aeb31d8967">
-    <script src="./terminal.js?v=a04e3333a5c5" type="module"></script>
+    <link rel="stylesheet" href="./styles.css?v=051eb6d78f0d">
+    <script src="./terminal.js?v=3fdbcca08bad" type="module"></script>
   </head>
   <body>
     <main class="terminal-page layout-page">
@@ -39,7 +39,11 @@
           <canvas id="service-canvas" role="img" aria-label="Concept illustration"></canvas>
         </figure>
         <section class="terminal-services">
-          <p class="terminal-line" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
+          <div class="terminal-line caption-stack">
+            <p class="caption-display" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
+            <div class="caption-measure" aria-hidden="true"></div>
+            <p id="scene-caption" class="sr-only"></p>
+          </div>
           <ul class="service-catalog">
             <li>goal decomposition</li>
             <li>intent planning</li>

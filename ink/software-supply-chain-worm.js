@@ -164,14 +164,17 @@ function accessRecord(p, t) {
 
 export default [{
   title: "dependency graph propagation worm",
+  caption: "In this hypothetical incident, a worm spreads through a software package that other projects depend on. Each affected release can carry it further, and teams that install those releases lose files.",
   description: "In this hypothetical release, a torn red mark on a software package reappears on copies in two downstream trays. The files beneath them split apart.",
   draw: propagation,
 }, {
   title: "provenance attestation bypass",
+  caption: "A compromised build system produces malicious software in this hypothetical incident. Its signed record accurately identifies the builder, so the package passes inspection and the code remains active on users’ systems.",
   description: "In this hypothetical build, a case bearing an intact provenance seal passes inspection. Its red foreign component stays inside as the receiving docket gains a tick.",
   draw: provenance,
 }, {
   title: "credential harvest chain",
+  caption: "In this hypothetical breach, an intruder copies credentials from a software build system. Those credentials also grant access to cloud services, so the breach reaches beyond the team that builds the software.",
   description: "In this hypothetical exposure, a red duplicate moves away from the build room key board while the originals hang in place. Two entries in the cloud access ledger record continued access.",
   draw: accessRecord,
 }];

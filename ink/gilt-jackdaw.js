@@ -1,5 +1,5 @@
-import marketScenes from "./gilt-jackdaw-markets.js?v=a04e3333a5c5";
-import claimsScenes from "./gilt-jackdaw-claims.js?v=a04e3333a5c5";
+import marketScenes from "./gilt-jackdaw-markets.js?v=3fdbcca08bad";
+import claimsScenes from "./gilt-jackdaw-claims.js?v=3fdbcca08bad";
 
 function progress(t, start, end) {
   const u = Math.min(1, Math.max(0, (t - start) / (end - start)));
@@ -202,21 +202,25 @@ function fundingLockout(p, t) {
 export default [
   {
     title: "unauthorised deposit ledger edit",
+    caption: "In this scenario, an intruder changes a depositor’s balance in the bank’s ledger. The bank puts the disputed amount on hold, leaving the depositor unable to withdraw money the bank owes them.",
     description: "A cursor adds an unapproved red entry to an account ledger. The teller grille closes over a banknote as a depositor reaches for the funds on hold.",
     draw: depositLedger,
   },
   {
     title: "forged payment confirmation",
+    caption: "In this hypothetical sale, a forged confirmation convinces a merchant that the buyer’s payment has cleared. The buyer leaves with the goods while the merchant still waits for the money.",
     description: "A printer issues a forged receipt with a red tick. A parcel passes to the buyer while the settlement box on the seller’s docket remains empty.",
     draw: paymentConfirmation,
   },
   {
     title: "replayed loan draw instruction",
+    caption: "Suppose a lender receives a duplicate of an authorised loan instruction and counts both copies against the borrower’s credit limit. The lender declines the borrower’s next valid request for funds.",
     description: "A copy of the same signed draw voucher fills the second place in a credit facility register. The borrower’s next valid voucher comes back declined.",
     draw: replayedDraw,
   },
   {
     title: "wholesale funding ransomware lockout",
+    caption: "Ransomware locks a treasury team out of its wholesale funding instructions in this scenario. The team arranges funds another way, but the money arrives after a payment falls due.",
     description: "A lock covers the treasury instructions on a terminal. The clock passes the due mark before funds from an alternate arrive.",
     draw: fundingLockout,
   },

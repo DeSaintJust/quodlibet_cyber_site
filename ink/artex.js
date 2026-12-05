@@ -427,30 +427,37 @@ function findingReporting(p, t) {
 
 export default [{
   title: "goal decomposition",
+  caption: "An operator gives Artex, an AI framework, an objective on a target system. Artex breaks it into three smaller goals and tracks which ones its workers can verify.",
   description: "Three loose goal cards fan out from the clipped objective. Each card carries its own empty verification box.",
   draw: goalDecomposition
 }, {
   title: "intent planning",
+  caption: "An Artex worker reports a new observation about the target system. The planner uses that finding to choose a different action for the run.",
   description: "An observation disc enters the planner. The large pointer swings from the first intent card to the second as the new selection rises.",
   draw: intentPlanning
 }, {
   title: "worker task allocation",
+  caption: "Several Artex workers share a pool of tasks. One worker claims a task from the pool and takes responsibility for that part of the operator’s objective.",
   description: "Three worker trays face a shared red task card. The middle worker grips the card and draws it behind the lip of its tray.",
   draw: workerTaskAllocation
 }, {
   title: "shared knowledge graph",
+  caption: "An Artex worker records an observation in the graph the workers share. The other workers can follow its links to see how it relates to earlier findings.",
   description: "A new red observation takes a place in the graph. Two red threads then join its pin to two existing observations.",
   draw: knowledgeGraph
 }, {
   title: "operator review",
+  caption: "Artex presents a proposed action to the operator for review. The operator approves it, and the decision becomes part of the record for the run.",
   description: "A hand depresses the approval key. The proposal gains a tick and slides into the register.",
   draw: operatorReview
 }, {
   title: "run termination",
+  caption: "The time limit expires while Artex still has a goal to verify. Work stops, leaving the operator with a record of what the workers confirm and what remains open.",
   description: "The clock hand reaches the deadline. A barrier stops the run with two goals checked and one still open.",
   draw: runTermination
 }, {
   title: "finding reporting",
+  caption: "Artex adds a verified finding to the operator’s report. The report carries a copy of the finding while the original remains in the run record.",
   description: "The original verified finding stays in its tray. A copy reaches the ring binder, where three lines complete the entry.",
   draw: findingReporting
 }];

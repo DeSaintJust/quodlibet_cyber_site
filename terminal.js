@@ -1,36 +1,38 @@
-import { createMotion } from "./motion.js?v=a04e3333a5c5";
-import { prepareSituation, situations } from "./situations.js?v=a04e3333a5c5";
+import { createMotion, reserveCaptionSpace } from "./motion.js?v=3fdbcca08bad";
+import { prepareSituation, situations } from "./situations.js?v=3fdbcca08bad";
 
 function startTerminal() {
   const stage = document.querySelector("#service-animation");
   const page = document.querySelector(".terminal-page");
   const terminal = document.querySelector(".terminal-services");
   const command = document.querySelector("#service-command");
+  const accessibleCaption = document.querySelector("#scene-caption");
+  const captionMeasure = terminal.querySelector(".caption-measure");
   const picker = document.querySelector("#situation");
   const catalogue = document.querySelector(".service-catalog");
   const panel = page.querySelector(".services-panel");
   picker.replaceChildren(...situations.map(({ name, id }) => new Option(name, id)));
   let situation;
   let selection = 0;
-  const typingDuration = 1200;
   let shownService = null;
   let shownCharacters = 0;
 
-  function paintTerminal({ service, elapsed, reduced }) {
-    const fullCommand = situation.scenes[service].title;
+  function paintTerminal({ service, elapsed, reduced, typingDuration }) {
+    const caption = situation.scenes[service].caption;
     if (shownService !== service) {
       shownService = service;
       shownCharacters = 0;
       terminal.dataset.service = String(service);
-      terminal.dataset.command = fullCommand;
+      terminal.dataset.command = caption;
+      accessibleCaption.textContent = caption;
     }
-    const characters = reduced ? fullCommand.length
-      : Math.min(fullCommand.length, Math.floor(Math.max(0, elapsed) / typingDuration * fullCommand.length));
-    // A preference change must not erase a name already shown in full.
+    const characters = reduced ? caption.length
+      : Math.min(caption.length, Math.floor(Math.max(0, elapsed) / typingDuration * caption.length));
+    // Keep the complete paragraph visible when switching back from reduced motion.
     shownCharacters = Math.max(shownCharacters, characters);
-    const text = fullCommand.slice(0, shownCharacters);
+    const text = caption.slice(0, shownCharacters);
     if (command.textContent !== text) command.textContent = text;
-    const typing = String(shownCharacters < fullCommand.length);
+    const typing = String(shownCharacters < caption.length);
     if (terminal.dataset.typing !== typing) terminal.dataset.typing = typing;
   }
 
@@ -75,6 +77,8 @@ function startTerminal() {
     }
     situation = requested;
     panel.removeAttribute("aria-busy");
+    reserveCaptionSpace(captionMeasure, situation.scenes);
+    measureControls();
     catalogue.replaceChildren(...situation.scenes.map(({ title }) => {
       const item = document.createElement("li");
       item.textContent = title;

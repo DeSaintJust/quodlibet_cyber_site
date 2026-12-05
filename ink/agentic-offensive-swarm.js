@@ -1,172 +1,110 @@
-function progress(t, start, end) {
-  const u = Math.min(1, Math.max(0, (t - start) / (end - start)));
-  return u * u * (3 - 2 * u);
+function serviceWindows(p, phase) {
+  p.brush(214, 311, 698, 112, 44, p.dark, 24);
+  p.brush(272, 303, 717, 112, 9, p.dim, 29);
+  p.path("M245 145 L727 103 748 113 744 263 242 311Z", p.black);
+  p.brush(240, 145, 747, 101, 12, p.dim, 22);
+
+  for (let site = 0; site < 3; site++) {
+    const x = 268 + site * 155;
+    p.group(x, 155 - site * 14, 1, () => {
+      p.path("M0 0 L128 -11 126 134 -1 147Z", p.black, p.dim, 2);
+      if (site === 1) {
+        // The shutter stays down for the full loop. Further alerts keep arriving.
+        p.path("M5 3 L123 -7 121 130 5 141Z", p.dark);
+        for (let row = 0; row < 6; row++) {
+          const y = 10 + row * 22;
+          p.line([[7, y], [119, y - 10]], p.black, 5);
+          p.brush(9, y + 3, 112, y - 6, 2.5, p.dim, 43);
+        }
+        p.path("M47 109 l37 -4 -1 7 -35 4Z", p.black);
+      } else {
+        p.path("M5 7 L119 -3 115 125 6 138Z", p.dark);
+        p.brush(8, 105, 112, 13, 23, p.dim, 22 + site);
+        p.brush(12, 106, 87, 39, 7, p.ink, 24 + site);
+        p.person(74, 137, site === 0 ? -.59 : .57);
+        p.path("M4 110 L122 99 121 130 4 142Z", p.black);
+        p.brush(4, 111, 120, 100, 3, p.dim, 17);
+      }
+      p.path("M-11 -12 l139 -13 12 7 -142 14Z", p.dim);
+      p.path("M-8 -9 l10 3 -2 157 -11 6Z", p.black, p.dim, 2);
+      p.path("M-12 148 l144 -14 6 8 -148 16Z", p.dim, p.black, 2);
+      // Each line has its own annunciator; their rotating reflectors catch the light.
+      p.group(63, -25, 1, () => {
+        p.path("M-16 7 l2 -12 q4 -15 15 -16 q12 0 14 15 l1 11Z", p.red, p.black, 2);
+        const shine = 6 * Math.sin(phase * Math.PI * 2 - site * 1.8);
+        p.line([[shine - 4, -5], [shine - 2, -13]], p.ink, 2.3);
+        p.path("M-19 7 L18 4 20 10 -19 14Z", p.dim, p.black, 1.5);
+      });
+    });
+  }
 }
 
-// A recording drum carries each new sweep under the same fixed nib.
-function recordingDrum(p, t) {
-  const travel = 5.4 * progress(t, .02, .9);
-  p.path("M207 404 L461 384 549 413 297 446Z", p.dark);
-  p.path("M269 365 L274 391 460 380 466 347Z", p.dark, p.dim, 2);
-  p.ellipse(372, 349, 99, 25, p.black, p.dim, 3);
-  p.path("M275 182 Q360 147 468 175 L466 344 Q456 367 373 372 Q300 371 275 351Z", p.ink, p.black, 3);
-  p.path("M277 188 Q288 194 297 193 L297 350 278 347Z M445 182 L467 178 465 340 451 349Z", p.dim);
-  p.ellipse(371, 178, 97, 24, p.ink, p.dark, 3);
-  p.ellipse(372, 179, 77, 15, p.dark);
-  p.ellipse(371, 179, 32, 8, p.dim);
-  p.path("M356 175 L355 152 Q367 145 382 151 L383 174 Q373 181 356 175Z", p.dim, p.black, 2);
-  p.ellipse(369, 150, 14, 4, p.ink);
-  for (const y of [225, 253, 281, 309, 337]) {
-    p.path(`M279 ${y} Q362 ${y + 27} 463 ${y - 5}`, null, p.dim, 1.4);
-  }
-  // Project the ruled paper around the cylinder; traces disappear at its far rim.
-  const trace = [];
-  for (let i = 0; i <= 100; i++) {
-    const angle = Math.PI * i / 100;
-    const along = angle + travel;
-    const spike = Math.max(0, 1 - Math.abs((along % 1.05) - .46) / .16);
-    const rebound = Math.max(0, 1 - Math.abs((along % 1.05) - .66) / .10);
-    trace.push([371 - 93 * Math.cos(angle), 276 + 18 * Math.sin(angle) - 34 * spike + 9 * rebound]);
-  }
-  p.line(trace, p.red, 4.5);
-  p.path("M232 360 L220 357 223 220 236 202 246 208 240 227Z", p.dark, p.dim, 2);
-  p.path("M230 206 L247 201 329 262 345 281 323 270 239 218Z", p.dim, p.black, 2);
-  p.line([[241, 207], [316, 260]], p.ink, 2);
-  p.ellipse(235, 209, 8, 8, p.ink, p.black, 3);
-}
-
-function markedRecord(p, x, y, size, tilt) {
+function alertSlip(p, x, y, size, angle, shade = p.ink) {
   p.group(x, y, size, () => {
-    p.sheet(-34, -44, 68, 88);
-    p.path("M-22 -28 L2 -30 2 -22 -22 -20Z", p.dark);
-    p.line([[-22, -10], [19, -11]], p.dim, 2);
-    p.line([[-22, -2], [10, -3]], p.dim, 2);
-    p.path("M-21 16 L-11 7 1 15 14 1 21 11 2 31Z", p.red);
-  }, tilt);
-}
-
-function escalationLoop(p, t) {
-  const copy = progress(t, .32, .73);
-  p.brush(176, 408, 808, 358, 30, p.dark, 63);
-  recordingDrum(p, t);
-
-  // A duplicate passes beyond the records cabinet while the drum keeps turning.
-  p.path("M512 200 L551 172 654 164 683 186 680 351 638 383 516 391Z", p.dark, p.dim, 3);
-  p.path("M516 202 L549 181 665 173 636 199Z", p.dim);
-  p.path("M638 202 L674 182 673 347 639 373Z", p.black, p.dim, 2);
-  p.hatch(647, 223, 19, 104, p.dark, 6);
-  p.path("M525 217 L626 210 624 309 525 317Z", p.black, p.dim, 2);
-  p.path("M526 333 L625 324 623 365 527 373Z", p.dark, p.dim, 2);
-  p.path("M556 339 L591 337 590 346 555 348Z", p.black, p.dim, 2);
-  markedRecord(p, 573, 271, .9, -.07);
-  if (copy > 0) {
-    markedRecord(p, 573 + 177 * copy, 271 - 40 * copy - 58 * Math.sin(Math.PI * copy), .9, -.07 + .19 * copy);
-  }
-  p.brush(514, 393, 660, 376, 4, p.dim, 20);
-}
-
-function ticket(p, x, y, tilt, shade) {
-  p.group(x, y, 1, () => {
-    p.path("M-46 -25 L42 -28 49 18 -43 26Z", shade, p.black, 2);
-    p.path("M-36 -15 L-22 -16 -20 -4 -34 -3Z", p.red);
-    p.brush(-14, -13, 30, -15, 4, p.dark, 35);
-    p.line([[-34, 6], [25, 2]], p.dark, 2);
-    p.line([[-33, 13], [4, 10]], p.dim, 1.5);
-  }, tilt);
-}
-
-function humanLoopCollapse(p, t) {
-  const closed = progress(t, .44, .74);
-  p.path("M173 371 L681 312 832 361 295 437 171 410Z", p.dark);
-  p.brush(198, 374, 683, 319, 5, p.dim, 7);
-  p.brush(292, 424, 804, 358, 3, p.dim, 15);
-
-  // The service counter closes as the analyst's first ticket is still in hand.
-  p.path("M523 140 L717 130 743 144 739 315 722 332 520 344Z", p.dark, p.dim, 3);
-  p.path("M539 153 L709 145 707 301 538 314Z", p.black, p.ink, 2);
-  p.person(641, 299, -.67);
-  for (let slat = 0; slat < 7; slat++) {
-    const top = 152 + slat * 21 * closed;
-    const thickness = 3 + 20 * closed;
-    p.path(`M540 ${top} L708 ${top - 8} 708 ${top + thickness - 8} 540 ${top + thickness}Z`, p.dim, p.black, 2);
-    p.brush(545, top + 2, 695, top - 5, 2, p.ink, 22);
-  }
-  p.path("M515 322 L724 309 750 321 538 340 516 335Z", p.ink, p.black, 2);
-  p.path("M517 135 L714 124 734 136 522 149Z", p.ink);
-
-  p.path("M262 311 L336 283 437 299 456 340 352 369 261 349Z", p.black, p.dim, 2);
-  for (let i = 0; i < 8; i++) {
-    const land = progress(t, .04 + i * .044, .24 + i * .048);
-    if (land === 0) continue;
-    ticket(p, 252 + (100 + i % 3 * 4) * land, 107 + (214 - 7.7 * i) * land,
-      -.32 + .23 * land + .039 * (i % 4), i % 3 ? p.ink : p.dim);
-  }
-  p.path("M256 328 L343 346 443 322 444 350 347 379 257 357Z", p.dark, p.dim, 2.5);
-  p.brush(262, 328, 343, 346, 3, p.ink, 3);
-  p.brush(347, 345, 437, 324, 3, p.ink, 4);
-  const lift = progress(t, .17, .4);
-  ticket(p, 461, 366 - 27 * lift, .20, p.ink);
-  p.hand(478, 381 - 27 * lift, -.84, -.33);
-}
-
-function dropFlag(p, x, y, angle, colour, scale = 1) {
-  p.group(x, y, scale, () => {
-    p.path("M-35 -39 L33 -41 36 35 26 43 -29 42 -36 35Z", colour, p.black, 2.4);
-    p.path("M-28 -29 L26 -30 27 -24 -27 -23Z", p.black);
-    p.path("M-20 21 L-7 -7 0 4 16 -15 22 -10 2 21 -6 10 -12 24Z", p.ink);
-    p.ellipse(-23, -33, 2.5, 2.5, p.dim);
-    p.ellipse(23, -34, 2.5, 2.5, p.dim);
+    p.path("M-40 -15 L37 -19 43 12 -37 19Z", shade, p.black, 2);
+    p.path("M-30 -8 l11 -1 1 10 -11 1Z", p.red);
+    p.line([[-11, -6], [25, -10]], p.dark, 2.7);
+    p.line([[-10, 2], [11, 0]], p.dim, 2);
   }, angle);
 }
 
-function swarmCoordination(p, t) {
-  const loss = progress(t, .34, .56);
-  const replacement = progress(t, .57, .76);
-  // A common annunciator records concurrent activity at three observation points.
-  p.brush(173, 415, 813, 367, 23, p.dark, 10);
-  p.path("M271 175 L295 150 686 128 724 146 721 331 695 350 270 374Z", p.dark, p.dim, 3);
-  p.path("M271 175 L298 152 681 131 699 147 290 177Z", p.ink);
-  p.path("M700 152 L721 146 718 329 695 346Z", p.black, p.dim, 2);
-  p.hatch(701, 191, 12, 102, p.dark, 4);
-  p.brush(282, 361, 680, 335, 4, p.ink, 21);
-  for (let n = 0; n < 3; n++) {
-    const x = 354 + n * 128;
-    const y = 254 - n * 8;
-    const drop = progress(t, n === 0 ? .03 : .15, n === 0 ? .19 : .32);
-    p.group(x, y, 1, () => {
-      p.path("M-52 -56 L49 -61 52 52 -50 58Z", p.ink, p.black, 3);
-      p.path("M-43 -46 L40 -50 42 43 -41 48Z", p.black);
-      p.line([[-34, -39], [33, -42]], p.dim, 3);
-      if (n === 1) {
-        if (loss < .99) dropFlag(p, 0, 1 + loss * 140, loss * .46, p.red, drop * (1 - .12 * loss));
-        if (replacement > 0) dropFlag(p, 0, 1, -.045, p.red, replacement);
-      } else if (drop > 0) {
-        dropFlag(p, 0, -14 + 15 * drop, -.045, p.red, drop);
-      }
-      p.path("M-46 -57 L42 -62 48 -56 -44 -50Z", p.dim, p.black, 2);
-      p.path("M-31 73 L31 70 31 77 -30 80Z", p.black, p.dim, 1.5);
-    });
+function dispatchDesk(p, t) {
+  p.path("M165 392 L672 285 825 332 355 468 171 436Z", p.dark);
+  p.brush(177, 394, 663, 290, 6, p.dim, 78);
+  p.brush(224, 425, 671, 316, 13, p.black, 7);
+  p.brush(364, 455, 809, 331, 7, p.ink, 18);
+
+  // A continuous batch of dispatch slips feeds into the tray in front of the machine.
+  p.path("M603 279 L626 210 711 196 748 233 742 300 651 329 599 314Z", p.dark, p.dim, 2);
+  p.path("M626 212 L709 199 735 229 646 248Z", p.black, p.dim, 2);
+  p.brush(632, 216, 708, 204, 4, p.ink, 58);
+  p.path("M601 277 L646 248 737 230 720 267 629 293Z", p.dim);
+  p.path("M612 278 L653 256 715 243 700 256 632 282Z", p.black);
+  p.path("M639 297 L720 274 718 287 637 311Z", p.black);
+  p.brush(650, 295, 706, 279, 3, p.ink, 32);
+
+  for (let i = 0; i < 3; i++) {
+    const travel = (t + i / 3) % 1;
+    const spread = Math.sin(Math.PI * Math.min(1, travel * 3));
+    const flutter = Math.sin(Math.PI * travel);
+    const size = Math.min(1, travel * 7, (1 - travel) * 8);
+    alertSlip(p, 661 - 177 * travel, 265 + 91 * travel - 41 * flutter,
+      size, -.25 + .3 * flutter + .16 * spread);
   }
-  if (loss > .98) dropFlag(p, 482, 387, .46, p.dark, .88);
+
+  p.path("M428 363 L506 337 566 350 557 369 470 396 427 385Z", p.black, p.dim, 2);
+  for (let i = 0; i < 5; i++) {
+    alertSlip(p, 493 + (i % 2) * 4, 367 - i * 5, .88, -.16 + i % 3 * .055, i === 4 ? p.ink : p.dim);
+  }
+  p.path("M427 375 L465 389 561 362 559 375 466 405 427 387Z", p.dark, p.dim, 2);
+  p.brush(466, 390, 555, 365, 4, p.ink, 42);
+
+  // The signature line remains empty under the analyst's hovering pencil.
+  p.group(362, 394, 1, () => {
+    p.path("M-55 -21 L59 -39 84 9 -32 35Z", p.ink, p.black, 2);
+    p.brush(-40, -14, 22, -24, 7, p.dark, 38);
+    p.line([[-34, -1], [35, -13]], p.dim, 2);
+    p.line([[-9, 15], [58, 1]], p.red, 2.6);
+  });
+  const sway = Math.sin(2 * Math.PI * t);
+  p.group(0, 2.5 * sway, 1, () => {
+    p.path("M84 442 Q133 432 173 406 L221 383 235 404 191 435 Q144 468 94 478Z", p.black);
+    p.brush(104, 446, 217, 384, 11, p.dim, 37);
+    p.brush(132, 447, 187, 412, 5, p.dark, 67);
+    p.path("M185 412 L211 398 202 413 178 428Z M161 439 L183 425 176 436Z", p.dark);
+    p.brush(173, 445, 229, 406, 4, p.dim, 73);
+    p.hand(330, 359, .93, -.22);
+    p.path("M306 328 L311 325 351 393 351 399 346 396Z", p.dim, p.black, 1.6);
+    p.line([[312, 331], [345, 385]], p.ink, 1.7);
+  });
 }
 
-export default [
-  {
-    title: "agentic reconnaissance escalation loop",
-    caption: "An automated intruder takes a copy of the files. While one security team traces the theft, the same agent is already sweeping the next organisation’s network.",
-    description: "A recorder marks repeated sweeps as a copy of a file leaves its cabinet. The drum records another sweep after the data loss.",
-    draw: escalationLoop,
+export default {
+  title: "Agentic Offensive Swarm",
+  caption: "An attacker can send a team of AI agents against three networks at once. Alerts arrive faster than one security analyst can review them. A service goes offline while the analyst waits for approval to isolate the affected systems.",
+  description: "Three alarm lamps burn above a row of service windows. The middle shutter is down. Slips spill from a printer into a full tray beside an analyst’s pencil and an unsigned order.",
+  draw(p, phase) {
+    serviceWindows(p, phase);
+    dispatchDesk(p, phase);
   },
-  {
-    title: "human loop collapse",
-    caption: "Alerts crowd the queue faster than the analyst can open them. The service goes down while the request to contain the intrusion still waits for approval.",
-    description: "Alerts fill a review tray. An analyst lifts the first ticket while the shutter comes down on the service counter.",
-    draw: humanLoopCollapse,
-  },
-  {
-    title: "multi agent swarm coordination",
-    caption: "Alarms sound at three sites at once. One of the attacking agents goes offline. The swarm sends a replacement while the other two keep working.",
-    description: "One signal becomes three concurrent alarms. A flag falls from the middle window. Its replacement appears while the other two alarms remain visible.",
-    draw: swarmCoordination,
-  },
-];
+};

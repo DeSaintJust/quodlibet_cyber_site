@@ -73,7 +73,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   grid-area: 1 / 1;
   margin: 0;
 }
-/* Reserve the tallest wrapped paragraph and its caret for the entire situation. */
+/* Reserve the complete caption and caret while its text types. */
 .caption-measure { visibility: hidden; user-select: none; }
 .caption-measure > span::after { content: ""; }
 .caption-measure > span::after, .terminal-caret {
@@ -90,7 +90,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
 .terminal-services[data-typing="true"] .terminal-caret { animation: none; }
 .terminal-services[data-state="hidden"] .terminal-caret { animation-play-state: paused; }
 @keyframes terminal-caret { 50% { opacity: 0; } }
-.service-catalog, .sr-only {
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -171,7 +171,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   flex: 1;
   flex-direction: column;
 }
-.services-panel[aria-busy="true"] { visibility: hidden; }
 .layout-page .service-animation { flex: 1; }
 .layout-page .terminal-services {
   padding: clamp(1rem, 1.8vw, 2rem) var(--inset);

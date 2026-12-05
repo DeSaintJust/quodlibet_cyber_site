@@ -10,8 +10,8 @@
     <meta property="og:description" content="Quodlibet Cyber. Defend first.">
     <title>Quodlibet Cyber — Defend first.</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=362eb7678f50">
-    <link rel="stylesheet" href="./styles.css?v=8dba6eec5561">
-    <script src="./terminal.js?v=f734abbbc6bf" type="module"></script>
+    <link rel="stylesheet" href="./styles.css?v=4ceb3887bb7a">
+    <script src="./terminal.js?v=46f137b4d672" type="module"></script>
   </head>
   <body>
     <main class="terminal-page layout-page">
@@ -41,25 +41,16 @@
           <span class="situation-name" aria-hidden="true"></span>
         </label>
       </header>
-      <section class="services-panel" aria-label="Situation animations">
+      <section class="services-panel" aria-label="Situation portrait">
         <figure class="service-animation" id="service-animation" hidden>
           <canvas id="service-canvas" role="img" aria-label="Concept illustration"></canvas>
         </figure>
         <section class="terminal-services">
           <div class="terminal-line caption-stack">
             <p class="caption-display" aria-hidden="true"><span id="service-command"></span><span class="terminal-caret"></span></p>
-            <div class="caption-measure" aria-hidden="true"></div>
-            <p id="scene-caption" class="sr-only"></p>
+            <div class="caption-measure" aria-hidden="true"><span></span></div>
+            <p id="scene-caption" class="sr-only" aria-live="polite" aria-atomic="true"></p>
           </div>
-          <ul class="service-catalog">
-            <li>goal decomposition</li>
-            <li>intent planning</li>
-            <li>worker task allocation</li>
-            <li>shared knowledge graph</li>
-            <li>operator review</li>
-            <li>run termination</li>
-            <li>finding reporting</li>
-          </ul>
         </section>
       </section>
     </main>

@@ -485,57 +485,57 @@ function disclosure(p, t) {
 
 export default [{
   title: "candidate persona construction",
-  caption: "An operator builds a work history under a borrowed or invented identity. The profile reaches a recruiter as the apparent employment record of a remote job applicant.",
+  caption: "A work history takes shape beneath a borrowed name. By the time the application reaches the recruiter, a stranger has a whole career on paper.",
   description: "A red-tie portrait slides into a blank applicant file. A work history appears beneath the portrait.",
   draw: persona
 }, {
   title: "employment reference fabrication",
-  caption: "A recruiter receives a reference from someone who appears to know the candidate. One operator controls both identities and supplies the endorsement for their own application.",
+  caption: "One name applies for the job. A second name vouches for the first. Behind both, the same operator writes a glowing reference for their own application.",
   description: "Two different portrait cards hang from the same point of control. A signed endorsement moves from the referee to the red-tie candidate.",
   draw: reference
 }, {
   title: "interview substitution",
-  caption: "A stand-in answers an interviewer’s questions for a remote job. The employer credits the named candidate with the skills the stand-in demonstrates during the call.",
+  caption: "On the video call, a stand-in answers the questions. The interviewer writes down what the stand-in knows and credits every answer to the named candidate.",
   description: "A stand-in wearing glasses speaks in the interview frame. The red-tie portrait identifies the candidate credited for that interview.",
   draw: interview
 }, {
   title: "employment under an assumed identity",
-  caption: "An employer hires a remote worker under an assumed identity. Its staff records name the person in the application while someone else takes up the role.",
+  caption: "A false name gets a real job. The employer enters that name in the staff register and hands the matching badge to the operator who claims it.",
   description: "The employer enters the claimed identity in a staff register and issues a matching identity badge to the person taking the job.",
   draw: employment
 }, {
   title: "laptop custody diversion",
-  caption: "An employer sends a work laptop to a new remote hire. A facilitator takes possession of the device intended for the person named in the employer’s records.",
+  caption: "The delivery label names the new hire. When the company laptop arrives, the hands that lift it from the box belong to a facilitator.",
   description: "The employer’s laptop passes the named hire’s address card and comes into a facilitator’s custody.",
   draw: diversion
 }, {
   title: "remote workstation control",
-  caption: "A facilitator keeps an employer’s laptop on their premises. A remote worker operates it from elsewhere, so the laptop’s location gives the employer a misleading picture of who controls it.",
+  caption: "The company laptop sits unattended at a facilitator’s premises. A hand moves a mouse somewhere else, and the pointer on the company screen follows.",
   description: "The operator’s hand moves a pointer. A second pointer follows on the unattended laptop at the facilitator’s premises.",
   draw: remoteControl
 }, {
   title: "undisclosed subcontracting",
-  caption: "A remote hire passes an assignment to someone outside the employer’s team. That person completes the work, and the employer credits the hire with the result.",
+  caption: "The employer sends a task to the person on its payroll. Someone else does the work and hands it back with the hire’s name still on it.",
   description: "An assignment moves to a third party, who fills it in. The hire’s identifying mark stays on the completed sheet.",
   draw: subcontract
 }, {
   title: "wage remittance",
-  caption: "An employer pays wages for a remote IT role. A facilitator receives the money and passes it on to participants in the scheme overseas.",
+  caption: "The employer makes payroll. A facilitator collects the wages for a remote IT job, then sends the money overseas to the people behind the scheme.",
   description: "Wages leave a pay envelope and travel across the globe as three coins, stacking at the overseas recipient.",
   draw: remit
 }, {
   title: "source code theft",
-  caption: "A worker copies the employer’s source code into a personal account. The original stays in the company repository while the worker holds a copy outside the organisation’s control.",
+  caption: "A worker copies company source code into a personal account. The employer can revoke every permission it grants. The copy stays with the worker.",
   description: "A second copy of the code sheet travels to a personal laptop. Its original remains in the employer’s repository.",
   draw: sourceTheft
 }, {
   title: "data extortion",
-  caption: "A worker threatens to disclose stolen company material unless the employer pays. The employer faces a demand, and both the payment and the fate of the material remain uncertain.",
+  caption: "Pay, or the stolen files go public. The demand reaches the employer while the worker still holds the files and waits for an answer.",
   description: "The stolen material stays in place. A demand opens in the employer’s tray, showing an eye and a banknote to threaten disclosure unless the employer pays. The demand awaits a response.",
   draw: extortion
 }, {
   title: "public code disclosure",
-  caption: "A worker publishes source code that the employer keeps private. People outside the organisation can now read the code without access to the employer’s repository.",
+  caption: "A worker publishes the employer’s closely held source code. Now a stranger with no company account can open it and read it line by line.",
   description: "A shutter lifts on a public display. People outside the organisation can see the previously private code listing.",
   draw: disclosure
 }];

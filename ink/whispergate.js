@@ -465,47 +465,47 @@ function drawShutdown(p, t) {
 
 const illustrations = [{
   title: "master boot record replacement",
-  caption: "WhisperGate replaces the record a computer uses to start from its disk. The current session continues to run with the altered record in place.",
+  caption: "The computer keeps running while WhisperGate replaces its boot record. The next time it starts from that disk, the attacker’s instructions are waiting.",
   description: "A single boot record on a disk changes from engraved tracks to a red pattern. A live trace on the monitor shows the host continuing its session.",
   draw: drawBootRecord
 }, {
   title: "deceptive ransom display",
-  caption: "When the computer next starts from the altered disk, WhisperGate displays a ransom demand. The message promises that paying will recover the victim’s data. That promise is false.",
+  caption: "On the next boot from the altered disk, a ransom demand fills the screen. WhisperGate puts a price on the victim’s files and promises a recovery key no payment can buy.",
   description: "On the next boot, a startup bar appears on the glass screen. A payment demand replaces it, picturing a coin and a supposed recovery key.",
   draw: drawDemand
 }, {
   title: "disk sector corruption",
-  caption: "WhisperGate overwrites selected sectors on a disk. The data those sectors hold is lost, even as neighbouring sectors retain their contents.",
+  caption: "WhisperGate overwrites one disk sector, then another. Intact sectors still give back the data written to them. In the damaged sectors only the malware’s pattern survives.",
   description: "Three separated wedges of a disk platter lose their tracks under a red overwrite. The neighbouring sectors keep their engraved rings.",
   draw: drawCorruption
 }, {
   title: "file wiper delivery",
-  caption: "A component carrying the WhisperGate file wiper arrives on a running computer. The machine now holds malware capable of destroying the contents of its files.",
+  caption: "The computer is up and running when a file wiper arrives. WhisperGate now has a way to destroy the work on the disk before the user next restarts.",
   description: "A red cartridge carrying the file wiper slips into the host’s receiving tray and settles there.",
   draw: drawDelivery
 }, {
   title: "antivirus interference",
-  caption: "WhisperGate interferes with antivirus protection on an affected computer. An exclusion leaves a drive outside Microsoft Defender’s scans, reducing its visibility into files on that drive.",
+  caption: "WhisperGate cuts an entire drive out of Microsoft Defender’s scans. Files on that drive escape inspection while the antivirus carries on checking the rest of the machine.",
   description: "The shield scanner’s light withdraws from one of two disks. An exclusion marker rises on the exposed drive while the other stays under the scanner.",
   draw: drawScanner
 }, {
   title: "file target selection",
-  caption: "The WhisperGate wiper selects a file because its extension matches one of the types it targets. At this point the file still holds its original contents.",
+  caption: "WhisperGate works through the filenames. A few letters after a dot put a file on its list for destruction while every byte of the original still sits on disk.",
   description: "A square marker matches the middle folio’s extension tab. The folio lifts clear with its picture and writing intact.",
   draw: drawTarget
 }, {
   title: "file content destruction",
-  caption: "The WhisperGate wiper overwrites the contents of a selected file. The file remains on the computer, but the victim loses the information it contains.",
+  caption: "WhisperGate writes straight across the selected file. The user can still find it in the folder. All that survives inside is the wiper’s own data.",
   description: "A carriage passes across a punched sheet. Red bands overwrite the mountains and writing, leaving the sheet in its holder.",
   draw: drawFileDestruction
 }, {
   title: "filename extension addition",
-  caption: "The WhisperGate wiper adds another extension to the name of a damaged file. The original name and extension remain visible ahead of the new suffix.",
+  caption: "After the overwrite comes a small, visible change. WhisperGate appends a string of letters to the damaged file’s name. Its original extension now sits stranded in the middle.",
   description: "A damaged document sits in a holder marked A.TXT. A red suffix joins the right edge of the nameplate, extending its name to A.TXT.XZPT.",
   draw: drawExtension
 }, {
   title: "host shutdown request",
-  caption: "The WhisperGate wiper asks the operating system to shut down the computer. The request is pending, and whether the machine powers down remains open.",
+  caption: "The wiper sends the operating system a request to shut down. The fan keeps turning. The power light stays on while the request waits for an answer.",
   description: "A slip bearing a power symbol lands in the tower’s request tray. The lamp stays lit and the fan turns as the shutdown request remains pending.",
   draw: drawShutdown
 }];

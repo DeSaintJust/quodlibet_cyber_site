@@ -187,17 +187,17 @@ function reportingFlood(p, t) {
 
 export default [{
   title: "unauthorised fund valuation override",
-  caption: "Suppose someone inflates a fund’s unit price without authorisation. An investor who cashes out at that price takes more than their share of the pool, leaving less for the investors who stay.",
+  caption: "An intruder marks up a fund’s unit price. An investor cashes out at the inflated figure. The extra money in that payout comes out of everyone else’s share.",
   description: "A red index overtakes the original unit valuation on a scale. Two extra coins leave the pooled holdings for one investor's redemption pan, tipping it down.",
   draw: valuationOverride,
 }, {
   title: "malicious claims record deletion",
-  caption: "In this scenario, someone deletes the evidence supporting an approved property claim. The insurer reopens the claim, and the claimant misses a benefit payment that is already due.",
+  caption: "Someone erases the evidence behind an approved claim. The insurer opens the file again. On the day the money is due, the claimant is back to waiting.",
   description: "An approved property claim loses its digital evidence. The case folder reopens for assessment. The payment slip stays in the folder as the claimant waits with an empty hand.",
   draw: claimsDeletion,
 }, {
   title: "trade reporting traffic flood",
-  caption: "Imagine a trade reporting system that cannot acknowledge valid reports because malicious traffic overwhelms it. When the reporting deadline arrives, supervisors have only a partial view of market exposure.",
+  caption: "Valid trade reports queue up behind a flood of malicious traffic. The deadline passes with receipts still outstanding and whole trades missing from the supervisor’s view of market exposure.",
   description: "A flood of punched cards jams the reporting machine. A valid trade report waits at the intake while the supervisor's exposure statement runs out of figures.",
   draw: reportingFlood,
 }];

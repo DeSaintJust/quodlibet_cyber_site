@@ -206,20 +206,20 @@ function subscription(p, t) {
 export default [
   {
     title: "exploit market signal amplification",
-    caption: "In this hypothetical sale, bidders compete for exclusive access to an undisclosed software flaw. A spyware vendor wins and uses it against a person whose device has all available security updates.",
-    description: "In this hypothetical auction, competing bid paddles rise. The hammer falls on an exclusive sale and a red stroke singles out one victim in the buyer’s file.",
+    caption: "The bids climb for exclusive use of a software flaw. When the hammer falls, a spyware vendor reaches someone who has installed every available update on their phone.",
+    description: "Competing bid paddles rise. The hammer falls on an exclusive sale and a red stroke singles out one victim in the buyer’s file.",
     draw: marketSignal,
   },
   {
     title: "patch differential weaponisation",
-    caption: "In this hypothetical incident, a security update draws attackers’ attention to a software flaw. Organisations still rolling out the fix face widespread attacks while their unpatched systems remain exposed.",
-    description: "In this hypothetical patch window, an update notice arrives as sand runs through an hourglass. One machine receives the repair while red crosses mark the other two as compromised.",
+    caption: "The first machine gets its security update. Attackers spot the flaw it closes and hit the rest of the fleet while its owners are still rolling out the fix.",
+    description: "An update notice arrives as sand runs through an hourglass. One machine receives the repair while red crosses mark the other two as compromised.",
     draw: patchWindow,
   },
   {
     title: "zero day subscription escalation",
-    caption: "In this hypothetical market, a buyer pays for continuing access to undisclosed software flaws. Even when defenders discover one intrusion, the buyer can keep the same person under surveillance.",
-    description: "In this hypothetical subscription, successive renewal coupons feed a film camera. Its reels turn and the red viewfinder stays trained on the same person.",
+    caption: "Investigators uncover an intrusion on a person’s device. The buyer pays for spyware by subscription, and the next delivery gives them another way to keep that same person under watch.",
+    description: "Successive renewal coupons feed a film camera. Its reels turn and the red viewfinder stays trained on the same person.",
     draw: subscription,
   },
 ];

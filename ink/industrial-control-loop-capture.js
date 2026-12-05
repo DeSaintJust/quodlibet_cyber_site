@@ -195,17 +195,17 @@ function freezerLoss(p, t) {
 
 export default [{
   title: "programmable logic controller hostage",
-  caption: "On this hypothetical production line, a compromised controller drives equipment outside its safe operating range. A safety interlock trips and the line stops, interrupting production.",
-  description: "In this hypothetical production line, the recorder traces a departure from the expected range. A safety flag drops and the tins stop on the conveyor. The model also allows a direct interruption.",
+  caption: "A hijacked controller drives the machinery beyond its safe limit. The safety interlock cuts in, and every tin on the conveyor stops where it stands.",
+  description: "The recorder traces a departure from the expected range. A safety flag drops and the tins stop on the conveyor.",
   draw: controllerHostage,
 }, {
   title: "physical process disruption cascade",
-  caption: "In this hypothetical outage, a water operator mistakes a malicious change for a routine fluctuation. A pump stops, water pressure falls and residents depend on an emergency tanker.",
-  description: "In a hypothetical water outage, the stream from a street tap dwindles. A resident waits with a can as an emergency water tanker arrives.",
+  caption: "A water operator reads a malicious change as a routine fluctuation. A pump stops, pressure falls, and a resident carries an empty can out to meet the tanker.",
+  description: "The stream from a street tap dwindles. A resident waits with a can as an emergency water tanker arrives.",
   draw: processCascade,
 }, {
   title: "freezer botnet ignition",
-  caption: "In this hypothetical incident, a group of compromised shop freezers starts to thaw at the same time. A fire damages one cabinet, and several shops lose stock they can no longer sell safely.",
-  description: "Two shop freezers thaw together in this hypothetical loss. Meltwater pools below one and smoke rises above the fire-damaged cabinet. Fish on both shelves are marked for withdrawal.",
+  caption: "Fish thaw in two shops at once. Their freezers answer to the same intruder. Smoke rises from one cabinet while staff pull the stock from both.",
+  description: "Two shop freezers thaw together. Meltwater pools below one and smoke rises above the fire-damaged cabinet. Fish on both shelves are marked for withdrawal.",
   draw: freezerLoss,
 }];

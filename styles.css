@@ -165,6 +165,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
 }
 .situation-picker select:hover { border-color: var(--text); }
 .situation-picker select:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.situation-name { display: none; }
 .services-panel {
   display: flex;
   flex: 1;
@@ -180,17 +181,43 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   font-size: clamp(1rem, 1.8vw, 1.65rem);
 }
 
-@media (max-width: 30rem) {
+@media (max-width: 34rem) {
   .situation-picker {
     display: grid;
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     gap: .3rem;
   }
   .situation-picker select {
+    grid-area: 2 / 1;
     width: 100%;
-    padding-inline: .5rem;
-    font-size: clamp(.875rem, 4vw, 1rem);
   }
+  /* The native select handles focus and taps underneath its wrapping label. */
+  .situation-name:not(:empty) {
+    grid-area: 2 / 1;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .55rem .85rem;
+    border: 1px solid #777;
+    background: #000;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .situation-name::after {
+    content: "";
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-.12rem) rotate(45deg);
+  }
+  .situation-picker select:hover + .situation-name { border-color: var(--text); }
 }
 
 @media (max-width: 24.5rem) {

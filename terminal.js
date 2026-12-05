@@ -1,5 +1,5 @@
-import { createMotion, reserveCaptionSpace } from "./motion.js?v=97ed7b3b460b";
-import { prepareSituation, situations } from "./situations.js?v=97ed7b3b460b";
+import { createMotion, reserveCaptionSpace } from "./motion.js?v=f91fd8f6f2dd";
+import { prepareSituation, situations } from "./situations.js?v=f91fd8f6f2dd";
 
 function startTerminal() {
   const stage = document.querySelector("#service-animation");
@@ -9,6 +9,7 @@ function startTerminal() {
   const accessibleCaption = document.querySelector("#scene-caption");
   const captionMeasure = terminal.querySelector(".caption-measure");
   const picker = document.querySelector("#situation");
+  const selectedName = document.querySelector(".situation-name");
   const catalogue = document.querySelector(".service-catalog");
   const panel = page.querySelector(".services-panel");
   picker.replaceChildren(...situations.map(({ name, id }) => new Option(name, id)));
@@ -70,6 +71,7 @@ function startTerminal() {
     const requested = situations.find(({ id }) => id === query.get("situation")) ?? situations[0];
     const request = ++selection;
     picker.value = requested.id;
+    selectedName.textContent = requested.name;
     if (!requested.plate) {
       panel.setAttribute("aria-busy", "true");
       await prepareSituation(requested);

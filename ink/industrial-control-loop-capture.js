@@ -127,7 +127,7 @@ function drawAction(ctx, phase, image) {
   const sprite = printTin();
   ctx.save();
   // The dial, flag slot and conveyor are registered on a 960 × 640 proof.
-  ctx.scale(image.naturalWidth / 960, image.naturalHeight / 640);
+  ctx.scale(image.width / 960, image.height / 640);
   for (let i = 0; i < 6; i++) {
     const x = 204 + 63 * i + 87 * travel;
     const y = 480 + (x - 190) * .039;

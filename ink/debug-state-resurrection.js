@@ -42,8 +42,8 @@ function testBank(ctx, opened, image) {
   }
 
   ctx.translate(0, -140 * opened);
-  const sx = image.naturalWidth / 900;
-  const sy = image.naturalHeight / 600;
+  const sx = image.width / 900;
+  const sy = image.height / 600;
   // Steel grain sampled from the same painted casing, under its six folded ribs.
   ctx.drawImage(image, 86 * sx, 320 * sy, 125 * sx, 51 * sy, 228, 349, 342, 143);
   ctx.fillStyle = "rgba(48,47,41,.30)";
@@ -65,9 +65,9 @@ function testBank(ctx, opened, image) {
 
 function drawAction(ctx, phase, image) {
   ctx.save();
-  ctx.scale(image.naturalWidth / 900, image.naturalHeight / 600);
+  ctx.scale(image.width / 900, image.height / 600);
   const restart = ease(phase, .025, .10) * (1 - ease(phase, .14, .23));
-  const opened = ease(phase, .13, .49) * (1 - ease(phase, .88, .99));
+  const opened = ease(phase, .13, .49);
   testBank(ctx, opened, image);
 
   // The enamel restart indicator briefly goes dark as power cycles.
@@ -77,7 +77,7 @@ function drawAction(ctx, phase, image) {
   ctx.fill();
 
   // The report concerns the software while the controls below remain exposed.
-  const impression = ease(phase, .46, .65) * (1 - ease(phase, .91, 1));
+  const impression = ease(phase, .46, .65);
   ctx.save();
   ctx.translate(665, 160);
   ctx.transform(1, -.055, .25, 1, 0, 0);

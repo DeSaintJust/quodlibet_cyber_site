@@ -13,7 +13,7 @@ function receipt(ctx, image, issued) {
   const length = issued * 116;
   function point(column, row) {
     const fall = row / 116;
-    return [272 + column * (103 + 15 * fall) - 55 * fall * fall,
+    return [272 + column * (103 + 15 * fall) + 20 * fall * fall,
       509 + row * .91 + 1.7 * column + 4 * Math.sin(fall * Math.PI)];
   }
 
@@ -36,8 +36,8 @@ function receipt(ctx, image, issued) {
   // The clear sky supplies paper grain in the same impression as the desk.
   const density = ctx.globalAlpha;
   ctx.globalAlpha = density * .45;
-  const scale = image.naturalWidth / 960;
-  ctx.drawImage(image, 466 * scale, 130 * scale, 89 * scale, 56 * scale, 200, 508, 184, 113);
+  const scale = image.width / 960;
+  ctx.drawImage(image, 466 * scale, 130 * scale, 89 * scale, 56 * scale, 270, 508, 145, 113);
   ctx.globalAlpha = density;
   for (const [offset, from, to, width] of [
     [12, .14, .71, 3], [20, .14, .84, 1.8], [26, .14, .65, 1.5],
@@ -89,26 +89,16 @@ function drawAction(ctx, phase, image) {
   const issue = ease(phase, .015, .31);
   const opening = ease(phase, .33, .56);
   const outage = ease(phase, .575, .635);
-  // Dissolve the overprint at the end of the impression. The relay's light
-  // and the neighbouring windows are visible throughout the repeat.
-  const reset = ease(phase, .88, 1);
   ctx.save();
-  ctx.scale(image.naturalWidth / 960, image.naturalHeight / 640);
-  ctx.globalAlpha = 1 - reset;
-  if (reset < 1) blade(ctx, opening);
-  if (reset) {
-    ctx.globalAlpha = reset;
-    blade(ctx, 0);
-  }
-  ctx.globalAlpha = 1;
+  ctx.scale(image.width / 960, image.height / 640);
+  blade(ctx, opening);
   ctx.save();
   affectedWindows ??= new Path2D(affectedWindowOutlines);
   ctx.clip(affectedWindows);
   ctx.globalCompositeOperation = "darken";
-  ctx.fillStyle = `rgba(43,41,37,${outage * (1 - reset)})`;
+  ctx.fillStyle = `rgba(43,41,37,${outage})`;
   ctx.fillRect(648, 138, 141, 91);
   ctx.restore();
-  ctx.globalAlpha = 1 - reset;
   receipt(ctx, image, issue);
   ctx.restore();
 }

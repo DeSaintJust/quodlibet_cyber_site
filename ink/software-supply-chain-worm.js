@@ -35,8 +35,8 @@ function printFace(ctx, contour, image, sample, destination, shadow) {
   const [sx, sy, sw, sh] = sample;
   ctx.save();
   ctx.clip(path);
-  ctx.drawImage(image, sx * image.naturalWidth / 768, sy * image.naturalHeight / 512,
-    sw * image.naturalWidth / 768, sh * image.naturalHeight / 512, ...destination);
+  ctx.drawImage(image, sx * image.width / 768, sy * image.height / 512,
+    sw * image.width / 768, sh * image.height / 512, ...destination);
   if (shadow) {
     ctx.fillStyle = shadow;
     ctx.fillRect(...destination);
@@ -83,7 +83,7 @@ function impression(ctx) {
 
 function drawAction(ctx, phase, image) {
   ctx.save();
-  ctx.scale(image.naturalWidth / 768, image.naturalHeight / 512);
+  ctx.scale(image.width / 768, image.height / 512);
   const parcel = signedParcel(image);
   // One package-length of travel is a full repeat. The near copy enters below
   // the counter, while its predecessors recede towards the far dispatch door.

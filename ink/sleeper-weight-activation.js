@@ -48,7 +48,7 @@ function drawAction(ctx, phase, image) {
   const y = 276 + 10 * travel + 19 * lift + 77 * file;
 
   ctx.save();
-  ctx.scale(image.naturalWidth / 768, image.naturalHeight / 512);
+  ctx.scale(image.width / 768, image.height / 512);
   // The roller turns as the extra copy feeds out underneath it.
   if (feed < 1) {
     ctx.save();

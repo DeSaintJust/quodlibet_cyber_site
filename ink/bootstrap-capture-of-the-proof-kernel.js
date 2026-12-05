@@ -147,7 +147,7 @@ function pressProof(ctx, phase) {
 
 function drawAction(ctx, phase, image) {
   ctx.save();
-  ctx.scale(image.naturalWidth / 1536, image.naturalHeight / 1024);
+  ctx.scale(image.width / 1536, image.height / 1024);
   const cycle = phase % 1;
   const angle = Math.PI * 2 * (cycle + .42);
   turnCam(ctx, image, 370, 544, 112, 48, angle);

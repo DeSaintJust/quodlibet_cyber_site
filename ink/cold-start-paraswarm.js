@@ -25,8 +25,8 @@ function skin(image, crop, draw) {
   const ctx = tile.getContext("2d");
   ctx.scale(2, 2);
   const [x, y, width, height] = crop;
-  ctx.drawImage(image, x * image.naturalWidth / 960, y * image.naturalHeight / 640,
-    width * image.naturalWidth / 960, height * image.naturalHeight / 640, 0, 0, 120, 100);
+  ctx.drawImage(image, x * image.width / 960, y * image.height / 640,
+    width * image.width / 960, height * image.height / 640, 0, 0, 120, 100);
   draw(ctx);
   return tile;
 }
@@ -38,8 +38,8 @@ function makeSurfaces(image) {
   const paper = [428, 480, 145, 36];
   const front = skin(image, satinMetal, ctx => {
     profile(ctx, "M0 0H120L113 6H6V92L1 100Z M6 55H116V90L113 94H5Z", ink);
-    ctx.drawImage(image, paper[0] * image.naturalWidth / 960, paper[1] * image.naturalHeight / 640,
-      paper[2] * image.naturalWidth / 960, paper[3] * image.naturalHeight / 640, 10, 12, 99, 40);
+    ctx.drawImage(image, paper[0] * image.width / 960, paper[1] * image.height / 640,
+      paper[2] * image.width / 960, paper[3] * image.height / 640, 10, 12, 99, 40);
     ctx.lineWidth = 1.8;
     ctx.strokeStyle = ink;
     ctx.strokeRect(10, 12, 99, 40);
@@ -154,7 +154,7 @@ function recorder(ctx, phase) {
 function drawAction(ctx, phase, image) {
   const metal = makeSurfaces(image);
   ctx.save();
-  ctx.scale(image.naturalWidth / 960, image.naturalHeight / 640);
+  ctx.scale(image.width / 960, image.height / 640);
   const first = (phase - .78) * tau / 3 + Math.PI / 2;
   const angles = [first, first + tau / 3, first + 2 * tau / 3];
   angles.sort((a, b) => Math.sin(a) - Math.sin(b));

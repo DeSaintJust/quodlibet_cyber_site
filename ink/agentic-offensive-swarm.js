@@ -23,7 +23,7 @@ function printerStock(image) {
   stock.width = 192;
   stock.height = 100;
   const g = stock.getContext("2d");
-  const sx = image.naturalWidth / 1536, sy = image.naturalHeight / 1024;
+  const sx = image.width / 1536, sy = image.height / 1024;
   for (let row = 0; row < stock.height; row++) {
     const y = 122 + row * .94;
     const left = 247 + .47 * (211 - y);
@@ -94,7 +94,7 @@ function serviceDesk(ctx, phase) {
 
   // The other two services retain their backlight. The darkening stops at
   // the silhouette of the attendant directly in front of the middle window.
-  const loss = smooth(.18, .53, phase) * (1 - smooth(.84, 1, phase));
+  const loss = smooth(.18, .53, phase);
   ctx.save();
   pane ??= new Path2D("M524 88L653 76L653 250L649 245Q644 238 632 238Q622 238 616 245L611 253L525 257Z");
   ctx.clip(pane);
@@ -106,7 +106,7 @@ function serviceDesk(ctx, phase) {
 
 function drawAction(ctx, phase, image) {
   ctx.save();
-  ctx.scale(image.naturalWidth / 1536, image.naturalHeight / 1024);
+  ctx.scale(image.width / 1536, image.height / 1024);
   feedDispatches(ctx, image, phase);
   ctx.scale(1.6, 1.6);
   serviceDesk(ctx, phase);

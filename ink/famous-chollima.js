@@ -36,40 +36,74 @@ function laptopGlass(ctx, [corner, right, bottom], x, y) {
   ctx.restore();
 }
 
-function printedSection(ctx, image, x, y, w, h, dx, dy, dw, dh) {
-  const sx = image.naturalWidth / 960, sy = image.naturalHeight / 640;
-  ctx.drawImage(image, x * sx, y * sy, w * sx, h * sy, dx, dy, dw, dh);
+// The printed envelope, hand and sleeve travel together. The second outline
+// follows only the loose leaf in the open folder.
+const envelope = {
+  bounds: [0, 392, 373, 248],
+  outline: 'M0 468L137 469L146 472Q154 479 180 479L198 479Q207 478 216 486L237 496Q243 499 246 509L258 526Q261 535 264 548L347 559L344 570L317 631L49 602L49 596L113 545Q101 544 90 543Q66 549 46 548L0 541Z',
+  sampleOffset: [16, 0],
+};
+const page = {
+  bounds: [646, 439, 300, 194],
+  outline: 'M666 622L727 507Q763 511 807 500Q840 487 880 470L915 460L856 579Q810 585 763 602Q697 610 666 622Z',
+  sampleOffset: [0, 16],
+};
+const layersByImage = new WeakMap();
+
+function liftFromPrint(image, { bounds, outline, sampleOffset }) {
+  const [x, y, w, h] = bounds;
+  const sx = image.width / 960, sy = image.height / 640;
+  const cut = new Path2D(outline);
+  function surface() {
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.ceil(w * sx);
+    canvas.height = Math.ceil(h * sy);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(sx, sy);
+    ctx.translate(-x, -y);
+    return ctx;
+  }
+  const figure = surface();
+  figure.clip(cut);
+  figure.drawImage(image, 0, 0, 960, 640);
+
+  // Patch just the narrow strip uncovered by the gesture with adjacent desk
+  // or book grain. Its texture stays in the same place for the whole pass.
+  const surrounding = surface();
+  surrounding.drawImage(image, 0, 0, 960, 640);
+  surrounding.globalCompositeOperation = 'destination-out';
+  surrounding.fill(cut);
+  const underlay = surface();
+  underlay.clip(cut);
+  for (const factor of [3, 2, 1]) {
+    underlay.drawImage(surrounding.canvas,
+      x - factor * sampleOffset[0], y - factor * sampleOffset[1], w, h);
+  }
+  return { bounds, figure: figure.canvas, underlay: underlay.canvas };
 }
 
-function payEnvelope(ctx, image, progress) {
-  // Slide the envelope and the fingertips lying across it. Neighbouring strips
-  // pin the cuff and the far edge of the desk to the original drawing.
-  for (let y = 434; y < 640; y += 3) {
-    const height = Math.min(3, 640 - y);
-    const contact = smooth(y, 443, 545) * (1 - smooth(y, 627, 639));
-    const shift = -24 * contact * progress;
-    if (Math.abs(shift) < .02) continue;
-    const left = 83 - 34 * smooth(y, 492, 569);
-    const right = 261 + 91 * smooth(y, 523, 565);
-    printedSection(ctx, image, 0, y, left, height, 0, y, left + shift, height);
-    printedSection(ctx, image, left, y, right - left, height, left + shift, y, right - left, height);
-    printedSection(ctx, image, right, y, 397 - right, height, right + shift, y, 397 - right - shift, height);
+function drawLooseObjects(ctx, image, pay, copy) {
+  let layers = layersByImage.get(image);
+  if (!layers) {
+    layers = [liftFromPrint(image, envelope), liftFromPrint(image, page)];
+    layersByImage.set(image, layers);
   }
-}
+  const [payment, leaf] = layers;
+  ctx.drawImage(payment.underlay, ...payment.bounds);
+  ctx.save();
+  ctx.translate(-14 * pay, 0);
+  ctx.drawImage(payment.figure, ...payment.bounds);
+  ctx.restore();
 
-function fileCopy(ctx, image, progress) {
-  // The loose duplicate flexes above the stationary original in the folder.
-  // Its bound edge stays put while the free corner lifts into the window light.
-  for (let x = 657; x < 954; x += 3) {
-    const w = Math.min(3, 954 - x);
-    const freeEdge = smooth(x, 663, 903) * (1 - smooth(x, 914, 953));
-    const lift = 35 * freeEdge * progress;
-    if (lift < .02) continue;
-    const top = 520 - 57 * smooth(x, 716, 911);
-    const bottom = 619 - 40 * smooth(x, 676, 851);
-    printedSection(ctx, image, x, 409, w, top - 409, x, 409, w, top - 409 - lift);
-    printedSection(ctx, image, x, top, w, bottom - top, x, top - lift, w, bottom - top + lift);
-  }
+  ctx.drawImage(leaf.underlay, ...leaf.bounds);
+  ctx.save();
+  // This shear pivots the leaf about the sloping binding. The original leaf
+  // on the other side, the folder and the desktop remain in the base print.
+  const slope = .064 * copy;
+  const binding = (729 - 668) / (509 - 620);
+  ctx.transform(1, -slope, 0, 1 + binding * slope, 0, (668 - 620 * binding) * slope);
+  ctx.drawImage(leaf.figure, ...leaf.bounds);
+  ctx.restore();
 }
 
 function drawAction(ctx, phase, image) {
@@ -77,12 +111,11 @@ function drawAction(ctx, phase, image) {
   const pointerX = 38 + 68 * (.5 - .5 * Math.cos(angle));
   const pointerY = 35 + 33 * (.5 - .5 * Math.cos(angle - .8));
   ctx.save();
-  ctx.scale(image.naturalWidth / 960, image.naturalHeight / 640);
+  ctx.scale(image.width / 960, image.height / 640);
   laptopGlass(ctx, companyGlass, pointerX, pointerY);
   laptopGlass(ctx, remoteGlass, pointerX, pointerY);
   // Remitted wages and a private copy are independent possible outcomes.
-  payEnvelope(ctx, image, .5 - .5 * Math.cos(angle - .4));
-  fileCopy(ctx, image, .5 - .5 * Math.cos(angle + 1.9));
+  drawLooseObjects(ctx, image, smooth(phase, .13, .62), smooth(phase, .35, .76));
   ctx.restore();
 }
 

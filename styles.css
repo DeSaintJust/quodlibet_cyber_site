@@ -143,20 +143,33 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   display: flex;
   flex: 1;
   flex-direction: column;
+  container-type: inline-size;
 }
-.layout-page .service-animation { flex: 1; }
+.ink-surface { --composition: phone; position: relative; width: 100%; aspect-ratio: 3 / 2; }
+@media (orientation: landscape) {
+  @container (min-width: 980px) {
+    .ink-surface { --composition: wide; aspect-ratio: 5 / 2; }
+  }
+}
+.terminal-page.layout-page { min-height: 0; }
+.layout-page .service-animation { flex: none; min-height: 0; border: 0; }
+.terminal-page.layout-page .terminal-banner {
+  padding-block: clamp(.75rem, 1.1vw, 1.5rem);
+}
+.terminal-page.layout-page h1 { font-size: clamp(2rem, 4.3vw, 4.5rem); }
 .layout-page .terminal-services {
-  padding: clamp(1rem, 1.8vw, 2rem) var(--inset);
+  padding: clamp(.625rem, 1vw, 1.25rem) var(--inset);
 }
 .layout-page .terminal-line {
-  min-height: 1.6em;
-  font-size: clamp(1rem, 1.8vw, 1.65rem);
+  min-height: 1.35em;
+  font-size: clamp(1rem, 1.5vw, 1.6rem);
+  line-height: 1.35;
 }
 
-@media (max-width: 24.5rem) {
-  .layout-page .terminal-line { min-height: 3.2em; }
-}
-
-@media (max-width: 22rem) {
+@media (max-width: 23.5rem) {
   .layout-page { --inset: .75rem; }
+  .terminal-page.layout-page .terminal-banner { padding-block: .3rem; }
+  .terminal-page.layout-page h1 { font-size: 1.75rem; }
+  .terminal-page.layout-page .terminal-services { padding-block: .3rem; }
+  .terminal-page.layout-page .terminal-line { font-size: .9375rem; line-height: 1.2; }
 }

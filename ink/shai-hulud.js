@@ -7,6 +7,7 @@ const parcelHeight = 136;
 const pitch = 430;
 const pressX = 750;
 const sprites = new WeakMap();
+let foreground;
 
 function ease(t, start, end) {
   const value = Math.max(0, Math.min(1, (t - start) / (end - start)));
@@ -96,31 +97,31 @@ function drawStamp(ctx, image, pressure) {
   ctx.restore();
 }
 
-function drawAction(ctx, phase, image) {
+function drawAction(ctx, phase, image, extension = 0) {
   const travel = .5 * ease(phase, 0, .32) + .5 * ease(phase, .54, 1);
   const pressure = ease(phase, .29, .40) * (1 - ease(phase, .46, .54));
   const sprite = parcelSprite(image);
   ctx.save();
-  ctx.scale(image.naturalWidth / sourceWidth, image.naturalHeight / sourceHeight);
-  // Further boxes disappear through the shadowed mouth of the dispatch chute.
+  ctx.scale(image.width / sourceWidth, image.height / sourceHeight);
+  // Follow the near belt all the way from the left edge into the chute.
+  // Its right-hand casing hides each parcel as it enters the building.
   ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.lineTo(1388, 0);
-  ctx.lineTo(1388, 496);
-  ctx.lineTo(1536, 492);
-  ctx.lineTo(1536, 1024);
-  ctx.lineTo(0, 1024);
-  ctx.closePath();
+  ctx.rect(-extension, 0, 1548 + extension, sourceHeight);
   ctx.clip();
-  for (let i = 2; i >= -2; i--) {
+  const first = Math.floor((-extension - pressX) / pitch) - 1;
+  for (let i = 2; i >= first; i--) {
     const x = pressX + pitch * (i + travel - .5);
-    if (x < -125 || x > 1640) continue;
     const stamped = x > pressX + .1 || (Math.abs(x - pressX) <= .1 && phase >= .40);
     drawParcel(ctx, sprite, x, stamped);
   }
-  // The upright stands nearer to the viewer than the release directly behind it.
+  // The upright and the fingers curled over the raised packing desk are
+  // nearer than the parcels that pass their outlines.
   ctx.save();
-  ctx.clip(new Path2D("M513 409L551 389 608 426 607 747 616 747 616 756 505 765 505 751 514 749Z"));
+  foreground ??= new Path2D(
+    "M513 409L551 389 608 426 607 747 616 747 616 756 505 765 505 751 514 749Z " +
+    "M64 665L136 665L141 674Q161 677 166 686L170 699 162 702Q182 703 199 710L206 728Q208 742 202 755L197 760 188 765 184 764 177 769 171 767 166 770 157 767 159 757Q161 744 151 735L93 736Q82 734 81 726Z"
+  );
+  ctx.clip(foreground);
   ctx.drawImage(image, 0, 0, sourceWidth, sourceHeight);
   ctx.restore();
   drawStamp(ctx, image, pressure);
@@ -128,6 +129,7 @@ function drawAction(ctx, phase, image) {
 }
 
 export default {
+  extendAction: true,
   title: "The dispatch hall",
   caption: "A developer installs an update bearing a familiar publisher’s name. Shai-Hulud runs. The worm can travel on to other projects in infected releases. Some variants publish private source code. The original stays locked. Anyone can read the copy.",
   description: "In a backlit dispatch hall, twine-bound parcels bearing a red worm pass under a press. Its seal lands on the next parcel. Behind the line, a reader studies a public copy beside the sheet in a locked cabinet.",

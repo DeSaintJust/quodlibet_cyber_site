@@ -61,8 +61,8 @@ function proof(ctx, image, x, y, size, tilt, photograph, marked) {
 }
 
 function evidenceBoard(ctx, image, phase) {
-  const pull = ease(phase, .13, .49) - ease(phase, .85, 1);
-  const marked = ease(phase, .04, .21) - ease(phase, .91, 1);
+  const pull = ease(phase, .13, .49);
+  const marked = ease(phase, .04, .21);
   const junction = [799 + 80 * pull, 493 - 95 * pull];
   // The thread casts a separate, shallow shadow across the mounted photographs.
   for (const [i, anchor] of pins.entries()) {
@@ -95,23 +95,15 @@ function deadline(ctx, phase) {
 }
 
 function report(ctx, image, phase) {
-  // The next carbon print starts on the source pile and settles exactly over
-  // its matching copy on the facing page, hiding the change between runs.
+  // The copy leaves the marked photograph and turns onto the empty page.
   const advance = ease(phase, .37, .76);
-  ctx.save();
-  ctx.transform(1, .10, -.55, .64, 533, 801);
-  proof(ctx, image, 0, 0, 1.17, -.13, photographs[0], 1);
-  ctx.restore();
-  ctx.save();
-  ctx.transform(1, .075, -.48, .63, 949, 827);
-  proof(ctx, image, 0, 0, 1.47, .02, photographs[0], 1);
-  ctx.restore();
-  if (advance > 0 && advance < 1) {
+  if (advance > 0) {
     const arc = Math.sin(Math.PI * advance);
+    const [x, y] = pins[0];
     ctx.save();
-    ctx.transform(1, .10 - .025 * advance, -.55 + .07 * advance, .64 - .01 * advance,
-      533 + 416 * advance, 801 + 26 * advance - 76 * arc);
-    proof(ctx, image, 0, 0, 1.17 + .30 * advance, -.13 + .15 * advance - .06 * arc, photographs[0], 1);
+    ctx.transform(1, .075 * advance, -.48 * advance, 1 - .37 * advance,
+      x + (949 - x) * advance, y + 2 + (827 - y - 2) * advance - 46 * arc);
+    proof(ctx, image, 0, 0, 1.20 + .27 * advance, -.1 + .12 * advance - .06 * arc, photographs[0], 1);
     ctx.restore();
   }
   // A final unchecked task lies beside the bound result throughout.
@@ -122,7 +114,7 @@ function report(ctx, image, phase) {
 
 function drawAction(ctx, phase, image) {
   ctx.save();
-  ctx.scale(image.naturalWidth / 1536, image.naturalHeight / 1024);
+  ctx.scale(image.width / 1536, image.height / 1024);
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   evidenceBoard(ctx, image, phase);

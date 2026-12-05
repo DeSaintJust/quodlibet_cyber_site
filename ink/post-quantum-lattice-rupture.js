@@ -181,7 +181,7 @@ export default {
     }
 
     ctx.save();
-    ctx.scale(image.naturalWidth / 1536, image.naturalHeight / 1024);
+    ctx.scale(image.width / 1536, image.height / 1024);
     turnReel(ctx, image, 492, 217, 160, 176, phase * turn);
     turnReel(ctx, image, 512, 751, 155, 177, phase * turn);
     advanceFilm(ctx, filmTexture, phase);

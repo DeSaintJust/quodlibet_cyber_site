@@ -62,7 +62,7 @@ function record(ctx, x, y, strength) {
 function drawAction(ctx, phase, image) {
   paperBand ??= new Path2D("M89 380Q83 385 80 415L77 452 77 479 813 478Q814 425 807 380Z");
   ctx.save();
-  ctx.scale(image.naturalWidth / 900, image.naturalHeight / 600);
+  ctx.scale(image.width / 900, image.height / 600);
   // The hands make a full revolution together. Their last sweep is slow
   // enough for the ribbon to carry the matching instruction past both times.
   const turn = Math.PI * 2 * (.10 * phase + .90 * ease(phase, .025, .32));

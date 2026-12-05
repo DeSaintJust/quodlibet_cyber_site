@@ -1,6 +1,6 @@
-import { createInkScene } from "./ink/painter.js?v=1800242d69b0";
-import { createRenderer } from "./motion-renderer.js?v=1800242d69b0";
-import { prepareSituation } from "./situations.js?v=1800242d69b0";
+import { createInkScene } from "./ink/painter.js?v=482b45d9073f";
+import { createRenderer } from "./motion-renderer.js?v=482b45d9073f";
+import { prepareSituation, releaseSituation } from "./situations.js?v=482b45d9073f";
 
 export function sceneTiming(caption) {
   const words = caption.trim().split(/\s+/).length;
@@ -11,8 +11,9 @@ export function sceneTiming(caption) {
   return { typingDuration, duration, loopDuration: duration / 2 };
 }
 
-export function createScene(situation, width, height) {
-  return createInkScene(situation.portrait, width, height, situation.plate);
+export function createScene(situation, width, height, wide = false) {
+  const centre = wide ? situation.wideCentre ?? situation.plate : situation.plate ?? situation.wideCentre;
+  return createInkScene(situation.portrait, width, height, centre, wide ? situation.widePlate : centre);
 }
 
 export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
@@ -20,11 +21,13 @@ export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
   const renderer = createRenderer(canvas);
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = preference.matches;
+  let waitingForOpening = true;
   let situation, timing, layer, openingLayer, resolution;
   let elapsed = 0;
   let startedAt = null;
   let frame = null;
   let playCount = 0;
+  let plateRequest = 0;
   let characters = 0;
 
   function activeTime(now) {
@@ -77,15 +80,42 @@ export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
     if (!resized && !force) return;
     if (resized) renderer.resize(width, height, ratio);
     resolution = ratio;
-    const model = createScene(situation, width, height);
+    const model = createScene(situation, width, height, stage.dataset.composition === "wide");
     if (layer) renderer.rebuildLayer(layer, model);
     else layer = renderer.createLayer(model);
     if (openingLayer) renderer.rebuildLayer(openingLayer, model);
     return true;
   }
 
+  function selectComposition() {
+    const composition = getComputedStyle(stage).getPropertyValue("--composition").trim();
+    const wide = composition === "wide";
+    if (stage.dataset.composition === composition) return false;
+    stage.dataset.composition = composition;
+    const request = ++plateRequest;
+    const next = situation;
+    if (wide ? next.widePlate : next.plate) {
+      stage.dataset.plate = "ready";
+      waitingForOpening = false;
+    } else {
+      stage.dataset.plate = "loading";
+      prepareSituation(next, wide).then(plate => {
+        if (request !== plateRequest) return;
+        stage.dataset.plate = plate ? "ready" : "unavailable";
+        waitingForOpening = false;
+        rebuild(true);
+        synchronise();
+      });
+    }
+    return true;
+  }
+
   function resize() {
-    if (rebuild()) paint();
+    if (!situation) return;
+    const changed = selectComposition();
+    const rebuilt = rebuild(changed);
+    if (changed) synchronise();
+    else if (rebuilt) paint();
   }
 
   function stopClock() {
@@ -109,7 +139,7 @@ export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
     if (!situation) return;
     stopClock();
     const state = document.hidden ? "hidden" : reduced ? "reduced"
-      : stage.dataset.plate === "loading" ? "loading" : "playing";
+      : waitingForOpening ? "loading" : "playing";
     stage.dataset.state = state;
     if (state === "playing") {
       startedAt = performance.now();
@@ -133,6 +163,7 @@ export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
     if (openingLayer) renderer.destroyLayer(openingLayer);
     layer = null;
     openingLayer = null;
+    if (situation && situation !== next) releaseSituation(situation);
     situation = next;
     elapsed = 0;
     characters = 0;
@@ -142,21 +173,10 @@ export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
     stage.dataset.style = "against-the-light";
     stage.dataset.renderer = renderer.kind;
     stage.dataset.play = String(++playCount);
-    stage.dataset.plate = situation.plate ? "ready" : "loading";
+    delete stage.dataset.composition;
+    waitingForOpening = true;
     canvas.setAttribute("aria-label", situation.portrait.description);
-    rebuild();
-    synchronise();
-
-    // Give the first portrait its full reading time even on a slow connection.
-    // The caption also stands on its own if the image cannot be decoded.
-    if (!next.plate) {
-      prepareSituation(next).then(plate => {
-        if (next !== situation || stage.dataset.plate !== "loading") return;
-        stage.dataset.plate = plate ? "ready" : "unavailable";
-        if (plate) rebuild(true);
-        synchronise();
-      });
-    }
+    resize();
   }
 
   new ResizeObserver(resize).observe(stage);

@@ -37,8 +37,8 @@ function loadPrint(image) {
   const original = surface();
   const src = original.getContext('2d');
   const [x, y, w, h] = photograph;
-  const sx = image.naturalWidth / 768;
-  const sy = image.naturalHeight / 512;
+  const sx = image.width / 768;
+  const sy = image.height / 512;
   src.drawImage(image, x * sx, y * sy, w * sx, h * sy, 20, 49, 344, 211);
   src.strokeStyle = blackInk;
   src.lineWidth = 1.9;
@@ -232,7 +232,7 @@ function drawAction(ctx, phase, image) {
   const print = prepared.get(image) || loadPrint(image);
   const advance = ease(phase, .038, .405);
   ctx.save();
-  ctx.scale(image.naturalWidth / 768, image.naturalHeight / 512);
+  ctx.scale(image.width / 768, image.height / 512);
   turningRoller(ctx, image, print, advance);
   printOntoPaper(ctx, printFeed(print, advance), sheet);
   rakingLight(ctx, sheet);

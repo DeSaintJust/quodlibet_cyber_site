@@ -1,8 +1,20 @@
-// The parcel moves within the two fixed wrists on the 1536 × 1024 print.
-const parcelGrid = [
-  [344, 360, 378, 390, 411, 435, 454, 471, 491, 511],
-  [272, 281, 288, 300, 315, 330, 340, 351],
-];
+// A single cut from the print contains the parcel, fingers and the ends of
+// both sleeves. The cut meets each stationary arm inside its solid ink.
+const handoffOutline =
+  "M 356 333 L 361.25 332.5 Q 362 330.25 365.5 329 Q 367 326.25 370.75 326 " +
+  "Q 372.75 325.25 373.25 323 Q 374.25 317.5 379.25 315 Q 382.5 313.25 385.5 311.25 " +
+  "L 388 308.25 388.5 307.75 388 295.25 Q 398.75 291.5 410.25 288.5 " +
+  "L 423 284.5 426.25 284.25 429.25 283 432 283.25 Q 433.75 281.75 435.5 283 " +
+  "L 436 285 444.75 287.75 447.5 287.75 448.5 289 461 292.5 463.25 294 " +
+  "Q 468.5 294.5 471.25 296 Q 474.5 297.75 477.25 300.25 Q 481.25 302.5 484 301.75 " +
+  "Q 491.75 301.25 497.25 300 L 498 329 Q 491 327.25 487.25 326.75 L 480 325.5 " +
+  "Q 477 324.5 475.5 321.75 Q 473 323.25 470.75 325.75 Q 467.5 329.25 463 330.5 " +
+  "Q 455.5 333 450.75 332.5 L 445.5 333.25 Q 441.25 333 438.5 332 L 427.25 334.75 " +
+  "Q 426 336.75 422.25 338 Q 420.5 339 419.5 341.5 L 417.75 342.75 " +
+  "Q 416.75 345.25 414.25 345.25 Q 413.25 348.25 410.25 348.25 L 400.25 348.5 " +
+  "L 393 346.75 382 346.5 363.75 339.5 Z";
+const handoffBounds = [352, 279, 154, 85];
+const prepared = new WeakMap();
 const clockFace = [675.5, 81, 717, 53, .92];
 
 function ease(t, start, end) {
@@ -10,52 +22,63 @@ function ease(t, start, end) {
   return u * u * (3 - 2 * u);
 }
 
-function band(x, left, fullLeft, fullRight, right) {
-  return ease(x, left, fullLeft) * (1 - ease(x, fullRight, right));
-}
-
-// Each triangle samples the original printed ink, including the visible skin
-// and cuffs supporting the box. Shared vertices and a small subpixel overlap
-// keep the grain continuous as a sleeve straightens or the other wrist yields.
-function triangle(ctx, image, a, b, c, ax, ay, bx, by, cx, cy) {
-  const [pa, qa] = a, [pb, qb] = b, [pc, qc] = c;
-  const dx = bx - ax, dy = by - ay, ex = cx - ax, ey = cy - ay;
-  const inverse = 1 / (dx * ey - dy * ex);
-  const m11 = ((pb - pa) * ey - (pc - pa) * dy) * inverse;
-  const m12 = ((qb - qa) * ey - (qc - qa) * dy) * inverse;
-  const m21 = ((pc - pa) * dx - (pb - pa) * ex) * inverse;
-  const m22 = ((qc - qa) * dx - (qb - qa) * ex) * inverse;
-  const midX = (pa + pb + pc) / 3, midY = (qa + qb + qc) / 3;
-  ctx.save();
-  ctx.beginPath();
-  for (const [index, vertex] of [a, b, c].entries()) {
-    const offX = vertex[0] - midX, offY = vertex[1] - midY;
-    const pad = .68 / Math.max(1, Math.hypot(offX, offY));
-    const x = vertex[0] + offX * pad, y = vertex[1] + offY * pad;
-    if (index === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+function handoffLayers(image) {
+  const [left, top, width, height] = handoffBounds;
+  const scale = image.width / 768;
+  const outline = new Path2D(handoffOutline);
+  function layer() {
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.ceil(width * scale);
+    canvas.height = Math.ceil(height * scale);
+    return canvas;
   }
-  ctx.closePath();
-  ctx.clip();
-  ctx.transform(m11, m12, m21, m22, pa - m11 * ax - m21 * ay, qa - m12 * ax - m22 * ay);
-  // Limit texture sampling to this cell plus its antialiasing margin.
-  const sx = Math.min(ax, bx, cx) - 3, sy = Math.min(ay, by, cy) - 3;
-  const w = Math.max(ax, bx, cx) - sx + 3, h = Math.max(ay, by, cy) - sy + 3;
-  ctx.drawImage(image, sx * 2, sy * 2, w * 2, h * 2, sx, sy, w, h);
-  ctx.restore();
-}
 
-function deform(ctx, image, [xs, ys], move) {
-  const points = ys.map(y => xs.map(x => move(x, y)));
-  for (let row = 1; row < ys.length; row++) {
-    const top = ys[row - 1], bottom = ys[row];
-    for (let col = 1; col < xs.length; col++) {
-      const left = xs[col - 1], right = xs[col];
-      const a = points[row - 1][col - 1], b = points[row - 1][col];
-      const c = points[row][col - 1], d = points[row][col];
-      triangle(ctx, image, a, b, c, left, top, right, top, left, bottom);
-      triangle(ctx, image, d, c, b, right, bottom, left, bottom, right, top);
-    }
+  const hands = layer();
+  const cut = hands.getContext("2d");
+  cut.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
+  cut.clip(outline);
+  cut.drawImage(image, 0, 0, 768, 512);
+
+  const counter = layer();
+  const fill = counter.getContext("2d");
+  fill.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
+  function sample(x, y, w, h, dx, dy) {
+    fill.drawImage(image, x * scale, y * scale, w * scale, h * scale, dx, dy, w, h);
   }
+
+  // The fixed rear panelling and counter top meet at this shallow incline.
+  // Continue their own printed grain into the small area revealed by the grip.
+  for (let x = 350; x < 510; x += 32) {
+    for (let y = 277; y < 323; y += 13) sample(371, 277, 32, 13, x, y);
+    for (let y = 316; y < 346; y += 7) sample(466, 334, 32, 7, x, y);
+  }
+  fill.save();
+  fill.clip(new Path2D("M350 336.75L506 343.5V365H350Z"));
+  for (let x = 350; x < 510; x += 12) {
+    for (let y = 336; y < 365; y += 5) sample(405, 349, 12, 5, x, y);
+  }
+  fill.restore();
+
+  // The joined ends lie in solid sleeve ink. The fingers and the full width
+  // of the parcel remain in a single rigid piece above this stationary layer.
+  fill.fillStyle = "#151515";
+  fill.fill(new Path2D("M350 326L361 327Q367 333 375 336L392 341L399 348.5L398 361H350Z"));
+  fill.fill(new Path2D("M444 280H505V329Q491 328 477 323L460 301L444 290Z"));
+
+  // Mask the repair to the cut. Everywhere outside it retains the original
+  // stationary plate, including the post and the paper lying on the counter.
+  fill.globalCompositeOperation = "destination-in";
+  const mask = layer();
+  const matte = mask.getContext("2d");
+  matte.setTransform(scale, 0, 0, scale, -left * scale, -top * scale);
+  matte.fill(outline);
+  matte.lineWidth = 2;
+  matte.stroke(outline);
+  fill.setTransform(1, 0, 0, 1, 0, 0);
+  fill.drawImage(mask, 0, 0);
+  const layers = { hands, counter };
+  prepared.set(image, layers);
+  return layers;
 }
 
 function minuteHand(ctx, image, [x, y, endX, endY, aspect], ticks) {
@@ -91,36 +114,37 @@ function minuteHand(ctx, image, [x, y, endX, endY, aspect], ticks) {
 }
 
 function passParcel(ctx, image, t) {
-  const receive = ease(t, .1, .68);
-  const move = (x, y) => {
-    const paper = band(x, 344, 390, 447, 511) * band(y, 280, 290, 327, 351);
-    return [x + paper * (13 - 30 * receive), y + paper * (2 - 7 * Math.sin(receive * Math.PI))];
-  };
-  deform(ctx, image, parcelGrid, move);
-  // A fixed shaft catches the top of the moving parcel. The hands and banknote
-  // are outside this face mask and retain their printed values.
-  const corners = [[390, 298], [422, 286], [451, 293], [424, 308]];
-  ctx.save();
+  const receive = ease(t, .10, .68);
+  if (!receive) return;
+  const { hands, counter } = prepared.get(image) || handoffLayers(image);
+  const [left, top, width, height] = handoffBounds;
+  ctx.drawImage(counter, left, top, width, height);
+  const dx = -9 * receive;
+  const dy = -3 * Math.sin(Math.PI * receive);
+  ctx.drawImage(hands, left + dx, top + dy, width, height);
+
+  // The elbow is planted. A short fold rolls between the stationary upper
+  // sleeve and the moving wrist without shifting the lower counter edge.
+  ctx.fillStyle = "#151515";
   ctx.beginPath();
-  corners.forEach(([x, y], index) => {
-    const [px, py] = move(x, y);
-    if (index === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-  });
-  ctx.closePath(); ctx.clip();
-  const shaft = ctx.createLinearGradient(398, 299, 431, 315);
-  shaft.addColorStop(0, "rgba(25,22,20,.32)");
-  shaft.addColorStop(.3, "rgba(25,22,20,.04)");
-  shaft.addColorStop(.52, "rgba(249,245,234,.28)");
-  shaft.addColorStop(.84, "rgba(249,245,234,.04)");
-  shaft.addColorStop(1, "rgba(25,22,20,.24)");
-  ctx.fillStyle = shaft;
-  ctx.fillRect(352, 258, 142, 94);
-  ctx.restore();
+  ctx.moveTo(483.5 + dx, 295 + dy);
+  ctx.lineTo(512, 291.75);
+  ctx.lineTo(512, 310);
+  ctx.lineTo(483.5 + dx, 311);
+  ctx.fill();
+  ctx.strokeStyle = "#e9e6e1";
+  ctx.lineWidth = 1.25;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(482.6 + dx, 302.8 + dy);
+  ctx.bezierCurveTo(488 + dx, 301.4 + dy, 500, 301.3, 505.1, 297.6);
+  ctx.quadraticCurveTo(509, 294.3, 511.8, 294.7);
+  ctx.stroke();
 }
 
 function drawAction(ctx, phase, image) {
   ctx.save();
-  ctx.scale(image.naturalWidth / 768, image.naturalHeight / 512);
+  ctx.scale(image.width / 768, image.height / 512);
   passParcel(ctx, image, phase);
   const elapsed = ease(phase, .03, .78);
   const minute = Math.floor(elapsed * 7) + ease((elapsed * 7) % 1, .86, 1);

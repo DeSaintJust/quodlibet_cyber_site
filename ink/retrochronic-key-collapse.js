@@ -129,7 +129,7 @@ function drawAction(ctx, phase, image) {
   const x = 902 - 436 * position;
   const y = 653 - 32 * position - 8 * Math.sin(Math.PI * position);
   ctx.save();
-  ctx.scale(image.naturalWidth / 1536, image.naturalHeight / 1024);
+  ctx.scale(image.width / 1536, image.height / 1024);
   carriage(ctx, x + 17, y);
   lens(ctx, image, x, y);
   ctx.restore();

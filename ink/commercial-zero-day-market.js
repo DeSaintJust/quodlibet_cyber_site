@@ -111,7 +111,7 @@ function drawAction(ctx, phase, image) {
   const turn = phase % 1;
   const position = turn - .28 * Math.sin(turn * 2 * Math.PI) / (2 * Math.PI);
   ctx.save();
-  ctx.scale(image.naturalWidth / 1536, image.naturalHeight / 1024);
+  ctx.scale(image.width / 1536, image.height / 1024);
   for (const wheel of reels) reel(ctx, image, wheel, position);
   subscription(ctx, image, position);
   ctx.restore();

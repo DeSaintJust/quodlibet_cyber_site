@@ -1,5 +1,5 @@
-import { createMotion, reserveCaptionSpace } from "./motion.js?v=f91fd8f6f2dd";
-import { prepareSituation, situations } from "./situations.js?v=f91fd8f6f2dd";
+import { createMotion, reserveCaptionSpace } from "./motion.js?v=f734abbbc6bf";
+import { prepareSituation, situations } from "./situations.js?v=f734abbbc6bf";
 
 function startTerminal() {
   const stage = document.querySelector("#service-animation");

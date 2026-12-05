@@ -1,6 +1,6 @@
-import { createInkScene } from "./ink/painter.js?v=f91fd8f6f2dd";
-import { createRenderer } from "./motion-renderer.js?v=f91fd8f6f2dd";
-import { situations } from "./situations.js?v=f91fd8f6f2dd";
+import { createInkScene } from "./ink/painter.js?v=f734abbbc6bf";
+import { createRenderer } from "./motion-renderer.js?v=f734abbbc6bf";
+import { situations } from "./situations.js?v=f734abbbc6bf";
 
 const transitionDuration = 550;
 const stillPhase = .78;
@@ -9,8 +9,8 @@ export const serviceDescriptions = scenes.map((scene) => scene.description);
 
 export function sceneTiming(caption) {
   const words = caption.trim().split(/\s+/).length;
-  const typingDuration = 4000;
-  const readingDuration = Math.max(6000, Math.ceil(words * 1000 / 3));
+  const typingDuration = 2667;
+  const readingDuration = Math.max(4000, Math.ceil(words * 1000 / 4.5));
   return { typingDuration, duration: typingDuration + readingDuration };
 }
 

@@ -1,6 +1,6 @@
-import { createInkScene } from "./ink/painter.js?v=f07b156777ec";
-import { createRenderer } from "./motion-renderer.js?v=f07b156777ec";
-import { situations } from "./situations.js?v=f07b156777ec";
+import { createInkScene } from "./ink/painter.js?v=a04e3333a5c5";
+import { createRenderer } from "./motion-renderer.js?v=a04e3333a5c5";
+import { situations } from "./situations.js?v=a04e3333a5c5";
 
 const serviceDuration = 3000;
 const transitionDuration = 550;

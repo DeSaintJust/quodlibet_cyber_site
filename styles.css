@@ -166,6 +166,23 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   font-size: clamp(1rem, 1.8vw, 1.65rem);
 }
 
+@media (max-width: 30rem) {
+  .situation-picker {
+    display: grid;
+    width: 100%;
+    gap: .3rem;
+  }
+  .situation-picker select {
+    width: 100%;
+    padding-inline: .5rem;
+    font-size: clamp(.875rem, 4vw, 1rem);
+  }
+}
+
 @media (max-width: 24.5rem) {
   .layout-page .terminal-line { min-height: 3.2em; }
+}
+
+@media (max-width: 22rem) {
+  .layout-page { --inset: .75rem; }
 }

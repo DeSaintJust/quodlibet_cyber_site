@@ -1,126 +1,121 @@
-function rise(t, start = .12, end = .7) {
-  const u = Math.max(0, Math.min(1, (t - start) / (end - start)));
+const ink = "#302b26";
+const paper = "#f1dabc";
+
+function ease(phase, first, last) {
+  const u = Math.max(0, Math.min(1, (phase - first) / (last - first)));
   return u * u * (3 - 2 * u);
 }
 
-function insulatedPost(p, x, y, scale) {
-  p.group(x, y, scale, () => {
-    p.path('M-23 4 L-20 -89 15 -94 26 3 Z', p.dim);
-    for (let r = 0; r < 5; r++) {
-      const h = -2 - 17 * r;
-      p.path(`M-36 ${h} Q-42 ${h - 8} -14 ${h - 12} Q23 ${h - 18} 37 ${h - 9} L31 ${h - 4} -20 ${h + 5} Z`, p.ink);
-      p.line([[-26, h - 2], [17, h - 9]], p.dim, 2);
-    }
-  });
+// The slot and the lip are two fixed edges of the illustrated event printer.
+// The strip clears the slot and then bends over the edge of its housing.
+function receipt(ctx, image, issued) {
+  if (issued <= 0) return;
+  const length = issued * 116;
+  function point(column, row) {
+    const fall = row / 116;
+    return [272 + column * (103 + 15 * fall) - 55 * fall * fall,
+      509 + row * .91 + 1.7 * column + 4 * Math.sin(fall * Math.PI)];
+  }
+
+  ctx.save();
+  ctx.beginPath();
+  for (let step = 0; step <= 16; step++) {
+    const [x, y] = point(0, length * step / 16);
+    if (step) ctx.lineTo(x, y);
+    else ctx.moveTo(x, y);
+  }
+  for (let step = 16; step >= 0; step--) ctx.lineTo(...point(1, length * step / 16));
+  ctx.closePath();
+  ctx.fillStyle = paper;
+  ctx.fill();
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+  ctx.clip();
+
+  // The clear sky supplies paper grain in the same impression as the desk.
+  const density = ctx.globalAlpha;
+  ctx.globalAlpha = density * .45;
+  const scale = image.naturalWidth / 960;
+  ctx.drawImage(image, 466 * scale, 130 * scale, 89 * scale, 56 * scale, 200, 508, 184, 113);
+  ctx.globalAlpha = density;
+  for (const [offset, from, to, width] of [
+    [12, .14, .71, 3], [20, .14, .84, 1.8], [26, .14, .65, 1.5],
+    [39, .14, .47, 2], [46, .14, .80, 1.5], [53, .14, .73, 1.5],
+  ]) {
+    if (length <= offset) continue;
+    const row = length - offset;
+    ctx.beginPath();
+    ctx.moveTo(...point(from, row));
+    ctx.lineTo(...point(to, row));
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+  ctx.restore();
 }
 
-function tenement(p, x, floor, width, height, lit, columns) {
-  p.group(x, floor, 1, () => {
-    p.path(`M0 0 L0 ${-height} ${width} ${-height - 11} ${width} -4 Z`, p.dark, p.dim, 2);
-    p.path(`M-6 ${-height} l8 -7 ${width - 2} -11 5 7 Z`, p.ink);
-    p.rect(width * .68, -height - 22, 15, 12, p.dim);
-    const rows = Math.max(2, Math.floor((height - 25) / 35));
-    const rowHeight = (height - 22) / rows,
-      colWidth = width / columns;
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < columns; col++) {
-        const wx = 6 + col * colWidth,
-          wy = -height + 11 + row * rowHeight - 9 * col / columns;
-        const shade = (row + col * 2) % 5 === 0 ? p.black : lit;
-        p.rect(wx, wy, colWidth * .55, rowHeight * .56, shade);
-        p.line([[wx + colWidth * .27, wy], [wx + colWidth * .27, wy + rowHeight * .56]], p.dark, 1.7);
-      }
-    }
-  });
+function blade(ctx, opening) {
+  ctx.save();
+  ctx.translate(389, 199.2);
+  ctx.rotate(-.73 * opening);
+  const arm = new Path2D("M-4 -3.4 L164 -4.4 190 -3.1 194 -.9 191 3.2 162 4.2 -4 3.9Z");
+  ctx.fillStyle = ink;
+  ctx.fill(arm);
+  ctx.fillStyle = "#9f8d77";
+  ctx.fill(new Path2D("M5 -2.7L180 -3.1 169 -1.8 43 -1.4Z M20 1.7L74 1.2 58 2.2 19 2.7Z M112 -.6L151 -1.5 142 .1 104 .5Z"));
+  ctx.fillStyle = ink;
+  ctx.beginPath();
+  ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#bba98f";
+  ctx.beginPath();
+  ctx.arc(-.6, -.7, 1.7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
 }
 
-function switchgear(p, opening) {
-  p.group(490, 303, .86, () => {
-    // The blade pivots on one porcelain support and lifts clear of the other.
-    p.path("M-123 117 L89 102 130 111 134 126 -86 145 -124 132Z", p.dark, p.dim, 2);
-    insulatedPost(p, -78, 115, .79);
-    insulatedPost(p, 80, 103, .77);
-    p.path("M65 18 L87 15 95 5 102 8 94 31 68 36Z", p.ink, p.black, 2);
-    p.group(-78, 34, 1, () => {
-      p.path("M-8 -8 L154 -19 165 -14 160 -7 5 7 -8 4Z", p.ink, p.black, 2);
-      p.brush(6, 0, 151, -12, 3, p.dim, 48);
-    }, -.62 * opening);
-    p.ellipse(-78, 34, 11, 11, p.dark, p.ink, 3);
-    p.ellipse(-79, 32, 3, 3, p.ink);
-  });
-}
+// The mullion interrupts the nearer building. Only its visible panes lose
+// their light; the far building and the protective relay keep their print values.
+const affectedWindowOutlines =
+  "M651 161L661 159 661 175 651 176Z M665 157L677 156 677 175 665 176Z " +
+  "M716 180L729 178 729 194 716 196Z M746 147L762 144 763 163 746 166Z " +
+  "M767 144L785 141 785 162 767 163Z M747 177L763 174 764 194 747 194Z " +
+  "M768 174L785 171 785 191 768 194Z M747 204L764 202 764 222 747 224Z " +
+  "M768 203L785 200 785 219 768 222Z";
+let affectedWindows;
 
-function protectionRelay(p, t) {
-  p.group(682, 375, .85, () => {
-    p.path("M-52 -69 L38 -78 66 -62 68 51 48 63 -54 64Z", p.dim, p.black, 3);
-    p.path("M-52 -68 L47 -63 48 61 -54 63Z", p.black, p.ink, 2);
-    p.path("M-43 -56 L38 -52 38 17 -43 18Z", p.dark, p.dim, 2);
-    p.path("M-32 -31 Q-5 -62 25 -30 L22 4 -31 4Z", p.ink);
-    for (let mark = -2; mark <= 2; mark++) {
-      const x = mark * 10;
-      p.line([[x, -35 + mark * mark * 2], [x * .83, -29 + mark * mark * 2]], p.black, 2);
-    }
-    p.line([[-5, 1], [-6 + 6 * Math.sin(t * 2 * Math.PI), -29]], p.black, 3);
-    p.ellipse(-5, 1, 4, 4, p.black);
-    p.ellipse(-23, 37, 11, 11, p.ink, p.dim, 2);
-    p.ellipse(-23, 37, 5.6, 5.6, p.red);
-    p.brush(-4, 39, 33, 39, 4, p.dim, 21);
-    p.hatch(52, -44, 9, 62, p.dark, 4);
-  });
-}
-
-function orderPrinter(p, issued) {
-  p.group(337, 359, .85, () => {
-    p.path("M-62 -26 L12 -41 51 -22 54 23 -18 46 -63 29Z", p.dim, p.black, 3);
-    p.path("M-64 -27 L8 -42 50 -23 -18 0Z", p.ink, p.black, 2);
-    p.path("M-47 -24 L9 -35 26 -28 -32 -14Z", p.black);
-    const length = 83 * issued;
-    p.path(`M-40 -21 Q-45 ${-23 - length * .62} -31 ${-22 - length} l56 -12 Q6 ${-26 - length * .54} 13 -33Z`, p.ink, p.dark, 1.5);
-    if (issued > .55) {
-      p.brush(-25, -11 - length, 16, -20 - length, 6, p.red, 13);
-      p.line([[-26, -6 - length], [0, -11 - length]], p.dark, 3);
-    }
-    p.brush(-50, 7, -23, 17, 5, p.dark, 35);
-  });
-}
-
-function draw(p, t) {
-  const issued = rise(t, .08, .29);
-  const opening = rise(t, .32, .51);
-  const outage = rise(t, .54, .65);
-  const light = Math.round(230 - 207 * outage);
-  const affected = `rgb(${light},${light},${light})`;
-
-  // Across one sightline: the city beyond the glass, the breaker in the yard,
-  // and the order arriving under the eyes of the control-room operator.
-  p.brush(239, 286, 748, 99, 55, p.dark, 22);
-  p.brush(273, 243, 620, 110, 7, p.dim, 34);
-  tenement(p, 387, 246, 72, 67, p.dim, 3);
-  tenement(p, 457, 239, 91, 80, affected, 4);
-  tenement(p, 551, 228, 88, 95, affected, 4);
-  tenement(p, 646, 216, 67, 74, p.ink, 3);
-  p.path("M252 269 L739 208 739 217 257 283Z", p.dark);
-  p.brush(260, 271, 736, 210, 3, p.ink, 8);
-  p.path("M374 164 L362 294 369 292 384 163Z M648 109 L647 228 655 225 659 106Z", p.black, p.dim, 1);
-  p.path("M342 374 L580 341 624 369 432 407Z", p.dark);
-  switchgear(p, opening);
-  orderPrinter(p, issued);
-
-  // The yard momentarily passes into shadow between impressions. The control
-  // room and live relay remain in view while the physical event is reintroduced.
-  const shadow = 1 - rise(t, 0, .10) + rise(t, .88, 1);
-  if (shadow > 0) p.path("M214 91 L753 77 754 424 219 430Z", `rgba(0,0,0,${shadow})`);
-
-  p.path("M191 414 L601 371 773 395 771 411 350 460 193 442Z", p.dark);
-  p.brush(204, 418, 606, 375, 4, p.ink, 7);
-  p.brush(353, 449, 760, 400, 7, p.black, 31);
-  p.person(243, 433, 1.05);
-  protectionRelay(p, t);
+function drawAction(ctx, phase, image) {
+  const issue = ease(phase, .015, .31);
+  const opening = ease(phase, .33, .56);
+  const outage = ease(phase, .575, .635);
+  // Dissolve the overprint at the end of the impression. The relay's light
+  // and the neighbouring windows are visible throughout the repeat.
+  const reset = ease(phase, .88, 1);
+  ctx.save();
+  ctx.scale(image.naturalWidth / 960, image.naturalHeight / 640);
+  ctx.globalAlpha = 1 - reset;
+  if (reset < 1) blade(ctx, opening);
+  if (reset) {
+    ctx.globalAlpha = reset;
+    blade(ctx, 0);
+  }
+  ctx.globalAlpha = 1;
+  ctx.save();
+  affectedWindows ??= new Path2D(affectedWindowOutlines);
+  ctx.clip(affectedWindows);
+  ctx.globalCompositeOperation = "darken";
+  ctx.fillStyle = `rgba(43,41,37,${outage * (1 - reset)})`;
+  ctx.fillRect(648, 138, 141, 91);
+  ctx.restore();
+  ctx.globalAlpha = 1 - reset;
+  receipt(ctx, image, issue);
+  ctx.restore();
 }
 
 export default {
   title: "the Kyiv substation",
   caption: "Industroyer sends a Kyiv substation an unauthorised order to open a breaker. The contacts part. In the flats on that circuit, the lights go out. The malware tries to disable the protective relay. The relay keeps watch for electrical faults.",
-  description: "A paper order rises from a control-room printer. Beyond it a breaker blade lifts clear, then two apartment blocks lose their lights. The neighbouring windows and the lamp on the working protective relay stay lit.",
-  draw,
+  description: "Beside a watchful operator, an order feeds from a printer. A metal blade lifts between two porcelain posts outside the window. The nearer block of flats goes dark. The neighbouring block and the protective relay on the desk stay lit.",
+  drawAction,
 };

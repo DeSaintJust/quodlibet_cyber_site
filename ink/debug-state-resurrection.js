@@ -1,91 +1,104 @@
-// Two records hang above one bench. The light comes from inside the casting.
-function inspectionRecord(p, x, y, scale, angle, factory) {
-  p.group(x, y, scale, () => {
-    p.sheet(-48, -66, 96, 134);
-    p.path("M-16 -68 Q-17 -78 -10 -82 L8 -82 Q14 -80 13 -75 L15 -65 10 -61 -12 -61Z", p.dim, p.black, 2);
-    p.brush(-36, -48, 20, -48, 4, p.dark, 31);
-    if (factory) {
-      p.path("M-19 -3 L-19 -16 Q-19 -41 -1 -41 Q18 -42 18 -19 L18 -4", null, p.dark, 6);
-      p.path("M-25 -10 L24 -10 23 18 -23 21Z", p.black);
-      p.ellipse(0, -1, 4, 4, p.ink);
-      p.line([[0, 0], [0, 9]], p.ink, 3);
-    } else {
-      p.path("M-31 -31 L27 -31 27 16 -31 16Z", null, p.dark, 1.8);
-      p.ticks(-2, -5, 1.5, p.dark);
-    }
-    p.line([[-35, 37], [-4, 36], [7, 35]], p.dim, 2);
-    p.path("M-13 49 q12 -18 10 -6 t10 -3 q4 -4 4 3 l18 -5", null, p.dark, 2.5);
-  }, angle);
-}
+// A slatted steel cover rides in the recessed front opening of the chassis.
+// The inspection mark appears on the separate sheet held up to the window.
+let aperture;
 
-function ease(t, from, to) {
-  const u = Math.max(0, Math.min(1, (t - from) / (to - from)));
+function ease(t, start, end) {
+  const u = Math.min(1, Math.max(0, (t - start) / (end - start)));
   return u * u * (3 - 2 * u);
 }
 
-function draw(p, t) {
-  const press = ease(t, .12, .29) - ease(t, .36, .48);
-  const wake = ease(t, .29, .60) - ease(t, .86, 1);
-  const reach = ease(t, .01, .23) - ease(t, .38, .62);
+function testBank(ctx, opened, image) {
+  aperture ??= new Path2D("M234 356Q234 350 241 350L559 356Q566 356 566 363L564 474Q563 479 556 480L239 490Q231 490 231 481Z");
+  ctx.save();
+  ctx.clip(aperture);
 
-  // The raking backlight passes behind the high rail and the suspended tickets.
-  p.brush(248, 350, 479, 116, 30, p.dark, 37);
-  p.brush(283, 327, 512, 106, 11, p.dim, 22);
-  p.brush(568, 264, 748, 101, 19, p.dark, 16);
-  p.brush(594, 259, 729, 127, 5, p.ink, 17);
-  p.path("M303 340 L303 130 313 116 319 118 316 341Z M675 294 L673 101 682 90 688 92 687 291Z", p.dark);
-  p.brush(310, 132, 310, 317, 3.5, p.dim, 54);
-  p.brush(681, 102, 683, 267, 3.5, p.dim, 22);
-  p.line([[293, 151], [464, 142], [694, 111]], p.dim, 2.5);
-  inspectionRecord(p, 377, 214, .90, -.12, true);
-  inspectionRecord(p, 611, 190, .95, -.13, false);
-
-  // The chamfered upper case casts a deep shadow on its front aperture.
-  p.brush(191, 452, 802, 338, 24, p.dark, 41);
-  p.brush(244, 433, 688, 348, 5.5, p.dim, 60);
-  p.path("M309 326 L396 258 622 217 Q649 214 665 230 L711 276 697 341 629 383 396 425 316 402Z", p.dark, p.black, 4);
-  p.path("M309 324 L396 258 622 217 Q642 214 656 225 L693 257 610 316 388 359Z", p.dim, p.black, 3);
-  p.path("M331 321 L404 270 623 231 649 250 582 299 384 336Z", p.black);
-  p.brush(328, 330, 390, 351, 5.5, p.ink, 12);
-  p.brush(394, 351, 609, 310, 3, p.ink, 72);
-
-  // A pale ceramic package and two etched tracks sit behind the upper glass.
-  p.path("M437 288 L469 262 545 249 563 259 532 286 455 302Z", p.dark, p.dim, 2);
-  p.path("M452 285 L479 265 535 255 547 260 522 280 467 292Z", p.ink);
-  p.brush(474, 282, 517, 273, 3, p.dim, 21);
-  p.path("M425 287 L405 292 389 308 370 314 M543 280 L562 276 578 260 606 253", null, p.dim, 2.5);
-  p.path("M408 315 L425 312 436 301 450 299 M541 252 L553 243 594 236", null, p.dark, 3);
-  p.path("M391 360 L611 318 690 265 687 332 617 373 394 416Z", p.black, p.dim, 2.3);
-  p.path("M421 364 L559 338 558 377 422 404Z", p.dark, p.dim, 2);
-  p.path("M432 367 L548 345 546 368 433 391Z", p.black);
-
-  // On reset the shutter slides back from a second row of live contacts.
-  for (let i = 0; i < 5; i++) {
-    const x = 439 + i * 21;
-    const y = 381 - i * 4;
-    p.path(`M${x} ${y} l4 -13 8 -2 -2 13Z`, p.red);
+  // Two fixed mounting rails and four ceramic controls catch the window light.
+  const rail = new Path2D("M248 405L555 404L554 461L247 468Z");
+  ctx.fillStyle = "#393731";
+  ctx.fill(rail);
+  ctx.strokeStyle = "#736f62";
+  ctx.lineWidth = 1.8;
+  ctx.stroke(rail);
+  for (let i = 0; i < 4; i++) {
+    const x = 282 + 77 * i;
+    const y = 436 - i * 1.1;
+    ctx.fillStyle = "#080909";
+    ctx.beginPath();
+    ctx.ellipse(x + 1, y + 2, 20, 19, -.09, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#a5a092";
+    ctx.beginPath();
+    ctx.ellipse(x, y - 1, 16, 16.6, -.09, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#161713";
+    ctx.beginPath();
+    ctx.ellipse(x, y - 1, 10, 11.2, -.09, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#e1dac8";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.ellipse(x, y - 1, 14, 14.5, -.09, Math.PI * 1.05, Math.PI * 1.62);
+    ctx.stroke();
   }
-  const shutter = 433 + wake * 113;
-  p.path(`M${shutter} ${365 - wake * 21} L548 343 548 369 ${shutter} ${391 - wake * 21}Z`, p.dark);
-  p.line([[shutter, 366 - wake * 21], [shutter, 390 - wake * 21]], p.dim, 2);
-  p.brush(409, 411, 610, 373, 4, p.dim, 83);
-  p.path("M626 328 L674 297 672 310 628 338Z M626 342 L674 311 672 322 628 352Z", p.dark);
 
-  // A thumb on the spring-loaded reset button connects the action to the bench.
-  p.ellipse(361, 366, 17, 12, p.black, p.dim, 2);
-  p.ellipse(359 + press * 2, 361 + press * 4, 12, 7, p.ink, p.black, 2);
-  p.group(319 + 41 * reach, 381 - 22 * reach + press * 6, .99, () => {
-    p.path("M-249 46 Q-220 27 -189 26 L-165 16 -145 16 -118 7 -107 30 -139 45 -154 49 -174 65 -231 83Z", p.dark);
-    p.brush(-220, 44, -128, 15, 8, p.dim, 23);
-    p.brush(-202, 49, -169, 36, 5, p.ink, 56);
-    p.path("M-191 61 L-160 30 -172 51 -144 38 -164 56Z", p.black);
-    p.hand(0, 0);
-  }, -.41);
+  ctx.translate(0, -140 * opened);
+  const sx = image.naturalWidth / 900;
+  const sy = image.naturalHeight / 600;
+  // Steel grain sampled from the same painted casing, under its six folded ribs.
+  ctx.drawImage(image, 86 * sx, 320 * sy, 125 * sx, 51 * sy, 228, 349, 342, 143);
+  ctx.fillStyle = "rgba(48,47,41,.30)";
+  ctx.fillRect(228, 349, 342, 143);
+  for (let i = 0; i < 6; i++) {
+    const y = 362 + i * 23;
+    const slope = 4 - i * 2.3;
+    ctx.fillStyle = "#46453c";
+    ctx.fill(new Path2D(`M229 ${y}l340 ${slope}v3l-340 ${-slope + 2}Z`));
+    ctx.strokeStyle = "#e0dac9";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(232, y + 5);
+    ctx.lineTo(566, y + slope + 4);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawAction(ctx, phase, image) {
+  ctx.save();
+  ctx.scale(image.naturalWidth / 900, image.naturalHeight / 600);
+  const restart = ease(phase, .025, .10) * (1 - ease(phase, .14, .23));
+  const opened = ease(phase, .13, .49) * (1 - ease(phase, .88, .99));
+  testBank(ctx, opened, image);
+
+  // The enamel restart indicator briefly goes dark as power cycles.
+  ctx.fillStyle = `rgba(30,29,25,${.83 * restart})`;
+  ctx.beginPath();
+  ctx.ellipse(173, 415, 15.2, 16.8, .2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // The report concerns the software while the controls below remain exposed.
+  const impression = ease(phase, .46, .65) * (1 - ease(phase, .91, 1));
+  ctx.save();
+  ctx.translate(665, 160);
+  ctx.transform(1, -.055, .25, 1, 0, 0);
+  ctx.strokeStyle = `rgba(32,32,26,${impression})`;
+  ctx.lineWidth = 2.3;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 28, 18, -.16, .10, 5.98);
+  ctx.stroke();
+  ctx.lineWidth = 4.2;
+  ctx.beginPath();
+  ctx.moveTo(-12, -.5);
+  ctx.lineTo(-4, 7);
+  ctx.lineTo(13, -9);
+  ctx.stroke();
+  ctx.restore();
+  ctx.restore();
 }
 
 export default {
   title: "Debug-State Resurrection",
   caption: "A storage controller restarts. Its factory test controls can reopen, letting an intruder change how the device boots. The security check reads the software, misses the open controls and hands the operator a clean report.",
-  description: "A lock record and a signed firmware check hang above a metal controller. A hand presses reset. A shutter below the chip slides back to reveal a row of red contacts.",
-  draw,
+  description: "Window light falls across a metal controller and an operator holding an inspection sheet. The restart light dips. A steel shutter lifts to expose a row of test controls while the report receives a clean mark.",
+  drawAction,
 };

@@ -1,133 +1,136 @@
-function progress(t, start, end) {
-  const u = Math.min(1, Math.max(0, (t - start) / (end - start)));
+// The parcel moves within the two fixed wrists on the 1536 × 1024 print.
+const parcelGrid = [
+  [344, 360, 378, 390, 411, 435, 454, 471, 491, 511],
+  [272, 281, 288, 300, 315, 330, 340, 351],
+];
+const clockFace = [675.5, 81, 717, 53, .92];
+
+function ease(t, start, end) {
+  const u = Math.max(0, Math.min(1, (t - start) / (end - start)));
   return u * u * (3 - 2 * u);
 }
 
-function banknote(p, x, y, size, tilt = 0) {
-  p.group(x, y, size, () => {
-    p.path("M-57 -24 L53 -28 60 20 -51 28Z", p.ink, p.black, 2);
-    p.path("M-49 -17 L45 -21 51 13 -45 20Z", null, p.black, 2);
-    p.ellipse(0, -1, 14, 16, p.dark);
-    p.path("M-6 11 L-5 6 -1 4 -3 0 -5 -3 -4 -9 1 -12 6 -10 7 -6 10 -2 7 0 7 4 4 5 5 9 9 12Z", p.ink);
-    p.hatch(-35, -9, 12, 20, p.dim, 3);
-    p.hatch(24, -12, 11, 20, p.dim, 3);
-  }, tilt);
+function band(x, left, fullLeft, fullRight, right) {
+  return ease(x, left, fullLeft) * (1 - ease(x, fullRight, right));
 }
 
-function wrappedParcel(p, x, y, size) {
-  p.group(x, y, size, () => {
-    p.path("M-69 -36 L8 -56 69 -34 2 -12Z", p.ink, p.black, 2);
-    p.path("M-69 -36 L2 -12 3 44 -65 19Z", p.dim, p.black, 2);
-    p.path("M2 -12 L69 -34 66 19 3 44Z", p.dark, p.dim, 2);
-    p.path("M-42 -43 L-33 -46 33 -23 24 -20Z M-36 -25 L-27 -22 -25 33 -33 30Z", p.black);
-    p.line([[-35, -24], [35, -46]], p.black, 4);
-    p.line([[30, -21], [28, 34]], p.ink, 2.5);
-    p.hatch(10, 3, 12, 18, p.dim, 4);
-  });
+// Each triangle samples the original printed ink, including the visible skin
+// and cuffs supporting the box. Shared vertices and a small subpixel overlap
+// keep the grain continuous as a sleeve straightens or the other wrist yields.
+function triangle(ctx, image, a, b, c, ax, ay, bx, by, cx, cy) {
+  const [pa, qa] = a, [pb, qb] = b, [pc, qc] = c;
+  const dx = bx - ax, dy = by - ay, ex = cx - ax, ey = cy - ay;
+  const inverse = 1 / (dx * ey - dy * ex);
+  const m11 = ((pb - pa) * ey - (pc - pa) * dy) * inverse;
+  const m12 = ((qb - qa) * ey - (qc - qa) * dy) * inverse;
+  const m21 = ((pc - pa) * dx - (pb - pa) * ex) * inverse;
+  const m22 = ((qc - qa) * dx - (qb - qa) * ex) * inverse;
+  const midX = (pa + pb + pc) / 3, midY = (qa + qb + qc) / 3;
+  ctx.save();
+  ctx.beginPath();
+  for (const [index, vertex] of [a, b, c].entries()) {
+    const offX = vertex[0] - midX, offY = vertex[1] - midY;
+    const pad = .68 / Math.max(1, Math.hypot(offX, offY));
+    const x = vertex[0] + offX * pad, y = vertex[1] + offY * pad;
+    if (index === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.clip();
+  ctx.transform(m11, m12, m21, m22, pa - m11 * ax - m21 * ay, qa - m12 * ax - m22 * ay);
+  // Limit texture sampling to this cell plus its antialiasing margin.
+  const sx = Math.min(ax, bx, cx) - 3, sy = Math.min(ay, by, cy) - 3;
+  const w = Math.max(ax, bx, cx) - sx + 3, h = Math.max(ay, by, cy) - sy + 3;
+  ctx.drawImage(image, sx * 2, sy * 2, w * 2, h * 2, sx, sy, w, h);
+  ctx.restore();
 }
 
-function highWindows(p) {
-  // One cornice and a continuous rail carry the eye through three separate counters.
-  p.path("M184 163 L708 104 775 119 244 184Z", p.dark);
-  p.brush(192, 158, 715, 101, 5, p.dim, 11);
-  p.path("M264 184 L372 170 363 180 270 195Z M417 166 L580 146 583 151 427 176Z M638 140 L729 129 720 136 640 150Z", p.ink);
-  p.brush(226, 280, 342, 184, 31, p.dark, 33);
-  p.brush(415, 272, 558, 161, 28, p.dark, 36);
-  p.brush(613, 237, 699, 166, 18, p.dark, 38);
-}
-
-function cashGrille(p, t) {
-  p.group(320, 259, .89, () => {
-    p.path("M-76 -66 L53 -82 71 -75 67 40 -68 60Z", p.dark, p.dim, 2);
-    p.path("M-63 -55 L49 -68 47 32 -62 46Z", p.black);
-    banknote(p, -5, 14, .73, -.15);
-    for (let bar = 0; bar < 6; bar++) {
-      const x = -60 + bar * 21;
-      p.line([[x, -58 - bar * 2.4], [x, 45 - bar * 2.3]], p.dim, 4);
+function deform(ctx, image, [xs, ys], move) {
+  const points = ys.map(y => xs.map(x => move(x, y)));
+  for (let row = 1; row < ys.length; row++) {
+    const top = ys[row - 1], bottom = ys[row];
+    for (let col = 1; col < xs.length; col++) {
+      const left = xs[col - 1], right = xs[col];
+      const a = points[row - 1][col - 1], b = points[row - 1][col];
+      const c = points[row][col - 1], d = points[row][col];
+      triangle(ctx, image, a, b, c, left, top, right, top, left, bottom);
+      triangle(ctx, image, d, c, b, right, bottom, left, bottom, right, top);
     }
-    p.path("M-69 44 L57 27 70 37 -56 57Z", p.ink);
-    p.brush(-55, 51, 55, 36, 3, p.dark, 42);
+  }
+}
+
+function minuteHand(ctx, image, [x, y, endX, endY, aspect], ticks) {
+  // Lift only the original minute hand using clean paper from the opposite
+  // dial sector. The hour hand, metal bezel, minute marks and shadow stay put.
+  ctx.save();
+  const tipX = endX - x, tipY = endY - y;
+  const len = Math.hypot(tipX, tipY), nx = -tipY / len, ny = tipX / len;
+  ctx.beginPath();
+  ctx.moveTo(x + nx * 3.6, y + ny * 3.6);
+  ctx.lineTo(endX + tipX / len * 1.5 + nx * 2.5, endY + tipY / len * 1.5 + ny * 2.5);
+  ctx.lineTo(endX + tipX / len * 1.5 - nx * 2.5, endY + tipY / len * 1.5 - ny * 2.5);
+  ctx.lineTo(x - nx * 3.6, y - ny * 3.6);
+  ctx.closePath();
+  ctx.clip();
+  ctx.translate(2 * x, 2 * y);
+  ctx.scale(-1, -1);
+  ctx.drawImage(image, 0, 0, 768, 512);
+  ctx.restore();
+
+  // Turn the cut of the hand in the perspective of the elliptical face.
+  const angle = Math.atan2(tipY, tipX / aspect) + ticks * Math.PI / 30;
+  const radius = Math.hypot(tipX / aspect, tipY);
+  const vx = aspect * radius * Math.cos(angle), vy = radius * Math.sin(angle);
+  const n = Math.hypot(vx, vy), width = len * .047;
+  ctx.fillStyle = "#28251f";
+  ctx.beginPath();
+  ctx.moveTo(x - vy / n * width, y + vx / n * width);
+  ctx.lineTo(x + vx, y + vy);
+  ctx.lineTo(x + vy / n * width, y - vx / n * width);
+  ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x, y, width * 1.65, width * 1.4, 0, 0, Math.PI * 2); ctx.fill();
+}
+
+function passParcel(ctx, image, t) {
+  const receive = ease(t, .1, .68);
+  const move = (x, y) => {
+    const paper = band(x, 344, 390, 447, 511) * band(y, 280, 290, 327, 351);
+    return [x + paper * (13 - 30 * receive), y + paper * (2 - 7 * Math.sin(receive * Math.PI))];
+  };
+  deform(ctx, image, parcelGrid, move);
+  // A fixed shaft catches the top of the moving parcel. The hands and banknote
+  // are outside this face mask and retain their printed values.
+  const corners = [[390, 298], [422, 286], [451, 293], [424, 308]];
+  ctx.save();
+  ctx.beginPath();
+  corners.forEach(([x, y], index) => {
+    const [px, py] = move(x, y);
+    if (index === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
   });
-  const reach = .5 - .5 * Math.cos(t * 2 * Math.PI);
-  p.hand(286 + 16 * reach, 294 - 6 * reach, .58, -.33);
+  ctx.closePath(); ctx.clip();
+  const shaft = ctx.createLinearGradient(398, 299, 431, 315);
+  shaft.addColorStop(0, "rgba(25,22,20,.32)");
+  shaft.addColorStop(.3, "rgba(25,22,20,.04)");
+  shaft.addColorStop(.52, "rgba(249,245,234,.28)");
+  shaft.addColorStop(.84, "rgba(249,245,234,.04)");
+  shaft.addColorStop(1, "rgba(25,22,20,.24)");
+  ctx.fillStyle = shaft;
+  ctx.fillRect(352, 258, 142, 94);
+  ctx.restore();
 }
 
-function paymentWindow(p, t) {
-  p.person(459, 356, .70, "reach");
-  p.group(489, 250, .81, () => {
-    p.sheet(-34, -46, 68, 92);
-    p.brush(-22, -30, 22, -31, 4, p.dark, 19);
-    p.line([[-22, -20], [9, -21]], p.dim, 2);
-    p.ticks(1, 12, 1.35, p.red);
-  }, -.14);
-  // The parcel enters from below the counter and leaves below the buyer's elbow.
-  const release = progress(t, .25, .83);
-  const raised = progress(t, .08, .28) * (1 - progress(t, .80, .96));
-  if (raised === 0) return;
-  const x = 448 + 96 * release;
-  const y = 345 - 65 * raised - 10 * Math.sin(Math.PI * release);
-  wrappedParcel(p, x, y, .64);
-  p.hand(534 + 33 * release, 336 - 49 * raised, -.47, .16);
-}
-
-function claimsWindow(p, t) {
-  p.group(662, 202, .74, () => {
-    p.ellipse(0, 0, 43, 43, p.dim, p.black, 3);
-    p.ellipse(0, 0, 37, 37, p.ink, p.black, 2);
-    for (let hour = 0; hour < 12; hour++) {
-      p.group(0, 0, 1, () => p.line([[0, -32], [0, -27]], p.black, 2), hour * Math.PI / 6);
-    }
-    p.line([[-1, 0], [-15, 8]], p.black, 4);
-    const angle = 2 * Math.PI * t;
-    p.line([[0, 0], [24 * Math.sin(angle), -24 * Math.cos(angle)]], p.black, 2.5);
-    p.ellipse(0, 0, 4, 4, p.black);
-  });
-  p.path("M624 274 L653 269 659 258 699 251 708 295 625 306Z", p.dark, p.dim, 2);
-  p.path("M623 277 L700 264 698 296 627 308Z", p.dim, p.black, 2);
-  p.path("M642 279 L675 274 674 282 642 287Z", p.ink);
-}
-
-function waitingCustomer(p) {
-  // A seated claimant in profile, holding the duplicate docket with both hands.
-  p.group(682, 399, 1, () => {
-    p.path("M-5 -76 Q10 -84 25 -94 Q37 -97 44 -85 L49 -42 69 -2 39 5 14 -23 -12 -17 -37 -10 -44 -22 -26 -48Z", p.black, p.dim, 2);
-    p.path("M8 -76 L22 -86 19 -62 0 -42 -22 -32 -29 -34 -7 -48Z M34 -79 L39 -84 44 -62 39 -49Z", p.dim);
-    p.path("M17 -126 Q21 -139 35 -137 Q49 -137 55 -128 L56 -113 51 -99 40 -89 26 -91 24 -96 14 -100 13 -105 8 -105 13 -114Z", p.ink);
-    p.path("M16 -125 Q19 -140 36 -141 Q56 -140 59 -123 L57 -108 51 -97 42 -93 36 -99 37 -111 30 -118 27 -115 24 -108 20 -110 21 -118 13 -120Z", p.black, p.dim, 1.5);
-    p.path("M13 -112 L18 -114 20 -111 16 -110Z M15 -102 L23 -103 18 -100Z", p.dark);
-    p.path("M22 -92 L30 -93 37 -87 28 -78 17 -79Z", p.ink);
-    p.group(-28, -55, 1, () => {
-      p.sheet(-21, -21, 39, 49, p.ink);
-      p.brush(-15, -12, 7, -12, 3, p.dark, 55);
-      p.line([[-15, -4], [0, -4]], p.dim, 2);
-    }, -.22);
-    p.path("M0 -64 Q8 -55 6 -46 L-11 -33 -27 -34 -35 -40 -38 -50 -34 -52 -29 -47 -24 -47 -21 -52 -16 -50 -16 -44 -8 -48Z", p.ink, p.black, 2);
-    p.brush(13, -31, 32, -6, 3, p.dim, 22);
-  });
-}
-
-function draw(p, t) {
-  highWindows(p);
-  cashGrille(p, t);
-  claimsWindow(p, t);
-  paymentWindow(p, t);
-  // The depth of the central counter occludes the parcel at both loop boundaries.
-  p.path("M178 344 L745 280 792 308 295 407 178 380Z", p.dark);
-  p.path("M178 344 L745 280 748 286 179 353Z", p.ink);
-  p.path("M187 357 L747 293 759 297 198 364Z", p.black);
-  p.path("M293 400 L790 307 795 320 296 421 189 389 187 378Z", p.black, p.dim, 2);
-  p.brush(293, 409, 781, 314, 5, p.dim, 8);
-  // A pier separates the cash passage from the merchant's hatch.
-  p.path("M382 161 L402 159 400 315 384 318Z", p.dark);
-  p.brush(387, 163, 388, 314, 3, p.ink, 26);
-  p.path("M592 140 L612 137 608 295 592 298Z", p.dark);
-  p.brush(598, 144, 594, 295, 3, p.dim, 15);
-  waitingCustomer(p);
+function drawAction(ctx, phase, image) {
+  ctx.save();
+  ctx.scale(image.naturalWidth / 768, image.naturalHeight / 512);
+  passParcel(ctx, image, phase);
+  const elapsed = ease(phase, .03, .78);
+  const minute = Math.floor(elapsed * 7) + ease((elapsed * 7) % 1, .86, 1);
+  minuteHand(ctx, image, clockFace, minute);
+  ctx.restore();
 }
 
 export default {
   title: "three counters in a clearing house",
   caption: "A forged ledger entry can put a depositor’s money on hold. A forged payment notice can send a parcel out the door and leave the shop unpaid. At an insurer, erasing the evidence for an approved claim can leave the claimant waiting for money already due.",
-  description: "Three separate incidents share an imagined clearing house. A depositor reaches towards a banknote behind a locked grille. A parcel passes under a forged receipt at a second counter. A claimant holds a docket beside an empty file as the clock turns.",
-  draw,
+  description: "Tall windows light three separate counters in a clearing house. A depositor reaches for banknotes behind a grille. A merchant passes a wrapped parcel through a shaft of light into a buyer’s hands. At the claims desk, a claimant reads a docket beside an empty tray as the clock advances.",
+  drawAction,
 };

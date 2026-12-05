@@ -1,5 +1,5 @@
-import { createMotion } from "./motion.js?v=1d762a09b037";
-import { situations, prepareSituation } from "./situations.js?v=1d762a09b037";
+import { createMotion } from "./motion.js?v=1800242d69b0";
+import { situations, prepareSituation } from "./situations.js?v=1800242d69b0";
 
 function randomPortrait(choices) {
   return choices[Math.floor(Math.random() * choices.length)];
@@ -16,6 +16,7 @@ function startTerminal() {
   const requested = new URLSearchParams(location.search).get("situation");
   let next = situations.find(({ id }) => id === requested) ?? randomPortrait(situations);
   let remaining = situations.filter(situation => situation !== next);
+  let displayed;
 
   const motion = createMotion(stage, {
     onComplete: playNext,
@@ -55,13 +56,17 @@ function startTerminal() {
     panel.setAttribute("aria-label", `${situation.name} portrait`);
     measureControls();
     motion.start(situation);
+    // Full-resolution prints are decoded ahead of their turn. Release the
+    // outgoing one so a phone need not retain an entire round in memory.
+    if (displayed && displayed !== situation) delete displayed.plate;
+    displayed = situation;
 
     if (!remaining.length) remaining = [...situations];
     // At the start of a new round, draw a different portrait first.
     const choices = remaining.length > 1 ? remaining.filter(entry => entry !== situation) : remaining;
     next = randomPortrait(choices);
     remaining.splice(remaining.indexOf(next), 1);
-    if (stage.dataset.state === "playing") prepareSituation(next);
+    if (stage.dataset.state === "playing" || stage.dataset.state === "loading") prepareSituation(next);
   }
 
   playNext();

@@ -1,134 +1,248 @@
-// The paper feed pictures a running file system. The CRT behind it shows the later boot.
-function bench(p) {
-  p.brush(242, 36, 585, 329, 32, p.dark, 6);
-  p.brush(261, 39, 548, 276, 9, p.dim, 8);
-  p.brush(289, 29, 503, 207, 4, p.ink, 10);
-  p.path("M557 55 L562 59 560 206 552 211 Z M708 48 L714 45 716 200 707 205Z", p.dark);
-  p.path("M167 385 L681 254 841 297 366 483 182 488Z", p.dark);
-  p.path("M168 383 L674 253 826 289 675 261 190 391Z", p.dim);
-  p.path("M183 488 L366 483 844 298 841 317 377 509 187 509Z", p.black, p.dark, 3);
-  p.brush(215, 486, 374, 481, 5, p.dim, 24);
-  p.brush(381, 478, 825, 304, 4, p.dim, 21);
-  p.path("M312 486 L325 485 315 534 307 533Z M788 335 L800 328 805 405 800 411Z", p.dark);
+// Registration in the 768 × 512 working space of the repair-bench print.
+const sheet = [
+  [604, 350, 699, 343], [568, 375, 676, 374], [526, 392, 647, 404], [479, 399, 610, 427],
+  [428, 401, 548, 442], [388, 410, 493, 452], [355, 431, 443, 463], [325, 452, 388, 477],
+];
+const glass = [[55, 305], [120, 323], [60, 369]];
+const photograph = [126, 88, 281, 238];
+const rollerOutline = 'M617 293 L737 256 720 325 608 338Z';
+const paperWhite = '#f8efdd';
+const blackInk = '#161512';
+const pageWidth = 384;
+const pageHeight = 400;
+const prepared = new WeakMap();
+
+function ease(t, a, b) {
+  const u = Math.max(0, Math.min(1, (t - a) / (b - a)));
+  return u * u * (3 - 2 * u);
 }
 
-function monitor(p, screen) {
-  // An enamel CRT in shallow perspective, with a curved glass face.
-  p.path("M-152 -94 L-117 -119 L126 -119 L155 -101 L145 69 L113 99 L-149 88 Z", p.dark, p.dim, 3);
-  p.path("M-155 -100 Q-106 -112 118 -103 Q138 -103 138 -84 L128 70 Q128 87 112 91 L-148 83 Q-160 82 -160 66 Z", p.ink);
-  p.path("M-147 -90 Q-44 -97 77 -87 Q88 -87 89 -74 L84 41 Q83 54 72 55 Q-36 63 -143 49 Q-152 48 -151 37 Z", p.black);
-  p.path("M-142 -81 Q-62 -89 70 -80 Q79 -79 78 -72 Q-29 -79 -141 -73 Z", p.dim);
-  p.path("M-150 66 Q-35 76 84 66 L79 76 L-146 71 Z", p.dim);
-  for (let i = 0; i < 12; i++) {
-    const x = 100 + i % 4 * 6,
-      y = -71 + Math.floor(i / 4) * 6;
-    p.ellipse(x, y, 1.7, 1.6, p.dark);
-  }
-  for (const [y, r] of [[-12, 9], [21, 7]]) {
-    p.ellipse(107, y, r, r, p.black);
-    p.line([[105, y + 3], [110, y - 4]], p.ink, 1.5);
-  }
-  p.ellipse(117, 59, 3, 3, p.black);
-  p.path("M-87 88 L58 92 L61 104 L-103 104 Z", p.black, p.dim, 2);
-  screen();
+function surface() {
+  const canvas = document.createElement('canvas');
+  canvas.width = pageWidth;
+  canvas.height = pageHeight;
+  return canvas;
 }
 
-function towerFan(p, angle) {
-  p.ellipse(0, 0, 41, 41, p.black, p.dim, 2);
-  for (let n = 0; n < 5; n++) {
-    p.group(0, 0, 1, () => {
-      p.path("M3 -7 C7 -18 23 -33 31 -23 C39 -9 28 -8 14 -6 L6 0 Z", p.dim);
-    }, angle + n * Math.PI * 2 / 5);
-  }
-  p.ellipse(0, 0, 30, 30, null, p.dark, 1.8);
-  p.line([[-32, -23], [34, 21]], p.black, 3);
-  p.line([[-29, 27], [28, -28]], p.black, 3);
-  p.ellipse(0, 0, 8, 8, p.ink, p.black, 3);
+function seeded(seed) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
 }
 
-function paymentScreen(p, t) {
-  const loading = Math.min(1, t / .32);
-  if (t < .36) {
-    p.rect(-104, -12, 129 * Math.min(1, t / .035), 7, p.dark);
-    p.rect(-104, -12, 129 * loading, 7, p.ink);
-    return;
-  }
+function loadPrint(image) {
+  // The running computer and its paper analogue carry the same workshop
+  // record. The photograph on the page is a detail of the workshop window.
+  const original = surface();
+  const src = original.getContext('2d');
+  const [x, y, w, h] = photograph;
+  const sx = image.naturalWidth / 768;
+  const sy = image.naturalHeight / 512;
+  src.drawImage(image, x * sx, y * sy, w * sx, h * sy, 20, 49, 344, 211);
+  src.strokeStyle = blackInk;
+  src.lineWidth = 1.9;
+  src.strokeRect(19, 48, 346, 213);
 
-  p.brush(-122, -57, 56, -59, 7, p.dim, 42);
-  p.ellipse(-86, -7, 21, 21, p.red, p.ink, 1.5);
-  p.path("M-82 -19 Q-96 -22 -96 -12 Q-95 -8 -85 -7 Q-73 -5 -79 3 Q-83 8 -95 4 M-87 -24 L-87 9", null, p.ink, 2.8);
-  p.line([[-45, -28], [49, -29]], p.ink, 4);
-  p.line([[-45, -15], [31, -16]], p.dim, 2.5);
-  p.ellipse(-34, 11, 9, 9, null, p.red, 4);
-  p.path("M-25 11 L18 11 18 20 11 20 11 15 4 15 4 20 -1 20 -1 15 -25 15Z", p.red);
-
-  // The demand resolves down the phosphor face and contracts into darkness
-  // at the end of the loop. The foreground paper continues in one direction.
-  const reveal = Math.min(1, (t - .36) / .19);
-  p.rect(-128, -62 + 98 * reveal, 190, 98 * (1 - reveal), p.black);
-  const closing = Math.max(0, (t - .94) / .06);
-  p.rect(-128, -63, 190, closing * 100, p.black);
-}
-
-const skyline = [8, 12, 17, 23, 29, 23, 20, 25, 31, 37, 45, 40, 34, 29, 33, 27, 22, 16, 13, 18, 15, 9];
-const writing = [[19, 104], [27, 79], [35, 95]];
-
-function fileStrip(p, t) {
-  p.rect(-74, -104, 148, 212, p.ink);
-  // A continuous engraved landscape and a few lines of type feed under the
-  // roller. Crop each column to the open upper half of the machine.
-  const offset = t * 102;
-  for (const origin of [-153 + offset, -51 + offset]) {
-    skyline.forEach((height, i) => {
-      const top = Math.max(-101, origin - height);
-      const bottom = Math.min(-9, origin);
-      p.rect(-60 + i * 5.3, top, 5.6, Math.max(0, bottom - top), i % 6 === 0 ? p.dark : p.black);
-    });
-    for (const [row, length] of writing) {
-      const y = origin + row;
-      const top = Math.max(-101, y);
-      p.rect(-60, top, length, Math.max(0, Math.min(-9, y + 3) - top), p.dark);
+  const noise = seeded(5);
+  src.fillStyle = blackInk;
+  src.fillRect(19, 23, 186, 7);
+  src.fillRect(20, 35, 117, 2.7);
+  src.fillRect(313, 33, 51, 3);
+  for (let row = 0; row < 7; row++) {
+    for (const start of [20, 203]) {
+      let left = start;
+      while (left < start + 135) {
+        const length = 13 + Math.floor(noise() * 33);
+        src.fillRect(left, 284 + row * 12, length, 2.6 + noise());
+        left += length + 3 + noise() * 4;
+      }
     }
   }
-  // Only the edges and perforations of the file survive downstream.
-  p.rect(-62, 3, 123, 105, p.black);
-  for (let y = -15 + (t * 102) % 17; y < 109; y += 17) {
-    const top = Math.max(4, y);
-    p.rect(-60, top, 119, Math.max(0, Math.min(106, y + 6) - top), p.red);
-  }
-  for (let y = -117 + (t * 102) % 17; y < 108; y += 17) {
-    if (y > -103 && y < 105) {
-      p.ellipse(-68, y, 2, 2.2, p.black);
-      p.ellipse(68, y, 2, 2.2, p.black);
+
+  const spoiled = surface();
+  const dry = spoiled.getContext('2d');
+  // Strands share a horizontal pull but break at different points. Keeping
+  // their footprint stable makes the overprint travel with the actual feed.
+  for (let row = -1; row < 16; row++) {
+    const y = 15 + row * 27 + noise() * 2;
+    const thickness = 14 + noise() * 10;
+    const edge = 8 + noise() * 13;
+    for (let bristle = 0; bristle < 46; bristle++) {
+      dry.fillStyle = noise() < .1 ? '#5a5349' : blackInk;
+      let left = edge + noise() ** 2 * 26;
+      const end = 372 - noise() ** 2 * 30;
+      const yy = y + bristle / 46 * thickness + noise() * 1.8;
+      while (left < end) {
+        const right = Math.min(end, left + 24 + noise() ** .45 * 149);
+        dry.beginPath();
+        dry.moveTo(left, yy);
+        dry.lineTo(right, yy + noise() * 1.9 - .9);
+        dry.lineTo(right - 2, yy + 1.4);
+        dry.lineTo(left + noise() * 9, yy + 1.7);
+        dry.fill();
+        left = right + .7 + noise() * 6;
+      }
     }
   }
+  const print = { original, spoiled, feed: surface(), position: -1, roller: new Path2D(rollerOutline) };
+  prepared.set(image, print);
+  return print;
 }
 
-function fileMachine(p, t) {
-  p.path("M-155 -92 L-118 -130 80 -137 120 -114 118 104 85 133 -137 150 -158 131Z", p.dark, p.dim, 2.5);
-  p.path("M-155 -92 L-119 -121 -118 119 -154 134Z", p.black);
-  p.brush(-153, 112, -147, -72, 4, p.dim, 29);
-  p.path("M-109 -118 L79 -128 100 -111 98 115 -111 132Z", p.black, p.ink, 2.5);
-  p.group(-132, 44, .43, () => towerFan(p, 2 * Math.PI * t));
-  p.ellipse(-131, -63, 4, 4, p.ink);
-  p.path("M-85 -107 Q-3 -115 82 -109 L77 -98 -80 -96Z", p.dim);
-  fileStrip(p, t);
-  p.path("M-96 106 L92 100 102 114 -84 123 -99 117 Z", p.dark, p.dim, 2);
-  p.path("M-95 -15 L87 -20 103 -11 102 3 -90 10 -98 4Z", p.dark, p.ink, 2.6);
-  p.brush(-84, -9, 87, -14, 5.5, p.dim, 33);
-  p.ellipse(-84, -1, 4, 4, p.ink);
-  p.ellipse(88, -7, 4, 4, p.ink);
+function printFeed(print, advance) {
+  if (print.position === advance) return print.feed;
+  const ctx = print.feed.getContext('2d');
+  const boundary = Math.round(advance * pageHeight);
+  ctx.clearRect(0, 0, pageWidth, pageHeight);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, boundary, pageWidth, pageHeight - boundary);
+  ctx.clip();
+  ctx.drawImage(print.original, 0, 48 * advance);
+  ctx.restore();
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, pageWidth, boundary);
+  ctx.clip();
+  const offset = 49 * advance;
+  ctx.drawImage(print.spoiled, 0, offset - pageHeight);
+  ctx.drawImage(print.spoiled, 0, offset);
+  ctx.restore();
+  print.position = advance;
+  return print.feed;
+}
+
+// Each pair of points follows one cross-section of the curved fanfold paper.
+// Draw a few thin strips between each pair so the ink turns around the roller
+// and follows the photographed perspective. The untouched paper supplies the grain.
+function printOntoPaper(ctx, artwork, rails) {
+  const steps = 9;
+  const count = (rails.length - 1) * steps;
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  let row = 0;
+  for (let segment = 0; segment < rails.length - 1; segment++) {
+    const a = rails[segment], b = rails[segment + 1];
+    for (let j = 0; j < steps; j++, row++) {
+      const left = a[0] + (b[0] - a[0]) * j / steps;
+      const top = a[1] + (b[1] - a[1]) * j / steps;
+      const right = a[2] + (b[2] - a[2]) * j / steps;
+      const farY = a[3] + (b[3] - a[3]) * j / steps;
+      const du = (b[0] - a[0] + b[2] - a[2]) / (2 * steps);
+      const dv = (b[1] - a[1] + b[3] - a[3]) / (2 * steps);
+      ctx.save();
+      ctx.transform(right - left, farY - top, du, dv, left, top);
+      ctx.drawImage(artwork, 0, row * pageHeight / count, pageWidth, pageHeight / count, 0, 0, 1, 1.09);
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
+function drawGlass(ctx, print, t) {
+  const [tl, tr, bl] = glass;
+  const powerDown = .43;
+  const boot = .50;
+  const demand = .62;
+  ctx.save();
+  ctx.transform(tr[0] - tl[0], tr[1] - tl[1], bl[0] - tl[0], bl[1] - tl[1], tl[0], tl[1]);
+  if (t < powerDown) {
+    const lit = 1 - ease(t, powerDown - .045, powerDown);
+    ctx.globalAlpha = lit * .9;
+    ctx.fillStyle = paperWhite;
+    ctx.translate(.5, .49);
+    ctx.scale(1, .04 + .96 * lit);
+    ctx.fillRect(-.26, -.35, .52, .70);
+    ctx.drawImage(print.original, -.246, -.33, .493, .66);
+  } else if (t >= boot && t < demand) {
+    ctx.fillStyle = '#635e52';
+    ctx.fillRect(.16, .48, .67, .038);
+    ctx.fillStyle = paperWhite;
+    ctx.fillRect(.16, .48, .67 * ease(t, boot, demand - .01), .038);
+  } else if (t >= demand) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, 1, ease(t, demand, demand + .065));
+    ctx.clip();
+    ctx.fillStyle = paperWhite;
+    ctx.strokeStyle = paperWhite;
+    ctx.lineWidth = .025;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.ellipse(.28, .38, .154, .176, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(.343, .305);
+    ctx.bezierCurveTo(.235, .234, .19, .365, .284, .382);
+    ctx.bezierCurveTo(.385, .406, .318, .515, .215, .455);
+    ctx.moveTo(.282, .246);
+    ctx.lineTo(.282, .508);
+    ctx.stroke();
+    ctx.fillRect(.49, .293, .35, .032);
+    ctx.fillRect(.49, .383, .28, .023);
+    ctx.beginPath();
+    ctx.ellipse(.39, .70, .058, .071, 0, 0, Math.PI * 2);
+    ctx.moveTo(.447, .70);
+    ctx.lineTo(.76, .70);
+    ctx.lineTo(.76, .77);
+    ctx.moveTo(.685, .70);
+    ctx.lineTo(.685, .76);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function turningRoller(ctx, image, print, advance) {
+  if (advance <= 0 || advance >= 1) return;
+  // Roll the engraver's original worn highlight across the cylinder inside
+  // its fixed iron outline. The photograph supplies both texture and light.
+  ctx.save();
+  ctx.clip(print.roller);
+  const displacement = Math.sin(advance * Math.PI * 4) * 4;
+  ctx.drawImage(image, 0, displacement, 768, 512);
+  ctx.restore();
+}
+
+function rakingLight(ctx, rails) {
+  // A fixed shaft of window light breaks up the ink as it moves through it.
+  ctx.save();
+  ctx.beginPath();
+  for (const [index, rail] of rails.entries()) {
+    if (index === 0) ctx.moveTo(rail[0], rail[1]);
+    else ctx.lineTo(rail[0], rail[1]);
+  }
+  for (let i = rails.length - 1; i >= 0; i--) ctx.lineTo(rails[i][2], rails[i][3]);
+  ctx.closePath();
+  ctx.clip();
+  ctx.strokeStyle = 'rgba(255,247,230,.29)';
+  for (const offset of [0, 1.4, 4.1, 4.7, 5.3, 7.2, 8.4, 8.9]) {
+    ctx.lineWidth = offset === 4.1 ? 2 : .85;
+    ctx.beginPath();
+    ctx.moveTo(314, 459 + offset);
+    ctx.lineTo(665, 361 + offset * .67);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawAction(ctx, phase, image) {
+  const print = prepared.get(image) || loadPrint(image);
+  const advance = ease(phase, .038, .405);
+  ctx.save();
+  ctx.scale(image.naturalWidth / 768, image.naturalHeight / 512);
+  turningRoller(ctx, image, print, advance);
+  printOntoPaper(ctx, printFeed(print, advance), sheet);
+  rakingLight(ctx, sheet);
+  drawGlass(ctx, print, phase);
+  ctx.restore();
 }
 
 export default {
   title: "WhisperGate",
   caption: "While the computer runs, WhisperGate overwrites files and rewrites the start of the disk. On the next boot from that disk, it names its price. The files it promises to give back are the ones it has already destroyed.",
-  description: "On a repair bench, a fan turns beside a strip of pictures and writing. The paper feeds under a steel roller and emerges covered in red bands. Further back, a monitor shows a loading bar followed by a coin and the outline of a key.",
-  draw(p, t) {
-    bench(p);
-    p.group(650, 169, .88, () => monitor(p, () => paymentScreen(p, t)), .038);
-    p.path("M694 257 C727 279 722 301 652 304 C604 306 590 323 602 343", null, p.black, 5);
-    p.path("M695 257 C734 282 711 302 651 303", null, p.dim, 1.3);
-    p.group(452, 329, 1.11, () => fileMachine(p, t), -.115);
-  },
+  description: "Two technicians lean towards a roller in the light from a workshop window. Black bands cover the photograph and writing on a sheet of paper. The monitor to their left goes dark. When it starts again, a coin and a key appear on the glass.",
+  drawAction,
 };

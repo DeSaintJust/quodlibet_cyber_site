@@ -1,12 +1,14 @@
-import { createInkScene } from "./ink/painter.js?v=1d762a09b037";
-import { createRenderer } from "./motion-renderer.js?v=1d762a09b037";
-import { prepareSituation } from "./situations.js?v=1d762a09b037";
+import { createInkScene } from "./ink/painter.js?v=1800242d69b0";
+import { createRenderer } from "./motion-renderer.js?v=1800242d69b0";
+import { prepareSituation } from "./situations.js?v=1800242d69b0";
 
 export function sceneTiming(caption) {
   const words = caption.trim().split(/\s+/).length;
   const typingDuration = 2667;
-  const readingDuration = Math.max(4000, Math.ceil(words * 1000 / 4.5));
-  return { typingDuration, duration: typingDuration + readingDuration };
+  // Reading starts with the first words. Even a short caption gets four
+  // seconds on screen after its last word appears.
+  const duration = Math.max(typingDuration + 4000, Math.ceil(words * 1000 / 4.5));
+  return { typingDuration, duration, loopDuration: duration / 2 };
 }
 
 export function createScene(situation, width, height) {
@@ -18,7 +20,7 @@ export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
   const renderer = createRenderer(canvas);
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = preference.matches;
-  let situation, timing, layer, resolution;
+  let situation, timing, layer, openingLayer, resolution;
   let elapsed = 0;
   let startedAt = null;
   let frame = null;
@@ -32,11 +34,29 @@ export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
   function paint(now = performance.now()) {
     if (!situation) return;
     const age = activeTime(now);
-    const progress = age / timing.duration;
-    const cycle = onComplete ? 0 : Math.floor(progress);
+    const progress = age / timing.loopDuration;
+    const cycle = Math.floor(progress);
     if (stage.dataset.cycle !== String(cycle)) stage.dataset.cycle = String(cycle);
-    const phase = reduced ? .78 : Math.min(1, progress - cycle);
-    if (layer) renderer.render([layer], () => phase);
+    const phase = reduced ? .78 : progress - cycle;
+    if (layer) {
+      const dissolve = !reduced && (!onComplete || cycle === 0) && phase > .92;
+      if (dissolve) {
+        // Dissolve between complete prints. The action can start over without
+        // running a loss, an outage or a disclosure backwards.
+        if (!openingLayer) openingLayer = renderer.createLayer(layer.model);
+        const fraction = (phase - .92) / .08;
+        openingLayer.alpha = fraction * fraction * (3 - 2 * fraction);
+        layer.alpha = 1 - openingLayer.alpha;
+        renderer.render([layer, openingLayer], frame => frame === layer ? .92 : 0);
+      } else {
+        if (openingLayer) {
+          renderer.destroyLayer(openingLayer);
+          openingLayer = null;
+        }
+        layer.alpha = 1;
+        renderer.render([layer], () => phase);
+      }
+    }
 
     // The complete caption stays readable until the next portrait starts.
     const caption = situation.portrait.caption;
@@ -60,6 +80,7 @@ export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
     const model = createScene(situation, width, height);
     if (layer) renderer.rebuildLayer(layer, model);
     else layer = renderer.createLayer(model);
+    if (openingLayer) renderer.rebuildLayer(openingLayer, model);
     return true;
   }
 
@@ -87,7 +108,8 @@ export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
   function synchronise() {
     if (!situation) return;
     stopClock();
-    const state = document.hidden ? "hidden" : reduced ? "reduced" : "playing";
+    const state = document.hidden ? "hidden" : reduced ? "reduced"
+      : stage.dataset.plate === "loading" ? "loading" : "playing";
     stage.dataset.state = state;
     if (state === "playing") {
       startedAt = performance.now();
@@ -108,14 +130,16 @@ export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
   function start(next) {
     stopClock();
     if (layer) renderer.destroyLayer(layer);
+    if (openingLayer) renderer.destroyLayer(openingLayer);
     layer = null;
+    openingLayer = null;
     situation = next;
     elapsed = 0;
     characters = 0;
     timing = sceneTiming(situation.portrait.caption);
     stage.hidden = false;
     stage.dataset.situation = situation.id;
-    stage.dataset.style = "ink-tableau";
+    stage.dataset.style = "against-the-light";
     stage.dataset.renderer = renderer.kind;
     stage.dataset.play = String(++playCount);
     stage.dataset.plate = situation.plate ? "ready" : "loading";
@@ -123,12 +147,14 @@ export function createMotion(stage, { onFrame = () => {}, onComplete } = {}) {
     rebuild();
     synchronise();
 
-    // The foreground is complete on its own while the illustrated plate loads.
+    // Give the first portrait its full reading time even on a slow connection.
+    // The caption also stands on its own if the image cannot be decoded.
     if (!next.plate) {
       prepareSituation(next).then(plate => {
         if (next !== situation || stage.dataset.plate !== "loading") return;
         stage.dataset.plate = plate ? "ready" : "unavailable";
-        if (plate && rebuild(true)) paint();
+        if (plate) rebuild(true);
+        synchronise();
       });
     }
   }

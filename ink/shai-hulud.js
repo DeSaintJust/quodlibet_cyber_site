@@ -1,121 +1,135 @@
-function place(p, at, draw) {
-  p.group(at[0], at[1], at[2] ?? 1, draw, at[3] ?? 0);
+const sourceWidth = 1536;
+const sourceHeight = 1024;
+const parcelLeft = 164;
+const parcelTop = 578;
+const parcelWidth = 265;
+const parcelHeight = 136;
+const pitch = 430;
+const pressX = 750;
+const sprites = new WeakMap();
+
+function ease(t, start, end) {
+  const value = Math.max(0, Math.min(1, (t - start) / (end - start)));
+  return value * value * (3 - 2 * value);
 }
 
-function wave(p, x, y, s, colour) {
-  p.group(x, y, s, () => {
-    p.path('M -32 4 Q -22 -22 -12 -8 Q -3 12 5 -1 Q 16 -22 25 -4 L 35 -10 Q 28 8 20 5 Q 14 -4 8 5 Q -4 24 -18 2 Q -22 -8 -29 9 Z', colour);
-  });
+// Take the kraft, creases and twine from the sample on the packing desk.
+// The joined paper faces share their perspective with the parcels on the belt.
+function parcelSprite(image) {
+  if (sprites.has(image)) return sprites.get(image);
+  const canvas = document.createElement("canvas");
+  canvas.width = parcelWidth;
+  canvas.height = parcelHeight;
+  const ctx = canvas.getContext("2d");
+  ctx.translate(-parcelLeft, -parcelTop);
+  ctx.save();
+  const paper = new Path2D("M168.5 615Q169 609 175 607L236 599 248 599 270 594 293 597 335 597 352 594 411 602 420.5 606 420 685 370.5 700 324 709.5 174 697 169.5 693Z");
+  ctx.clip(paper);
+  ctx.drawImage(image, 0, 0, sourceWidth, sourceHeight);
+  ctx.restore();
+  const bow = new Path2D("M300 604C289 600 265 599 270 592C277 585 291 595 298 602C290 578 317 579 309 597L302 604C311 596 322 581 327 588C334 597 314 602 302 604M299 604Q276 608 257 603M303 604Q329 608 350 598");
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#5a4b3c";
+  ctx.lineWidth = 4;
+  ctx.stroke(bow);
+  ctx.strokeStyle = "#dfc9a6";
+  ctx.lineWidth = 1.6;
+  ctx.stroke(bow);
+  ctx.strokeStyle = "#F80000";
+  ctx.lineWidth = 5.4;
+  const worm = new Path2D("M262 657C273 636 281 646 286 654S298 668 305 654 321 639 329 647");
+  ctx.stroke(worm);
+  sprites.set(image, canvas);
+  return canvas;
 }
 
-function parcel(p, at, sealed) {
-  place(p, at, () => {
-    p.path('M -66 -34 L 30 -50 L 72 -27 L 67 41 L -27 59 L -66 34 Z', p.ink);
-    p.path('M -66 -34 L -27 -12 L -27 59 L -66 34 Z', p.dark);
-    p.path('M -61 -34 L 30 -48 L 68 -28 L -28 -13 Z', p.dim);
-    p.path('M -30 -39 L -18 -42 L 22 -21 L 20 49 L 9 51 L 10 -19 Z', p.black);
-    p.line([[-64, -29], [-31, -10], [-32, 48]], p.dim, 2);
-    p.brush(-24, 51, 60, 34, 3, p.dim, 13);
-    if (sealed) seal(p, 42, -4, .63, p.black);
-    wave(p, 2, 22, .74, p.red);
-  });
-}
-
-function archive(p, at) {
-  place(p, at, () => {
-    p.path('M -86 -96 L 58 -106 L 86 -81 L 84 81 L -61 99 L -85 75 Z', p.dim);
-    p.path('M -80 -90 L 54 -99 L 53 63 L -78 82 Z', p.dark);
-    p.path('M -70 -78 L 42 -84 L 40 -28 L -69 -16 Z M -69 -5 L 40 -16 L 40 51 L -69 65 Z', p.black, p.dim, 2);
-    p.path('M -27 -65 L 6 -67 L 8 -56 L -27 -53 Z M -27 11 L 6 7 L 7 18 L -27 21 Z', p.ink);
-    for (let i = 0; i < 5; i++) p.line([[58 + i * 4, -91 + i * 3], [58 + i * 4, 69 + i]], p.dark, 1.5);
-    p.path('M -59 34 L -60 25 Q -63 4 -47 2 Q -31 0 -31 22 L -30 32', null, p.ink, 4);
-    p.path('M -65 29 L -27 25 L -26 56 L -64 60 Z', p.ink);
-    p.ellipse(-45, 40, 3, 4, p.black);
-    p.line([[-45, 42], [-44, 49]], p.black, 3);
-  });
-}
-
-function publicFrame(p, at) {
-  place(p, at, () => {
-    p.path('M -88 -94 L 72 -91 L 90 -78 L 85 87 L 58 86 L 72 157 L 64 159 L 36 88 L -43 88 L -65 157 L -75 158 L -63 88 L -89 85 Z', p.dim);
-    p.path('M -81 -86 L 66 -84 L 65 75 L -81 77 Z', p.black);
-    p.line([[-77, -79], [61, -77], [58, 70]], p.ink, 2);
-    p.brush(-78, 75, 79, 75, 6, p.ink, 6);
-    p.line([[69, 94], [75, 144]], p.dark, 3);
-  });
-}
-
-function seal(p, x, y, s, colour) {
-  p.group(x, y, s, () => {
-    p.ellipse(0, 0, 18, 17, colour);
-    p.ellipse(0, 0, 13, 12, colour === p.black ? p.ink : p.black);
-    p.path('M -7 0 L 0 -8 L 7 0 L 0 8 Z', colour);
-  });
-}
-
-function sourcePage(p, x, y, scale) {
-  p.group(x, y, scale, () => {
-    p.sheet(-44, -55, 86, 114);
-    p.path("M-31 -38 L11 -40 12 -30 -30 -27Z", p.red);
-    for (const [line, end] of [[-13, 26], [-3, 17], [8, 24], [18, 10], [32, 18]]) {
-      p.line([[-29, line], [end, line - 3]], p.black, 3);
-    }
-  }, -.045);
-}
-
-function draw(p, phase) {
-  // The counter running behind the press is a public reading desk.
-  p.brush(658, 23, 428, 263, 66, p.dark, 417);
-  p.brush(613, 53, 476, 210, 9, p.dim, 418);
-  p.path("M311 77 L731 56 730 64 312 87 Z M354 78 L362 78 355 252 350 252Z", p.dark);
-  p.path("M304 256 L683 212 812 236 436 292 303 275Z", p.dark, p.dim, 1.8);
-  archive(p, [358, 180, .71]);
-  sourcePage(p, 355, 151, .44);
-  publicFrame(p, [613, 163, .63]);
-  sourcePage(p, 610, 159, .74);
-  p.person(711, 261, -.75, "watch");
-
-  // A line of wrapped releases travels through the stamp in one direction.
-  const railY = x => 406 - (x - 205) * .102;
-  p.path("M126 439 L837 366 902 382 173 470Z", p.dark, p.dim, 2.2);
-  p.path("M159 465 L901 379 896 395 154 487Z", p.black, p.dim, 2);
-  p.brush(169, 470, 854, 387, 7, p.ink, 431);
-  p.path("M236 482 L253 481 245 542 228 544Z M775 409 L784 408 796 487 788 489Z", p.dark);
-  p.path("M393 413 L414 393 421 204 Q424 186 443 180 L519 176 536 187 535 204 454 211 451 393 475 401 475 411Z", p.dark, p.dim, 3);
-  p.brush(427, 350, 436, 210, 5, p.ink, 422);
-  p.ellipse(440, 199, 13, 13, p.black, p.dim, 3);
-  p.ellipse(439, 198, 4, 4, p.ink);
-  const first = (phase + .38) % 1;
-  for (const place of [first, (first + .5) % 1]) {
-    const x = 205 + place * 600;
-    parcel(p, [x, railY(x), .93], x > 500);
+function drawParcel(ctx, sprite, x, stamped) {
+  const scale = 1 - x * .00027;
+  const y = 873 - x * .165;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = "rgba(37,30,24,.36)";
+  ctx.beginPath();
+  ctx.moveTo(-112, -6);
+  ctx.lineTo(-94, 7);
+  ctx.lineTo(92, 21);
+  ctx.lineTo(155, 3);
+  ctx.lineTo(105, -9);
+  ctx.closePath();
+  ctx.fill();
+  ctx.drawImage(sprite, parcelLeft - 295, parcelTop - 708);
+  if (stamped) {
+    ctx.save();
+    ctx.translate(55, -100);
+    ctx.transform(1, .08, -.45, .31, 0, 0);
+    ctx.strokeStyle = "#29221b";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 20, 17, 0, 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.fillStyle = "#29221b";
+    ctx.fill(new Path2D("M-10 0L0 -10 11 0 0 9Z"));
+    ctx.restore();
   }
+  ctx.restore();
+}
 
-  const boxAtPress = (first + .25) % .5 + .25;
-  const distance = (boxAtPress - (500 - 205) / 600) / .096;
-  const pressure = Math.max(0, 1 - distance * distance) ** 2;
-  p.group(507, 271 + pressure * 54, .9, () => {
-    p.path("M-8 -90 L9 -91 10 -19 Q12 -11 31 -8 L34 3 -29 10 -31 -1 -9 -14 Z", p.dim, p.black, 2);
-    p.path("M-30 0 L32 -7 37 2 -25 11 -32 7Z", p.ink);
-    p.line([[-4, -86], [-4, -25]], p.ink, 3);
-  });
-  p.path("M477 186 Q479 171 497 170 L524 168 537 174 535 212 479 217Z", p.dark, p.dim, 2.5);
-  seal(p, 505, 189, .73, p.ink);
+function drawStamp(ctx, image, pressure) {
+  const drop = 109 * pressure;
+  const y = 544 + drop;
+  ctx.fillStyle = "#312b26";
+  ctx.fillRect(713, 550, 8, Math.max(0, drop));
+  ctx.fillRect(784, 550, 8, Math.max(0, drop));
+  ctx.fillStyle = "#ab9a7d";
+  ctx.fillRect(714, 550, 1.5, Math.max(0, drop));
+  ctx.fillRect(785, 550, 1.5, Math.max(0, drop));
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(681, y + 2);
+  ctx.lineTo(817, y);
+  ctx.lineTo(822, y + 10);
+  ctx.lineTo(688, y + 16);
+  ctx.closePath();
+  ctx.clip();
+  ctx.drawImage(image, 625, 521, 242, 31, 677, y, 150, 17);
+  ctx.restore();
+}
 
-  // The two dock doors hide the join between successive lengths of conveyor.
-  p.path("M135 314 L244 294 304 323 299 446 164 467 122 446Z", p.dark, p.dim, 2);
-  p.path("M122 326 L242 311 302 329 167 355Z", p.dim);
-  p.path("M166 355 L301 330 298 441 165 455Z", p.black);
-  p.brush(178, 361, 288, 338, 4, p.dim, 425);
-  p.path("M721 276 L811 254 889 280 878 399 711 416 708 405Z", p.dark, p.dim, 2.5);
-  p.path("M721 276 L811 254 889 280 783 301Z", p.dim);
-  p.path("M721 281 L774 304 770 401 715 409Z", p.black);
-  for (let i = 0; i < 4; i++) p.brush(791 + i * 10, 309 - i, 787 + i * 10, 367 - i, 3, p.dim, 425 + i);
+function drawAction(ctx, phase, image) {
+  const travel = .5 * ease(phase, 0, .32) + .5 * ease(phase, .54, 1);
+  const pressure = ease(phase, .29, .40) * (1 - ease(phase, .46, .54));
+  const sprite = parcelSprite(image);
+  ctx.save();
+  ctx.scale(image.naturalWidth / sourceWidth, image.naturalHeight / sourceHeight);
+  // Further boxes disappear through the shadowed mouth of the dispatch chute.
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(1388, 0);
+  ctx.lineTo(1388, 496);
+  ctx.lineTo(1536, 492);
+  ctx.lineTo(1536, 1024);
+  ctx.lineTo(0, 1024);
+  ctx.closePath();
+  ctx.clip();
+  for (let i = 2; i >= -2; i--) {
+    const x = pressX + pitch * (i + travel - .5);
+    if (x < -125 || x > 1640) continue;
+    const stamped = x > pressX + .1 || (Math.abs(x - pressX) <= .1 && phase >= .40);
+    drawParcel(ctx, sprite, x, stamped);
+  }
+  // The upright stands nearer to the viewer than the release directly behind it.
+  ctx.save();
+  ctx.clip(new Path2D("M513 409L551 389 608 426 607 747 616 747 616 756 505 765 505 751 514 749Z"));
+  ctx.drawImage(image, 0, 0, sourceWidth, sourceHeight);
+  ctx.restore();
+  drawStamp(ctx, image, pressure);
+  ctx.restore();
 }
 
 export default {
   title: "The dispatch hall",
   caption: "A developer installs an update bearing a familiar publisher’s name. Shai-Hulud runs. The worm can travel on to other projects in infected releases. Some variants publish private source code. The original stays locked. Anyone can read the copy.",
-  description: "Wrapped releases marked with a red worm travel down a dispatch line. A press stamps the publisher’s seal on each one. Behind the press, a reader studies a public copy of the page pinned to a locked cabinet.",
-  draw,
+  description: "In a backlit dispatch hall, twine-bound parcels bearing a red worm pass under a press. Its seal lands on the next parcel. Behind the line, a reader studies a public copy beside the sheet in a locked cabinet.",
+  drawAction,
 };

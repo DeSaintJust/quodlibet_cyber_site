@@ -1,108 +1,147 @@
-function rise(t, start, end) {
-  const u = Math.min(1, Math.max(0, (t - start) / (end - start)));
+const soot = "#211d19";
+const paper = "#f2e9d6";
+const redInk = "#F80000";
+
+function smooth(t, from, to) {
+  const u = Math.max(0, Math.min(1, (t - from) / (to - from)));
   return u * u * (3 - 2 * u);
 }
 
-function gauge(p, pressure) {
-  p.group(548, 234, 1, () => {
-    p.path("M-26 71 L23 71 21 93 10 100 -19 98 -26 91Z", p.dark, p.dim, 2);
-    p.ellipse(3, 3, 86, 85, p.black, p.dim, 3);
-    p.ellipse(0, 0, 79, 79, p.ink, p.black, 4);
-    p.ellipse(0, 0, 72, 72, null, p.dark, 1.3);
-    for (let i = 0; i < 18; i++) {
-      const a = Math.PI * (1.02 + i / 18);
-      const inner = i % 3 === 0 ? 52 : 61;
-      p.line([[Math.cos(a) * inner, Math.sin(a) * inner],
-        [Math.cos(a) * 68, Math.sin(a) * 68]], i >= 13 ? p.red : p.black, i % 3 === 0 ? 4.5 : 2);
-    }
-    const angle = -2.62 + pressure * 2.15;
-    p.group(0, 0, 1, () => {
-      p.path("M-16 -5 L4 -5 67 -1 6 3 -16 6Z", p.black);
-    }, angle);
-    p.ellipse(0, 0, 7, 7, p.black);
-    p.ellipse(-1, -2, 2, 2, p.ink);
-    p.brush(-41, 34, 16, 31, 3.5, p.dark, 39);
-    p.brush(-24, 41, 6, 39, 2.5, p.dim, 35);
-  });
+function shape(ctx, data, colour) {
+  ctx.fillStyle = colour;
+  ctx.fill(new Path2D(data));
 }
 
-function operator(p, glance) {
-  p.group(346, 249, 1, () => {
-    // The coat crosses the foreground rail; only the profile and cuff catch the lamp.
-    p.path("M-15 -16 Q-45 -6 -63 29 L-104 102 -131 140 -89 152 22 130 37 69 21 33 3 -9Z", p.dark, p.black, 3);
-    p.path("M-19 -15 L1 -8 10 13 -6 38 -27 13 -57 25 -43 3Z", p.ink, p.black, 2);
-    p.path("M-29 16 L-5 37 9 13 16 24 -7 60 -31 25 -58 48Z M-78 75 L-54 42 -61 82 -95 128Z", p.black);
-    p.brush(-74, 73, -40, 24, 9, p.dim, 16);
-    p.brush(-66, 120, -41, 67, 7, p.black, 18);
-    p.path("M-23 40 Q-9 23 0 36 L23 75 52 69 72 92 19 110 Q6 110 -1 99 L-33 67Z", p.dim, p.black, 2.6);
-    p.path("M-22 51 L-12 39 3 63 11 87 3 81Z M12 94 L50 77 59 87 15 104Z", p.dark);
-    p.path("M48 72 L65 63 81 85 64 96Z", p.ink, p.black, 2);
-    p.hand(447 - 346, 74, .27, -.12);
-    p.group(0, -12, 1, () => {
-      p.path("M-30 -29 Q-31 -55 -15 -65 Q10 -75 24 -55 L26 -34 35 -20 29 -17 28 -10 22 -8 Q21 1 16 4 L7 3 4 17 -12 14 -24 4Z", p.ink, p.black, 2);
-      p.path("M-29 -42 L-13 -52 14 -45 20 -36 9 -38 4 -30 -3 -36 -10 -32 -7 -21 -12 -13 -7 -2 -18 4 -27 -14Z M8 -29 L23 -30 25 -25 17 -24Z M17 -5 L28 -11 25 -6Z M6 3 L15 5 6 14 -3 15Z", p.black);
-      p.path("M-36 -42 Q-39 -62 -24 -75 Q-10 -86 9 -81 Q23 -76 29 -59 L46 -53 45 -47 14 -45 -22 -36Z", p.dark, p.black, 2);
-      p.path("M-38 -44 L-10 -53 21 -55 42 -51 14 -49 -17 -42 -36 -38Z", p.ink);
-      p.brush(-28, -58, -7, -77, 6, p.dim, 47);
-    }, -.05 + glance * .12);
-  });
-}
-
-function can(p, x, y) {
-  p.group(x, y, 1, () => {
-    p.path("M-17 -39 Q0 -44 17 -39 L17 -3 Q2 5 -17 0Z", p.dim, p.black, 2);
-    p.ellipse(0, -39, 17, 5, p.ink, p.black, 2);
-    p.ellipse(1, -39, 12, 2.4, null, p.dim, 1);
-    p.path("M3 -34 L12 -36 12 -4 4 -3Z", p.dark);
-    for (const y of [-27, -11]) p.path(`M-16 ${y} q18 5 32 -2`, null, p.black, 1.5);
-    p.brush(-12, -31, -11, -7, 3, p.ink, 31);
-  });
-}
-
-function draw(p, t) {
-  const pressure = rise(t, .06, .51) * (1 - rise(t, .83, 1));
-  const trip = rise(t, .44, .53) * (1 - rise(t, .87, 1));
-  const travel = rise(t, .015, .54);
-  p.brush(338, 304, 696, 80, 34, p.dark, 71);
-  p.brush(402, 280, 652, 106, 8, p.dim, 64);
-  p.path("M626 94 L642 90 649 314 628 319Z M682 77 L689 74 695 306 685 309Z", p.dark);
-  p.path("M446 102 L452 98 456 282 446 283Z M409 275 L686 224 687 232 408 282Z", p.dark);
-  p.brush(628, 220, 627, 112, 4, p.dim, 20);
-  p.path("M469 323 L474 294 486 290 491 312 650 290 652 300Z", p.dim);
-  gauge(p, pressure);
-  p.path("M639 284 L653 277 690 274 697 281 696 328 651 336 640 328Z", p.dark, p.dim, 2);
-  p.group(671, 300, 1, () => {
-    p.path("M-17 -13 L15 -18 16 13 -15 19Z", p.black, p.dim, 1.5);
-    p.path("M-11 -5 L10 -8 10 -3 -10 0Z", p.dim);
-    if (trip > 0) {
-      const bottom = -9 + 20 * trip;
-      p.path(`M-10 -8 L9 -11 9 ${bottom - 3} -10 ${bottom}Z`, p.red);
-    }
-  });
-  operator(p, pressure);
-  p.path("M205 393 L710 307 779 327 264 426Z", p.dark, p.black, 3);
-  p.brush(233, 395, 710, 314, 5, p.dim, 23);
-  // The belt travels exactly one can spacing before the interlock trips.
-  // The end guards mask the first and last can where the pattern repeats.
-  for (let i = -1; i < 8; i++) {
-    const x = 247 + 64 * (i + travel);
-    const y = 403 - (x - 247) * .175;
-    if (x >= 241 && x <= 732) can(p, x, y);
+function ellipse(ctx, x, y, rx, ry, fill, stroke, weight = 1) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI);
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fill();
   }
-  p.path("M221 394 L242 386 275 397 274 418 222 428 207 415Z M702 303 L740 293 778 311 778 338 716 349 716 331 701 325Z", p.dark, p.black, 3);
-  p.brush(712, 311, 738, 303, 4, p.dim, 51);
-  p.path("M218 412 L764 317 770 328 766 348 225 451 215 440Z", p.dark, p.black, 3);
-  p.brush(225, 419, 762, 324, 7, p.ink, 44);
-  p.brush(247, 442, 751, 344, 3, p.dim, 32);
-  for (const x of [282, 468, 716]) {
-    const y = 432 - (x - 247) * .18;
-    p.ellipse(x, y, 4.5, 4, p.black, p.dim, 1.2);
+  if (stroke) {
+    ctx.lineWidth = weight;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
   }
+}
+
+function gauge(ctx, pressure) {
+  ctx.save();
+  ctx.translate(68, 352);
+  ctx.scale(41, 46);
+  // A fixed red index at the trip threshold. The pointer starts on the low
+  // side, passes the index, and stays in the high sector after the trip.
+  ctx.save();
+  ctx.rotate(-.69);
+  shape(ctx, "M.72 -.018L.96 -.024 .98 .014 .73 .02Z", redInk);
+  ctx.restore();
+  ctx.rotate(-2.9 + 2.52 * pressure);
+  shape(ctx, "M-.21 -.024L-.14 -.049 -.068 -.048 -.01 -.034 .83 -.008 .905 .002 .06 .033 -.08 .055 -.177 .05Z", soot);
+  shape(ctx, "M-.12 -.026L.56 -.012 .16 -.003 -.125 .003Z", "#827c6c");
+  ellipse(ctx, 0, 0, .058, .058, soot, paper, .009);
+  ellipse(ctx, -.009, -.011, .013, .013, paper);
+  ctx.restore();
+}
+
+function tripFlag(ctx, fraction) {
+  const width = 11, height = 66;
+  const bladeHeight = height * .25;
+  ctx.save();
+  ctx.translate(129, 337);
+  ctx.beginPath();
+  ctx.roundRect(0, 0, width, height, Math.min(width * .28, 4));
+  ctx.clip();
+  ctx.translate(0, -bladeHeight + (height - 1) * fraction);
+  ctx.fillStyle = soot;
+  ctx.fillRect(.1 * width, -height, .23 * width, height + bladeHeight);
+  ctx.fillStyle = redInk;
+  ctx.fillRect(0, 0, width, bladeHeight);
+  ctx.fillStyle = "#e1cbb0";
+  ctx.fillRect(width * .08, bladeHeight * .76, width * .49, Math.max(.55, height * .01));
+  ctx.fillRect(width * .63, bladeHeight * .77, width * .24, Math.max(.3, height * .005));
+  ctx.restore();
+}
+
+let tinSprite;
+
+function printTin() {
+  if (tinSprite) return tinSprite;
+  tinSprite = document.createElement("canvas");
+  tinSprite.width = 200;
+  tinSprite.height = 250;
+  const ctx = tinSprite.getContext("2d");
+  ctx.scale(2, 2);
+  const lid = .13 * 37;
+  const y = lid + 4;
+  const bottom = 109;
+  const body = new Path2D(`M5 ${y}Q49 ${y - lid} 94 ${y + 1}L93 ${bottom}Q54 ${bottom + lid * .75} 6 ${bottom - 1}Z`);
+  ctx.fillStyle = soot;
+  ctx.fill(body);
+  ctx.lineWidth = 2.8;
+  ctx.strokeStyle = soot;
+  ctx.stroke(body);
+  shape(ctx, `M6 ${y + 1}L23 ${y + 4} 18 55 21 80 18 108 6 107Z`, soot);
+  shape(ctx, `M72 ${y + 3}L90 ${y + 2} 90 109 76 112 80 88 76 77 79 49Z`, soot);
+  for (const band of [y + 13, 94, 106]) {
+    ctx.beginPath();
+    ctx.moveTo(5, band);
+    ctx.quadraticCurveTo(46, band + lid * 1.35, 93, band + 1);
+    ctx.strokeStyle = soot;
+    ctx.lineWidth = 3.3;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(14, band + 2);
+    ctx.quadraticCurveTo(33, band + lid * .8 + 2, 53, band + lid * .7 + 1);
+    ctx.strokeStyle = paper;
+    ctx.lineWidth = .9;
+    ctx.stroke();
+  }
+  ellipse(ctx, 49.5, y, 45, lid, soot, soot, 2.9);
+  ellipse(ctx, 49.5, y, 38, lid * .65, null, "#827c6c", 1.45);
+  shape(ctx, `M11 ${y - 1}Q29 ${y - lid - 2} 64 ${y - lid + 1}L46 ${y - lid + 4} 27 ${y - lid + 5}Z`, paper);
+  return tinSprite;
+}
+
+function tin(ctx, sprite, x, y, light) {
+  const width = 37, height = 65;
+  // The ink footprint and its short cast shadow move with the can. Gaps in
+  // the highlights run with the sheet metal, giving each rim a rolled edge.
+  ellipse(ctx, x + width * .16, y + 1, width * .54, height * .053, "rgba(28,24,20,.51)");
+  ctx.drawImage(sprite, x - width * .5, y - height, width, height * 1.075);
+  if (light > 0) {
+    ctx.save();
+    ctx.globalAlpha = light;
+    shape(ctx, `M${x - width*.35} ${y - height*.91}q${width*.18} ${-height*.037} ${width*.45} ${-height*.018}l${-width*.23} ${height*.018}Z`, paper);
+    shape(ctx, `M${x - width*.31} ${y - height*.82}l${width*.07} ${-height*.02} ${-width*.045} ${height*.56} ${-width*.047} ${height*.04}Z`, paper);
+    ctx.restore();
+  }
+}
+
+function drawAction(ctx, phase, image) {
+  const stop = .65;
+  const fallTime = .10;
+  const pressure = smooth(phase, .03, stop - fallTime);
+  const fall = Math.min(1, Math.max(0, (phase - stop + fallTime) / fallTime));
+  const travel = Math.min(1, phase / stop);
+  const sprite = printTin();
+  ctx.save();
+  // The dial, flag slot and conveyor are registered on a 960 × 640 proof.
+  ctx.scale(image.naturalWidth / 960, image.naturalHeight / 640);
+  for (let i = 0; i < 6; i++) {
+    const x = 204 + 63 * i + 87 * travel;
+    const y = 480 + (x - 190) * .039;
+    const glint = 1 - smooth(Math.abs(x - 480), 3, 40);
+    tin(ctx, sprite, x, y, glint);
+  }
+  gauge(ctx, pressure);
+  tripFlag(ctx, fall * fall);
+  ctx.restore();
 }
 
 export default {
   title: "The line trips",
   caption: "An attacker who takes over a factory controller can drive up the pressure on the canning line. The operator watches the needle cross the safe limit. The safety switch trips. Every tin on the belt stops where it stands.",
-  description: "An operator watches a pressure gauge rise into its red range. A trip flag drops beside the dial and the row of tins on the conveyor stops.",
-  draw,
+  description: "A backlit operator stands beside a canning line. Across the belt, a needle crosses the red mark on a pressure gauge. The red flag drops beside it and six tins stop in the doorway light.",
+  drawAction,
 };

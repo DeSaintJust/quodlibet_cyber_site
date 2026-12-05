@@ -1,77 +1,172 @@
-function residue(p, x, y, scale) {
-  p.group(x, y, scale, () => {
-    p.path("M-22 6 Q-16 -15 5 -17 L19 -15 8 -8 21 -10 2 -2 Q-8 -1 -14 12 L-18 17 -17 8 -23 13Z", p.red);
-    p.brush(-19, 9, -5, -9, 5, p.red, 71);
-  }, -.16);
+// The cartridge changer and recorder are registered on a 960 × 640 proof.
+const tau = Math.PI * 2;
+const ink = "#211f1b";
+const red = "#F80000";
+const surfaces = new WeakMap();
+
+function profile(ctx, path, fill) {
+  ctx.fillStyle = fill;
+  ctx.fill(new Path2D(path));
 }
 
-function cartridge(p, x, y, depth) {
-  const size = .76 + .21 * depth;
-  p.group(x, y, size, () => {
-    p.path("M-55 0 L-58 -92 -48 -105 27 -116 49 -109 53 -14 44 -6 -38 7Z", p.black, p.dim, 2.5);
-    p.path("M-54 -91 L-46 -100 28 -111 45 -106 -33 -92 -36 2 -51 -3Z", p.dim);
-    p.path("M-32 -91 L45 -105 49 -16 -35 0Z", p.dark, p.black, 2);
-    p.path("M-23 -82 L35 -92 37 -48 -24 -36Z", depth > .2 ? p.ink : p.dim, p.black, 2);
-    p.hatch(-20, -78, 16, 26, p.dim, 4);
-    p.brush(-50, -83, -46, -13, 4, p.ink, 14);
-    for (let i = 0; i < 3; i++) {
-      p.line([[-22, -26 + i * 6], [35, -37 + i * 6]], p.black, 2.7);
+function residue(ctx, x, y, scale) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  profile(ctx, "M-26 10 Q-20 -8 -6 -14 Q3 -19 21 -16 L11 -10 22 -12 15 -6 25 -9 5 0 Q-7 0 -19 14 L-17 6 -27 17Z", red);
+  profile(ctx, "M-24 16L-15 3 -18 11Z M4 -6L14 -12 10 -7Z M2 -9L10 -13 4 -9Z", ink);
+  ctx.restore();
+}
+
+function skin(image, crop, draw) {
+  const tile = document.createElement("canvas");
+  tile.width = 240;
+  tile.height = 200;
+  const ctx = tile.getContext("2d");
+  ctx.scale(2, 2);
+  const [x, y, width, height] = crop;
+  ctx.drawImage(image, x * image.naturalWidth / 960, y * image.naturalHeight / 640,
+    width * image.naturalWidth / 960, height * image.naturalHeight / 640, 0, 0, 120, 100);
+  draw(ctx);
+  return tile;
+}
+
+function makeSurfaces(image) {
+  if (surfaces.has(image)) return surfaces.get(image);
+  const darkMetal = [775, 474, 27, 59];
+  const satinMetal = [431, 375, 110, 29];
+  const paper = [428, 480, 145, 36];
+  const front = skin(image, satinMetal, ctx => {
+    profile(ctx, "M0 0H120L113 6H6V92L1 100Z M6 55H116V90L113 94H5Z", ink);
+    ctx.drawImage(image, paper[0] * image.naturalWidth / 960, paper[1] * image.naturalHeight / 640,
+      paper[2] * image.naturalWidth / 960, paper[3] * image.naturalHeight / 640, 10, 12, 99, 40);
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = ink;
+    ctx.strokeRect(10, 12, 99, 40);
+    for (let row = 0; row < 4; row++) {
+      profile(ctx, `M13 ${62 + row * 6}l86 -1 7 1 -88 2Z`, "#beb7a4");
     }
-    // The returning cassettes pass behind the housing with their faces in shadow.
-    const mark = Math.min(1, Math.max(0, (depth - .06) * 2.3));
-    if (mark > 0) residue(p, 11, -65, .93 * mark);
+    for (const x of [5, 114]) for (const y of [9, 95]) {
+      ctx.fillStyle = ink;
+      ctx.beginPath();
+      ctx.arc(x, y, 1.7, 0, tau);
+      ctx.fill();
+    }
   });
+  const back = skin(image, darkMetal, ctx => {
+    for (let i = 0; i < 9; i++) {
+      profile(ctx, `M${12 + i * 11} 19v56l2 -2V17Z`, "#b5ad99");
+    }
+    profile(ctx, "M1 2H120L114 4H6V96L1 100Z", "#d7cdb5");
+  });
+  const side = skin(image, darkMetal, ctx => {
+    profile(ctx, "M0 3L113 1 115 3 8 6 5 93 1 98Z M14 17L32 12 29 18 13 20Z", "#c7bda9");
+  });
+  const lid = skin(image, satinMetal, ctx => {
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = ink;
+    ctx.strokeRect(4, 5, 112, 86);
+    profile(ctx, "M26 25Q53 16 86 24L90 31 87 44 81 43 80 33Q55 27 32 33L31 43 23 45Z", ink);
+  });
+  const result = {front, back, side, lid};
+  surfaces.set(image, result);
+  return result;
 }
 
-function draw(p, t) {
-  // A strip recorder stands behind the carousel. Its stylus only reaches the
-  // paper beyond the first guide wheel.
-  p.brush(227, 437, 754, 346, 31, p.dark, 26);
-  p.path("M211 306 L401 273 440 281 256 317 212 313Z", p.dark);
-  p.brush(251, 311, 391, 280, 4, p.dim, 37);
-  p.path("M292 307 L300 304 297 343 293 349Z", p.dark);
-  p.person(331, 293, .85, "reach");
-  p.path("M376 120 L392 112 394 306 375 316Z M641 127 L654 121 660 273 645 278Z", p.dark);
-  p.brush(380, 298, 380, 119, 5, p.ink, 40);
-  p.path("M386 154 L593 125 624 140 621 204 411 243 388 229Z", p.dark, p.dim, 2.5);
-  p.path("M403 164 L585 139 609 147 425 177Z", p.dim);
-  p.path("M410 178 L604 149 604 194 413 227Z", p.ink, p.black, 2);
-  p.path("M415 183 L448 178 446 218 415 223Z", p.black);
-  const wave = t * Math.PI * 2;
-  const trace = [];
-  for (let x = 449; x <= 594; x += 2) {
-    const tick = (x - 449 - 23 * t + 23) % 23;
-    trace.push([x, 200 - (x - 449) * .161 - 8 * Math.max(0, 1 - Math.abs(tick - 11) / 4)]);
+function face(ctx, a, b, d, texture, stain = 0) {
+  ctx.save();
+  ctx.transform((b[0] - a[0]) / 120, (b[1] - a[1]) / 120,
+    (d[0] - a[0]) / 100, (d[1] - a[1]) / 100, a[0], a[1]);
+  ctx.drawImage(texture, 0, 0, 120, 100);
+  if (stain > 0) {
+    ctx.beginPath();
+    ctx.rect(28, 10, 66 * stain, 45);
+    ctx.clip();
+    residue(ctx, 60, 33, .95);
   }
-  p.line(trace, p.dark, 2.2);
-  p.path("M561 125 L569 120 588 151 585 159Z", p.dim, p.black, 2);
-  p.line([[585, 156], [581 + 2 * Math.sin(wave), 172]], p.dark, 2.7);
+  ctx.restore();
+}
 
-  p.path("M341 326 Q385 274 507 260 Q615 246 670 283 L685 339 Q662 383 515 408 Q410 427 349 388Z", p.dark, p.dim, 3);
-  p.path("M348 330 Q386 281 508 266 Q614 251 668 286 Q659 327 522 356 Q407 379 348 344Z", p.dim, p.black, 2.5);
-  p.path("M369 329 Q408 296 504 280 Q603 264 643 288 Q618 316 519 338 Q416 359 369 339Z", p.black);
-  // A revolution of one bay returns the identical next host to the same place.
-  const cassettes = [];
-  for (let bay = 0; bay < 3; bay++) {
-    const angle = (t - .78 + bay) * (2 * Math.PI / 3) + 1.02;
-    const depth = Math.sin(angle);
-    cassettes.push({x: 511 + 118 * Math.cos(angle), y: 301 - 17 * Math.cos(angle) + 37 * depth, depth});
+function cartridge(ctx, angle, metal) {
+  const radialX = Math.cos(angle), radialZ = Math.sin(angle);
+  const point = (across, out, height) => [
+    580 + (215 + out) * radialX + across * radialZ,
+    385 + .135 * ((215 + out) * radialZ - across * radialX) - height,
+  ];
+  const halfWidth = 61, halfDepth = 36, height = 96;
+  const leftTop = point(-halfWidth, halfDepth, height);
+  const leftFoot = point(-halfWidth, halfDepth, 0);
+  const rightTop = point(halfWidth, halfDepth, height);
+  const rightFoot = point(halfWidth, halfDepth, 0);
+  const backLeft = point(-halfWidth, -halfDepth, height);
+  const backRight = point(halfWidth, -halfDepth, height);
+  // Each removable chassis casts a short shadow onto the printed steel deck.
+  const shadow = [point(-halfWidth, -halfDepth, 0), point(halfWidth, -halfDepth, 0),
+    point(halfWidth, halfDepth, 0), point(-halfWidth, halfDepth, 0)];
+  ctx.save();
+  ctx.translate(9, 1);
+  ctx.beginPath();
+  ctx.moveTo(...shadow[0]);
+  for (const vertex of shadow.slice(1)) ctx.lineTo(...vertex);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(33,30,26,.36)";
+  ctx.fill();
+  ctx.restore();
+
+  if (radialX < 0) {
+    face(ctx, rightTop, backRight, rightFoot, metal.side);
+  } else {
+    face(ctx, backLeft, leftTop, point(-halfWidth, -halfDepth, 0), metal.side);
   }
-  cassettes.sort((a, b) => a.depth - b.depth);
-  for (const bay of cassettes) cartridge(p, bay.x, bay.y, bay.depth);
+  if (radialZ > 0) {
+    const contamination = Math.min(1, Math.max(0, (radialZ - .21) / .50));
+    face(ctx, leftTop, rightTop, leftFoot, metal.front, contamination);
+  } else {
+    face(ctx, backRight, backLeft, point(halfWidth, -halfDepth, 0), metal.back);
+  }
+  face(ctx, backLeft, backRight, leftTop, metal.lid);
+}
 
-  // The long cutaway in the base stays visible through every host exchange.
-  p.path("M346 342 Q411 383 524 358 Q642 333 674 290 L683 344 Q646 385 518 410 Q410 430 350 389Z", p.dark, p.dim, 2.5);
-  p.brush(361, 360, 423, 375, 6, p.ink, 32);
-  p.brush(478, 374, 644, 327, 6, p.ink, 29);
-  p.path("M447 383 Q550 377 643 337 L646 356 Q557 396 449 403Z", p.black, p.dim, 2);
-  residue(p, 535, 381, .85);
-  p.line([[372, 383], [397, 390], [419, 392]], p.black, 4);
+function recorder(ctx, phase) {
+  // The monitoring trace first reaches the paper downstream of the changer.
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(831, 286); ctx.lineTo(897, 286);
+  ctx.lineTo(889, 314); ctx.lineTo(819, 314);
+  ctx.closePath(); ctx.clip();
+  const gap = 70 * phase;
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  for (let x = 815; x < 899; x++) {
+    const tooth = ((x - gap + 140) % 14) - 7;
+    const wave = tooth > -3 && tooth < 3 ? (3 - Math.abs(tooth)) * 2.2 : 0;
+    const samplePhase = (phase - (895 - x) / 70 + 2) % 1;
+    const recording = Math.min(1, Math.max(0, (samplePhase - .46) / .12),
+      Math.max(0, (1 - samplePhase) / .1));
+    const y = 305 - wave * recording;
+    if (x === 815) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawAction(ctx, phase, image) {
+  const metal = makeSurfaces(image);
+  ctx.save();
+  ctx.scale(image.naturalWidth / 960, image.naturalHeight / 640);
+  const first = (phase - .78) * tau / 3 + Math.PI / 2;
+  const angles = [first, first + tau / 3, first + 2 * tau / 3];
+  angles.sort((a, b) => Math.sin(a) - Math.sin(b));
+  for (const angle of angles) cartridge(ctx, angle, metal);
+  residue(ctx, 579, 502, 1.35);
+  recorder(ctx, phase);
+  ctx.restore();
 }
 
 export default {
   title: "Cold-Start Paraswarm",
   caption: "Engineers replace an infected cloud server. If the malicious code survives in shared storage, it can reach each fresh copy of the program before monitoring begins. The replacement starts its working life infected.",
-  description: "A technician watches a strip recorder above a revolving bank of server cartridges. A torn red crescent on the fixed base appears on each cartridge as its pale face comes into view.",
-  draw,
+  description: "In a backlit machine hall, an engineer watches three metal cartridges rotate on a shared base. Each fresh face picks up the same torn red mark stamped on the base. A recorder traces a line behind the changer.",
+  drawAction,
 };

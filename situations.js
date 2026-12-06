@@ -1,6 +1,7 @@
-import returnToSender from "./ink/return-to-sender.js?v=c2e349f8a46f";
-import theLastKey from "./ink/the-last-key.js?v=c2e349f8a46f";
-import silentPass from "./ink/silent-pass.js?v=c2e349f8a46f";
+import returnToSender from "./ink/return-to-sender.js?v=245ea5b4985d";
+import theLastKey from "./ink/the-last-key.js?v=245ea5b4985d";
+import silentPass from "./ink/silent-pass.js?v=245ea5b4985d";
+import noEcho from "./ink/no-echo.js?v=245ea5b4985d";
 
 function situation(id, name, portrait, phone, wide) {
   return { id, name, portrait, plateURL: new URL(phone, import.meta.url), widePlateURL: new URL(wide, import.meta.url) };
@@ -8,11 +9,13 @@ function situation(id, name, portrait, phone, wide) {
 
 export const situations = [
   situation("return-to-sender", "Return to Sender", returnToSender,
-    "./ink/return-to-sender-plate.webp?v=c2e349f8a46f", "./ink/return-to-sender-wide.webp?v=c2e349f8a46f"),
+    "./ink/return-to-sender-plate.webp?v=245ea5b4985d", "./ink/return-to-sender-wide.webp?v=245ea5b4985d"),
   situation("the-last-key", "The Last Key", theLastKey,
-    "./ink/the-last-key-plate.webp?v=c2e349f8a46f", "./ink/the-last-key-wide.webp?v=c2e349f8a46f"),
+    "./ink/the-last-key-plate.webp?v=245ea5b4985d", "./ink/the-last-key-wide.webp?v=245ea5b4985d"),
   situation("silent-pass", "Silent Pass", silentPass,
-    "./ink/silent-pass-plate.webp?v=c2e349f8a46f", "./ink/silent-pass-wide.webp?v=c2e349f8a46f"),
+    "./ink/silent-pass-plate.webp?v=245ea5b4985d", "./ink/silent-pass-wide.webp?v=245ea5b4985d"),
+  situation("no-echo", "No Echo", noEcho,
+    "./ink/no-echo-plate.webp?v=245ea5b4985d", "./ink/no-echo-wide.webp?v=245ea5b4985d"),
 ];
 
 // A scene and the next shuffled scene may request the same print concurrently.

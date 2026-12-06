@@ -1,6 +1,6 @@
 export default {
   title: "Silent Pass",
-  caption: "An attacker slips a command into a ground station’s queue to steer a satellite off course. If the station’s safeguard catches the order, the station tears itself apart before it can transmit. The satellite passes over the fallen dish, still on course.",
+  caption: "An attacker queues a command at a ground station to steer a passing satellite off course. If the station’s safeguard catches the order, it destroys the station before the command can leave the ground. The dish falls. Overhead, the satellite holds its course.",
   description: "In an empty ground station, a dark mark advances across the transmitter panel and stops. The safeguard lamp beside it lights. The cabinet buckles and its lights go out as the dish outside folds to the ground. An intact satellite crosses the pale sky above the wreck.",
   drawAction(ctx, phase, image) {
     drawCabinet(ctx, phase, image);

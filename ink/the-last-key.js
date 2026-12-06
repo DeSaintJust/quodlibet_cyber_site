@@ -1,6 +1,6 @@
 export default {
   title: "The Last Key",
-  caption: "An attacker feeds public keys into a quantum computer to recover the matching private keys. A defender slips a decoy into the queue. If the attacker selects it, the machine tears itself apart. The keys behind it go untried.",
+  caption: "A defender slips a decoy among the public keys an attacker queues for a quantum computer. Each real key could yield its private counterpart. If the attacker selects the decoy, the machine tears itself apart. The keys behind it go untried.",
   description: "In a backlit machine room, an operator lifts a clipped-corner card from a rack and feeds it into the reader. Inside the cabinet the hanging tiers of the quantum computer buckle and fall. Broken rings lie on the cabinet floor. The other cards stay in the rack beside an empty output tray.",
   drawAction(ctx, phase, image) {
     drawSelection(ctx, phase, image);

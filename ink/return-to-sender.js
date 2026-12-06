@@ -220,7 +220,7 @@ function drawAction(ctx, phase, image) {
 
 export default {
   title: "Return to Sender",
-  caption: "An attacker hides an order to erase records in a report. A defender sends it back along the same line. If the attacker’s AI obeys, the campaign’s only ledger goes blank. The crews lose their orders and their means of reaching each other.",
+  caption: "An attacker sends a report carrying a hidden order to erase records. A defender sends it back up the line. If the attacker’s own AI obeys, it wipes the campaign’s only ledger. Assignments vanish. The crews can no longer reach each other.",
   description: "In a backlit dispatch room, a torn report travels towards an examiner. The examiner lifts it onto the return belt. The same torn corner slips into the reader at the other end. Entries disappear from both pages of the open ledger. Three call lamps go dark above three piles of unfinished work.",
   drawAction,
 };

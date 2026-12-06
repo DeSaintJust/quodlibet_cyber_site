@@ -1,7 +1,8 @@
-import returnToSender from "./ink/return-to-sender.js?v=245ea5b4985d";
-import theLastKey from "./ink/the-last-key.js?v=245ea5b4985d";
-import silentPass from "./ink/silent-pass.js?v=245ea5b4985d";
-import noEcho from "./ink/no-echo.js?v=245ea5b4985d";
+import returnToSender from "./ink/return-to-sender.js?v=c851133e62f3";
+import theLastKey from "./ink/the-last-key.js?v=c851133e62f3";
+import silentPass from "./ink/silent-pass.js?v=c851133e62f3";
+import noEcho from "./ink/no-echo.js?v=c851133e62f3";
+import underLoad from "./ink/under-load.js?v=c851133e62f3";
 
 function situation(id, name, portrait, phone, wide) {
   return { id, name, portrait, plateURL: new URL(phone, import.meta.url), widePlateURL: new URL(wide, import.meta.url) };
@@ -9,13 +10,15 @@ function situation(id, name, portrait, phone, wide) {
 
 export const situations = [
   situation("return-to-sender", "Return to Sender", returnToSender,
-    "./ink/return-to-sender-plate.webp?v=245ea5b4985d", "./ink/return-to-sender-wide.webp?v=245ea5b4985d"),
+    "./ink/return-to-sender-plate.webp?v=c851133e62f3", "./ink/return-to-sender-wide.webp?v=c851133e62f3"),
   situation("the-last-key", "The Last Key", theLastKey,
-    "./ink/the-last-key-plate.webp?v=245ea5b4985d", "./ink/the-last-key-wide.webp?v=245ea5b4985d"),
+    "./ink/the-last-key-plate.webp?v=c851133e62f3", "./ink/the-last-key-wide.webp?v=c851133e62f3"),
   situation("silent-pass", "Silent Pass", silentPass,
-    "./ink/silent-pass-plate.webp?v=245ea5b4985d", "./ink/silent-pass-wide.webp?v=245ea5b4985d"),
+    "./ink/silent-pass-plate.webp?v=c851133e62f3", "./ink/silent-pass-wide.webp?v=c851133e62f3"),
   situation("no-echo", "No Echo", noEcho,
-    "./ink/no-echo-plate.webp?v=245ea5b4985d", "./ink/no-echo-wide.webp?v=245ea5b4985d"),
+    "./ink/no-echo-plate.webp?v=c851133e62f3", "./ink/no-echo-wide.webp?v=c851133e62f3"),
+  situation("under-load", "Under Load", underLoad,
+    "./ink/under-load-plate.webp?v=c851133e62f3", "./ink/under-load-wide.webp?v=c851133e62f3"),
 ];
 
 // A scene and the next shuffled scene may request the same print concurrently.

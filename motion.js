@@ -1,6 +1,6 @@
-import { createInkScene } from "./ink/painter.js?v=580baa75901d";
-import { createRenderer } from "./motion-renderer.js?v=580baa75901d";
-import { prepareSituation, releaseSituation } from "./situations.js?v=580baa75901d";
+import { createInkScene } from "./ink/painter.js?v=9a58dd224980";
+import { createRenderer } from "./motion-renderer.js?v=9a58dd224980";
+import { prepareSituation, releaseSituation } from "./situations.js?v=9a58dd224980";
 
 export function sceneTiming(caption) {
   const words = caption.trim().split(/\s+/).length;

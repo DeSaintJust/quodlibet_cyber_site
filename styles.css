@@ -156,7 +156,19 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
 .terminal-page.layout-page .terminal-banner {
   padding-block: clamp(.75rem, 1.1vw, 1.5rem);
 }
-.terminal-page.layout-page h1 { font-size: clamp(2rem, 4.3vw, 4.5rem); }
+.terminal-page.layout-page h1 {
+  container-type: inline-size;
+  font-size: clamp(2rem, 4.3vw, 4.5rem);
+}
+.brand-statement {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  column-gap: 1ch;
+  width: fit-content;
+  max-width: 100%;
+}
+.brand-statement > span { white-space: nowrap; }
 .layout-page .terminal-services {
   padding: clamp(.625rem, 1vw, 1.25rem) var(--inset);
 }
@@ -166,10 +178,18 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   line-height: 1.35;
 }
 
+/* Keep the full print and caption prominent when the headline wraps. */
+@media (max-width: 25rem) {
+  .terminal-page.layout-page .terminal-banner { padding-block: .125rem; }
+  .brand-statement { font-size: min(7.75cqi, 1.5rem); }
+  .brand-statement:focus-visible { outline-offset: 0; }
+}
 @media (max-width: 23.5rem) {
   .layout-page { --inset: .75rem; }
-  .terminal-page.layout-page .terminal-banner { padding-block: .3rem; }
-  .terminal-page.layout-page h1 { font-size: 1.75rem; }
   .terminal-page.layout-page .terminal-services { padding-block: .3rem; }
   .terminal-page.layout-page .terminal-line { font-size: .9375rem; line-height: 1.2; }
+}
+@media (max-width: 19.75rem) {
+  .terminal-page.layout-page .terminal-banner { padding-block: 0; }
+  .brand-statement:focus-visible { outline-offset: -2px; }
 }

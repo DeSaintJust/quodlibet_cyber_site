@@ -1,5 +1,5 @@
-import { createMotion } from "./motion.js?v=c0e6ebc27554";
-import { situations, prepareSituation } from "./situations.js?v=c0e6ebc27554";
+import { createMotion } from "./motion.js?v=580baa75901d";
+import { situations, prepareSituation } from "./situations.js?v=580baa75901d";
 
 function randomPortrait(choices) {
   return choices[Math.floor(Math.random() * choices.length)];

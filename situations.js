@@ -1,8 +1,9 @@
-import returnToSender from "./ink/return-to-sender.js?v=c0e6ebc27554";
-import theLastKey from "./ink/the-last-key.js?v=c0e6ebc27554";
-import silentPass from "./ink/silent-pass.js?v=c0e6ebc27554";
-import noEcho from "./ink/no-echo.js?v=c0e6ebc27554";
-import underLoad from "./ink/under-load.js?v=c0e6ebc27554";
+import returnToSender from "./ink/return-to-sender.js?v=580baa75901d";
+import theLastKey from "./ink/the-last-key.js?v=580baa75901d";
+import silentPass from "./ink/silent-pass.js?v=580baa75901d";
+import noEcho from "./ink/no-echo.js?v=580baa75901d";
+import underLoad from "./ink/under-load.js?v=580baa75901d";
+import cardNotPresent from "./ink/card-not-present.js?v=580baa75901d";
 
 function situation(id, name, portrait, phone, wide) {
   return { id, name, portrait, plateURL: new URL(phone, import.meta.url), widePlateURL: new URL(wide, import.meta.url) };
@@ -10,15 +11,17 @@ function situation(id, name, portrait, phone, wide) {
 
 export const situations = [
   situation("return-to-sender", "Return to Sender", returnToSender,
-    "./ink/return-to-sender-plate.webp?v=c0e6ebc27554", "./ink/return-to-sender-wide.webp?v=c0e6ebc27554"),
+    "./ink/return-to-sender-plate.webp?v=580baa75901d", "./ink/return-to-sender-wide.webp?v=580baa75901d"),
   situation("the-last-key", "The Last Key", theLastKey,
-    "./ink/the-last-key-plate.webp?v=c0e6ebc27554", "./ink/the-last-key-wide.webp?v=c0e6ebc27554"),
+    "./ink/the-last-key-plate.webp?v=580baa75901d", "./ink/the-last-key-wide.webp?v=580baa75901d"),
   situation("silent-pass", "Silent Pass", silentPass,
-    "./ink/silent-pass-plate.webp?v=c0e6ebc27554", "./ink/silent-pass-wide.webp?v=c0e6ebc27554"),
+    "./ink/silent-pass-plate.webp?v=580baa75901d", "./ink/silent-pass-wide.webp?v=580baa75901d"),
   situation("no-echo", "No Echo", noEcho,
-    "./ink/no-echo-plate.webp?v=c0e6ebc27554", "./ink/no-echo-wide.webp?v=c0e6ebc27554"),
+    "./ink/no-echo-plate.webp?v=580baa75901d", "./ink/no-echo-wide.webp?v=580baa75901d"),
   situation("under-load", "Under Load", underLoad,
-    "./ink/under-load-plate.webp?v=c0e6ebc27554", "./ink/under-load-wide.webp?v=c0e6ebc27554"),
+    "./ink/under-load-plate.webp?v=580baa75901d", "./ink/under-load-wide.webp?v=580baa75901d"),
+  situation("card-not-present", "Card Not Present", cardNotPresent,
+    "./ink/card-not-present-plate.webp?v=580baa75901d", "./ink/card-not-present-wide.webp?v=580baa75901d"),
 ];
 
 // A scene and the next shuffled scene may request the same print concurrently.

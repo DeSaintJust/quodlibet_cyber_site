@@ -1,4 +1,4 @@
-import { portraits } from "./portraits.js?v=227e7cc62c96";
+import { portraits } from "./portraits.js?v=e39c600e3059";
 
 const typingTime = 2667;
 const fadeStart = typingTime + 2000;

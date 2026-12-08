@@ -1,15 +1,11 @@
-import { portraits } from "./portraits.js?v=dc4547d910f8";
+import { portraits } from "./portraits.js?v=94a67fd840c6";
 
 const typingTime = 2667;
+const fadeStart = typingTime + 2000;
 const fadeTime = 600;
 
 function randomPortrait(choices) {
   return choices[Math.floor(Math.random() * choices.length)];
-}
-
-function readingTime(caption) {
-  const words = caption.trim().split(/\s+/).length;
-  return Math.max(typingTime + 4000, Math.ceil(words * 1000 / 4.5));
 }
 
 function startTerminal() {
@@ -27,7 +23,6 @@ function startTerminal() {
   let current = { portrait: first };
   let next = null;
   let composition;
-  let duration;
   let elapsed = 0;
   let runningSince = null;
   let frame, timer;
@@ -100,7 +95,6 @@ function startTerminal() {
     panel.setAttribute("aria-label", portrait.name + " portrait");
     accessibleCaption.textContent = captionMeasure.textContent = portrait.caption;
     command.textContent = "";
-    duration = readingTime(portrait.caption);
     elapsed = 0;
   }
 
@@ -129,7 +123,7 @@ function startTerminal() {
 
     if (preference.matches && next?.image?.parentNode === stage) {
       next.image.remove();
-      elapsed = duration;
+      elapsed = fadeStart;
     }
     if (hidden) {
       report("hidden");
@@ -146,13 +140,13 @@ function startTerminal() {
       return;
     }
 
-    if (elapsed >= duration) {
+    if (elapsed >= fadeStart) {
       if (next.size !== composition) {
-        elapsed = duration;
+        elapsed = fadeStart;
         report("playing");
         return;
       }
-      const opacity = (elapsed - duration) / fadeTime;
+      const opacity = (elapsed - fadeStart) / fadeTime;
       if (opacity >= 1) {
         current = next;
         next = null;
@@ -173,10 +167,10 @@ function startTerminal() {
     }
 
     runningSince = now;
-    if (elapsed < typingTime || elapsed >= duration) {
+    if (elapsed < typingTime || elapsed >= fadeStart) {
       frame = requestAnimationFrame(update);
     } else {
-      timer = setTimeout(update, duration - elapsed);
+      timer = setTimeout(update, fadeStart - elapsed);
     }
   }
 

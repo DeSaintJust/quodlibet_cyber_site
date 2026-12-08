@@ -1,4 +1,4 @@
-import { portraits } from "./portraits.js?v=4ce4bb657968";
+import { portraits } from "./portraits.js?v=cda45b2f777e";
 
 const typingTime = 2667;
 const fadeStart = typingTime + 4000;
@@ -6,6 +6,38 @@ const fadeTime = 600;
 
 function randomPortrait(choices) {
   return choices[Math.floor(Math.random() * choices.length)];
+}
+
+async function decodePrint(path) {
+  const image = new Image();
+  image.decoding = "async";
+  image.src = new URL(path, import.meta.url).href;
+  await image.decode();
+  return image;
+}
+
+async function loadAnimation(path) {
+  const [plate, { drawTakeControl }] = await Promise.all([
+    decodePrint(path), import("./take-control.js?v=cda45b2f777e"), document.fonts.load('400 1em "Ubuntu Sans Mono"'),
+  ]);
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.width = plate.naturalWidth;
+  canvas.height = plate.naturalHeight;
+  return { canvas, context, plate, draw: drawTakeControl };
+}
+
+function drawFrame(animation, phase) {
+  if (!animation || animation.phase === phase) return;
+  const { context, plate } = animation;
+  context.drawImage(plate, 0, 0);
+  context.save();
+  context.translate((plate.naturalWidth - 1536) / 2, 0);
+  animation.draw(context, phase);
+  context.restore();
+  animation.phase = phase;
 }
 
 function startTerminal() {
@@ -52,32 +84,37 @@ function startTerminal() {
   }
 
   function loadPrint(slot) {
-    if (!slot || slot.requested === composition) return;
+    if (!slot) return;
     const size = composition;
-    slot.requested = size;
-    if (slot.size === size) return;
+    const motionPath = !preference.matches && slot.portrait.motion?.[size];
+    const requested = motionPath || slot.portrait[size];
+    if (slot.requested === requested) return;
+    slot.requested = requested;
+    if (slot.loaded === requested) return;
 
-    const image = new Image();
-    image.alt = "";
-    image.decoding = "async";
-    image.src = new URL(slot.portrait[size], import.meta.url).href;
-    image.decode().then(() => {
-      if ((slot !== current && slot !== next) || slot.requested !== size) return;
-      const previous = slot.image;
-      if (previous?.parentNode === stage) {
-        // Keep the visible layer and its opacity through a change of framing.
-        image.alt = previous.alt;
-        if (previous.hasAttribute("aria-hidden")) image.setAttribute("aria-hidden", "true");
-        image.style.opacity = previous.style.opacity;
-        previous.replaceWith(image);
+    const poster = slot.size === size ? slot.image : decodePrint(slot.portrait[size]);
+    // A missing motion asset leaves this slot playable with its finished print.
+    const moving = motionPath ? loadAnimation(motionPath).catch(() => null) : null;
+    Promise.all([poster, moving]).then(([image, animation]) => {
+      if ((slot !== current && slot !== next) || slot.requested !== requested) return;
+      // The same layer carries the image and its drawing through resizes and fades.
+      slot.layer ??= document.createElement("div");
+      slot.layer.className = "portrait-frame";
+      image.alt = slot.portrait.description;
+      slot.layer.replaceChildren(image);
+      if (animation) {
+        drawFrame(animation, slot === current ? Math.min(1, elapsed / typingTime) : 0);
+        slot.layer.append(animation.canvas);
       }
       slot.image = image;
+      slot.animation = animation;
       slot.size = size;
+      slot.loaded = requested;
       update();
     }, () => {
       // Keep the displayed print while a transient image request is retried.
       setTimeout(() => {
-        if ((slot !== current && slot !== next) || slot.requested !== size || slot.size === size) return;
+        if ((slot !== current && slot !== next) || slot.requested !== requested || slot.loaded === requested) return;
         slot.requested = null;
         loadPrint(slot);
       }, 3000);
@@ -85,11 +122,10 @@ function startTerminal() {
   }
 
   function showCurrent() {
-    const { portrait, image } = current;
-    image.alt = portrait.description;
-    image.removeAttribute("aria-hidden");
-    image.style.removeProperty("opacity");
-    stage.replaceChildren(image);
+    const { portrait, layer } = current;
+    layer.removeAttribute("aria-hidden");
+    layer.style.removeProperty("opacity");
+    stage.replaceChildren(layer);
     stage.dataset.situation = portrait.id;
     stage.dataset.play = String(++play);
     panel.setAttribute("aria-label", portrait.name + " portrait");
@@ -121,8 +157,8 @@ function startTerminal() {
     }
     if (!stage.firstElementChild) showCurrent();
 
-    if (preference.matches && next?.image?.parentNode === stage) {
-      next.image.remove();
+    if (preference.matches && next?.layer?.parentNode === stage) {
+      next.layer.remove();
       elapsed = fadeStart;
     }
     if (hidden) {
@@ -135,13 +171,14 @@ function startTerminal() {
       return;
     }
     if (!next) queueNext();
-    if (current.size !== composition || (next.image?.parentNode === stage && next.size !== composition)) {
+    if (current.loaded !== current.requested || (next.layer?.parentNode === stage && next.loaded !== next.requested)) {
       report("loading");
       return;
     }
 
+    drawFrame(current.animation, Math.min(1, elapsed / typingTime));
     if (elapsed >= fadeStart) {
-      if (next.size !== composition) {
+      if (next.loaded !== next.requested) {
         elapsed = fadeStart;
         report("playing");
         return;
@@ -155,7 +192,7 @@ function startTerminal() {
         return;
       }
       // The outgoing image stays fully opaque behind the incoming print.
-      const incoming = next.image;
+      const incoming = next.layer;
       incoming.style.opacity = String(opacity);
       if (incoming.parentNode !== stage) {
         incoming.setAttribute("aria-hidden", "true");
@@ -188,7 +225,11 @@ function startTerminal() {
   stage.dataset.situation = first.id;
   new ResizeObserver(resize).observe(stage);
   window.addEventListener("resize", resize);
-  preference.addEventListener("change", update);
+  preference.addEventListener("change", () => {
+    loadPrint(current);
+    loadPrint(next);
+    update();
+  });
   document.addEventListener("visibilitychange", update);
   window.addEventListener("pagehide", () => { pageHidden = true; update(); });
   window.addEventListener("pageshow", () => { pageHidden = false; update(); });

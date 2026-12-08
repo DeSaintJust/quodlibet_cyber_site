@@ -146,7 +146,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   container-type: inline-size;
 }
 .ink-surface { --composition: phone; position: relative; width: 100%; aspect-ratio: 3 / 2; }
-.ink-surface > img {
+.portrait-frame, .portrait-frame img {
   position: absolute;
   inset: 0;
   display: block;
@@ -154,8 +154,12 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   height: 100%;
   object-fit: contain;
 }
+.portrait-frame canvas { object-fit: contain; }
 /* Both prints share the stage during a crossfade. Keep the caption's space reserved. */
-.ink-surface:has(> img + img) + .terminal-services { visibility: hidden; }
+.ink-surface:has(> .portrait-frame + .portrait-frame) + .terminal-services { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .portrait-frame canvas { display: none; }
+}
 @media (orientation: landscape) {
   @container (min-width: 980px) {
     .ink-surface { --composition: wide; aspect-ratio: 5 / 2; }

@@ -1,8 +1,12 @@
-import { portraits } from "./portraits.js?v=cda45b2f777e";
+import { portraits } from "./portraits.js?v=dc5d0a0d0e14";
 
 const typingTime = 2667;
 const fadeStart = typingTime + 4000;
 const fadeTime = 600;
+const loadDrawing = {
+  "take-control": () => import("./take-control.js?v=dc5d0a0d0e14").then(module => module.drawTakeControl),
+  "change-of-hands": () => import("./change-of-hands.js?v=dc5d0a0d0e14").then(module => module.drawChangeOfHands),
+};
 
 function randomPortrait(choices) {
   return choices[Math.floor(Math.random() * choices.length)];
@@ -16,9 +20,9 @@ async function decodePrint(path) {
   return image;
 }
 
-async function loadAnimation(path) {
-  const [plate, { drawTakeControl }] = await Promise.all([
-    decodePrint(path), import("./take-control.js?v=cda45b2f777e"), document.fonts.load('400 1em "Ubuntu Sans Mono"'),
+async function loadAnimation(id, path) {
+  const [plate, draw] = await Promise.all([
+    decodePrint(path), loadDrawing[id](), document.fonts.load('400 1em "Ubuntu Sans Mono"'),
   ]);
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
@@ -26,7 +30,7 @@ async function loadAnimation(path) {
   canvas.setAttribute("aria-hidden", "true");
   canvas.width = plate.naturalWidth;
   canvas.height = plate.naturalHeight;
-  return { canvas, context, plate, draw: drawTakeControl };
+  return { canvas, context, plate, draw };
 }
 
 function drawFrame(animation, phase) {
@@ -94,7 +98,7 @@ function startTerminal() {
 
     const poster = slot.size === size ? slot.image : decodePrint(slot.portrait[size]);
     // A missing motion asset leaves this slot playable with its finished print.
-    const moving = motionPath ? loadAnimation(motionPath).catch(() => null) : null;
+    const moving = motionPath ? loadAnimation(slot.portrait.id, motionPath).catch(() => null) : null;
     Promise.all([poster, moving]).then(([image, animation]) => {
       if ((slot !== current && slot !== next) || slot.requested !== requested) return;
       // The same layer carries the image and its drawing through resizes and fades.

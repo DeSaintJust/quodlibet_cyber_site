@@ -146,6 +146,14 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   container-type: inline-size;
 }
 .ink-surface { --composition: phone; position: relative; width: 100%; aspect-ratio: 3 / 2; }
+.ink-surface > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 @media (orientation: landscape) {
   @container (min-width: 980px) {
     .ink-surface { --composition: wide; aspect-ratio: 5 / 2; }

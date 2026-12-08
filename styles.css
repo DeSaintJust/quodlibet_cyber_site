@@ -154,6 +154,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
   height: 100%;
   object-fit: contain;
 }
+/* Both prints share the stage during a crossfade. Keep the caption's space reserved. */
+.ink-surface:has(> img + img) + .terminal-services { visibility: hidden; }
 @media (orientation: landscape) {
   @container (min-width: 980px) {
     .ink-surface { --composition: wide; aspect-ratio: 5 / 2; }

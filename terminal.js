@@ -1,12 +1,8 @@
-import { portraits } from "./portraits.js?v=dc5d0a0d0e14";
+import { portraits } from "./portraits.js?v=f2b9a2518bf7";
 
 const typingTime = 2667;
 const fadeStart = typingTime + 4000;
 const fadeTime = 600;
-const loadDrawing = {
-  "take-control": () => import("./take-control.js?v=dc5d0a0d0e14").then(module => module.drawTakeControl),
-  "change-of-hands": () => import("./change-of-hands.js?v=dc5d0a0d0e14").then(module => module.drawChangeOfHands),
-};
 
 function randomPortrait(choices) {
   return choices[Math.floor(Math.random() * choices.length)];
@@ -18,30 +14,6 @@ async function decodePrint(path) {
   image.src = new URL(path, import.meta.url).href;
   await image.decode();
   return image;
-}
-
-async function loadAnimation(id, path) {
-  const [plate, draw] = await Promise.all([
-    decodePrint(path), loadDrawing[id](), document.fonts.load('400 1em "Ubuntu Sans Mono"'),
-  ]);
-  const canvas = document.createElement("canvas");
-  const context = canvas.getContext("2d");
-  if (!context) return null;
-  canvas.setAttribute("aria-hidden", "true");
-  canvas.width = plate.naturalWidth;
-  canvas.height = plate.naturalHeight;
-  return { canvas, context, plate, draw };
-}
-
-function drawFrame(animation, phase) {
-  if (!animation || animation.phase === phase) return;
-  const { context, plate } = animation;
-  context.drawImage(plate, 0, 0);
-  context.save();
-  context.translate((plate.naturalWidth - 1536) / 2, 0);
-  animation.draw(context, phase);
-  context.restore();
-  animation.phase = phase;
 }
 
 function startTerminal() {
@@ -90,29 +62,18 @@ function startTerminal() {
   function loadPrint(slot) {
     if (!slot) return;
     const size = composition;
-    const motionPath = !preference.matches && slot.portrait.motion?.[size];
-    const requested = motionPath || slot.portrait[size];
+    const requested = slot.portrait[size];
     if (slot.requested === requested) return;
     slot.requested = requested;
     if (slot.loaded === requested) return;
 
-    const poster = slot.size === size ? slot.image : decodePrint(slot.portrait[size]);
-    // A missing motion asset leaves this slot playable with its finished print.
-    const moving = motionPath ? loadAnimation(slot.portrait.id, motionPath).catch(() => null) : null;
-    Promise.all([poster, moving]).then(([image, animation]) => {
+    decodePrint(requested).then(image => {
       if ((slot !== current && slot !== next) || slot.requested !== requested) return;
-      // The same layer carries the image and its drawing through resizes and fades.
+      slot.image = image;
       slot.layer ??= document.createElement("div");
       slot.layer.className = "portrait-frame";
       image.alt = slot.portrait.description;
       slot.layer.replaceChildren(image);
-      if (animation) {
-        drawFrame(animation, slot === current ? Math.min(1, elapsed / typingTime) : 0);
-        slot.layer.append(animation.canvas);
-      }
-      slot.image = image;
-      slot.animation = animation;
-      slot.size = size;
       slot.loaded = requested;
       update();
     }, () => {
@@ -180,7 +141,6 @@ function startTerminal() {
       return;
     }
 
-    drawFrame(current.animation, Math.min(1, elapsed / typingTime));
     if (elapsed >= fadeStart) {
       if (next.loaded !== next.requested) {
         elapsed = fadeStart;

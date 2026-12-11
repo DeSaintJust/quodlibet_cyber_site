@@ -16,21 +16,31 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
 ::selection { color: #000000; background: #f80000; }
+
+body {
+  --contact-height: clamp(1.875rem, 4svh, 2.75rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Mirror the footer's space above the heading to keep the statement centred. */
+  grid-template-rows: var(--contact-height) minmax(6rem, 1fr) auto;
+  row-gap: clamp(.25rem, 1svh, .75rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(.625rem, 2svh, 1.5rem) clamp(1rem, 4vw, 6rem);
+}
 
 .statement-page {
   display: grid;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: clamp(1rem, 5svh, 5rem) clamp(1rem, 4vw, 6rem);
+  grid-row: 2;
 }
 
 .statement-page h1 {
   display: grid;
   min-width: 0;
   margin: 0;
-  container-type: inline-size;
+  container-type: size;
   font-weight: 400;
   line-height: 1;
   letter-spacing: normal;
@@ -44,25 +54,41 @@ body { margin: 0; }
   gap: .04em 1ch;
   place-self: center;
   max-width: 100%;
-  color: inherit;
-  font-size: min(6.25cqi, 36svh);
-  text-decoration: none;
+  font-size: min(6.25cqi, 36cqb);
 }
 
 .brand-statement .phrase { white-space: nowrap; }
 
-.brand-statement:is(:hover, :focus-visible) .word {
-  text-decoration: underline;
-  text-decoration-thickness: .035em;
-  text-underline-offset: .12em;
+footer {
+  display: grid;
+  grid-row: 3;
+  justify-items: center;
+  text-align: center;
+  font-size: clamp(.875rem, 1.25vw, 1.125rem);
+  line-height: 1.4;
 }
 
-.brand-statement:focus-visible {
+footer a {
+  display: grid;
+  align-content: center;
+  min-height: var(--contact-height);
+  max-width: 100%;
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+footer a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+footer a:focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: .06em;
+  outline-offset: .2em;
 }
 
 /* Each sentence sits on its own line when the single-line setting would be small. */
 @media (max-width: 44rem) {
-  .brand-statement { font-size: min(11cqi, 36svh); }
+  .brand-statement { font-size: min(11cqi, 36cqb); }
 }

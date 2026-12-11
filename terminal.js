@@ -1,7 +1,7 @@
-import { portraits } from "./portraits.js?v=f2b9a2518bf7";
+import { portraits } from "./portraits.js?v=f598120a78b0";
 
-const typingTime = 2667;
-const fadeStart = typingTime + 4000;
+const typingTime = 1000;
+const fadeStart = typingTime + 2000;
 const fadeTime = 600;
 
 function randomPortrait(choices) {

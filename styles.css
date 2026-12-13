@@ -140,11 +140,13 @@ a:focus-visible {
 }
 
 .property p {
-  max-width: 32ch;
-  margin: .4em auto 0;
-  font-size: clamp(1.5rem, min(4.5vw + .5rem, 10svh), 6rem);
-  line-height: 1.12;
-  text-wrap: balance;
+  max-width: 56ch;
+  margin: .6em auto 0;
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: pretty;
 }
 
 /* Each sentence sits on its own line when the single-line setting would be small. */

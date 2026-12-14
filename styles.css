@@ -128,6 +128,8 @@ a:focus-visible {
   display: grid;
   row-gap: clamp(4rem, 12svh, 9rem);
   padding-block: clamp(2rem, 6svh, 4.5rem);
+  /* Match Ubuntu Sans Mono’s character width so links stay in view as the font loads. */
+  font-size-adjust: ch-width .56;
 }
 
 .collection section { scroll-margin-block-start: 3rem; }

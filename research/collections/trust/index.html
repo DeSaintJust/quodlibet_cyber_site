@@ -10,7 +10,7 @@
     <meta property="og:description" content="Quodlibet Cyber research questions about trust.">
     <title>Quodlibet Cyber — Trust</title>
     <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
-    <link rel="stylesheet" href="../../../styles.css?v=0a7e8efb6b00">
+    <link rel="stylesheet" href="../../../styles.css?v=baaa7036dbae">
   </head>
   <body>
     <nav aria-label="Main">
@@ -21,59 +21,94 @@
       <h1 class="visually-hidden">Trust</h1>
       <section class="property" id="transitive-trust">
         <h2>Transitive Trust</h2>
-        <p>Does trust extend automatically through an intermediary?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust#transitive-and-non-transitive-trusts" rel="noreferrer">Microsoft Learn — Transitive and non-transitive domain trusts</a>
+        <p>Does trust extend automatically through an intermediary?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
       </section>
       <section class="property" id="bearer-identity">
         <h2>Bearer Identity</h2>
-        <p>Can a copied workload token alone authenticate its holder?</p>
-        <a class="reference" href="https://kubernetes.io/blog/2026/08/28/kubernetes-v1-37-pod-certificates-and-cluster-trust-bundles/" rel="noreferrer">Kubernetes — Service account bearer tokens</a>
+        <p>Can a copied workload token alone authenticate its holder?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
       </section>
       <section class="property" id="mutable-references">
         <h2>Mutable References</h2>
-        <p>Can an unchanged reference resolve to different code?</p>
-        <a class="reference" href="https://docs.docker.com/build/building/best-practices/#pin-base-image-versions" rel="noreferrer">Docker — Image tags and fixed digests</a>
+        <p>Can an unchanged reference resolve to different code?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
       </section>
       <section class="property" id="cache-trust">
         <h2>Cache Trust</h2>
-        <p>Can a cache supply executable content without proving it matches the expected contents?</p>
-        <a class="reference" href="https://slsa.dev/spec/v1.2/build-requirements#isolated" rel="noreferrer">SLSA — Build isolation and cache integrity</a>
+        <p>Can a cache supply executable content without proving it matches the expected contents?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
       </section>
       <section class="property" id="installation-execution">
         <h2>Installation Execution</h2>
-        <p>Can a dependency execute its own code during installation?</p>
-        <a class="reference" href="https://docs.npmjs.com/cli/v11/using-npm/scripts/#npm-install" rel="noreferrer">npm — Scripts run during installation</a>
+        <p>Can a dependency execute its own code during installation?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
       </section>
       <section class="property" id="executable-pages">
         <h2>Executable Pages</h2>
-        <p>Can the server execute a page file added after deployment?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/previous-versions/aspnet/bb398860(v=vs.100)#updating-precompiled-web-sites" rel="noreferrer">Microsoft Learn — Adding pages to a deployed ASP.NET site</a>
+        <p>Can the server execute a page file added after deployment?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
       </section>
       <section class="property" id="reusable-passwords">
         <h2>Reusable Passwords</h2>
-        <p>Does sign-in accept a reusable password?</p>
-        <a class="reference" href="https://pages.nist.gov/800-63-4/sp800-63b.html#replay" rel="noreferrer">NIST — Passwords and replay resistance</a>
+        <p>Does sign-in accept a reusable password?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
       </section>
       <section class="property" id="bearer-access">
         <h2>Bearer Access</h2>
-        <p>Can a copied access token alone authorise an API request?</p>
-        <a class="reference" href="https://www.rfc-editor.org/rfc/rfc6750.html#section-1.2" rel="noreferrer">RFC 6750 — OAuth bearer tokens</a>
+        <p>Can a copied access token alone authorise an API request?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
       </section>
       <section class="property" id="external-document-references">
         <h2>External Document References</h2>
-        <p>Does processing an upload require the server to fetch resources named in the document?</p>
-        <a class="reference" href="https://www.w3.org/TR/xml/#include-if-valid" rel="noreferrer">W3C — External entities in XML validation</a>
+        <p>Does processing an upload require the server to fetch resources named in the document?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
       </section>
       <section class="property" id="cross-service-identity">
         <h2>Cross-Service Identity</h2>
-        <p>Can several services authenticate the same account through one authority?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model#active-directory-domain" rel="noreferrer">Microsoft Learn — Network-wide identity in Active Directory</a>
+        <p>Can several services authenticate the same account through one authority?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
       </section>
       <section class="property" id="client-supplied-attribution">
         <h2>Client-Supplied Attribution</h2>
-        <p>Can the client name the committer independently of the submitting account?</p>
-        <a class="reference" href="https://git-scm.com/docs/git-commit#_commit_information" rel="noreferrer">Git — Author and committer identities</a>
+        <p>Can the client name the committer independently of the submitting account?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
       </section>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust#transitive-and-non-transitive-trusts" rel="noreferrer">Microsoft Learn — Transitive and non-transitive domain trusts</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://kubernetes.io/blog/2026/08/28/kubernetes-v1-37-pod-certificates-and-cluster-trust-bundles/" rel="noreferrer">Kubernetes — Service account bearer tokens</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://docs.docker.com/build/building/best-practices/#pin-base-image-versions" rel="noreferrer">Docker — Image tags and fixed digests</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://slsa.dev/spec/v1.2/build-requirements#isolated" rel="noreferrer">SLSA — Build isolation and cache integrity</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://docs.npmjs.com/cli/v11/using-npm/scripts/#npm-install" rel="noreferrer">npm — Scripts run during installation</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/previous-versions/aspnet/bb398860(v=vs.100)#updating-precompiled-web-sites" rel="noreferrer">Microsoft Learn — Adding pages to a deployed ASP.NET site</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://pages.nist.gov/800-63-4/sp800-63b.html#replay" rel="noreferrer">NIST — Passwords and replay resistance</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://www.rfc-editor.org/rfc/rfc6750.html#section-1.2" rel="noreferrer">RFC 6750 — OAuth bearer tokens</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://www.w3.org/TR/xml/#include-if-valid" rel="noreferrer">W3C — External entities in XML validation</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model#active-directory-domain" rel="noreferrer">Microsoft Learn — Network-wide identity in Active Directory</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
+        </li>
+        <li id="note-11" tabindex="-1">
+          <a class="reference" href="https://git-scm.com/docs/git-commit#_commit_information" rel="noreferrer">Git — Author and committer identities</a>
+          <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
+        </li>
+      </ol>
     </main>
     <footer>
       <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>

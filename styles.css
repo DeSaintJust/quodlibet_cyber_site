@@ -132,7 +132,7 @@ a:focus-visible {
 
 .collection section { scroll-margin-block-start: 3rem; }
 
-.property {
+.property, .footnotes {
   width: 100%;
   max-width: 56ch;
   margin-inline: auto;
@@ -154,16 +154,54 @@ a:focus-visible {
   text-wrap: pretty;
 }
 
-.property .reference {
-  display: block;
-  width: fit-content;
-  margin-top: .65rem;
+.property sup {
+  font-size: .8125rem;
+  line-height: 0;
+}
+
+.noteref {
+  color: #f80000;
+  padding: .25em;
+  scroll-margin-block: 8rem;
+}
+
+.footnotes {
+  margin-block: 0;
+  padding: 1.5rem 0 0 3ch;
+  border-top: 1px solid #555;
+  text-align: left;
+}
+
+main.property .footnotes { margin-top: clamp(4rem, 12svh, 9rem); }
+
+.footnotes li {
+  position: relative;
+  padding-right: 2rem;
   font-size: .875rem;
   line-height: 1.6;
-  text-align: left;
-  text-wrap: balance;
+  scroll-margin-block: 3rem;
+}
+
+.footnotes li + li { margin-top: 1rem; }
+
+.noteref, .reference {
   text-decoration: underline;
   text-underline-offset: .2em;
+}
+
+.backlink {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.75rem;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.footnotes li:target, .noteref:target {
+  outline: 1px solid currentColor;
+  outline-offset: .2rem;
 }
 
 /* Each sentence sits on its own line when the single-line setting would be small. */

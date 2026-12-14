@@ -10,7 +10,7 @@
     <meta property="og:description" content="Quodlibet Cyber research questions about authority.">
     <title>Quodlibet Cyber — Authority</title>
     <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
-    <link rel="stylesheet" href="../../../styles.css?v=0a7e8efb6b00">
+    <link rel="stylesheet" href="../../../styles.css?v=baaa7036dbae">
   </head>
   <body>
     <nav aria-label="Main">
@@ -21,94 +21,150 @@
       <h1 class="visually-hidden">Authority</h1>
       <section class="property" id="concentrated-authority">
         <h2>Concentrated Authority</h2>
-        <p>Can one authority control the whole system?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/service-administrator-scope-of-authority" rel="noreferrer">Microsoft Learn — Forest-wide administrator privileges</a>
+        <p>Can one authority control the whole system?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
       </section>
       <section class="property" id="coupled-authority">
         <h2>Coupled Authority</h2>
-        <p>Does control of one function confer control of another?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview#what-is-a-group-policy" rel="noreferrer">Microsoft Learn — Managing computers through Group Policy</a>
+        <p>Does control of one function confer control of another?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
       </section>
       <section class="property" id="indirect-authority">
         <h2>Indirect Authority</h2>
-        <p>Can an actor grant itself access it lacks?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/reducing-the-active-directory-attack-surface#adminsdholder-ownership" rel="noreferrer">Microsoft Learn — How object owners can grant themselves permissions</a>
+        <p>Can an actor grant itself access it lacks?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
       </section>
       <section class="property" id="storage-authority">
         <h2>Storage Authority</h2>
-        <p>Can administrators change stored data independently of file permissions?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew#physical_disks_and_volumes" rel="noreferrer">Microsoft Learn — Direct access to disks and volumes</a>
+        <p>Can administrators change stored data independently of file permissions?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
       </section>
       <section class="property" id="inherited-authority">
         <h2>Inherited Authority</h2>
-        <p>Does an application inherit its user’s file permissions?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens" rel="noreferrer">Microsoft Learn — Windows process access tokens</a>
+        <p>Does an application inherit its user’s file permissions?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
       </section>
       <section class="property" id="shared-address-space">
         <h2>Shared Address Space</h2>
-        <p>Can privileged components share an address space?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode#kernel-mode" rel="noreferrer">Microsoft Learn — The Windows kernel address space</a>
+        <p>Can privileged components share an address space?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
       </section>
       <section class="property" id="node-wide-authority">
         <h2>Node-Wide Authority</h2>
-        <p>Does the worker authorise direct commands only at host level?</p>
-        <a class="reference" href="https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/#kubelet-authorization" rel="noreferrer">Kubernetes — Kubelet authorisation</a>
+        <p>Does the worker authorise direct commands only at host level?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
       </section>
       <section class="property" id="separate-command-path">
         <h2>Separate Command Path</h2>
-        <p>Does the worker offer a command interface outside the cluster API?</p>
-        <a class="reference" href="https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/#kubelet-api" rel="noreferrer">Kubernetes — Direct access to the kubelet API</a>
+        <p>Does the worker offer a command interface outside the cluster API?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
       </section>
       <section class="property" id="shared-network-permissions">
         <h2>Shared Network Permissions</h2>
-        <p>Does outbound network policy treat all programs in a workload alike?</p>
-        <a class="reference" href="https://kubernetes.io/docs/concepts/services-networking/network-policies/#pod-lifecycle" rel="noreferrer">Kubernetes — Network policies across containers in a Pod</a>
+        <p>Does outbound network policy treat all programs in a workload alike?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
       </section>
       <section class="property" id="shared-execution-authority">
         <h2>Shared Execution Authority</h2>
-        <p>Can one step exercise authority intended for another?</p>
-        <a class="reference" href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions" rel="noreferrer">GitHub Actions — Token permissions shared by job steps</a>
+        <p>Can one step exercise authority intended for another?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
       </section>
       <section class="property" id="coupled-release-authority">
         <h2>Coupled Release Authority</h2>
-        <p>Can a build authorise the release of its own output?</p>
-        <a class="reference" href="https://docs.npmjs.com/trusted-publishers/#for-github-actions" rel="noreferrer">npm — Direct and staged publishing from GitHub Actions</a>
+        <p>Can a build authorise the release of its own output?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
       </section>
       <section class="property" id="request-time-execution">
         <h2>Request-Time Execution</h2>
-        <p>Can a visitor’s request run the site’s application code on the server?</p>
-        <a class="reference" href="https://docs.djangoproject.com/en/6.0/topics/http/urls/#how-django-processes-a-request" rel="noreferrer">Django — How the server routes a request to a view</a>
+        <p>Can a visitor’s request run the site’s application code on the server?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
       </section>
       <section class="property" id="direct-sql">
         <h2>Direct SQL</h2>
-        <p>Can callers submit SQL statements for the server to execute?</p>
-        <a class="reference" href="https://www.postgresql.org/docs/current/protocol-flow.html#PROTOCOL-FLOW-SIMPLE-QUERY" rel="noreferrer">PostgreSQL — Simple query protocol</a>
+        <p>Can callers submit SQL statements for the server to execute?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
       </section>
       <section class="property" id="client-selected-profiles">
         <h2>Client-Selected Profiles</h2>
-        <p>Does a profile request accept an account identifier separate from the caller’s credentials?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/graph/api/user-get?view=graph-rest-1.0#http-request" rel="noreferrer">Microsoft Graph — User lookup by ID or signed-in account</a>
+        <p>Does a profile request accept an account identifier separate from the caller’s credentials?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
       </section>
       <section class="property" id="central-issuance">
         <h2>Central Issuance</h2>
-        <p>Can one authority issue credentials for every identity?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview#how-kerberos-authentication-works" rel="noreferrer">Microsoft Learn — Kerberos ticket issuance</a>
+        <p>Can one authority issue credentials for every identity?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
       </section>
       <section class="property" id="transit-capture">
         <h2>Transit Capture</h2>
-        <p>Can an administrator copy traffic passing through the device?</p>
-        <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html#GUID-B8503740-9EE6-49B6-9061-A3BDA43F1564" rel="noreferrer">Cisco — Embedded packet capture in IOS XE</a>
+        <p>Can an administrator copy traffic passing through the device?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
       </section>
       <section class="property" id="on-device-execution">
         <h2>On-Device Execution</h2>
-        <p>Can administrators run their own programs without replacing the system image?</p>
-        <a class="reference" href="https://developer.cisco.com/docs/nx-os/master-guest-shell/" rel="noreferrer">Cisco — Application hosting in NX-OS Guest Shell</a>
+        <p>Can administrators run their own programs without replacing the system image?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
       </section>
       <section class="property" id="whole-revision-access">
         <h2>Whole-Revision Access</h2>
-        <p>Does reading one file require read access to every file in the same revision?</p>
-        <a class="reference" href="https://git-scm.com/docs/gitnamespaces#_security" rel="noreferrer">Git — Repository-wide read access</a>
+        <p>Does reading one file require read access to every file in the same revision?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
       </section>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/service-administrator-scope-of-authority" rel="noreferrer">Microsoft Learn — Forest-wide administrator privileges</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview#what-is-a-group-policy" rel="noreferrer">Microsoft Learn — Managing computers through Group Policy</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/reducing-the-active-directory-attack-surface#adminsdholder-ownership" rel="noreferrer">Microsoft Learn — How object owners can grant themselves permissions</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew#physical_disks_and_volumes" rel="noreferrer">Microsoft Learn — Direct access to disks and volumes</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens" rel="noreferrer">Microsoft Learn — Windows process access tokens</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode#kernel-mode" rel="noreferrer">Microsoft Learn — The Windows kernel address space</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/#kubelet-authorization" rel="noreferrer">Kubernetes — Kubelet authorisation</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/#kubelet-api" rel="noreferrer">Kubernetes — Direct access to the kubelet API</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://kubernetes.io/docs/concepts/services-networking/network-policies/#pod-lifecycle" rel="noreferrer">Kubernetes — Network policies across containers in a Pod</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions" rel="noreferrer">GitHub Actions — Token permissions shared by job steps</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
+        </li>
+        <li id="note-11" tabindex="-1">
+          <a class="reference" href="https://docs.npmjs.com/trusted-publishers/#for-github-actions" rel="noreferrer">npm — Direct and staged publishing from GitHub Actions</a>
+          <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
+        </li>
+        <li id="note-12" tabindex="-1">
+          <a class="reference" href="https://docs.djangoproject.com/en/6.0/topics/http/urls/#how-django-processes-a-request" rel="noreferrer">Django — How the server routes a request to a view</a>
+          <a class="backlink" href="#ref-12" aria-label="Back to question 12">↩</a>
+        </li>
+        <li id="note-13" tabindex="-1">
+          <a class="reference" href="https://www.postgresql.org/docs/current/protocol-flow.html#PROTOCOL-FLOW-SIMPLE-QUERY" rel="noreferrer">PostgreSQL — Simple query protocol</a>
+          <a class="backlink" href="#ref-13" aria-label="Back to question 13">↩</a>
+        </li>
+        <li id="note-14" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/graph/api/user-get?view=graph-rest-1.0#http-request" rel="noreferrer">Microsoft Graph — User lookup by ID or signed-in account</a>
+          <a class="backlink" href="#ref-14" aria-label="Back to question 14">↩</a>
+        </li>
+        <li id="note-15" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview#how-kerberos-authentication-works" rel="noreferrer">Microsoft Learn — Kerberos ticket issuance</a>
+          <a class="backlink" href="#ref-15" aria-label="Back to question 15">↩</a>
+        </li>
+        <li id="note-16" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html#GUID-B8503740-9EE6-49B6-9061-A3BDA43F1564" rel="noreferrer">Cisco — Embedded packet capture in IOS XE</a>
+          <a class="backlink" href="#ref-16" aria-label="Back to question 16">↩</a>
+        </li>
+        <li id="note-17" tabindex="-1">
+          <a class="reference" href="https://developer.cisco.com/docs/nx-os/master-guest-shell/" rel="noreferrer">Cisco — Application hosting in NX-OS Guest Shell</a>
+          <a class="backlink" href="#ref-17" aria-label="Back to question 17">↩</a>
+        </li>
+        <li id="note-18" tabindex="-1">
+          <a class="reference" href="https://git-scm.com/docs/gitnamespaces#_security" rel="noreferrer">Git — Repository-wide read access</a>
+          <a class="backlink" href="#ref-18" aria-label="Back to question 18">↩</a>
+        </li>
+      </ol>
     </main>
     <footer>
       <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>

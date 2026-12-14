@@ -10,7 +10,7 @@
     <meta property="og:description" content="Quodlibet Cyber research questions about recovery.">
     <title>Quodlibet Cyber — Recovery</title>
     <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
-    <link rel="stylesheet" href="../../../styles.css?v=0a7e8efb6b00">
+    <link rel="stylesheet" href="../../../styles.css?v=baaa7036dbae">
   </head>
   <body>
     <nav aria-label="Main">
@@ -21,29 +21,46 @@
       <h1 class="visually-hidden">Recovery</h1>
       <section class="property" id="recovery-dependency">
         <h2>Recovery Dependency</h2>
-        <p>Does recovery require trust in the compromised system?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/planning-for-compromise#identifying-principles-for-segregating-and-securing-critical-assets" rel="noreferrer">Microsoft Learn — Recovery without trusting the old forest</a>
+        <p>Does recovery require trust in the compromised system?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
       </section>
       <section class="property" id="storage-dependency">
         <h2>Storage Dependency</h2>
-        <p>Does recovery depend on the original storage?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service#copy-on-write-method" rel="noreferrer">Microsoft Learn — Copy-on-write shadow copies</a>
+        <p>Does recovery depend on the original storage?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
       </section>
       <section class="property" id="unversioned-changes">
         <h2>Unversioned Changes</h2>
-        <p>Can data be overwritten without preserving the previous version?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/windows/win32/fileio/change-journal-records" rel="noreferrer">Microsoft Learn — NTFS change journal records</a>
+        <p>Can data be overwritten without preserving the previous version?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
       </section>
       <section class="property" id="delayed-revocation">
         <h2>Delayed Revocation</h2>
-        <p>Can access persist after revocation?</p>
-        <a class="reference" href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/group-policy/group-membership-changes-not-updating-over-some-vpn-connections#resources-that-rely-on-kerberos-tickets" rel="noreferrer">Microsoft Learn — Group membership changes and Kerberos tickets</a>
+        <p>Can access persist after revocation?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
       </section>
       <section class="property" id="incomplete-restoration">
         <h2>Incomplete Restoration</h2>
-        <p>Can installed software survive restoration of the system configuration?</p>
-        <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-106x/m-guest-shell.html#concept_6C80DF41CE4C453CA8B78A6E140AE5EE" rel="noreferrer">Cisco — NX-OS Guest Shell file system and lifecycle</a>
+        <p>Can installed software survive restoration of the system configuration?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
       </section>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/planning-for-compromise#identifying-principles-for-segregating-and-securing-critical-assets" rel="noreferrer">Microsoft Learn — Recovery without trusting the old forest</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service#copy-on-write-method" rel="noreferrer">Microsoft Learn — Copy-on-write shadow copies</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows/win32/fileio/change-journal-records" rel="noreferrer">Microsoft Learn — NTFS change journal records</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/group-policy/group-membership-changes-not-updating-over-some-vpn-connections#resources-that-rely-on-kerberos-tickets" rel="noreferrer">Microsoft Learn — Group membership changes and Kerberos tickets</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-106x/m-guest-shell.html#concept_6C80DF41CE4C453CA8B78A6E140AE5EE" rel="noreferrer">Cisco — NX-OS Guest Shell file system and lifecycle</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+      </ol>
     </main>
     <footer>
       <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>

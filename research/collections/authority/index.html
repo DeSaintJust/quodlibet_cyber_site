@@ -26,94 +26,109 @@
       <section class="property" id="coupled-authority">
         <h2>Coupled Authority</h2>
         <p>Does control of one function confer control of another?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+        <p class="example">An OpenSSH server can accept an issuer’s certificates for an ordinary user’s account while rejecting them for administrator accounts.<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+        <p class="example">A Nebula discovery server can help devices find each other without holding the signing key needed to enrol new devices.<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+        <p class="example">Qubes OS can run the firewall in a separate virtual machine so a compromised VPN cannot change the firewall rules.<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+        <p class="example">In append-only mode, restic’s rest-server lets a client create backups but refuses its requests to overwrite or delete earlier ones.<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+        <p class="example">Gerrit Code Review can require approval from someone other than the person who uploaded the latest patch set.<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
       </section>
       <section class="property" id="indirect-authority">
         <h2>Indirect Authority</h2>
-        <p>Can an actor grant itself access it lacks?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+        <p>Can an actor grant itself access it lacks?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
       </section>
       <section class="property" id="storage-authority">
         <h2>Storage Authority</h2>
-        <p>Can administrators change stored data independently of file permissions?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+        <p>Can administrators change stored data independently of file permissions?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
       </section>
       <section class="property" id="inherited-authority">
         <h2>Inherited Authority</h2>
-        <p>Does an application inherit its user’s file permissions?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+        <p>Does an application inherit its user’s file permissions?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
       </section>
       <section class="property" id="shared-address-space">
         <h2>Shared Address Space</h2>
-        <p>Can privileged components share an address space?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+        <p>Can privileged components share an address space?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
       </section>
       <section class="property" id="node-wide-authority">
         <h2>Node-Wide Authority</h2>
-        <p>Does the worker authorise direct commands only at host level?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+        <p>Does the worker authorise direct commands only at host level?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
       </section>
       <section class="property" id="separate-command-path">
         <h2>Separate Command Path</h2>
-        <p>Does the worker offer a command interface outside the cluster API?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+        <p>Does the worker offer a command interface outside the cluster API?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
       </section>
       <section class="property" id="shared-network-permissions">
         <h2>Shared Network Permissions</h2>
-        <p>Does outbound network policy treat all programs in a workload alike?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+        <p>Does outbound network policy treat all programs in a workload alike?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
       </section>
       <section class="property" id="shared-execution-authority">
         <h2>Shared Execution Authority</h2>
-        <p>Can one step exercise authority intended for another?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
+        <p>Can one step exercise authority intended for another?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
       </section>
       <section class="property" id="coupled-release-authority">
         <h2>Coupled Release Authority</h2>
-        <p>Can a build authorise the release of its own output?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
+        <p>Can a build authorise the release of its own output?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
       </section>
       <section class="property" id="request-time-execution">
         <h2>Request-Time Execution</h2>
-        <p>Can a visitor’s request run the site’s application code on the server?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
+        <p>Can a visitor’s request run the site’s application code on the server?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
+        <p class="example">django-distill saves the output of Django views as static files so the web server can deliver pages without running Django.<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
+        <p class="example">quark serves files from a directory without passing requests to scripts or other application code.<sup><a class="noteref" id="ref-19" href="#note-19" role="doc-noteref" aria-label="Footnote 19">19</a></sup></p>
+        <p class="example">Pagefind builds a search index in advance so the visitor’s browser can search it without a server processing the query.<sup><a class="noteref" id="ref-20" href="#note-20" role="doc-noteref" aria-label="Footnote 20">20</a></sup></p>
+        <p class="example">CyberChef runs operations such as Base64 decoding in the visitor’s browser without sending the input to the web server.<sup><a class="noteref" id="ref-21" href="#note-21" role="doc-noteref" aria-label="Footnote 21">21</a></sup></p>
+        <p class="example">With PMTiles, the browser can locate map tiles in a static archive while the server simply returns the requested bytes.<sup><a class="noteref" id="ref-22" href="#note-22" role="doc-noteref" aria-label="Footnote 22">22</a></sup></p>
       </section>
       <section class="property" id="direct-sql">
         <h2>Direct SQL</h2>
-        <p>Can callers submit SQL statements for the server to execute?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
+        <p>Can callers submit SQL statements for the server to execute?<sup><a class="noteref" id="ref-23" href="#note-23" role="doc-noteref" aria-label="Footnote 23">23</a></sup></p>
       </section>
       <section class="property" id="client-selected-profiles">
         <h2>Client-Selected Profiles</h2>
-        <p>Does a profile request accept an account identifier separate from the caller’s credentials?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
+        <p>Does a profile request accept an account identifier separate from the caller’s credentials?<sup><a class="noteref" id="ref-24" href="#note-24" role="doc-noteref" aria-label="Footnote 24">24</a></sup></p>
       </section>
       <section class="property" id="central-issuance">
         <h2>Central Issuance</h2>
-        <p>Can one authority issue credentials for every identity?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
+        <p>Can one authority issue credentials for every identity?<sup><a class="noteref" id="ref-25" href="#note-25" role="doc-noteref" aria-label="Footnote 25">25</a></sup></p>
       </section>
       <section class="property" id="transit-capture">
         <h2>Transit Capture</h2>
-        <p>Can an administrator copy traffic passing through the device?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
+        <p>Can an administrator copy traffic passing through the device?<sup><a class="noteref" id="ref-26" href="#note-26" role="doc-noteref" aria-label="Footnote 26">26</a></sup></p>
       </section>
       <section class="property" id="on-device-execution">
         <h2>On-Device Execution</h2>
-        <p>Can administrators run their own programs without replacing the system image?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
+        <p>Can administrators run their own programs without replacing the system image?<sup><a class="noteref" id="ref-27" href="#note-27" role="doc-noteref" aria-label="Footnote 27">27</a></sup></p>
       </section>
       <section class="property" id="whole-revision-access">
         <h2>Whole-Revision Access</h2>
-        <p>Does reading one file require read access to every file in the same revision?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
+        <p>Does reading one file require read access to every file in the same revision?<sup><a class="noteref" id="ref-28" href="#note-28" role="doc-noteref" aria-label="Footnote 28">28</a></sup></p>
+        <p class="example">Apache Subversion can check permissions by path, allowing a developer to read one file while denying access to another in the same revision.<sup><a class="noteref" id="ref-29" href="#note-29" role="doc-noteref" aria-label="Footnote 29">29</a></sup></p>
+        <p class="example">git-as-svn can restrict a reader to one file in a Git commit if the reader’s only access is through its Subversion interface.<sup><a class="noteref" id="ref-30" href="#note-30" role="doc-noteref" aria-label="Footnote 30">30</a></sup></p>
+        <p class="example">Seafile can give a recipient a link to download one file without granting access to the rest of the library.<sup><a class="noteref" id="ref-31" href="#note-31" role="doc-noteref" aria-label="Footnote 31">31</a></sup></p>
+        <p class="example">A Tahoe-LAFS read capability lets its holder decrypt one file without providing the keys to other files in the same snapshot.<sup><a class="noteref" id="ref-32" href="#note-32" role="doc-noteref" aria-label="Footnote 32">32</a></sup></p>
+        <p class="example">Dataverse can release a summary immediately and embargo the raw data in the same dataset version until a specified date.<sup><a class="noteref" id="ref-33" href="#note-33" role="doc-noteref" aria-label="Footnote 33">33</a></sup></p>
       </section>
       <section class="property" id="credential-replacement">
         <h2>Credential Replacement</h2>
-        <p>Can an administrator replace another user’s credentials without possessing the original credentials?<sup><a class="noteref" id="ref-19" href="#note-19" role="doc-noteref" aria-label="Footnote 19">19</a></sup></p>
+        <p>Can an administrator replace another user’s credentials without possessing the original credentials?<sup><a class="noteref" id="ref-34" href="#note-34" role="doc-noteref" aria-label="Footnote 34">34</a></sup></p>
       </section>
       <section class="property" id="direct-sensor-access">
         <h2>Direct Sensor Access</h2>
-        <p>Can a network client retrieve observations directly from the device?<sup><a class="noteref" id="ref-20" href="#note-20" role="doc-noteref" aria-label="Footnote 20">20</a></sup></p>
+        <p>Can a network client retrieve observations directly from the device?<sup><a class="noteref" id="ref-35" href="#note-35" role="doc-noteref" aria-label="Footnote 35">35</a></sup></p>
       </section>
       <section class="property" id="direct-device-management">
         <h2>Direct Device Management</h2>
-        <p>Can a network client change settings directly on the device?<sup><a class="noteref" id="ref-21" href="#note-21" role="doc-noteref" aria-label="Footnote 21">21</a></sup></p>
+        <p>Can a network client change settings directly on the device?<sup><a class="noteref" id="ref-36" href="#note-36" role="doc-noteref" aria-label="Footnote 36">36</a></sup></p>
       </section>
       <section class="property" id="remote-commands">
         <h2>Remote Commands</h2>
-        <p>Can a remote operator submit shell commands to a management agent?<sup><a class="noteref" id="ref-22" href="#note-22" role="doc-noteref" aria-label="Footnote 22">22</a></sup></p>
+        <p>Can a remote operator submit shell commands to a management agent?<sup><a class="noteref" id="ref-37" href="#note-37" role="doc-noteref" aria-label="Footnote 37">37</a></sup></p>
       </section>
       <section class="property" id="macro-authority">
         <h2>Macro Authority</h2>
-        <p>Can a document macro launch a local program?<sup><a class="noteref" id="ref-23" href="#note-23" role="doc-noteref" aria-label="Footnote 23">23</a></sup></p>
+        <p>Can a document macro launch a local program?<sup><a class="noteref" id="ref-38" href="#note-38" role="doc-noteref" aria-label="Footnote 38">38</a></sup></p>
       </section>
       <section class="property" id="persistent-support">
         <h2>Persistent Support</h2>
-        <p>Can a support agent remain available for new sessions after disconnection?<sup><a class="noteref" id="ref-24" href="#note-24" role="doc-noteref" aria-label="Footnote 24">24</a></sup></p>
+        <p>Can a support agent remain available for new sessions after disconnection?<sup><a class="noteref" id="ref-39" href="#note-39" role="doc-noteref" aria-label="Footnote 39">39</a></sup></p>
       </section>
       <ol class="footnotes" aria-label="Technical references">
         <li id="note-1" tabindex="-1">
@@ -125,92 +140,152 @@
           <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
         </li>
         <li id="note-3" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/reducing-the-active-directory-attack-surface#adminsdholder-ownership" rel="noreferrer">Microsoft Learn — How object owners can grant themselves permissions</a>
-          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+          <a class="reference" href="https://man.openbsd.org/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT" rel="noreferrer">OpenSSH — Trusting a certificate authority for one account</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to OpenSSH example">↩</a>
         </li>
         <li id="note-4" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew#physical_disks_and_volumes" rel="noreferrer">Microsoft Learn — Direct access to disks and volumes</a>
-          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+          <a class="reference" href="https://nebula.defined.net/docs/guides/quick-start/#components-of-a-nebula-network" rel="noreferrer">Nebula — Device discovery and certificate signing</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to Nebula example">↩</a>
         </li>
         <li id="note-5" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens" rel="noreferrer">Microsoft Learn — Windows process access tokens</a>
-          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+          <a class="reference" href="https://doc.qubes-os.org/en/latest/user/security-in-qubes/firewall.html#network-service-qubes" rel="noreferrer">Qubes OS — Isolating the firewall from network services</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to Qubes OS example">↩</a>
         </li>
         <li id="note-6" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode#kernel-mode" rel="noreferrer">Microsoft Learn — The Windows kernel address space</a>
-          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+          <a class="reference" href="https://restic.readthedocs.io/en/stable/060_forget.html#security-considerations-in-append-only-mode" rel="noreferrer">rest-server — Append-only access to restic backups</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to rest-server example">↩</a>
         </li>
         <li id="note-7" tabindex="-1">
-          <a class="reference" href="https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/#kubelet-authorization" rel="noreferrer">Kubernetes — Kubelet authorisation</a>
-          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+          <a class="reference" href="https://gerrit-review.googlesource.com/Documentation/config-submit-requirements.html#code-review-example" rel="noreferrer">Gerrit Code Review — Requiring a reviewer other than the uploader</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to Gerrit Code Review example">↩</a>
         </li>
         <li id="note-8" tabindex="-1">
-          <a class="reference" href="https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/#kubelet-api" rel="noreferrer">Kubernetes — Direct access to the kubelet API</a>
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/reducing-the-active-directory-attack-surface#adminsdholder-ownership" rel="noreferrer">Microsoft Learn — How object owners can grant themselves permissions</a>
           <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
         </li>
         <li id="note-9" tabindex="-1">
-          <a class="reference" href="https://kubernetes.io/docs/concepts/services-networking/network-policies/#pod-lifecycle" rel="noreferrer">Kubernetes — Network policies across containers in a Pod</a>
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew#physical_disks_and_volumes" rel="noreferrer">Microsoft Learn — Direct access to disks and volumes</a>
           <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
         </li>
         <li id="note-10" tabindex="-1">
-          <a class="reference" href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions" rel="noreferrer">GitHub Actions — Token permissions shared by job steps</a>
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens" rel="noreferrer">Microsoft Learn — Windows process access tokens</a>
           <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
         </li>
         <li id="note-11" tabindex="-1">
-          <a class="reference" href="https://docs.npmjs.com/trusted-publishers/#for-github-actions" rel="noreferrer">npm — Direct and staged publishing from GitHub Actions</a>
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode#kernel-mode" rel="noreferrer">Microsoft Learn — The Windows kernel address space</a>
           <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
         </li>
         <li id="note-12" tabindex="-1">
-          <a class="reference" href="https://docs.djangoproject.com/en/6.0/topics/http/urls/#how-django-processes-a-request" rel="noreferrer">Django — How the server routes a request to a view</a>
+          <a class="reference" href="https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/#kubelet-authorization" rel="noreferrer">Kubernetes — Kubelet authorisation</a>
           <a class="backlink" href="#ref-12" aria-label="Back to question 12">↩</a>
         </li>
         <li id="note-13" tabindex="-1">
-          <a class="reference" href="https://www.postgresql.org/docs/current/protocol-flow.html#PROTOCOL-FLOW-SIMPLE-QUERY" rel="noreferrer">PostgreSQL — Simple query protocol</a>
+          <a class="reference" href="https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/#kubelet-api" rel="noreferrer">Kubernetes — Direct access to the kubelet API</a>
           <a class="backlink" href="#ref-13" aria-label="Back to question 13">↩</a>
         </li>
         <li id="note-14" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/graph/api/user-get?view=graph-rest-1.0#http-request" rel="noreferrer">Microsoft Graph — User lookup by ID or signed-in account</a>
+          <a class="reference" href="https://kubernetes.io/docs/concepts/services-networking/network-policies/#pod-lifecycle" rel="noreferrer">Kubernetes — Network policies across containers in a Pod</a>
           <a class="backlink" href="#ref-14" aria-label="Back to question 14">↩</a>
         </li>
         <li id="note-15" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview#how-kerberos-authentication-works" rel="noreferrer">Microsoft Learn — Kerberos ticket issuance</a>
+          <a class="reference" href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions" rel="noreferrer">GitHub Actions — Token permissions shared by job steps</a>
           <a class="backlink" href="#ref-15" aria-label="Back to question 15">↩</a>
         </li>
         <li id="note-16" tabindex="-1">
-          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html#GUID-B8503740-9EE6-49B6-9061-A3BDA43F1564" rel="noreferrer">Cisco — Embedded packet capture in IOS XE</a>
+          <a class="reference" href="https://docs.npmjs.com/trusted-publishers/#for-github-actions" rel="noreferrer">npm — Direct and staged publishing from GitHub Actions</a>
           <a class="backlink" href="#ref-16" aria-label="Back to question 16">↩</a>
         </li>
         <li id="note-17" tabindex="-1">
-          <a class="reference" href="https://developer.cisco.com/docs/nx-os/master-guest-shell/" rel="noreferrer">Cisco — Application hosting in NX-OS Guest Shell</a>
+          <a class="reference" href="https://docs.djangoproject.com/en/6.0/topics/http/urls/#how-django-processes-a-request" rel="noreferrer">Django — How the server routes a request to a view</a>
           <a class="backlink" href="#ref-17" aria-label="Back to question 17">↩</a>
         </li>
         <li id="note-18" tabindex="-1">
-          <a class="reference" href="https://git-scm.com/docs/gitnamespaces#_security" rel="noreferrer">Git — Repository-wide read access</a>
-          <a class="backlink" href="#ref-18" aria-label="Back to question 18">↩</a>
+          <a class="reference" href="https://github.com/meeb/django-distill#the-distill-generate-command" rel="noreferrer">django-distill — Generating static pages from Django views</a>
+          <a class="backlink" href="#ref-18" aria-label="Back to django-distill example">↩</a>
         </li>
         <li id="note-19" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-administrator" rel="noreferrer">Microsoft Learn — Authentication administrator authority</a>
-          <a class="backlink" href="#ref-19" aria-label="Back to question 19">↩</a>
+          <a class="reference" href="https://tools.suckless.org/quark/" rel="noreferrer">quark — Serving static files without application handlers</a>
+          <a class="backlink" href="#ref-19" aria-label="Back to quark example">↩</a>
         </li>
         <li id="note-20" tabindex="-1">
-          <a class="reference" href="https://developer.axis.com/vapix/network-video/video-streaming/#video-streaming-over-http" rel="noreferrer">Axis — Requesting images directly from a camera over HTTP</a>
-          <a class="backlink" href="#ref-20" aria-label="Back to question 20">↩</a>
+          <a class="reference" href="https://pagefind.app/" rel="noreferrer">Pagefind — Searching a static index in the browser</a>
+          <a class="backlink" href="#ref-20" aria-label="Back to Pagefind example">↩</a>
         </li>
         <li id="note-21" tabindex="-1">
-          <a class="reference" href="https://developer.axis.com/vapix/network-video/parameter-management/#description" rel="noreferrer">Axis — Changing device settings over HTTP</a>
-          <a class="backlink" href="#ref-21" aria-label="Back to question 21">↩</a>
+          <a class="reference" href="https://github.com/gchq/CyberChef/tree/v11.7.0#features" rel="noreferrer">CyberChef — Processing data in the browser</a>
+          <a class="backlink" href="#ref-21" aria-label="Back to CyberChef example">↩</a>
         </li>
         <li id="note-22" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/azure/virtual-machines/windows/run-command#benefits" rel="noreferrer">Microsoft Learn — Running remote commands through the Azure VM agent</a>
-          <a class="backlink" href="#ref-22" aria-label="Back to question 22">↩</a>
+          <a class="reference" href="https://docs.protomaps.com/pmtiles/#concepts" rel="noreferrer">PMTiles — Reading map tiles with HTTP range requests</a>
+          <a class="backlink" href="#ref-22" aria-label="Back to PMTiles example">↩</a>
         </li>
         <li id="note-23" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/shell-function#shell-function" rel="noreferrer">Microsoft Learn — Starting a program with the VBA Shell function</a>
+          <a class="reference" href="https://www.postgresql.org/docs/current/protocol-flow.html#PROTOCOL-FLOW-SIMPLE-QUERY" rel="noreferrer">PostgreSQL — Simple query protocol</a>
           <a class="backlink" href="#ref-23" aria-label="Back to question 23">↩</a>
         </li>
         <li id="note-24" tabindex="-1">
-          <a class="reference" href="https://www.screenconnect.com/features/unattended-access" rel="noreferrer">ScreenConnect — Persistent connections for unattended support</a>
+          <a class="reference" href="https://learn.microsoft.com/en-us/graph/api/user-get?view=graph-rest-1.0#http-request" rel="noreferrer">Microsoft Graph — User lookup by ID or signed-in account</a>
           <a class="backlink" href="#ref-24" aria-label="Back to question 24">↩</a>
+        </li>
+        <li id="note-25" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview#how-kerberos-authentication-works" rel="noreferrer">Microsoft Learn — Kerberos ticket issuance</a>
+          <a class="backlink" href="#ref-25" aria-label="Back to question 25">↩</a>
+        </li>
+        <li id="note-26" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_nm-packet-capture-xe.html#GUID-B8503740-9EE6-49B6-9061-A3BDA43F1564" rel="noreferrer">Cisco — Embedded packet capture in IOS XE</a>
+          <a class="backlink" href="#ref-26" aria-label="Back to question 26">↩</a>
+        </li>
+        <li id="note-27" tabindex="-1">
+          <a class="reference" href="https://developer.cisco.com/docs/nx-os/master-guest-shell/" rel="noreferrer">Cisco — Application hosting in NX-OS Guest Shell</a>
+          <a class="backlink" href="#ref-27" aria-label="Back to question 27">↩</a>
+        </li>
+        <li id="note-28" tabindex="-1">
+          <a class="reference" href="https://git-scm.com/docs/gitnamespaces#_security" rel="noreferrer">Git — Repository-wide read access</a>
+          <a class="backlink" href="#ref-28" aria-label="Back to question 28">↩</a>
+        </li>
+        <li id="note-29" tabindex="-1">
+          <a class="reference" href="https://svn.apache.org/repos/asf/subversion/trunk/notes/authz_policy.txt" rel="noreferrer">Apache Subversion — Path-based authorisation within a revision</a>
+          <a class="backlink" href="#ref-29" aria-label="Back to Apache Subversion example">↩</a>
+        </li>
+        <li id="note-30" tabindex="-1">
+          <a class="reference" href="https://git-as-svn.github.io/git-as-svn/htmlsingle/git-as-svn.html#_getting_started_with_path_based_access_control" rel="noreferrer">git-as-svn — File permissions through the Subversion interface</a>
+          <a class="backlink" href="#ref-30" aria-label="Back to git-as-svn example">↩</a>
+        </li>
+        <li id="note-31" tabindex="-1">
+          <a class="reference" href="https://help.seafile.com/sharing_collaboration/sharing_files_and_folders/#creating-share-links-to-files-or-folders" rel="noreferrer">Seafile — Share links for individual files</a>
+          <a class="backlink" href="#ref-31" aria-label="Back to Seafile example">↩</a>
+        </li>
+        <li id="note-32" tabindex="-1">
+          <a class="reference" href="https://tahoe-lafs.readthedocs.io/en/stable/architecture.html#security" rel="noreferrer">Tahoe-LAFS — Read capabilities and file encryption</a>
+          <a class="backlink" href="#ref-32" aria-label="Back to Tahoe-LAFS example">↩</a>
+        </li>
+        <li id="note-33" tabindex="-1">
+          <a class="reference" href="https://guides.dataverse.org/en/latest/user/dataset-management.html#embargoes" rel="noreferrer">Dataverse — File-level embargoes</a>
+          <a class="backlink" href="#ref-33" aria-label="Back to Dataverse example">↩</a>
+        </li>
+        <li id="note-34" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-administrator" rel="noreferrer">Microsoft Learn — Authentication administrator authority</a>
+          <a class="backlink" href="#ref-34" aria-label="Back to question 34">↩</a>
+        </li>
+        <li id="note-35" tabindex="-1">
+          <a class="reference" href="https://developer.axis.com/vapix/network-video/video-streaming/#video-streaming-over-http" rel="noreferrer">Axis — Requesting images directly from a camera over HTTP</a>
+          <a class="backlink" href="#ref-35" aria-label="Back to question 35">↩</a>
+        </li>
+        <li id="note-36" tabindex="-1">
+          <a class="reference" href="https://developer.axis.com/vapix/network-video/parameter-management/#description" rel="noreferrer">Axis — Changing device settings over HTTP</a>
+          <a class="backlink" href="#ref-36" aria-label="Back to question 36">↩</a>
+        </li>
+        <li id="note-37" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/azure/virtual-machines/windows/run-command#benefits" rel="noreferrer">Microsoft Learn — Running remote commands through the Azure VM agent</a>
+          <a class="backlink" href="#ref-37" aria-label="Back to question 37">↩</a>
+        </li>
+        <li id="note-38" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/shell-function#shell-function" rel="noreferrer">Microsoft Learn — Starting a program with the VBA Shell function</a>
+          <a class="backlink" href="#ref-38" aria-label="Back to question 38">↩</a>
+        </li>
+        <li id="note-39" tabindex="-1">
+          <a class="reference" href="https://www.screenconnect.com/features/unattended-access" rel="noreferrer">ScreenConnect — Persistent connections for unattended support</a>
+          <a class="backlink" href="#ref-39" aria-label="Back to question 39">↩</a>
         </li>
       </ol>
     </main>

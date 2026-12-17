@@ -106,39 +106,44 @@
       <section class="property" id="on-device-execution">
         <h2>On-Device Execution</h2>
         <p>Can administrators run their own programs without replacing the system image?<sup><a class="noteref" id="ref-37" href="#note-37" role="doc-noteref" aria-label="Footnote 37">37</a></sup></p>
+        <p class="example">In SatCat5’s processor-free design, an administrator’s program runs on a separate computer and controls the switch over Ethernet.<sup><a class="noteref" id="ref-38" href="#note-38" role="doc-noteref" aria-label="Footnote 38">38</a></sup></p>
+        <p class="example">The command interface in Qubes Mirage Firewall recognises only two requests, neither of which can launch an administrator’s program.<sup><a class="noteref" id="ref-39" href="#note-39" role="doc-noteref" aria-label="Footnote 39">39</a></sup></p>
+        <p class="example">On Oxide’s production root-of-trust controller, Hubris builds all tasks into one firmware image, so adding a program requires replacing that image.<sup><a class="noteref" id="ref-40" href="#note-40" role="doc-noteref" aria-label="Footnote 40">40</a></sup></p>
+        <p class="example">To run a new automation on a standard ESPHome relay, an administrator must compile it into the firmware and install the new image.<sup><a class="noteref" id="ref-41" href="#note-41" role="doc-noteref" aria-label="Footnote 41">41</a></sup></p>
+        <p class="example">A Nitrokey NetHSM appliance runs a fixed set of programs and accepts only replacement system images signed by Nitrokey.<sup><a class="noteref" id="ref-42" href="#note-42" role="doc-noteref" aria-label="Footnote 42">42</a></sup></p>
       </section>
       <section class="property" id="whole-revision-access">
         <h2>Whole-Revision Access</h2>
-        <p>Does reading one file require read access to every file in the same revision?<sup><a class="noteref" id="ref-38" href="#note-38" role="doc-noteref" aria-label="Footnote 38">38</a></sup></p>
-        <p class="example">Apache Subversion can check permissions by path, allowing a developer to read one file while denying access to another in the same revision.<sup><a class="noteref" id="ref-39" href="#note-39" role="doc-noteref" aria-label="Footnote 39">39</a></sup></p>
-        <p class="example">git-as-svn can restrict a reader to one file in a Git commit if the reader’s only access is through its Subversion interface.<sup><a class="noteref" id="ref-40" href="#note-40" role="doc-noteref" aria-label="Footnote 40">40</a></sup></p>
-        <p class="example">Seafile can give a recipient a link to download one file without granting access to the rest of the library.<sup><a class="noteref" id="ref-41" href="#note-41" role="doc-noteref" aria-label="Footnote 41">41</a></sup></p>
-        <p class="example">A Tahoe-LAFS read capability lets its holder decrypt one file without providing the keys to other files in the same snapshot.<sup><a class="noteref" id="ref-42" href="#note-42" role="doc-noteref" aria-label="Footnote 42">42</a></sup></p>
-        <p class="example">Dataverse can release a summary immediately and embargo the raw data in the same dataset version until a specified date.<sup><a class="noteref" id="ref-43" href="#note-43" role="doc-noteref" aria-label="Footnote 43">43</a></sup></p>
+        <p>Does reading one file require read access to every file in the same revision?<sup><a class="noteref" id="ref-43" href="#note-43" role="doc-noteref" aria-label="Footnote 43">43</a></sup></p>
+        <p class="example">Apache Subversion can check permissions by path, allowing a developer to read one file while denying access to another in the same revision.<sup><a class="noteref" id="ref-44" href="#note-44" role="doc-noteref" aria-label="Footnote 44">44</a></sup></p>
+        <p class="example">git-as-svn can restrict a reader to one file in a Git commit if the reader’s only access is through its Subversion interface.<sup><a class="noteref" id="ref-45" href="#note-45" role="doc-noteref" aria-label="Footnote 45">45</a></sup></p>
+        <p class="example">Seafile can give a recipient a link to download one file without granting access to the rest of the library.<sup><a class="noteref" id="ref-46" href="#note-46" role="doc-noteref" aria-label="Footnote 46">46</a></sup></p>
+        <p class="example">A Tahoe-LAFS read capability lets its holder decrypt one file without providing the keys to other files in the same snapshot.<sup><a class="noteref" id="ref-47" href="#note-47" role="doc-noteref" aria-label="Footnote 47">47</a></sup></p>
+        <p class="example">Dataverse can release a summary immediately and embargo the raw data in the same dataset version until a specified date.<sup><a class="noteref" id="ref-48" href="#note-48" role="doc-noteref" aria-label="Footnote 48">48</a></sup></p>
       </section>
       <section class="property" id="credential-replacement">
         <h2>Credential Replacement</h2>
-        <p>Can an administrator replace another user’s credentials without possessing the original credentials?<sup><a class="noteref" id="ref-44" href="#note-44" role="doc-noteref" aria-label="Footnote 44">44</a></sup></p>
+        <p>Can an administrator replace another user’s credentials without possessing the original credentials?<sup><a class="noteref" id="ref-49" href="#note-49" role="doc-noteref" aria-label="Footnote 49">49</a></sup></p>
       </section>
       <section class="property" id="direct-sensor-access">
         <h2>Direct Sensor Access</h2>
-        <p>Can a network client retrieve observations directly from the device?<sup><a class="noteref" id="ref-45" href="#note-45" role="doc-noteref" aria-label="Footnote 45">45</a></sup></p>
+        <p>Can a network client retrieve observations directly from the device?<sup><a class="noteref" id="ref-50" href="#note-50" role="doc-noteref" aria-label="Footnote 50">50</a></sup></p>
       </section>
       <section class="property" id="direct-device-management">
         <h2>Direct Device Management</h2>
-        <p>Can a network client change settings directly on the device?<sup><a class="noteref" id="ref-46" href="#note-46" role="doc-noteref" aria-label="Footnote 46">46</a></sup></p>
+        <p>Can a network client change settings directly on the device?<sup><a class="noteref" id="ref-51" href="#note-51" role="doc-noteref" aria-label="Footnote 51">51</a></sup></p>
       </section>
       <section class="property" id="remote-commands">
         <h2>Remote Commands</h2>
-        <p>Can a remote operator submit shell commands to a management agent?<sup><a class="noteref" id="ref-47" href="#note-47" role="doc-noteref" aria-label="Footnote 47">47</a></sup></p>
+        <p>Can a remote operator submit shell commands to a management agent?<sup><a class="noteref" id="ref-52" href="#note-52" role="doc-noteref" aria-label="Footnote 52">52</a></sup></p>
       </section>
       <section class="property" id="macro-authority">
         <h2>Macro Authority</h2>
-        <p>Can a document macro launch a local program?<sup><a class="noteref" id="ref-48" href="#note-48" role="doc-noteref" aria-label="Footnote 48">48</a></sup></p>
+        <p>Can a document macro launch a local program?<sup><a class="noteref" id="ref-53" href="#note-53" role="doc-noteref" aria-label="Footnote 53">53</a></sup></p>
       </section>
       <section class="property" id="persistent-support">
         <h2>Persistent Support</h2>
-        <p>Can a support agent remain available for new sessions after disconnection?<sup><a class="noteref" id="ref-49" href="#note-49" role="doc-noteref" aria-label="Footnote 49">49</a></sup></p>
+        <p>Can a support agent remain available for new sessions after disconnection?<sup><a class="noteref" id="ref-54" href="#note-54" role="doc-noteref" aria-label="Footnote 54">54</a></sup></p>
       </section>
       <ol class="footnotes" aria-label="Technical references">
         <li id="note-1" tabindex="-1">
@@ -290,52 +295,72 @@
           <a class="backlink" href="#ref-37" aria-label="Back to question 37">↩</a>
         </li>
         <li id="note-38" tabindex="-1">
-          <a class="reference" href="https://git-scm.com/docs/gitnamespaces#_security" rel="noreferrer">Git — Repository-wide read access</a>
-          <a class="backlink" href="#ref-38" aria-label="Back to question 38">↩</a>
+          <a class="reference" href="https://github.com/the-aerospace-corporation/satcat5/blob/main/doc/IPI_FLOW.md#processor-free-configbus-host-over-sgmii" rel="noreferrer">SatCat5 — Controlling a processor-free switch over Ethernet</a>
+          <a class="backlink" href="#ref-38" aria-label="Back to SatCat5 example">↩</a>
         </li>
         <li id="note-39" tabindex="-1">
-          <a class="reference" href="https://svn.apache.org/repos/asf/subversion/trunk/notes/authz_policy.txt" rel="noreferrer">Apache Subversion — Path-based authorisation within a revision</a>
-          <a class="backlink" href="#ref-39" aria-label="Back to Apache Subversion example">↩</a>
+          <a class="reference" href="https://github.com/mirage/qubes-mirage-firewall/blob/6188bf46460ba53c27d2571d3a302d14c73def83/command.ml#L22-L33" rel="noreferrer">Qubes Mirage Firewall — Commands accepted by the firewall</a>
+          <a class="backlink" href="#ref-39" aria-label="Back to Qubes Mirage Firewall example">↩</a>
         </li>
         <li id="note-40" tabindex="-1">
-          <a class="reference" href="https://git-as-svn.github.io/git-as-svn/htmlsingle/git-as-svn.html#_getting_started_with_path_based_access_control" rel="noreferrer">git-as-svn — File permissions through the Subversion interface</a>
-          <a class="backlink" href="#ref-40" aria-label="Back to git-as-svn example">↩</a>
+          <a class="reference" href="https://hubris.oxide.computer/reference/#_obligatory_bulleted_list_of_features" rel="noreferrer">Hubris — Building the kernel and all tasks into one firmware image</a>
+          <a class="backlink" href="#ref-40" aria-label="Back to Hubris example">↩</a>
         </li>
         <li id="note-41" tabindex="-1">
-          <a class="reference" href="https://help.seafile.com/sharing_collaboration/sharing_files_and_folders/#creating-share-links-to-files-or-folders" rel="noreferrer">Seafile — Share links for individual files</a>
-          <a class="backlink" href="#ref-41" aria-label="Back to Seafile example">↩</a>
+          <a class="reference" href="https://esphome.io/install/getting-started/#updating-your-device" rel="noreferrer">ESPHome — Recompiling and installing firmware after a configuration change</a>
+          <a class="backlink" href="#ref-41" aria-label="Back to ESPHome example">↩</a>
         </li>
         <li id="note-42" tabindex="-1">
-          <a class="reference" href="https://tahoe-lafs.readthedocs.io/en/stable/architecture.html#security" rel="noreferrer">Tahoe-LAFS — Read capabilities and file encryption</a>
-          <a class="backlink" href="#ref-42" aria-label="Back to Tahoe-LAFS example">↩</a>
+          <a class="reference" href="https://github.com/Nitrokey/nethsm/blob/main/docs/system-design.md#system-software-update" rel="noreferrer">Nitrokey NetHSM — Verifying signed system images</a>
+          <a class="backlink" href="#ref-42" aria-label="Back to Nitrokey NetHSM example">↩</a>
         </li>
         <li id="note-43" tabindex="-1">
-          <a class="reference" href="https://guides.dataverse.org/en/latest/user/dataset-management.html#embargoes" rel="noreferrer">Dataverse — File-level embargoes</a>
-          <a class="backlink" href="#ref-43" aria-label="Back to Dataverse example">↩</a>
+          <a class="reference" href="https://git-scm.com/docs/gitnamespaces#_security" rel="noreferrer">Git — Repository-wide read access</a>
+          <a class="backlink" href="#ref-43" aria-label="Back to question 43">↩</a>
         </li>
         <li id="note-44" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-administrator" rel="noreferrer">Microsoft Learn — Authentication administrator authority</a>
-          <a class="backlink" href="#ref-44" aria-label="Back to question 44">↩</a>
+          <a class="reference" href="https://svn.apache.org/repos/asf/subversion/trunk/notes/authz_policy.txt" rel="noreferrer">Apache Subversion — Path-based authorisation within a revision</a>
+          <a class="backlink" href="#ref-44" aria-label="Back to Apache Subversion example">↩</a>
         </li>
         <li id="note-45" tabindex="-1">
-          <a class="reference" href="https://developer.axis.com/vapix/network-video/video-streaming/#video-streaming-over-http" rel="noreferrer">Axis — Requesting images directly from a camera over HTTP</a>
-          <a class="backlink" href="#ref-45" aria-label="Back to question 45">↩</a>
+          <a class="reference" href="https://git-as-svn.github.io/git-as-svn/htmlsingle/git-as-svn.html#_getting_started_with_path_based_access_control" rel="noreferrer">git-as-svn — File permissions through the Subversion interface</a>
+          <a class="backlink" href="#ref-45" aria-label="Back to git-as-svn example">↩</a>
         </li>
         <li id="note-46" tabindex="-1">
-          <a class="reference" href="https://developer.axis.com/vapix/network-video/parameter-management/#description" rel="noreferrer">Axis — Changing device settings over HTTP</a>
-          <a class="backlink" href="#ref-46" aria-label="Back to question 46">↩</a>
+          <a class="reference" href="https://help.seafile.com/sharing_collaboration/sharing_files_and_folders/#creating-share-links-to-files-or-folders" rel="noreferrer">Seafile — Share links for individual files</a>
+          <a class="backlink" href="#ref-46" aria-label="Back to Seafile example">↩</a>
         </li>
         <li id="note-47" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/azure/virtual-machines/windows/run-command#benefits" rel="noreferrer">Microsoft Learn — Running remote commands through the Azure VM agent</a>
-          <a class="backlink" href="#ref-47" aria-label="Back to question 47">↩</a>
+          <a class="reference" href="https://tahoe-lafs.readthedocs.io/en/stable/architecture.html#security" rel="noreferrer">Tahoe-LAFS — Read capabilities and file encryption</a>
+          <a class="backlink" href="#ref-47" aria-label="Back to Tahoe-LAFS example">↩</a>
         </li>
         <li id="note-48" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/shell-function#shell-function" rel="noreferrer">Microsoft Learn — Starting a program with the VBA Shell function</a>
-          <a class="backlink" href="#ref-48" aria-label="Back to question 48">↩</a>
+          <a class="reference" href="https://guides.dataverse.org/en/latest/user/dataset-management.html#embargoes" rel="noreferrer">Dataverse — File-level embargoes</a>
+          <a class="backlink" href="#ref-48" aria-label="Back to Dataverse example">↩</a>
         </li>
         <li id="note-49" tabindex="-1">
-          <a class="reference" href="https://www.screenconnect.com/features/unattended-access" rel="noreferrer">ScreenConnect — Persistent connections for unattended support</a>
+          <a class="reference" href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-administrator" rel="noreferrer">Microsoft Learn — Authentication administrator authority</a>
           <a class="backlink" href="#ref-49" aria-label="Back to question 49">↩</a>
+        </li>
+        <li id="note-50" tabindex="-1">
+          <a class="reference" href="https://developer.axis.com/vapix/network-video/video-streaming/#video-streaming-over-http" rel="noreferrer">Axis — Requesting images directly from a camera over HTTP</a>
+          <a class="backlink" href="#ref-50" aria-label="Back to question 50">↩</a>
+        </li>
+        <li id="note-51" tabindex="-1">
+          <a class="reference" href="https://developer.axis.com/vapix/network-video/parameter-management/#description" rel="noreferrer">Axis — Changing device settings over HTTP</a>
+          <a class="backlink" href="#ref-51" aria-label="Back to question 51">↩</a>
+        </li>
+        <li id="note-52" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/azure/virtual-machines/windows/run-command#benefits" rel="noreferrer">Microsoft Learn — Running remote commands through the Azure VM agent</a>
+          <a class="backlink" href="#ref-52" aria-label="Back to question 52">↩</a>
+        </li>
+        <li id="note-53" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/shell-function#shell-function" rel="noreferrer">Microsoft Learn — Starting a program with the VBA Shell function</a>
+          <a class="backlink" href="#ref-53" aria-label="Back to question 53">↩</a>
+        </li>
+        <li id="note-54" tabindex="-1">
+          <a class="reference" href="https://www.screenconnect.com/features/unattended-access" rel="noreferrer">ScreenConnect — Persistent connections for unattended support</a>
+          <a class="backlink" href="#ref-54" aria-label="Back to question 54">↩</a>
         </li>
       </ol>
     </main>

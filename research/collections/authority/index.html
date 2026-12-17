@@ -132,18 +132,23 @@
       <section class="property" id="direct-device-management">
         <h2>Direct Device Management</h2>
         <p>Can a network client change settings directly on the device?<sup><a class="noteref" id="ref-51" href="#note-51" role="doc-noteref" aria-label="Footnote 51">51</a></sup></p>
+        <p class="example">ESP32-CAM MJPEG Server lets a network client watch live video or take a snapshot, but changing the resolution requires rebuilding and flashing the firmware.<sup><a class="noteref" id="ref-52" href="#note-52" role="doc-noteref" aria-label="Footnote 52">52</a></sup></p>
+        <p class="example">The OpenEnergyMonitor emonTH2 sends readings by radio, but changing its settings requires access to its internal switches or a wired serial connection at startup.<sup><a class="noteref" id="ref-53" href="#note-53" role="doc-noteref" aria-label="Footnote 53">53</a></sup></p>
+        <p class="example">Even when chrony allows remote monitoring, it accepts configuration commands only through a local Unix socket.<sup><a class="noteref" id="ref-54" href="#note-54" role="doc-noteref" aria-label="Footnote 54">54</a></sup></p>
+        <p class="example">An unmanaged SatCat5 switch forwards Ethernet frames without providing a management interface for network clients.<sup><a class="noteref" id="ref-55" href="#note-55" role="doc-noteref" aria-label="Footnote 55">55</a></sup></p>
+        <p class="example">When Mender Configure is the only way to manage a device remotely, an administrator submits settings to a server and the device retrieves and applies them.<sup><a class="noteref" id="ref-56" href="#note-56" role="doc-noteref" aria-label="Footnote 56">56</a></sup></p>
       </section>
       <section class="property" id="remote-commands">
         <h2>Remote Commands</h2>
-        <p>Can a remote operator submit shell commands to a management agent?<sup><a class="noteref" id="ref-52" href="#note-52" role="doc-noteref" aria-label="Footnote 52">52</a></sup></p>
+        <p>Can a remote operator submit shell commands to a management agent?<sup><a class="noteref" id="ref-57" href="#note-57" role="doc-noteref" aria-label="Footnote 57">57</a></sup></p>
       </section>
       <section class="property" id="macro-authority">
         <h2>Macro Authority</h2>
-        <p>Can a document macro launch a local program?<sup><a class="noteref" id="ref-53" href="#note-53" role="doc-noteref" aria-label="Footnote 53">53</a></sup></p>
+        <p>Can a document macro launch a local program?<sup><a class="noteref" id="ref-58" href="#note-58" role="doc-noteref" aria-label="Footnote 58">58</a></sup></p>
       </section>
       <section class="property" id="persistent-support">
         <h2>Persistent Support</h2>
-        <p>Can a support agent remain available for new sessions after disconnection?<sup><a class="noteref" id="ref-54" href="#note-54" role="doc-noteref" aria-label="Footnote 54">54</a></sup></p>
+        <p>Can a support agent remain available for new sessions after disconnection?<sup><a class="noteref" id="ref-59" href="#note-59" role="doc-noteref" aria-label="Footnote 59">59</a></sup></p>
       </section>
       <ol class="footnotes" aria-label="Technical references">
         <li id="note-1" tabindex="-1">
@@ -351,16 +356,36 @@
           <a class="backlink" href="#ref-51" aria-label="Back to question 51">↩</a>
         </li>
         <li id="note-52" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/azure/virtual-machines/windows/run-command#benefits" rel="noreferrer">Microsoft Learn — Running remote commands through the Azure VM agent</a>
-          <a class="backlink" href="#ref-52" aria-label="Back to question 52">↩</a>
+          <a class="reference" href="https://github.com/suapapa/esp32cam_mjpeg_server/blob/c5b876e659c75c939cda030818e5c00d19559681/README.md#configure-env" rel="noreferrer">ESP32-CAM MJPEG Server — Camera settings and video streaming</a>
+          <a class="backlink" href="#ref-52" aria-label="Back to ESP32-CAM MJPEG Server example">↩</a>
         </li>
         <li id="note-53" tabindex="-1">
-          <a class="reference" href="https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/shell-function#shell-function" rel="noreferrer">Microsoft Learn — Starting a program with the VBA Shell function</a>
-          <a class="backlink" href="#ref-53" aria-label="Back to question 53">↩</a>
+          <a class="reference" href="https://docs.openenergymonitor.org/emonth2/configuration.html#additional-set-up-options" rel="noreferrer">OpenEnergyMonitor emonTH2 — Setting the node ID and configuring the sensor at startup</a>
+          <a class="backlink" href="#ref-53" aria-label="Back to OpenEnergyMonitor emonTH2 example">↩</a>
         </li>
         <li id="note-54" tabindex="-1">
+          <a class="reference" href="https://chrony-project.org/doc/latest/chronyc.html#_description" rel="noreferrer">chrony — Network monitoring and local configuration commands</a>
+          <a class="backlink" href="#ref-54" aria-label="Back to chrony example">↩</a>
+        </li>
+        <li id="note-55" tabindex="-1">
+          <a class="reference" href="https://github.com/the-aerospace-corporation/satcat5/blob/main/doc/FAQ.md#what-switch-features-are-supported" rel="noreferrer">SatCat5 — Managed and unmanaged Ethernet switches</a>
+          <a class="backlink" href="#ref-55" aria-label="Back to SatCat5 example">↩</a>
+        </li>
+        <li id="note-56" tabindex="-1">
+          <a class="reference" href="https://hub.mender.io/t/mender-configure-update-module/3529" rel="noreferrer">Mender Configure — Retrieving and applying settings from the management server</a>
+          <a class="backlink" href="#ref-56" aria-label="Back to Mender Configure example">↩</a>
+        </li>
+        <li id="note-57" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/azure/virtual-machines/windows/run-command#benefits" rel="noreferrer">Microsoft Learn — Running remote commands through the Azure VM agent</a>
+          <a class="backlink" href="#ref-57" aria-label="Back to question 57">↩</a>
+        </li>
+        <li id="note-58" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/shell-function#shell-function" rel="noreferrer">Microsoft Learn — Starting a program with the VBA Shell function</a>
+          <a class="backlink" href="#ref-58" aria-label="Back to question 58">↩</a>
+        </li>
+        <li id="note-59" tabindex="-1">
           <a class="reference" href="https://www.screenconnect.com/features/unattended-access" rel="noreferrer">ScreenConnect — Persistent connections for unattended support</a>
-          <a class="backlink" href="#ref-54" aria-label="Back to question 54">↩</a>
+          <a class="backlink" href="#ref-59" aria-label="Back to question 59">↩</a>
         </li>
       </ol>
     </main>

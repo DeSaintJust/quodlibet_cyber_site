@@ -38,6 +38,11 @@
       <section class="property" id="session-bound-storage">
         <h2>Session-Bound Storage</h2>
         <p>Does the simulated file system retain changes only for the current session?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+        <p class="example">Conpot shares one virtual file system across TFTP sessions, so a later session can retrieve a file uploaded in an earlier one.<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+        <p class="example">int-honeypot saves a separate copy of the file system for each source IP address and reuses it when a client reconnects from that address.<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+        <p class="example">In global persistence mode, COW160x4’s modified version of Cowrie applies saved changes to the original file system at the start of each new session.<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+        <p class="example">In supervised mode, AdvancedShelLM records file changes outside the conversation history so returning users can see the files they left behind.<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+        <p class="example">With ShadowTrap’s shared file system enabled, a user can upload a file over FTP and read it in a later Telnet session.<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
       </section>
       <ol class="footnotes" aria-label="Technical references">
         <li id="note-1" tabindex="-1">
@@ -59,6 +64,26 @@
         <li id="note-5" tabindex="-1">
           <a class="reference" href="https://www.nature.com/articles/s41597-026-08668-0_reference.pdf#page=3" rel="noreferrer">Scientific Data — File system persistence</a>
           <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://github.com/mushorg/conpot/blob/dbf83d508b2f2530c8b508cd02b420aff598871e/conpot/protocols/tftp/tftp_server.py#L125-L167" rel="noreferrer">Conpot — Sharing a file system across TFTP sessions</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to Conpot example">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://github.com/lem0n-tea/int-honeypot/blob/c3941f3326d9c23ac628238472fd77863151224b/persistent_store.py#L134-L156" rel="noreferrer">int-honeypot — Saving a file system for each IP address</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to int-honeypot example">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://github.com/matusmikulas/COW160x4_dataset/blob/886fc4cff99837c6fbec7a79d444f4234482385d/cowrie_configs/v4/src/cowrie/shell/fs.py#L116-L215" rel="noreferrer">COW160x4 — Restoring shared file system changes in Cowrie</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to COW160x4 example">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://arxiv.org/html/2606.27990v1#S3.SS2.p3" rel="noreferrer">AdvancedShelLM — Preserving file changes for returning users</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to AdvancedShelLM example">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://github.com/SkyWalker-341/ShadowTrap/blob/c9d4a73e426817334b4cb3256a5412fff3d5138e/test/test_cross_protocol_svfs.py#L263-L297" rel="noreferrer">ShadowTrap — Reading an FTP upload in a Telnet session</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to ShadowTrap example">↩</a>
         </li>
       </ol>
     </main>

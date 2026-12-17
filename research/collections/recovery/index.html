@@ -34,10 +34,15 @@
       <section class="property" id="delayed-revocation">
         <h2>Delayed Revocation</h2>
         <p>Can access persist after revocation?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+        <p class="example">etcd checks current permissions when applying each write, so a client that loses write access to a key cannot keep writing to it over an existing connection.<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+        <p class="example">When an administrator deletes a Valkey account, the server closes every connection authenticated with that account.<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+        <p class="example">On Linux, removing a peer from a WireGuard interface clears the peer’s session keys so it can no longer use the tunnel.<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+        <p class="example">When a terminal’s owner revokes access, OpenBSD invalidates every open file descriptor for that terminal so a previous user cannot read the next user’s input through it.<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+        <p class="example">In seL4, a process can revoke every copy of its right to control a thread, including copies made by other processes.<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
       </section>
       <section class="property" id="incomplete-restoration">
         <h2>Incomplete Restoration</h2>
-        <p>Can installed software survive restoration of the system configuration?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+        <p>Can installed software survive restoration of the system configuration?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
       </section>
       <ol class="footnotes" aria-label="Technical references">
         <li id="note-1" tabindex="-1">
@@ -57,8 +62,28 @@
           <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
         </li>
         <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://etcd.io/docs/v3.6/learning/design-auth-v3/#checking-permission-in-the-state-machine" rel="noreferrer">etcd — Checking permissions when applying a write</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to etcd example">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://valkey.io/commands/acl-deluser/" rel="noreferrer">Valkey — Deleting a user and closing active connections</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to Valkey example">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://git.zx2c4.com/wireguard-linux/tree/drivers/net/wireguard/peer.c#n80" rel="noreferrer">WireGuard — Clearing session keys when removing a peer</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to WireGuard example">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://man.openbsd.org/revoke.2#DESCRIPTION" rel="noreferrer">OpenBSD — Revoking access to an open terminal</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to OpenBSD example">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://docs.sel4.systems/Tutorials/capabilities.html#how-do-you-delete-capabilities" rel="noreferrer">seL4 — Revoking copies of a thread control capability</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to seL4 example">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
           <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/programmability/cisco-nexus-9000-series-nx-os-programmability-guide-106x/m-guest-shell.html#concept_6C80DF41CE4C453CA8B78A6E140AE5EE" rel="noreferrer">Cisco — NX-OS Guest Shell file system and lifecycle</a>
-          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
         </li>
       </ol>
     </main>

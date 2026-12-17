@@ -20,10 +20,35 @@
     <main class="property">
       <h1>Delayed Revocation</h1>
       <p>Can access persist after revocation?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
+      <p class="example">etcd checks current permissions when applying each write, so a client that loses write access to a key cannot keep writing to it over an existing connection.<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+      <p class="example">When an administrator deletes a Valkey account, the server closes every connection authenticated with that account.<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+      <p class="example">On Linux, removing a peer from a WireGuard interface clears the peer’s session keys so it can no longer use the tunnel.<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+      <p class="example">When a terminal’s owner revokes access, OpenBSD invalidates every open file descriptor for that terminal so a previous user cannot read the next user’s input through it.<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+      <p class="example">In seL4, a process can revoke every copy of its right to control a thread, including copies made by other processes.<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
       <ol class="footnotes" aria-label="Technical references">
         <li id="note-1" tabindex="-1">
           <a class="reference" href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/group-policy/group-membership-changes-not-updating-over-some-vpn-connections#resources-that-rely-on-kerberos-tickets" rel="noreferrer">Microsoft Learn — Group membership changes and Kerberos tickets</a>
           <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://etcd.io/docs/v3.6/learning/design-auth-v3/#checking-permission-in-the-state-machine" rel="noreferrer">etcd — Checking permissions when applying a write</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to etcd example">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://valkey.io/commands/acl-deluser/" rel="noreferrer">Valkey — Deleting a user and closing active connections</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to Valkey example">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://git.zx2c4.com/wireguard-linux/tree/drivers/net/wireguard/peer.c#n80" rel="noreferrer">WireGuard — Clearing session keys when removing a peer</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to WireGuard example">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://man.openbsd.org/revoke.2#DESCRIPTION" rel="noreferrer">OpenBSD — Revoking access to an open terminal</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to OpenBSD example">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://docs.sel4.systems/Tutorials/capabilities.html#how-do-you-delete-capabilities" rel="noreferrer">seL4 — Revoking copies of a thread control capability</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to seL4 example">↩</a>
         </li>
       </ol>
     </main>

@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Security properties of Cisco Catalyst SD-WAN, from router admission and policy enforcement to traffic inspection, containment and recovery.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quodlibet Cyber — Cisco Catalyst SD-WAN">
+    <meta property="og:description" content="Security properties of Cisco Catalyst SD-WAN, from router admission and policy enforcement to traffic inspection, containment and recovery.">
+    <title>Quodlibet Cyber — Cisco Catalyst SD-WAN</title>
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../../../styles.css?v=77f5caa14ac7">
+    <link rel="stylesheet" href="../cards.css?v=ec9705a7f6bb">
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../" aria-current="true">Research</a>
+    </nav>
+    <main class="technology">
+      <article class="card" id="card" aria-labelledby="name">
+        <div class="overview">
+          <header><span>Quodlibet Cyber</span><span>Record No. 004</span></header>
+          <div class="identity">
+            <h1 id="name">Cisco Catalyst SD-WAN</h1>
+          </div>
+          <figure>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 408" role="img" aria-labelledby="architecture diagram-desc" fill="none" stroke="white" stroke-linejoin="round">
+              <title id="architecture">Cisco Catalyst SD-WAN connections between two sites</title>
+              <desc id="diagram-desc">Manager configures routers and the Validator helps them join. One example connection for each task appears at the sides. Both WAN edges exchange routes with the Controller over OMP. A direct IPsec tunnel between the edges carries site traffic.</desc>
+              <defs>
+                <pattern id="hatching" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <path d="M-1 1 1-1M0 4 4 0M3 5 5 3" stroke="#F80000" stroke-width=".8"/>
+                </pattern>
+                <pattern id="ventilation" width="6" height="3" patternUnits="userSpaceOnUse">
+                  <path d="M0 0 6 3M0 3 6 0" stroke="#999" stroke-width=".5"/>
+                </pattern>
+                <g id="appliance" stroke-width="1.2" fill="black">
+                  <path d="M-52 0 0-26 52 0v21L0 47-52 21Z"/>
+                  <path d="M-52 0 0 26 52 0M0 26v21M-52 5 0 31 52 5"/>
+                  <path fill="url(#ventilation)" stroke="#888" stroke-width=".8" d="M-46 0 0-23 46 0 0 23Z"/>
+                  <g transform="matrix(1 .5 0 1 -46 12)">
+                    <path d="M0 0v7m4-7v7m4-7v7m4-7v7m4-7v7m4-7v7m4-7v7"/>
+                    <path stroke="#F80000" stroke-width="3" d="M30 4h5m3 0h4"/>
+                  </g>
+                  <g transform="matrix(1 -.5 0 1 5 34)">
+                    <path d="M0 0h12v8H0zm16 0h12v8H16zm16 0h10v8H32z"/>
+                    <path stroke="#888" d="M3 5h6m10 0h6m10 0h4"/>
+                  </g>
+                </g>
+                <g id="seal" stroke="#F80000" stroke-width="1.6" fill="black">
+                  <path d="M-31-7 0-22 31-7V3L0 18-31 3Z"/>
+                  <path fill="url(#hatching)" d="M-31-7 0 8 31-7V3L0 18-31 3Z"/>
+                  <path d="M0 8v10"/>
+                </g>
+                <g id="router">
+                  <use href="#appliance"/>
+                  <g stroke="#F80000" fill="black" stroke-width="1.6">
+                    <path d="M-28-7C-28-26 28-26 28-7V2C28 21-28 21-28 2Z"/>
+                    <ellipse cy="-7" rx="28" ry="14"/>
+                    <path d="m-19-7 12-6m-7 0h7v4M19-7 7-1m7 0H7v-4M-18-5l11 5m-11-5v4m0-4h8M18-9 7-14m11 5v-4m0 4h-8" stroke-width="1.9"/>
+                    <path stroke-width="1" d="M-22 5v5m4-3v5m4-4v6m4-5v6M10 9v6m4-7v6m4-7v5m4-7v5"/>
+                  </g>
+                </g>
+              </defs>
+              <g stroke="#aaa" stroke-width="1.3">
+                <path d="M88 91 190 142 292 91"/>
+                <path d="M48 92v63m0 32v72l20 10v35"/>
+                <path stroke-dasharray="5 4" d="M332 92v63m0 32v72l-20 10v35"/>
+                <path d="M43 243l5 6 5-6m274 0 5 6 5-6"/>
+              </g>
+              <use href="#appliance" x="68" y="65"/>
+              <use href="#seal" x="68" y="65"/>
+              <path stroke="#F80000" stroke-width="2" d="m54 57 13-6m-7 9 13-6m-7 9 13-6m-7 9 13-6"/>
+              <use href="#appliance" x="312" y="65"/>
+              <use href="#seal" x="312" y="65"/>
+              <path stroke="#F80000" stroke-width="2.8" d="m298 57 11 6 14-12"/>
+              <g stroke="#F80000" stroke-width="1.9">
+                <path d="M171 198v32l-74 37v49m112-118v32l74 37v49"/>
+                <path stroke-width="1" stroke-dasharray="4 3" d="M162 194v31l-74 37v50m130-118v31l74 37v50"/>
+                <path d="m92 280 5 6 5-6m176 0 5 6 5-6M133 243l8 2-3 7M247 243l-8 2 3 7"/>
+              </g>
+              <g transform="translate(190 164) scale(1.22)">
+                <use href="#appliance" y="10"/>
+                <use href="#appliance" y="-5"/>
+                <use href="#seal" y="-12"/>
+                <path stroke="#F80000" stroke-width="1.7" fill="black" d="M-18-19H18M0-28v18m-23-9 5-2.5 5 2.5-5 2.5Zm36 0 5-2.5 5 2.5-5 2.5ZM-5-28 0-30.5 5-28 0-25.5ZM-5-10 0-12.5 5-10 0-7.5Z"/>
+              </g>
+              <g stroke="#F80000">
+                <path d="M109 322H271v14H109Z" fill="url(#hatching)" stroke-width="1.4"/>
+                <path d="M130 329h120" stroke="black" stroke-width="9"/>
+                <path d="M133 329h114m-107-4-7 4 7 4m100-8 7 4-7 4" stroke-width="2"/>
+              </g>
+              <use href="#router" x="68" y="318"/>
+              <use href="#router" x="312" y="318"/>
+              <g fill="white" stroke="none" font-size="17" text-anchor="middle">
+                <text x="68" y="21">Manager</text>
+                <text x="312" y="21">Validator</text>
+                <text x="190" y="88">Controller</text>
+                <text x="48" y="177">Config</text>
+                <text x="332" y="177">Setup</text>
+                <text x="190" y="264">OMP</text>
+                <text x="190" y="310">IPsec</text>
+                <text x="68" y="393">WAN edge A</text>
+                <text x="312" y="393">WAN edge B</text>
+              </g>
+            </svg>
+          </figure>
+          <dl class="fields">
+            <div><dt>Abbreviation</dt><dd>SD-WAN</dd></div>
+            <div><dt>Provider</dt><dd>Cisco</dd></div>
+            <div class="wide"><dt>Category</dt><dd>Software-defined wide area network</dd></div>
+            <div class="wide"><dt>Purpose</dt><dd>Connect sites and direct traffic between them.</dd></div>
+            <div class="wide"><dt>Principal components</dt><dd>SD-WAN Manager, Validator, Controller and WAN edge routers</dd></div>
+            <div class="wide"><dt>Research scope</dt><dd>IOS XE 17.18.x routers in controller mode with 20.18.x control components</dd></div>
+            <div><dt>Operating modes</dt><dd>Manager and CLI</dd></div>
+            <div><dt>Review date</dt><dd><time datetime="2026-12-19">19 Dec 2026</time></dd></div>
+          </dl>
+        </div>
+        <section id="findings" aria-label="Findings">
+          <section class="topic" id="control-connections">
+            <h2>Control connections</h2>
+            <div class="finding" id="finding-separate-forwarding" data-kind="necessary">
+              <span>Necessary</span>
+              <p>WAN edge routers forward user traffic without sending it through the SD-WAN Controller that distributes their routes.</p>
+              <a href="#question-separate-forwarding">Question 1</a>
+            </div>
+            <div class="finding" id="finding-peer-discovery" data-kind="necessary">
+              <span>Necessary</span>
+              <p>When a router joins the network, the Validator coordinates its first connection to a Controller. The router can then disconnect from the Validator.</p>
+              <a href="#question-peer-discovery">Question 2</a>
+            </div>
+            <div class="finding" id="finding-mutual-authentication" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Before exchanging routes, the WAN edge router and Controller each verify the other’s identity.</p>
+              <a href="#question-mutual-authentication">Question 3</a>
+            </div>
+            <div class="finding" id="finding-device-allowlist" data-kind="necessary">
+              <span>Necessary</span>
+              <p>The Controller checks the router’s identity against the list of authorised WAN edges. A valid certificate alone is insufficient.</p>
+              <a href="#question-device-allowlist">Question 4</a>
+            </div>
+            <div class="finding" id="finding-protected-routing-updates" data-kind="necessary">
+              <span>Necessary</span>
+              <p>The Overlay Management Protocol (OMP) carries routing updates inside an authenticated DTLS or TLS tunnel between each router and its Controller.</p>
+              <a href="#question-protected-routing-updates">Question 5</a>
+            </div>
+          </section>
+          <section class="topic" id="administrative-authority">
+            <h2>Administrative authority</h2>
+            <div class="finding" id="finding-concentrated-authority" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In a single-tenant network, a global administrator with the netadmin role can manage every WAN edge and Controller.</p>
+              <a href="#question-concentrated-authority">Question 6</a>
+            </div>
+            <div class="finding" id="finding-regional-administration" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A regional administrator in Manager can have full read and write access confined to the devices in the assigned region.</p>
+              <a href="#question-regional-administration">Question 7</a>
+            </div>
+            <div class="finding" id="finding-policy-editing-rights" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With the built-in operations roles, security staff need network staff to deploy a security policy. After deployment, security staff can edit it alone.</p>
+              <a href="#question-policy-editing-rights">Question 8</a>
+            </div>
+            <div class="finding" id="finding-direct-device-management" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In command-line interface (CLI) mode, an authorised administrator can change a router’s configuration directly over a Secure Shell (SSH) connection.</p>
+              <a href="#question-direct-device-management">Question 9</a>
+            </div>
+            <div class="finding" id="finding-management-account-dependency" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Manager needs the built-in vmanage-admin account on each router to monitor it and change its configuration.</p>
+              <a href="#question-management-account-dependency">Question 10</a>
+            </div>
+            <div class="finding" id="finding-management-address-restriction" data-kind="contingent">
+              <span>Contingent</span>
+              <p>By default from IOS XE 17.18.1a, a router accepts Manager’s NETCONF requests on port 830 only at its system IP address.</p>
+              <a href="#question-management-address-restriction">Question 11</a>
+            </div>
+          </section>
+          <section class="topic" id="administrator-and-application-access">
+            <h2>Administrator and application access</h2>
+            <div class="finding" id="finding-reusable-passwords" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With local password authentication, a router checks an SSH user’s name and password against its own configuration.</p>
+              <a href="#question-reusable-passwords">Question 12</a>
+            </div>
+            <div class="finding" id="finding-authentication-fallback" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With RADIUS first and local authentication second, a router checks local credentials if every RADIUS server is unreachable. An explicit rejection ends the attempt.</p>
+              <a href="#question-authentication-fallback">Question 13</a>
+            </div>
+            <div class="finding" id="finding-bearer-access" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An external application can use a valid API token copied from a Manager user’s profile to make requests within that user’s permissions.</p>
+              <a href="#question-bearer-access">Question 14</a>
+            </div>
+            <div class="finding" id="finding-long-lived-api-tokens" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An API token generated from a Manager 20.18 user profile expires automatically after about ten years unless deleted earlier.</p>
+              <a href="#question-long-lived-api-tokens">Question 15</a>
+            </div>
+          </section>
+          <section class="topic" id="route-distribution-and-segmentation">
+            <h2>Route distribution and segmentation</h2>
+            <div class="finding" id="finding-central-route-filtering" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An inbound control policy can discard a route from a site before the Controller adds it to its routing table.</p>
+              <a href="#question-central-route-filtering">Question 16</a>
+            </div>
+            <div class="finding" id="finding-selective-route-advertisement" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An outbound control policy can keep a route in the Controller’s table while withholding it from routers at selected sites.</p>
+              <a href="#question-selective-route-advertisement">Question 17</a>
+            </div>
+            <div class="finding" id="finding-separate-routing-tables" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When an edge router serves multiple virtual private networks (service VPNs), each uses a separate virtual routing and forwarding table.</p>
+              <a href="#question-separate-routing-tables">Question 18</a>
+            </div>
+            <div class="finding" id="finding-route-sharing" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An edge router configured for route leaking can copy selected routes between service VPNs at the same site.</p>
+              <a href="#question-route-sharing">Question 19</a>
+            </div>
+          </section>
+          <section class="topic" id="packet-handling">
+            <h2>Packet handling</h2>
+            <div class="finding" id="finding-local-policy-enforcement" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With a centralised data policy, the Controller sends rules over OMP to selected sites. The routers there apply the rules to packets.</p>
+              <a href="#question-local-policy-enforcement">Question 20</a>
+            </div>
+            <div class="finding" id="finding-packet-rule-order" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In a centralised data policy based on IP headers, the router stops at the first matching sequence. A later rule cannot override it.</p>
+              <a href="#question-packet-rule-order">Question 21</a>
+            </div>
+            <div class="finding" id="finding-unmatched-packet-drop" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A centralised IP header policy with its default action unchanged drops unmatched packets, including legitimate traffic omitted from the rules.</p>
+              <a href="#question-unmatched-packet-drop">Question 22</a>
+            </div>
+            <div class="finding" id="finding-service-insertion" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With service chaining, a Controller policy can send traffic between two branches through a firewall at a hub.</p>
+              <a href="#question-service-insertion">Question 23</a>
+            </div>
+          </section>
+          <section class="topic" id="tunnel-protection">
+            <h2>Tunnel protection</h2>
+            <div class="finding" id="finding-traffic-key-distribution" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With traditional SD-WAN key exchange, routers send their IPsec traffic keys to the Controller for distribution to authorised peers.</p>
+              <a href="#question-traffic-key-distribution">Question 24</a>
+            </div>
+            <div class="finding" id="finding-pairwise-tunnel-keys" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When both routers use pairwise IPsec keying, the Controller relays public values. The routers derive the session keys for each pair of transport endpoints.</p>
+              <a href="#question-pairwise-tunnel-keys">Question 25</a>
+            </div>
+            <div class="finding" id="finding-overlapping-keys" data-kind="contingent">
+              <span>Contingent</span>
+              <p>After a single manual rekey with traditional key distribution, the old IPsec key remains usable briefly while peers adopt the new key.</p>
+              <a href="#question-overlapping-keys">Question 26</a>
+            </div>
+            <div class="finding" id="finding-outer-header-integrity" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With the ip-udp-esp integrity type, the routers check the outer IP and UDP headers as well as the protected packet inside the tunnel.</p>
+              <a href="#question-outer-header-integrity">Question 27</a>
+            </div>
+            <div class="finding" id="finding-tunnel-reset" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Changing the IPsec integrity type on a router tears down all its IPsec tunnels before it re-establishes them. Traffic using those tunnels can be interrupted.</p>
+              <a href="#question-tunnel-reset">Question 28</a>
+            </div>
+            <div class="finding" id="finding-replay-window-loss" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If traffic prioritisation delays a packet until its sequence number falls behind the IPsec replay window, the receiving router drops it.</p>
+              <a href="#question-replay-window-loss">Question 29</a>
+            </div>
+          </section>
+          <section class="topic" id="path-selection">
+            <h2>Path selection</h2>
+            <div class="finding" id="finding-performance-based-routing" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With application-aware routing, a router can move an application’s traffic to another tunnel when loss, delay or jitter exceeds its target.</p>
+              <a href="#question-performance-based-routing">Question 30</a>
+            </div>
+            <div class="finding" id="finding-strict-path-selection" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Strict/Drop selected, the router discards matching traffic if no tunnel meets the application’s performance targets, even when a tunnel still works.</p>
+              <a href="#question-strict-path-selection">Question 31</a>
+            </div>
+            <div class="finding" id="finding-gateway-health-checks" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With a secure internet gateway tracker, repeated HTTP probe failures can withdraw the tunnel’s routes while its key exchange session stays up.</p>
+              <a href="#question-gateway-health-checks">Question 32</a>
+            </div>
+            <div class="finding" id="finding-gateway-fallback" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If all secure internet gateway tunnels fail, the Fallback to Routing option lets the router send internet traffic over the SD-WAN overlay.</p>
+              <a href="#question-gateway-fallback">Question 33</a>
+            </div>
+          </section>
+          <section class="topic" id="traffic-inspection">
+            <h2>Traffic inspection</h2>
+            <div class="finding" id="finding-interzone-filtering" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With a zone-based firewall, the router blocks new flows between two explicitly assigned transit zones if there is no policy for that direction.</p>
+              <a href="#question-interzone-filtering">Question 34</a>
+            </div>
+            <div class="finding" id="finding-stateful-replies" data-kind="contingent">
+              <span>Contingent</span>
+              <p>The firewall’s Inspect action creates session state that permits replies. With Pass, replies need a separate policy in the reverse direction.</p>
+              <a href="#question-stateful-replies">Question 35</a>
+            </div>
+            <div class="finding" id="finding-detection-without-blocking" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In intrusion detection mode, the router’s Snort sensor reports matches without blocking the traffic. Prevention mode can act on a match.</p>
+              <a href="#question-detection-without-blocking">Question 36</a>
+            </div>
+            <div class="finding" id="finding-independent-alert-delivery" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A router’s Snort sensor can send alerts to an external syslog server, either alone or alongside Manager.</p>
+              <a href="#question-independent-alert-delivery">Question 37</a>
+            </div>
+          </section>
+          <section class="topic" id="monitoring">
+            <h2>Monitoring</h2>
+            <div class="finding" id="finding-transit-capture" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With embedded packet capture on a supported interface, an administrator can copy traffic passing through the router for offline analysis.</p>
+              <a href="#question-transit-capture">Question 38</a>
+            </div>
+            <div class="finding" id="finding-configuration-differences" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a device or feature template change, Manager’s audit log can show the original and updated configuration side by side.</p>
+              <a href="#question-configuration-differences">Question 39</a>
+            </div>
+            <div class="finding" id="finding-login-rate-alarm" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With a login rate threshold configured, Manager raises an alarm when the number of logins reaches the threshold within the chosen interval.</p>
+              <a href="#question-login-rate-alarm">Question 40</a>
+            </div>
+            <div class="finding" id="finding-shared-query-limit" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With SD-WAN Analytics traffic logs enabled, only one traffic log request can run at a time across the network. Other users have to wait.</p>
+              <a href="#question-shared-query-limit">Question 41</a>
+            </div>
+          </section>
+          <section class="topic" id="certificate-changes-and-containment">
+            <h2>Certificate changes and containment</h2>
+            <div class="finding" id="finding-certificate-testing" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Manager installs a new WAN edge certificate only after the router uses it to establish a test connection to the Validator.</p>
+              <a href="#question-certificate-testing">Question 42</a>
+            </div>
+            <div class="finding" id="finding-expired-control-certificates" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If a control component’s certificate expires, an edge router may still reconnect to that component after an administrator clears the connection.</p>
+              <a href="#question-expired-control-certificates">Question 43</a>
+            </div>
+            <div class="finding" id="finding-delayed-revocation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In certificate revocation mode, an existing control connection can stay up after revocation of an enterprise certificate. Once it drops, peers reject the revoked certificate.</p>
+              <a href="#question-delayed-revocation">Question 44</a>
+            </div>
+            <div class="finding" id="finding-revocation-polling" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In certificate revocation mode, Manager retrieves the certificate revocation list at intervals of one to 24 hours. The default interval is one hour.</p>
+              <a href="#question-revocation-polling">Question 45</a>
+            </div>
+            <div class="finding" id="finding-management-during-quarantine" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With list-based quarantine enabled, Manager places an edge whose certificate is on the revocation list in staging. This stops user traffic while retaining the Manager connection.</p>
+              <a href="#question-management-during-quarantine">Question 46</a>
+            </div>
+            <div class="finding" id="finding-cross-tenant-quarantine" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In a multitenant deployment, the provider’s automatic quarantine setting for expired edge certificates applies to all tenants.</p>
+              <a href="#question-cross-tenant-quarantine">Question 47</a>
+            </div>
+          </section>
+          <section class="topic" id="service-continuity">
+            <h2>Service continuity</h2>
+            <div class="finding" id="finding-cached-forwarding" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With OMP graceful restart enabled, a router can keep forwarding on working paths using cached routes and data policies while its Controllers are unreachable.</p>
+              <a href="#question-cached-forwarding">Question 48</a>
+            </div>
+            <div class="finding" id="finding-peer-retention-timer" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With graceful restart enabled, the Controller sets how long a router may keep its advertised routes after the OMP connection drops.</p>
+              <a href="#question-peer-retention-timer">Question 49</a>
+            </div>
+            <div class="finding" id="finding-restart-dependency" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Rebooting a router during a Controller outage clears its OMP cache. Forwarding over those routes must wait for a Controller connection.</p>
+              <a href="#question-restart-dependency">Question 50</a>
+            </div>
+            <div class="finding" id="finding-firewall-state-replication" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With firewall high availability configured, the active router copies firewall session state to its standby peer.</p>
+              <a href="#question-firewall-state-replication">Question 51</a>
+            </div>
+          </section>
+          <section class="topic" id="changes-under-load">
+            <h2>Changes under load</h2>
+            <div class="finding" id="finding-policy-update-delay" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With CPU protection enabled, processor use above 80% for 300 seconds delays policy changes on the Controller. The system retries for five minutes before reporting failure.</p>
+              <a href="#question-policy-update-delay">Question 52</a>
+            </div>
+            <div class="finding" id="finding-diagnostic-restrictions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>While its CPU safety barrier is active, the Controller rejects some diagnostic commands, including the command that lists OMP routes.</p>
+              <a href="#question-diagnostic-restrictions">Question 53</a>
+            </div>
+            <div class="finding" id="finding-admission-under-load" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With its memory safety barrier enabled, the Controller refuses new control connections from new sites when memory use exceeds 80% for 300 seconds.</p>
+              <a href="#question-admission-under-load">Question 54</a>
+            </div>
+          </section>
+          <section class="topic" id="configuration-and-recovery">
+            <h2>Configuration and recovery</h2>
+            <div class="finding" id="finding-automatic-configuration-rollback" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With the default rollback timer, a router restores its previous configuration if it fails to start within five minutes of attaching a device template.</p>
+              <a href="#question-automatic-configuration-rollback">Question 55</a>
+            </div>
+            <div class="finding" id="finding-controller-connectivity" data-kind="contingent">
+              <span>Contingent</span>
+              <p>During validation, Manager blocks a change across Controllers if one is unreachable from Manager but still connected to a peer Controller.</p>
+              <a href="#question-controller-connectivity">Question 56</a>
+            </div>
+            <div class="finding" id="finding-upgrade-interface-checks" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If a router still runs IOS XE 17.9.x, the web interface blocks an upgrade to Manager 20.18.x. A CLI upgrade proceeds and Manager displays a warning.</p>
+              <a href="#question-upgrade-interface-checks">Question 57</a>
+            </div>
+            <div class="finding" id="finding-standby-version-dependency" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For multitenant Manager disaster recovery, the standby cluster must run the same Manager release as the active cluster.</p>
+              <a href="#question-standby-version-dependency">Question 58</a>
+            </div>
+            <div class="finding" id="finding-account-restoration-gap" data-kind="contingent">
+              <span>Contingent</span>
+              <p>After restoring the configuration database to a multitenant standby Manager, administrators must configure users separately.</p>
+              <a href="#question-account-restoration-gap">Question 59</a>
+            </div>
+          </section>
+        </section>
+        <section id="questions" aria-labelledby="questions-title">
+          <div class="section-intro">
+            <h2 id="questions-title">Research questions</h2>
+            <div>
+              <p>Each question tests whether a property is present.</p>
+              <div class="jumps">
+                <a href="#findings">Findings</a>
+                <a href="#references">Technical references</a>
+              </div>
+            </div>
+          </div>
+          <section class="question" id="question-separate-forwarding">
+            <h3>Separate Forwarding</h3>
+            <p>Does the route controller stay outside the user traffic path?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
+            <a href="#finding-separate-forwarding">Finding 1</a>
+          </section>
+          <section class="question" id="question-peer-discovery">
+            <h3>Peer Discovery</h3>
+            <p>Does a separate service introduce routers to their controllers?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+            <a href="#finding-peer-discovery">Finding 2</a>
+          </section>
+          <section class="question" id="question-mutual-authentication">
+            <h3>Mutual Authentication</h3>
+            <p>Does the worker authenticate the control plane as well as proving its own identity?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+            <a href="#finding-mutual-authentication">Finding 3</a>
+          </section>
+          <section class="question" id="question-device-allowlist">
+            <h3>Device Allowlist</h3>
+            <p>Does admission require a device identifier on an authorised list?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+            <a href="#finding-device-allowlist">Finding 4</a>
+          </section>
+          <section class="question" id="question-protected-routing-updates">
+            <h3>Protected Routing Updates</h3>
+            <p>Does an encrypted channel carry routing updates between routers and controllers?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+            <a href="#finding-protected-routing-updates">Finding 5</a>
+          </section>
+          <section class="question" id="question-concentrated-authority">
+            <h3>Concentrated Authority</h3>
+            <p>Can one authority control the whole system?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+            <a href="#finding-concentrated-authority">Finding 6</a>
+          </section>
+          <section class="question" id="question-regional-administration">
+            <h3>Regional Administration</h3>
+            <p>Can administrators have full write access within just one region?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+            <a href="#finding-regional-administration">Finding 7</a>
+          </section>
+          <section class="question" id="question-policy-editing-rights">
+            <h3>Policy Editing Rights</h3>
+            <p>Can a role amend a deployed policy that it cannot deploy alone?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+            <a href="#finding-policy-editing-rights">Finding 8</a>
+          </section>
+          <section class="question" id="question-direct-device-management">
+            <h3>Direct Device Management</h3>
+            <p>Can a network client change settings directly on the device?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+            <a href="#finding-direct-device-management">Finding 9</a>
+          </section>
+          <section class="question" id="question-management-account-dependency">
+            <h3>Management Account Dependency</h3>
+            <p>Does central management depend on a dedicated account on each device?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
+            <a href="#finding-management-account-dependency">Finding 10</a>
+          </section>
+          <section class="question" id="question-management-address-restriction">
+            <h3>Management Address Restriction</h3>
+            <p>Can a device limit its management protocol to one destination address?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
+            <a href="#finding-management-address-restriction">Finding 11</a>
+          </section>
+          <section class="question" id="question-reusable-passwords">
+            <h3>Reusable Passwords</h3>
+            <p>Does sign-in accept a reusable password?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
+            <a href="#finding-reusable-passwords">Finding 12</a>
+          </section>
+          <section class="question" id="question-authentication-fallback">
+            <h3>Authentication Fallback</h3>
+            <p>Can a device check local credentials when all remote authentication servers are unreachable?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
+            <a href="#finding-authentication-fallback">Finding 13</a>
+          </section>
+          <section class="question" id="question-bearer-access">
+            <h3>Bearer Access</h3>
+            <p>Can a copied access token alone authorise an API request?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
+            <a href="#finding-bearer-access">Finding 14</a>
+          </section>
+          <section class="question" id="question-long-lived-api-tokens">
+            <h3>Long-Lived API Tokens</h3>
+            <p>Can an API token remain valid for years without renewal?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
+            <a href="#finding-long-lived-api-tokens">Finding 15</a>
+          </section>
+          <section class="question" id="question-central-route-filtering">
+            <h3>Central Route Filtering</h3>
+            <p>Can a controller reject a route before adding it to its own routing table?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
+            <a href="#finding-central-route-filtering">Finding 16</a>
+          </section>
+          <section class="question" id="question-selective-route-advertisement">
+            <h3>Selective Route Advertisement</h3>
+            <p>Can a controller withhold an installed route from selected sites?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
+            <a href="#finding-selective-route-advertisement">Finding 17</a>
+          </section>
+          <section class="question" id="question-separate-routing-tables">
+            <h3>Separate Routing Tables</h3>
+            <p>Can one router maintain independent routing tables for different network segments?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
+            <a href="#finding-separate-routing-tables">Finding 18</a>
+          </section>
+          <section class="question" id="question-route-sharing">
+            <h3>Route Sharing</h3>
+            <p>Can a router copy selected routes between network segments?<sup><a class="noteref" id="ref-19" href="#note-19" role="doc-noteref" aria-label="Footnote 19">19</a></sup></p>
+            <a href="#finding-route-sharing">Finding 19</a>
+          </section>
+          <section class="question" id="question-local-policy-enforcement">
+            <h3>Local Policy Enforcement</h3>
+            <p>Can routers enforce packet rules distributed by a controller?<sup><a class="noteref" id="ref-20" href="#note-20" role="doc-noteref" aria-label="Footnote 20">20</a></sup></p>
+            <a href="#finding-local-policy-enforcement">Finding 20</a>
+          </section>
+          <section class="question" id="question-packet-rule-order">
+            <h3>Packet Rule Order</h3>
+            <p>Does the first matching rule end evaluation of a packet policy?<sup><a class="noteref" id="ref-21" href="#note-21" role="doc-noteref" aria-label="Footnote 21">21</a></sup></p>
+            <a href="#finding-packet-rule-order">Finding 21</a>
+          </section>
+          <section class="question" id="question-unmatched-packet-drop">
+            <h3>Unmatched Packet Drop</h3>
+            <p>Can a packet policy drop traffic that matches none of its rules?<sup><a class="noteref" id="ref-22" href="#note-22" role="doc-noteref" aria-label="Footnote 22">22</a></sup></p>
+            <a href="#finding-unmatched-packet-drop">Finding 22</a>
+          </section>
+          <section class="question" id="question-service-insertion">
+            <h3>Service Insertion</h3>
+            <p>Can policy divert traffic between two sites through a firewall at a third site?<sup><a class="noteref" id="ref-23" href="#note-23" role="doc-noteref" aria-label="Footnote 23">23</a></sup></p>
+            <a href="#finding-service-insertion">Finding 23</a>
+          </section>
+          <section class="question" id="question-traffic-key-distribution">
+            <h3>Traffic Key Distribution</h3>
+            <p>Can a controller receive the secret keys that encrypt traffic between routers?<sup><a class="noteref" id="ref-24" href="#note-24" role="doc-noteref" aria-label="Footnote 24">24</a></sup></p>
+            <a href="#finding-traffic-key-distribution">Finding 24</a>
+          </section>
+          <section class="question" id="question-pairwise-tunnel-keys">
+            <h3>Pairwise Tunnel Keys</h3>
+            <p>Can routers derive separate session keys for each pair of tunnel endpoints?<sup><a class="noteref" id="ref-25" href="#note-25" role="doc-noteref" aria-label="Footnote 25">25</a></sup></p>
+            <a href="#finding-pairwise-tunnel-keys">Finding 25</a>
+          </section>
+          <section class="question" id="question-overlapping-keys">
+            <h3>Overlapping Keys</h3>
+            <p>Can a previous traffic key remain usable after a new key takes effect?<sup><a class="noteref" id="ref-26" href="#note-26" role="doc-noteref" aria-label="Footnote 26">26</a></sup></p>
+            <a href="#finding-overlapping-keys">Finding 26</a>
+          </section>
+          <section class="question" id="question-outer-header-integrity">
+            <h3>Outer Header Integrity</h3>
+            <p>Can a tunnel protect the integrity of its outer network headers?<sup><a class="noteref" id="ref-27" href="#note-27" role="doc-noteref" aria-label="Footnote 27">27</a></sup></p>
+            <a href="#finding-outer-header-integrity">Finding 27</a>
+          </section>
+          <section class="question" id="question-tunnel-reset">
+            <h3>Tunnel Reset</h3>
+            <p>Can changing an integrity setting interrupt all IPsec tunnels on a router?<sup><a class="noteref" id="ref-28" href="#note-28" role="doc-noteref" aria-label="Footnote 28">28</a></sup></p>
+            <a href="#finding-tunnel-reset">Finding 28</a>
+          </section>
+          <section class="question" id="question-replay-window-loss">
+            <h3>Replay Window Loss</h3>
+            <p>Can replay protection discard legitimate packets that arrive out of order?<sup><a class="noteref" id="ref-29" href="#note-29" role="doc-noteref" aria-label="Footnote 29">29</a></sup></p>
+            <a href="#finding-replay-window-loss">Finding 29</a>
+          </section>
+          <section class="question" id="question-performance-based-routing">
+            <h3>Performance-Based Routing</h3>
+            <p>Can measured path quality change the route an application uses?<sup><a class="noteref" id="ref-30" href="#note-30" role="doc-noteref" aria-label="Footnote 30">30</a></sup></p>
+            <a href="#finding-performance-based-routing">Finding 30</a>
+          </section>
+          <section class="question" id="question-strict-path-selection">
+            <h3>Strict Path Selection</h3>
+            <p>Can a router drop traffic when all available paths miss a performance target?<sup><a class="noteref" id="ref-31" href="#note-31" role="doc-noteref" aria-label="Footnote 31">31</a></sup></p>
+            <a href="#finding-strict-path-selection">Finding 31</a>
+          </section>
+          <section class="question" id="question-gateway-health-checks">
+            <h3>Gateway Health Checks</h3>
+            <p>Can a failed application probe withdraw a route while the key exchange session stays up?<sup><a class="noteref" id="ref-32" href="#note-32" role="doc-noteref" aria-label="Footnote 32">32</a></sup></p>
+            <a href="#finding-gateway-health-checks">Finding 32</a>
+          </section>
+          <section class="question" id="question-gateway-fallback">
+            <h3>Gateway Fallback</h3>
+            <p>Can traffic take a different route when all tunnels to its security gateway fail?<sup><a class="noteref" id="ref-33" href="#note-33" role="doc-noteref" aria-label="Footnote 33">33</a></sup></p>
+            <a href="#finding-gateway-fallback">Finding 33</a>
+          </section>
+          <section class="question" id="question-interzone-filtering">
+            <h3>Interzone Filtering</h3>
+            <p>Does a firewall block new flows between transit zones with no policy connecting them?<sup><a class="noteref" id="ref-34" href="#note-34" role="doc-noteref" aria-label="Footnote 34">34</a></sup></p>
+            <a href="#finding-interzone-filtering">Finding 34</a>
+          </section>
+          <section class="question" id="question-stateful-replies">
+            <h3>Stateful Replies</h3>
+            <p>Can a firewall admit replies without a separate rule for the reverse direction?<sup><a class="noteref" id="ref-35" href="#note-35" role="doc-noteref" aria-label="Footnote 35">35</a></sup></p>
+            <a href="#finding-stateful-replies">Finding 35</a>
+          </section>
+          <section class="question" id="question-detection-without-blocking">
+            <h3>Detection Without Blocking</h3>
+            <p>Can an intrusion detector alert on traffic without blocking it?<sup><a class="noteref" id="ref-36" href="#note-36" role="doc-noteref" aria-label="Footnote 36">36</a></sup></p>
+            <a href="#finding-detection-without-blocking">Finding 36</a>
+          </section>
+          <section class="question" id="question-independent-alert-delivery">
+            <h3>Independent Alert Delivery</h3>
+            <p>Can a sensor send alerts directly to a collector outside the management system?<sup><a class="noteref" id="ref-37" href="#note-37" role="doc-noteref" aria-label="Footnote 37">37</a></sup></p>
+            <a href="#finding-independent-alert-delivery">Finding 37</a>
+          </section>
+          <section class="question" id="question-transit-capture">
+            <h3>Transit Capture</h3>
+            <p>Can an administrator copy traffic passing through the device?<sup><a class="noteref" id="ref-38" href="#note-38" role="doc-noteref" aria-label="Footnote 38">38</a></sup></p>
+            <a href="#finding-transit-capture">Finding 38</a>
+          </section>
+          <section class="question" id="question-configuration-differences">
+            <h3>Configuration Differences</h3>
+            <p>Can an audit record show which settings changed within a template?<sup><a class="noteref" id="ref-39" href="#note-39" role="doc-noteref" aria-label="Footnote 39">39</a></sup></p>
+            <a href="#finding-configuration-differences">Finding 39</a>
+          </section>
+          <section class="question" id="question-login-rate-alarm">
+            <h3>Login Rate Alarm</h3>
+            <p>Can a high sign-in rate trigger an alarm?<sup><a class="noteref" id="ref-40" href="#note-40" role="doc-noteref" aria-label="Footnote 40">40</a></sup></p>
+            <a href="#finding-login-rate-alarm">Finding 40</a>
+          </section>
+          <section class="question" id="question-shared-query-limit">
+            <h3>Shared Query Limit</h3>
+            <p>Can one analyst’s log query prevent other analysts from starting theirs?<sup><a class="noteref" id="ref-41" href="#note-41" role="doc-noteref" aria-label="Footnote 41">41</a></sup></p>
+            <a href="#finding-shared-query-limit">Finding 41</a>
+          </section>
+          <section class="question" id="question-certificate-testing">
+            <h3>Certificate Testing</h3>
+            <p>Does central installation require a successful connection using the new certificate?<sup><a class="noteref" id="ref-42" href="#note-42" role="doc-noteref" aria-label="Footnote 42">42</a></sup></p>
+            <a href="#finding-certificate-testing">Finding 42</a>
+          </section>
+          <section class="question" id="question-expired-control-certificates">
+            <h3>Expired Control Certificates</h3>
+            <p>Can a router reconnect to a controller whose certificate has expired?<sup><a class="noteref" id="ref-43" href="#note-43" role="doc-noteref" aria-label="Footnote 43">43</a></sup></p>
+            <a href="#finding-expired-control-certificates">Finding 43</a>
+          </section>
+          <section class="question" id="question-delayed-revocation">
+            <h3>Delayed Revocation</h3>
+            <p>Can access persist after revocation?<sup><a class="noteref" id="ref-44" href="#note-44" role="doc-noteref" aria-label="Footnote 44">44</a></sup></p>
+            <a href="#finding-delayed-revocation">Finding 44</a>
+          </section>
+          <section class="question" id="question-revocation-polling">
+            <h3>Revocation Polling</h3>
+            <p>Can discovery of a revoked certificate wait until the next scheduled check?<sup><a class="noteref" id="ref-45" href="#note-45" role="doc-noteref" aria-label="Footnote 45">45</a></sup></p>
+            <a href="#finding-revocation-polling">Finding 45</a>
+          </section>
+          <section class="question" id="question-management-during-quarantine">
+            <h3>Management During Quarantine</h3>
+            <p>Can a router keep its management connection while quarantine stops user traffic?<sup><a class="noteref" id="ref-46" href="#note-46" role="doc-noteref" aria-label="Footnote 46">46</a></sup></p>
+            <a href="#finding-management-during-quarantine">Finding 46</a>
+          </section>
+          <section class="question" id="question-cross-tenant-quarantine">
+            <h3>Cross-Tenant Quarantine</h3>
+            <p>Can one provider setting enforce a quarantine rule across all tenants?<sup><a class="noteref" id="ref-47" href="#note-47" role="doc-noteref" aria-label="Footnote 47">47</a></sup></p>
+            <a href="#finding-cross-tenant-quarantine">Finding 47</a>
+          </section>
+          <section class="question" id="question-cached-forwarding">
+            <h3>Cached Forwarding</h3>
+            <p>Can a router keep forwarding on cached routes after losing contact with its controllers?<sup><a class="noteref" id="ref-48" href="#note-48" role="doc-noteref" aria-label="Footnote 48">48</a></sup></p>
+            <a href="#finding-cached-forwarding">Finding 48</a>
+          </section>
+          <section class="question" id="question-peer-retention-timer">
+            <h3>Peer Retention Timer</h3>
+            <p>Can the sender set how long a disconnected peer retains advertised routes?<sup><a class="noteref" id="ref-49" href="#note-49" role="doc-noteref" aria-label="Footnote 49">49</a></sup></p>
+            <a href="#finding-peer-retention-timer">Finding 49</a>
+          </section>
+          <section class="question" id="question-restart-dependency">
+            <h3>Restart Dependency</h3>
+            <p>Can a restart erase the cached routes a disconnected router needs to forward traffic?<sup><a class="noteref" id="ref-50" href="#note-50" role="doc-noteref" aria-label="Footnote 50">50</a></sup></p>
+            <a href="#finding-restart-dependency">Finding 50</a>
+          </section>
+          <section class="question" id="question-firewall-state-replication">
+            <h3>Firewall State Replication</h3>
+            <p>Can a standby firewall receive session state before it takes over?<sup><a class="noteref" id="ref-51" href="#note-51" role="doc-noteref" aria-label="Footnote 51">51</a></sup></p>
+            <a href="#finding-firewall-state-replication">Finding 51</a>
+          </section>
+          <section class="question" id="question-policy-update-delay">
+            <h3>Policy Update Delay</h3>
+            <p>Can resource limits delay a policy change on a controller?<sup><a class="noteref" id="ref-52" href="#note-52" role="doc-noteref" aria-label="Footnote 52">52</a></sup></p>
+            <a href="#finding-policy-update-delay">Finding 52</a>
+          </section>
+          <section class="question" id="question-diagnostic-restrictions">
+            <h3>Diagnostic Restrictions</h3>
+            <p>Can a controller reject diagnostic queries to limit its own resource use?<sup><a class="noteref" id="ref-53" href="#note-53" role="doc-noteref" aria-label="Footnote 53">53</a></sup></p>
+            <a href="#finding-diagnostic-restrictions">Finding 53</a>
+          </section>
+          <section class="question" id="question-admission-under-load">
+            <h3>Admission Under Load</h3>
+            <p>Can memory pressure prevent a new site from connecting to a controller?<sup><a class="noteref" id="ref-54" href="#note-54" role="doc-noteref" aria-label="Footnote 54">54</a></sup></p>
+            <a href="#finding-admission-under-load">Finding 54</a>
+          </section>
+          <section class="question" id="question-automatic-configuration-rollback">
+            <h3>Automatic Configuration Rollback</h3>
+            <p>Can a failed start automatically restore a router’s previous configuration?<sup><a class="noteref" id="ref-55" href="#note-55" role="doc-noteref" aria-label="Footnote 55">55</a></sup></p>
+            <a href="#finding-automatic-configuration-rollback">Finding 55</a>
+          </section>
+          <section class="question" id="question-controller-connectivity">
+            <h3>Controller Connectivity</h3>
+            <p>Can losing contact with one controller block configuration changes on its peers?<sup><a class="noteref" id="ref-56" href="#note-56" role="doc-noteref" aria-label="Footnote 56">56</a></sup></p>
+            <a href="#finding-controller-connectivity">Finding 56</a>
+          </section>
+          <section class="question" id="question-upgrade-interface-checks">
+            <h3>Upgrade Interface Checks</h3>
+            <p>Can two management interfaces enforce different upgrade checks?<sup><a class="noteref" id="ref-57" href="#note-57" role="doc-noteref" aria-label="Footnote 57">57</a></sup></p>
+            <a href="#finding-upgrade-interface-checks">Finding 57</a>
+          </section>
+          <section class="question" id="question-standby-version-dependency">
+            <h3>Standby Version Dependency</h3>
+            <p>Does recovery require the standby cluster to run the same software release?<sup><a class="noteref" id="ref-58" href="#note-58" role="doc-noteref" aria-label="Footnote 58">58</a></sup></p>
+            <a href="#finding-standby-version-dependency">Finding 58</a>
+          </section>
+          <section class="question" id="question-account-restoration-gap">
+            <h3>Account Restoration Gap</h3>
+            <p>Can restoring a configuration backup leave user accounts to be set up separately?<sup><a class="noteref" id="ref-59" href="#note-59" role="doc-noteref" aria-label="Footnote 59">59</a></sup></p>
+            <a href="#finding-account-restoration-gap">Finding 59</a>
+          </section>
+        </section>
+      </article>
+      <h2 id="references">Technical references</h2>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/system-overview.html#c_The_Virtual_IP_Fabric_9288.xml" rel="noreferrer">Cisco — Routing and forwarding in the virtual IP fabric</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/system-overview.html#cisco-vbond-orchestrator" rel="noreferrer">Cisco — Validator orchestration of initial connections</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/security-overview.html#id_112377" rel="noreferrer">Cisco — Mutual authentication of routers and controllers</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/security-overview.html#id_112377" rel="noreferrer">Cisco — Authorised chassis and certificate identifiers</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/security-overview.html#id_112375" rel="noreferrer">Cisco — OMP sessions inside DTLS or TLS tunnels</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/role-based-access-control.html#rbac-by-resource-group" rel="noreferrer">Cisco — Global administrative privileges in a single tenant</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/role-based-access-control.html#rbac-by-resource-group" rel="noreferrer">Cisco — Regional administrators and resource scopes</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/role-based-access-control.html#role-based-access-control-with-aaa" rel="noreferrer">Cisco — Deployment and editing rights of the operations groups</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/config-devices.html#change-configuration-modes" rel="noreferrer">Cisco — Changing device configuration modes and using SSH</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/system-overview.html#cisco-vmanage" rel="noreferrer">Cisco — Manager’s internal account on managed devices</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
+        </li>
+        <li id="note-11" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/system-overview.html#cisco-vmanage" rel="noreferrer">Cisco — NETCONF access to the router’s system address</a>
+          <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
+        </li>
+        <li id="note-12" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/authentication.html#auth-order" rel="noreferrer">Cisco — Local authentication for SSH and console access</a>
+          <a class="backlink" href="#ref-12" aria-label="Back to question 12">↩</a>
+        </li>
+        <li id="note-13" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/authentication.html#_34667a7f-4dc1-4713-8c58-18c2a56f3c5d" rel="noreferrer">Cisco — Fallback after loss of RADIUS connectivity</a>
+          <a class="backlink" href="#ref-13" aria-label="Back to question 13">↩</a>
+        </li>
+        <li id="note-14" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/m-cisco-sd-wan-manager-jwt-based-authentication-for-apis.html#authenticate-using-jwt" rel="noreferrer">Cisco — Using a copied Manager token in an external application</a>
+          <a class="backlink" href="#ref-14" aria-label="Back to question 14">↩</a>
+        </li>
+        <li id="note-15" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/m-cisco-sd-wan-manager-jwt-based-authentication-for-apis.html#information-about-java-web-token-based-authentication" rel="noreferrer">Cisco — Manager API token lifetime and deletion</a>
+          <a class="backlink" href="#ref-15" aria-label="Back to question 15">↩</a>
+        </li>
+        <li id="note-16" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/policy-overview.html#id_114062" rel="noreferrer">Cisco — Inbound control policy and route installation</a>
+          <a class="backlink" href="#ref-16" aria-label="Back to question 16">↩</a>
+        </li>
+        <li id="note-17" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/policy-overview.html#id_111878" rel="noreferrer">Cisco — Outbound control policy for a list of sites</a>
+          <a class="backlink" href="#ref-17" aria-label="Back to question 17">↩</a>
+        </li>
+        <li id="note-18" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/route-leaking-between-vpns-ref/route-leaking.html#route-leaking__d5083e28" rel="noreferrer">Cisco — Service VPNs and virtual routing and forwarding instances</a>
+          <a class="backlink" href="#ref-18" aria-label="Back to question 18">↩</a>
+        </li>
+        <li id="note-19" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/route-leaking-between-vpns-ref/route-leaking.html#route-leaking__d5083e117" rel="noreferrer">Cisco — Route leaking between service VPNs</a>
+          <a class="backlink" href="#ref-19" aria-label="Back to question 19">↩</a>
+        </li>
+        <li id="note-20" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/policy-overview.html#id_111879" rel="noreferrer">Cisco — Data policy distribution and execution on edge routers</a>
+          <a class="backlink" href="#ref-20" aria-label="Back to question 20">↩</a>
+        </li>
+        <li id="note-21" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/policy-overview.html#id_107580" rel="noreferrer">Cisco — Order of prefix and IP header rules</a>
+          <a class="backlink" href="#ref-21" aria-label="Back to question 21">↩</a>
+        </li>
+        <li id="note-22" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/policy-overview.html#id_107580" rel="noreferrer">Cisco — Default action for unmatched packets</a>
+          <a class="backlink" href="#ref-22" aria-label="Back to question 22">↩</a>
+        </li>
+        <li id="note-23" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/service-chaining.html#c_Service_Chaining_Configuration_Examples_12239.xml" rel="noreferrer">Cisco — Routing intersite traffic through a firewall service</a>
+          <a class="backlink" href="#ref-23" aria-label="Back to question 23">↩</a>
+        </li>
+        <li id="note-24" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/security-overview.html#id_112385" rel="noreferrer">Cisco — Distribution of traffic keys in OMP advertisements</a>
+          <a class="backlink" href="#ref-24" aria-label="Back to question 24">↩</a>
+        </li>
+        <li id="note-25" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/ipsec-pairways-keys.html#id_115335" rel="noreferrer">Cisco — How peers derive pairwise IPsec keys</a>
+          <a class="backlink" href="#ref-25" aria-label="Back to question 25">↩</a>
+        </li>
+        <li id="note-26" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/configure-security-param.html#id_112722" rel="noreferrer">Cisco — Old and new keys during an IPsec rekey</a>
+          <a class="backlink" href="#ref-26" aria-label="Back to question 26">↩</a>
+        </li>
+        <li id="note-27" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/configure-security-param.html#id_112718" rel="noreferrer">Cisco — Integrity checks for the outer IP and UDP headers</a>
+          <a class="backlink" href="#ref-27" aria-label="Back to question 27">↩</a>
+        </li>
+        <li id="note-28" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/configure-security-param.html#id_112718" rel="noreferrer">Cisco — Tunnel recreation after a change of integrity type</a>
+          <a class="backlink" href="#ref-28" aria-label="Back to question 28">↩</a>
+        </li>
+        <li id="note-29" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/configure-security-param.html#id_112724" rel="noreferrer">Cisco — Packet reordering and the IPsec replay window</a>
+          <a class="backlink" href="#ref-29" aria-label="Back to question 29">↩</a>
+        </li>
+        <li id="note-30" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/application-aware-routing.html#concept_r3h_tw2_44b" rel="noreferrer">Cisco — Path selection using loss, latency and jitter</a>
+          <a class="backlink" href="#ref-30" aria-label="Back to question 30">↩</a>
+        </li>
+        <li id="note-31" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/application-aware-routing.html#concept_mdl_h2q_z4b" rel="noreferrer">Cisco — Strict matching and fallback in application routing rules</a>
+          <a class="backlink" href="#ref-31" aria-label="Back to question 31">↩</a>
+        </li>
+        <li id="note-32" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-secure-internet-gateway.html#concept_gqq_hph_gtb" rel="noreferrer">Cisco — HTTP probes and gateway tunnel route withdrawal</a>
+          <a class="backlink" href="#ref-32" aria-label="Back to question 32">↩</a>
+        </li>
+        <li id="note-33" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/centralized-policy.html#id_107620" rel="noreferrer">Cisco — Fallback to overlay routing for internet traffic</a>
+          <a class="backlink" href="#ref-33" aria-label="Back to question 33">↩</a>
+        </li>
+        <li id="note-34" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-firewall-17.html#Cisco_Concept.dita_c00c0a31-7748-4544-a0de-1aa7f338cf5b" rel="noreferrer">Cisco — Forwarding rules between firewall zones</a>
+          <a class="backlink" href="#ref-34" aria-label="Back to question 34">↩</a>
+        </li>
+        <li id="note-35" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-firewall-17.html#id_119004" rel="noreferrer">Cisco — Inspect and Pass actions for return traffic</a>
+          <a class="backlink" href="#ref-35" aria-label="Back to question 35">↩</a>
+        </li>
+        <li id="note-36" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/intrusion-prevention.html#id_118931" rel="noreferrer">Cisco — Snort detection and prevention modes</a>
+          <a class="backlink" href="#ref-36" aria-label="Back to question 36">↩</a>
+        </li>
+        <li id="note-37" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/intrusion-prevention.html#id_118933" rel="noreferrer">Cisco — Snort alert destinations</a>
+          <a class="backlink" href="#ref-37" aria-label="Back to question 37">↩</a>
+        </li>
+        <li id="note-38" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-network.html#concept_dxx_5sm_3lb" rel="noreferrer">Cisco — Embedded capture of transit packets</a>
+          <a class="backlink" href="#ref-38" aria-label="Back to question 38">↩</a>
+        </li>
+        <li id="note-39" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-alarms-events-logs.html#c_Audit_Log_12334.xml" rel="noreferrer">Cisco — Comparing template versions from the audit log</a>
+          <a class="backlink" href="#ref-39" aria-label="Back to question 39">↩</a>
+        </li>
+        <li id="note-40" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-alarms-events-logs.html#ariaid-title20" rel="noreferrer">Cisco — Configuring a login rate alarm in Manager</a>
+          <a class="backlink" href="#ref-40" aria-label="Back to question 40">↩</a>
+        </li>
+        <li id="note-41" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-alarms-events-logs.html#_b1a2020d-f909-4f48-89e7-eac8412fc938" rel="noreferrer">Cisco — Shared limits on Analytics traffic log queries</a>
+          <a class="backlink" href="#ref-41" aria-label="Back to question 41">↩</a>
+        </li>
+        <li id="note-42" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/manage-certificates.html#how-cert-edge" rel="noreferrer">Cisco — Testing a staged WAN edge certificate with the Validator</a>
+          <a class="backlink" href="#ref-42" aria-label="Back to question 42">↩</a>
+        </li>
+        <li id="note-43" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/cert-cc.html#cc-cert-mgmt-info" rel="noreferrer">Cisco — Control connections after a control component certificate expires</a>
+          <a class="backlink" href="#ref-43" aria-label="Back to question 43">↩</a>
+        </li>
+        <li id="note-44" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/manage-certificates.html#revoke-certificates" rel="noreferrer">Cisco — Control connections when enterprise certificates are revoked</a>
+          <a class="backlink" href="#ref-44" aria-label="Back to question 44">↩</a>
+        </li>
+        <li id="note-45" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/manage-certificates.html#Cisco_Generic_Topic.dita_10ddefd9-e6ea-4532-967c-e13211a4ee7b" rel="noreferrer">Cisco — Retrieval interval for the certificate revocation list</a>
+          <a class="backlink" href="#ref-45" aria-label="Back to question 45">↩</a>
+        </li>
+        <li id="note-46" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/manage-certificates.html#information-about-crl-based-quarantine" rel="noreferrer">Cisco — Staging an edge matched by a revocation list</a>
+          <a class="backlink" href="#ref-46" aria-label="Back to question 46">↩</a>
+        </li>
+        <li id="note-47" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/expired-cert-quarantine.html#quarantine-exp-cert-info" rel="noreferrer">Cisco — Scope and exceptions for expiry quarantine</a>
+          <a class="backlink" href="#ref-47" aria-label="Back to question 47">↩</a>
+        </li>
+        <li id="note-48" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/OMP-routing-protocol-ref/omp-graceful-restart.html#omp-graceful-restart" rel="noreferrer">Cisco — Cached OMP state during a controller outage</a>
+          <a class="backlink" href="#ref-48" aria-label="Back to question 48">↩</a>
+        </li>
+        <li id="note-49" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/OMP-routing-protocol-ref/omp-graceful-restart.html#omp-graceful-restart-timers" rel="noreferrer">Cisco — Which peer sets the route retention interval</a>
+          <a class="backlink" href="#ref-49" aria-label="Back to question 49">↩</a>
+        </li>
+        <li id="note-50" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-configuration-guide-17-x/OMP-routing-protocol-ref/configure-omp.html#configure-omp-graceful-restart-using-cli-commands" rel="noreferrer">Cisco — Loss of cached routes on router restart</a>
+          <a class="backlink" href="#ref-50" aria-label="Back to question 50">↩</a>
+        </li>
+        <li id="note-51" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-cisco-catalyst-sd-wan-firewall-high-availability.html#state-synchronization" rel="noreferrer">Cisco — Synchronising sessions in a firewall redundancy group</a>
+          <a class="backlink" href="#ref-51" aria-label="Back to question 51">↩</a>
+        </li>
+        <li id="note-52" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-alarms-events-logs.html#safety-barriers__d5516e7299" rel="noreferrer">Cisco — Policy retries under the CPU safety barrier</a>
+          <a class="backlink" href="#ref-52" aria-label="Back to question 52">↩</a>
+        </li>
+        <li id="note-53" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-alarms-events-logs.html#safety-barriers__d5516e7299" rel="noreferrer">Cisco — Routing queries restricted under high CPU load</a>
+          <a class="backlink" href="#ref-53" aria-label="Back to question 53">↩</a>
+        </li>
+        <li id="note-54" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-alarms-events-logs.html#safety-barriers__d5516e7520" rel="noreferrer">Cisco — New site connections under the memory safety barrier</a>
+          <a class="backlink" href="#ref-54" aria-label="Back to question 54">↩</a>
+        </li>
+        <li id="note-55" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/config-devices.html#change-the-device-rollback-timer" rel="noreferrer">Cisco — Device rollback after attaching a template</a>
+          <a class="backlink" href="#ref-55" aria-label="Back to question 55">↩</a>
+        </li>
+        <li id="note-56" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/configuration-consistency.html#restrictions-for-control-components-upgrade-workflow__d2375e675" rel="noreferrer">Cisco — Validation when a Controller is offline</a>
+          <a class="backlink" href="#ref-56" aria-label="Back to question 56">↩</a>
+        </li>
+        <li id="note-57" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/maintain.html#device-version-compliance" rel="noreferrer">Cisco — Device version checks in web and CLI upgrades</a>
+          <a class="backlink" href="#ref-57" aria-label="Back to question 57">↩</a>
+        </li>
+        <li id="note-58" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/multitenancy-disaster-recovery.html#_879b1a17-16e3-4cd7-b0ee-a8e195421d6d" rel="noreferrer">Cisco — Prerequisites for multitenant Manager recovery</a>
+          <a class="backlink" href="#ref-58" aria-label="Back to question 58">↩</a>
+        </li>
+        <li id="note-59" tabindex="-1">
+          <a class="reference" href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/17-x/systems-interfaces/systems-interfaces-guide-17-x/multitenancy-disaster-recovery.html#restore-sd-wan-manager-cluster-using-the-configuration-database-backup" rel="noreferrer">Cisco — Settings omitted from a standby database restore</a>
+          <a class="backlink" href="#ref-59" aria-label="Back to question 59">↩</a>
+        </li>
+      </ol>
+      <div class="jumps">
+        <a href="#card">Back to card</a>
+        <a href="#findings">Findings</a>
+        <a href="#questions">Research questions</a>
+      </div>
+    </main>
+    <footer>
+      <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>
+    </footer>
+  </body>
+</html>

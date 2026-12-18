@@ -1,0 +1,126 @@
+/* Research index and Open rows card. */
+main {
+  --rule: 1px solid #606060;
+  --red: #f80000;
+  width: min(100%, 62rem);
+  margin: 1.25rem auto 4rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+h1, h2, h3, p, figure, dl, dd, ol { margin: 0; font-weight: 400; }
+h1, h2 { font-size: clamp(1.625rem, 4.3cqi, 2.625rem); line-height: 1.18; }
+main a { text-decoration: underline; text-underline-offset: .18em; }
+main a:hover, main a:focus-visible { color: white; }
+main :target { scroll-margin-block: 2rem; }
+main :is(.finding, .question, .footnotes li):target { background: #161616; }
+.technology-index { align-self: center; max-width: 48rem; }
+.technology-index ol { list-style: none; padding: 0; margin-top: 2rem; }
+.technology-index a {
+  display: grid;
+  grid-template-columns: 4ch 1fr auto;
+  gap: .5em 2ch;
+  border-top: var(--rule);
+  padding-block: 1em;
+  font-size: clamp(1rem, 2.5cqi, 1.25rem);
+  text-decoration: none;
+}
+.technology-index li:last-child { border-bottom: var(--rule); }
+.technology-index a span:nth-child(2) { text-decoration: underline; text-underline-offset: .18em; }
+.technology-index a span:last-child { color: white; }
+@container (max-width: 36rem) {
+  .technology-index a { grid-template-columns: 4ch 1fr; }
+  .technology-index a span:last-child { grid-column: 2; }
+}
+
+/* One continuous card. The page handles scrolling, including fragment jumps. */
+.card {
+  font-size: clamp(1rem, 1.85cqi, 1.15rem);
+  border-bottom: var(--rule);
+}
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "name" "art" "fields";
+  line-height: 1.35;
+}
+.overview header {
+  grid-area: head;
+  display: flex;
+  justify-content: space-between;
+  gap: .5em;
+  padding-block: .65em;
+  font-size: clamp(.875rem, 1.8cqi, 1.125rem);
+}
+.identity { grid-area: name; padding-block: .55em .9em; border-top: var(--rule); }
+.identity h1 {
+  margin-top: .22em;
+  font-size: clamp(2rem, 5.6cqi, 3.5rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.fields {
+  grid-area: fields;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fields > div {
+  display: grid;
+  align-content: center;
+  border-top: var(--rule);
+  padding-block: .38em .5em;
+}
+dt { font-size: clamp(.875rem, 1.55cqi, 1rem); }
+dd { margin-top: .12em; color: white; }
+.overview figure {
+  grid-area: art;
+  display: grid;
+  place-items: center;
+  border-top: var(--rule);
+  padding-block: 1.1em;
+}
+.overview svg { display: block; width: min(100%, 23rem); height: auto; }
+
+.section-intro, .finding, .question {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: baseline;
+  gap: .6em 4ch;
+  border-top: var(--rule);
+  padding-block: 1em;
+}
+.section-intro { padding-block: 1.5em; }
+.section-intro h2 { font-size: 1.3em; }
+.card p { color: white; font-size: 1rem; line-height: 1.5; }
+.jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em 2ch;
+  margin-top: 1em;
+  font-size: 1rem;
+}
+.topic h2 { border-top: var(--rule); padding-block: .85em; font-size: 1.25em; }
+.question h3 { font-size: 1em; }
+.question h3, .question p { text-wrap: balance; }
+.finding a, .question > a { font-size: .925rem; justify-self: start; }
+@container (min-width: 48rem) {
+  .overview {
+    grid-template-columns: 57% 43%;
+    grid-template-areas: "head head" "name art" "fields art";
+    grid-template-rows: auto auto 1fr;
+  }
+  .fields { grid-template-columns: 55% 45%; }
+  .fields .wide { grid-column: 1 / -1; }
+  .fields > div { padding-block: .27em .35em; }
+  .overview figure { padding-left: 2em; }
+  .section-intro, .finding, .question { grid-template-columns: 26ch minmax(0, 1fr); }
+  .question h3 { grid-row: span 2; align-self: start; }
+  .finding a, .question > a { grid-column: 2; }
+}
+
+#references { margin-top: clamp(3rem, 8cqi, 5rem); }
+sup { line-height: 0; }
+.noteref { color: var(--red); padding: .2em .3em; }
+.footnotes { margin-block: 1.5em; padding-left: 4ch; }
+.footnotes li { padding-block: .625em; }
+.backlink { display: inline-block; padding-inline: .5em; text-decoration: none; }

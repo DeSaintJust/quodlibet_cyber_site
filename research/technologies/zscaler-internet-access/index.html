@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Security properties of Zscaler Internet Access (ZIA) for web traffic through Public Service Edges, with research questions and technical references.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quodlibet Cyber — Zscaler Internet Access (ZIA)">
+    <meta property="og:description" content="Security properties of Zscaler Internet Access (ZIA) for web traffic through Public Service Edges, with research questions and technical references.">
+    <title>Quodlibet Cyber — Zscaler Internet Access (ZIA)</title>
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../../../styles.css?v=77f5caa14ac7">
+    <link rel="stylesheet" href="../cards.css?v=ec9705a7f6bb">
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../" aria-current="true">Research</a>
+    </nav>
+    <main class="technology">
+      <article class="card" id="card" aria-labelledby="name">
+        <div class="overview">
+          <header><span>Quodlibet Cyber</span><span>Record No. 006</span></header>
+          <div class="identity">
+            <h1 id="name">Zscaler Internet Access</h1>
+          </div>
+          <figure>
+            <svg viewBox="0 0 360 462" role="img" aria-labelledby="architecture diagram-desc"
+                 xmlns="http://www.w3.org/2000/svg" fill="none" stroke="white" stroke-linejoin="round">
+              <title id="architecture">Zscaler Internet Access through a Public Service Edge</title>
+              <desc id="diagram-desc">The red paths show a laptop and a branch gateway sending web requests through a Public Service Edge to the internet. The Central Authority supplies policy to the edge. Log routers deliver transaction records to a Nanolog cluster. The dashed lines summarise these separate exchanges.</desc>
+              <defs>
+                <pattern id="grid" width="12" height="6" patternUnits="userSpaceOnUse">
+                  <path d="M0 0 12 6M12 0 0 6" stroke="#888" stroke-width=".55"/>
+                </pattern>
+                <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <path d="M0 0 4 4M-1 3 1 5M3-1 5 1" stroke="#f80000" stroke-width=".8"/>
+                </pattern>
+                <g id="vents" stroke-width="1.3">
+                  <path d="M0 0v6m4-6v6m4-6v6m4-6v6m4-6v6m4-6v6m4-6v6"/>
+                </g>
+                <g id="blade" fill="black">
+                  <path d="M-76 0 0-38 76 0v19L0 57l-76-38Z"/>
+                  <path d="M-76 0 0 38 76 0M0 38v19M-76 5 0 43 76 5"/>
+                  <path fill="url(#grid)" d="M-66 0 0-33 66 0 0 33Z"/>
+                  <use href="#vents" transform="matrix(1 .5 0 1 -68 12.5)"/>
+                  <use href="#vents" transform="matrix(1 -.5 0 1 44 25)"/>
+                  <path d="m-28 36 6 3m4 2 6 3" stroke="#f80000" stroke-width="3"/>
+                  <path d="m9 42 24-12v6L9 48Z"/>
+                </g>
+                <g id="rule-sheet">
+                  <path fill="black" d="M-42 0 0-21 42 0 0 21Z"/>
+                  <path d="m-26 0 23 11.5m-15-16 29 14.5m-21-18 29 14.5M-2-12l19 9.5" stroke="#aaa"/>
+                </g>
+                <g id="volume" fill="black">
+                  <path d="M-31 0v14a31 12 0 0 0 62 0V0Z"/>
+                  <ellipse rx="31" ry="12"/>
+                  <path d="M-22 14l5 1.5m4 1 5 1" stroke="#f80000" stroke-width="2.5"/>
+                </g>
+              </defs>
+              <g stroke="#f80000" stroke-width="2">
+                <path d="M58 374V301l76-38M302 377v-76l-76-38M180 207V90"/>
+                <path d="M53 323l5-7 5 7M297 323l5-7 5 7M175 134l5-7 5 7"/>
+              </g>
+              <g stroke="#bbb" stroke-width="1.3">
+                <path stroke-dasharray="4 4" d="m54 192 78 39m96 0 78-39"/>
+                <path d="M90 205l5 7-9 .5M262 208l9 1.5-5 7"/>
+              </g>
+              <g transform="translate(180 53) rotate(-24)">
+                <circle r="38" fill="black"/>
+                <ellipse rx="19" ry="38"/>
+                <ellipse rx="38" ry="11"/>
+                <path d="M0-38V38M-32-20Q0-4 32-20M-32 20Q0 36 32 20" stroke="#aaa"/>
+                <path d="M-38 0A38 11 0 0 0 38 0M0-38A19 38 0 0 1 0 38" stroke="#f80000" stroke-width="2"/>
+              </g>
+              <path d="M216 34h21" stroke="#aaa"/>
+              <circle cx="216" cy="34" r="2" fill="white"/>
+              <g transform="translate(54 151)">
+                <path d="M-42 18v9L0 48l42-21v-9" fill="black"/>
+                <use href="#rule-sheet" y="18"/>
+                <use href="#rule-sheet" y="9"/>
+                <use href="#rule-sheet"/>
+                <path d="M-25 0-3 11M-9-8 20 6.5" stroke="#f80000" stroke-width="2.2"/>
+              </g>
+              <g transform="translate(306 142)">
+                <use href="#volume" y="30"/>
+                <use href="#volume" y="15"/>
+                <use href="#volume"/>
+                <ellipse rx="21" ry="7.5" fill="url(#grid)"/>
+              </g>
+              <g transform="translate(180 228)" stroke-width="1.2">
+                <use href="#blade" y="25"/>
+                <use href="#blade"/>
+                <g stroke="#f80000" stroke-width="1.6" fill="black">
+                  <path d="M-48-8 0-32 48-8V5L0 29-48 5Z"/>
+                  <path d="M-48-8 0 16 48-8V5L0 29V16" fill="url(#hatch)"/>
+                  <path d="M-33-8 0-24 33-8 0 8Z"/>
+                  <path d="m-14-8 9 5 19-10" stroke-width="3"/>
+                </g>
+              </g>
+              <g transform="translate(58 397)" fill="black" stroke-width="1.2">
+                <path d="M-49 2-5-20 49 7v5L5 34-49 7Z"/>
+                <path d="M-49 2 5 29 49 7M5 29v5"/>
+                <path d="m-5-20-6-41 54 27 6 41Z"/>
+                <path d="m-2-24-4-30 45 22 4 30Z" fill="url(#hatch)" stroke="#f80000"/>
+                <path d="m-23-3 18-9 41 20-18 9Z" fill="url(#grid)" stroke="#aaa"/>
+                <path d="m-28 1 9-4 14 7-9 4Z"/>
+              </g>
+              <g transform="translate(302 387)" fill="black" stroke-width="1.2">
+                <path d="M-49 0 0-24.5 49 0v21L0 45.5-49 21Z"/>
+                <path d="M-49 0 0 24.5 49 0M0 24.5v21M-49 6 0 30.5 49 6"/>
+                <path d="M-40 0 0-20 40 0 0 20Z" fill="url(#grid)"/>
+                <use href="#vents" transform="matrix(1 .5 0 1 -42 14)"/>
+                <path d="m8 30 10-5v6L8 36Zm14-7 10-5v6l-10 5Z"/>
+                <path d="m-10 8 24-12m-9-1 9 1-1 5m-3-9-24 12m9 1-9-1 1-5" stroke="#f80000" stroke-width="2" fill="none"/>
+                <path d="m-12 30 6 3" stroke="#f80000" stroke-width="3"/>
+              </g>
+              <g fill="white" stroke="none" font-size="17" text-anchor="middle">
+                <text x="246" y="39" text-anchor="start">Internet</text>
+                <text x="54" y="93">Central<tspan x="54" dy="20">Authority</tspan></text>
+                <text x="306" y="93">Nanolog<tspan x="306" dy="20">cluster</tspan></text>
+                <text x="180" y="339">Public Service Edge</text>
+                <text x="58" y="455">Laptop</text>
+                <text x="302" y="455">Branch</text>
+              </g>
+            </svg>
+          </figure>
+          <dl class="fields">
+            <div><dt>Abbreviation</dt><dd>ZIA</dd></div>
+            <div><dt>Provider</dt><dd>Zscaler</dd></div>
+            <div class="wide"><dt>Category</dt><dd>Cloud-based secure web gateway</dd></div>
+            <div class="wide"><dt>Purpose</dt><dd>Control access to websites and cloud applications and inspect files in transit.</dd></div>
+            <div class="wide"><dt>Principal components</dt><dd>Public Service Edges, Central Authority, Log Routers and Nanolog clusters</dd></div>
+            <div class="wide"><dt>Research scope</dt><dd>Web traffic through Public Service Edges, policy changes and transaction logs</dd></div>
+            <div><dt>Operating modes</dt><dd>Explicit, transparent</dd></div>
+            <div><dt>Review date</dt><dd><time datetime="2026-12-19">19 Dec 2026</time></dd></div>
+          </dl>
+        </div>
+        <section id="findings" aria-label="Findings">
+          <section class="topic" id="web-traffic">
+            <h2>Web traffic through the gateway</h2>
+            <div class="finding" id="finding-inline-enforcement" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Zscaler Internet Access (ZIA) can enforce its inline web policy only on traffic that reaches a Service Edge.</p>
+              <a href="#question-inline-enforcement">Question 1</a>
+            </div>
+            <div class="finding" id="finding-packet-memory" data-kind="necessary">
+              <span>Necessary</span>
+              <p>A Public Service Edge inspects packets in memory without writing them to disk.</p>
+              <a href="#question-packet-memory">Question 2</a>
+            </div>
+            <div class="finding" id="finding-central-policy" data-kind="necessary">
+              <span>Necessary</span>
+              <p>When a new user connects to a Public Service Edge in normal operation, the Central Authority calculates the user’s policy and sends it to that edge.</p>
+              <a href="#question-central-policy">Question 3</a>
+            </div>
+            <div class="finding" id="finding-transaction-logs" data-kind="necessary">
+              <span>Necessary</span>
+              <p>A Public Service Edge sends transaction records over Transport Layer Security (TLS) to Log Routers, which direct them to the organisation’s regional Nanolog cluster.</p>
+              <a href="#question-transaction-logs">Question 4</a>
+            </div>
+          </section>
+          <section class="topic" id="branch-tunnels">
+            <h2>Branch tunnels</h2>
+            <div class="finding" id="finding-internal-source-addresses" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a branch router forwards traffic over Generic Routing Encapsulation (GRE) without translating the client’s address, ZIA can apply policy to that private IP address.</p>
+              <a href="#question-internal-source-addresses">Question 5</a>
+            </div>
+            <div class="finding" id="finding-tunnel-affinity" data-kind="contingent">
+              <span>Contingent</span>
+              <p>At a branch with several GRE tunnels, sending traffic from the same IP address over different tunnels can make users sign in repeatedly.</p>
+              <a href="#question-tunnel-affinity">Question 6</a>
+            </div>
+            <div class="finding" id="finding-failover-sensitivity" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Zscaler’s fast GRE failover example carries a higher risk of declaring a working path unavailable than its conservative example.</p>
+              <a href="#question-failover-sensitivity">Question 7</a>
+            </div>
+            <div class="finding" id="finding-dynamic-tunnel-source" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A branch with a dynamically assigned public IP address can forward web traffic to ZIA through an IPsec tunnel.</p>
+              <a href="#question-dynamic-tunnel-source">Question 8</a>
+            </div>
+            <div class="finding" id="finding-service-location-exclusion" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An administrator can temporarily exclude a Zscaler service location, which disconnects the organisation’s IPsec tunnels to that location.</p>
+              <a href="#question-service-location-exclusion">Question 9</a>
+            </div>
+          </section>
+          <section class="topic" id="client-forwarding">
+            <h2>Browser and device forwarding</h2>
+            <div class="finding" id="finding-proxy-selection" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a browser requests Zscaler’s default proxy auto-configuration (PAC) file, Zscaler uses the client’s location to select two nearby Public Service Edges.</p>
+              <a href="#question-proxy-selection">Question 10</a>
+            </div>
+            <div class="finding" id="finding-trusted-network-forwarding" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On a trusted network, Client Connector can stop its own ZIA tunnel and rely on the site gateway to forward traffic through GRE or IPsec.</p>
+              <a href="#question-trusted-network-forwarding">Question 11</a>
+            </div>
+            <div class="finding" id="finding-persistent-proxy-settings" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Client Connector stores a custom PAC file locally so it can still direct requests to internal resources after a restart during an internet outage.</p>
+              <a href="#question-persistent-proxy-settings">Question 12</a>
+            </div>
+          </section>
+          <section class="topic" id="connection-failures">
+            <h2>Client failover and disaster recovery</h2>
+            <div class="finding" id="finding-gateway-fallback" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Direct Internet Access selected for Z-Tunnel 1.0 failover, Client Connector 4.6 or later on Windows permits a direct connection if it cannot establish the tunnel to ZIA.</p>
+              <a href="#question-gateway-fallback">Question 13</a>
+            </div>
+            <div class="finding" id="finding-web-only-failover" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If ZIA is unreachable, the Disable Internet Access failover option in Client Connector 4.6 or later on Windows blocks HTTP and HTTPS but permits other traffic.</p>
+              <a href="#question-web-only-failover">Question 14</a>
+            </div>
+            <div class="finding" id="finding-recovery-destinations" data-kind="contingent">
+              <span>Contingent</span>
+              <p>During ZIA disaster recovery, a Windows Client Connector profile can limit enrolled users’ web access to Zscaler’s preselected URLs.</p>
+              <a href="#question-recovery-destinations">Question 15</a>
+            </div>
+          </section>
+          <section class="topic" id="identity">
+            <h2>Location and user identity</h2>
+            <div class="finding" id="finding-location-policy" data-kind="contingent">
+              <span>Contingent</span>
+              <p>At a known location with user authentication disabled, ZIA still enforces the location’s website blocks.</p>
+              <a href="#question-location-policy">Question 16</a>
+            </div>
+            <div class="finding" id="finding-address-identity" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Surrogate IP enabled at a supported site, ZIA can use a private IP address to apply a user’s policy to traffic from an application that does not support cookies.</p>
+              <a href="#question-address-identity">Question 17</a>
+            </div>
+            <div class="finding" id="finding-shared-address" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On a virtual desktop shared by several users, Surrogate IP can attribute one user’s requests to another because ZIA maps a private address to one user at a time.</p>
+              <a href="#question-shared-address">Question 18</a>
+            </div>
+            <div class="finding" id="finding-reauthentication-coverage" data-kind="contingent">
+              <span>Contingent</span>
+              <p>ZIA’s Force Reauthentication for All Users action excludes Client Connector users.</p>
+              <a href="#question-reauthentication-coverage">Question 19</a>
+            </div>
+          </section>
+          <section class="topic" id="inspection-trust">
+            <h2>HTTPS inspection and certificate trust</h2>
+            <div class="finding" id="finding-separate-tls-sessions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When ZIA inspects HTTPS traffic, the Public Service Edge establishes separate TLS sessions with the browser and the destination server.</p>
+              <a href="#question-separate-tls-sessions">Question 20</a>
+            </div>
+            <div class="finding" id="finding-transitive-trust" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A browser that trusts an organisation’s root certificate can accept site certificates that ZIA issues through an intermediate certificate signed by the organisation.</p>
+              <a href="#question-transitive-trust">Question 21</a>
+            </div>
+            <div class="finding" id="finding-certificate-pinning" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An application that pins its server’s certificate can reject ZIA’s replacement certificate and end the connection, even when the device trusts the issuer.</p>
+              <a href="#question-certificate-pinning">Question 22</a>
+            </div>
+            <div class="finding" id="finding-mutual-tls-inspection-limit" data-kind="necessary">
+              <span>Necessary</span>
+              <p>ZIA cannot decrypt HTTPS sessions that require mutual TLS authentication.</p>
+              <a href="#question-mutual-tls-inspection-limit">Question 23</a>
+            </div>
+            <div class="finding" id="finding-independent-tls-minimums" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A TLS inspection rule can set different minimum TLS versions for the client and the destination server.</p>
+              <a href="#question-independent-tls-minimums">Question 24</a>
+            </div>
+            <div class="finding" id="finding-certificate-warning-override" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Pass Through selected for untrusted server certificates, ZIA lets the user decide whether to continue after a certificate warning.</p>
+              <a href="#question-certificate-warning-override">Question 25</a>
+            </div>
+          </section>
+          <section class="topic" id="inspection-exceptions">
+            <h2>Inspection exceptions and block notices</h2>
+            <div class="finding" id="finding-category-inspection-exemptions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A Do Not Inspect rule can exempt categories such as Finance and Health from routine HTTPS decryption.</p>
+              <a href="#question-category-inspection-exemptions">Question 26</a>
+            </div>
+            <div class="finding" id="finding-address-category-exemptions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>ZIA considers the category of the destination IP address for inspection exemptions only in transparent proxy mode.</p>
+              <a href="#question-address-category-exemptions">Question 27</a>
+            </div>
+            <div class="finding" id="finding-proxy-port-exceptions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a remote user connects to a Public Service Edge on TCP port 9443, HTTPS traffic remains subject to inspection even for exempt URL categories.</p>
+              <a href="#question-proxy-port-exceptions">Question 28</a>
+            </div>
+            <div class="finding" id="finding-domain-only-filtering" data-kind="necessary">
+              <span>Necessary</span>
+              <p>When ZIA evaluates a URL during the TLS handshake using the server name, it sees the destination domain but cannot see the URL path.</p>
+              <a href="#question-domain-only-filtering">Question 29</a>
+            </div>
+            <div class="finding" id="finding-block-notification-inspection" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With block notifications enabled, ZIA can decrypt the first HTTPS transaction to display a notice even when routine inspection is off.</p>
+              <a href="#question-block-notification-inspection">Question 30</a>
+            </div>
+          </section>
+          <section class="topic" id="rule-selection">
+            <h2>URL and application rules</h2>
+            <div class="finding" id="finding-combined-conditions" data-kind="necessary">
+              <span>Necessary</span>
+              <p>A URL Filtering rule matches only when the request satisfies every configured category of conditions.</p>
+              <a href="#question-combined-conditions">Question 31</a>
+            </div>
+            <div class="finding" id="finding-first-matching-rule" data-kind="necessary">
+              <span>Necessary</span>
+              <p>ZIA stops evaluating URL Filtering rules at the first enabled rule that matches the request.</p>
+              <a href="#question-first-matching-rule">Question 32</a>
+            </div>
+            <div class="finding" id="finding-administrative-rule-order" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Admin Rank enabled, ZIA evaluates higher-ranked URL Filtering rules before lower-ranked rules.</p>
+              <a href="#question-administrative-rule-order">Question 33</a>
+            </div>
+            <div class="finding" id="finding-specific-url-categories" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An exact host entry in one custom URL category takes precedence over a wildcard in another, even when the wildcard rule comes first.</p>
+              <a href="#question-specific-url-categories">Question 34</a>
+            </div>
+            <div class="finding" id="finding-application-rule-precedence" data-kind="contingent">
+              <span>Contingent</span>
+              <p>By default, ZIA skips URL Filtering when a Cloud App Control rule explicitly allows the request.</p>
+              <a href="#question-application-rule-precedence">Question 35</a>
+            </div>
+          </section>
+          <section class="topic" id="exceptions">
+            <h2>Application actions and temporary access</h2>
+            <div class="finding" id="finding-messaging-file-transfers" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A Cloud App Control rule can block file transfers while allowing chat in a supported messaging application.</p>
+              <a href="#question-messaging-file-transfers">Question 36</a>
+            </div>
+            <div class="finding" id="finding-session-limited-override" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An authorised user who authenticates to override a website block must authenticate again to override it in a new browser session.</p>
+              <a href="#question-session-limited-override">Question 37</a>
+            </div>
+            <div class="finding" id="finding-rule-expiry" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Rule Expiration enabled, a temporary URL Filtering rule stops applying at its configured end date and time.</p>
+              <a href="#question-rule-expiry">Question 38</a>
+            </div>
+            <div class="finding" id="finding-cascading-disruption" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An allowed website can load only partly if URL Filtering blocks another site that supplies some of its content.</p>
+              <a href="#question-cascading-disruption">Question 39</a>
+            </div>
+          </section>
+          <section class="topic" id="uploads-and-downloads">
+            <h2>File transfers and analysis</h2>
+            <div class="finding" id="finding-file-block-notification" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If File Type Control blocks a PDF upload before the data loss prevention rule runs, the auditor receives no alert from that rule.</p>
+              <a href="#question-file-block-notification">Question 40</a>
+            </div>
+            <div class="finding" id="finding-download-before-verdict" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Allow and scan selected and AI Instant Verdict off, ZIA can deliver an unknown file to the user while the sandbox analyses it.</p>
+              <a href="#question-download-before-verdict">Question 41</a>
+            </div>
+            <div class="finding" id="finding-active-content" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For unknown PDF and Microsoft Office files selected for sandbox analysis, ZIA sends the file for behavioural analysis only if a static check finds active content.</p>
+              <a href="#question-active-content">Question 42</a>
+            </div>
+            <div class="finding" id="finding-quarantine-logs" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When Advanced Sandbox quarantines a download, each refresh of the notification page creates another quarantine record for the file.</p>
+              <a href="#question-quarantine-logs">Question 43</a>
+            </div>
+            <div class="finding" id="finding-prior-delivery" data-kind="contingent">
+              <span>Contingent</span>
+              <p>The Advanced Sandbox weekly report counts the transactions ZIA allowed for each file before the sandbox classified it as malicious.</p>
+              <a href="#question-prior-delivery">Question 44</a>
+            </div>
+          </section>
+          <section class="topic" id="policy-administration">
+            <h2>Policy administration</h2>
+            <div class="finding" id="finding-rule-scope" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An administrator with department scope can define rules only for the assigned departments.</p>
+              <a href="#question-rule-scope">Question 45</a>
+            </div>
+            <div class="finding" id="finding-rule-lifetime" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Deleting a ZIA administrator’s account leaves the policy rules that administrator created in place.</p>
+              <a href="#question-rule-lifetime">Question 46</a>
+            </div>
+            <div class="finding" id="finding-api-source" data-kind="contingent">
+              <span>Contingent</span>
+              <p>OneAPI can restrict a ZIA client’s API requests to the IPv4 addresses or ranges in its assigned access policy.</p>
+              <a href="#question-api-source">Question 47</a>
+            </div>
+            <div class="finding" id="finding-concurrent-edits" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If two administrators edit the same rule in the console at the same time, the last save can overwrite the first administrator’s changes.</p>
+              <a href="#question-concurrent-edits">Question 48</a>
+            </div>
+            <div class="finding" id="finding-api-edit-lock" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When another editor holds a configuration lock, the legacy ZIA cloud service API can reject a competing change with HTTP 409.</p>
+              <a href="#question-api-edit-lock">Question 49</a>
+            </div>
+          </section>
+          <section class="topic" id="activation">
+            <h2>Activating policy changes</h2>
+            <div class="finding" id="finding-policy-activation" data-kind="necessary">
+              <span>Necessary</span>
+              <p>A web policy change saved in the Zscaler Admin Console must be activated before it takes effect.</p>
+              <a href="#question-policy-activation">Question 50</a>
+            </div>
+            <div class="finding" id="finding-shared-queue" data-kind="contingent">
+              <span>Contingent</span>
+              <p>While another administrator has saved edits awaiting activation, a normal activation request stays queued.</p>
+              <a href="#question-shared-queue">Question 51</a>
+            </div>
+            <div class="finding" id="finding-forced-activation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A full administrator or super administrator can use Force Activate to send all saved changes to the Central Authority together.</p>
+              <a href="#question-forced-activation">Question 52</a>
+            </div>
+            <div class="finding" id="finding-logout-activation" data-kind="necessary">
+              <span>Necessary</span>
+              <p>When an administrator signs out of the console, Zscaler automatically submits that administrator’s saved changes for activation.</p>
+              <a href="#question-logout-activation">Question 53</a>
+            </div>
+          </section>
+          <section class="topic" id="policy-cache">
+            <h2>Policy updates and loss of contact</h2>
+            <div class="finding" id="finding-policy-purge" data-kind="necessary">
+              <span>Necessary</span>
+              <p>When a Public Service Edge receives notice of a policy change, it clears the organisation’s cached policies.</p>
+              <a href="#question-policy-purge">Question 54</a>
+            </div>
+            <div class="finding" id="finding-policy-refresh" data-kind="necessary">
+              <span>Necessary</span>
+              <p>After clearing its cache, a Public Service Edge requests the updated policy from the Central Authority when the user next sends a request.</p>
+              <a href="#question-policy-refresh">Question 55</a>
+            </div>
+            <div class="finding" id="finding-cached-enforcement" data-kind="necessary">
+              <span>Necessary</span>
+              <p>If a Public Service Edge cannot retrieve its configuration from the Central Authority, it enters Safe mode and continues enforcing cached policies.</p>
+              <a href="#question-cached-enforcement">Question 56</a>
+            </div>
+            <div class="finding" id="finding-default-url-policy" data-kind="necessary">
+              <span>Necessary</span>
+              <p>In Safe mode, requests without an available user or location policy receive a default URL policy that blocks the Legal Liability category.</p>
+              <a href="#question-default-url-policy">Question 57</a>
+            </div>
+            <div class="finding" id="finding-offline-authentication" data-kind="necessary">
+              <span>Necessary</span>
+              <p>A Public Service Edge in Safe mode does not prompt users to authenticate.</p>
+              <a href="#question-offline-authentication">Question 58</a>
+            </div>
+          </section>
+          <section class="topic" id="evidence">
+            <h2>Policy decisions and audit records</h2>
+            <div class="finding" id="finding-different-verdicts" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If an outbound request passes the firewall policy but a web rule blocks it, Firewall Insights records an allow and Web Insights records a block.</p>
+              <a href="#question-different-verdicts">Question 59</a>
+            </div>
+            <div class="finding" id="finding-audit-dependency" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Zscaler generates the server-side audit records for ZIA policy changes made through the console or cloud service APIs.</p>
+              <a href="#question-audit-dependency">Question 60</a>
+            </div>
+            <div class="finding" id="finding-change-history" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a logged policy schedule edit, the ZIA audit view can show the days of the week selected before and after the change.</p>
+              <a href="#question-change-history">Question 61</a>
+            </div>
+            <div class="finding" id="finding-incidental-rule-changes" data-kind="necessary">
+              <span>Necessary</span>
+              <p>When a new rule moves existing rules down the list, the ZIA audit log records the insertion but omits the changes to the other rules’ positions.</p>
+              <a href="#question-incidental-rule-changes">Question 62</a>
+            </div>
+          </section>
+          <section class="topic" id="web-reports">
+            <h2>Web reports and privacy</h2>
+            <div class="finding" id="finding-global-log-ordering" data-kind="necessary">
+              <span>Necessary</span>
+              <p>ZIA combines web logs from different locations in time order, which can delay their appearance by several seconds to a few minutes.</p>
+              <a href="#question-global-log-ordering">Question 63</a>
+            </div>
+            <div class="finding" id="finding-url-truncation" data-kind="necessary">
+              <span>Necessary</span>
+              <p>In Web Insights and its CSV exports, ZIA limits the part of a URL after the domain to 2,041 characters.</p>
+              <a href="#question-url-truncation">Question 64</a>
+            </div>
+            <div class="finding" id="finding-temporary-identity-disclosure" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Under Legacy Admin Management, an auditor can reveal masked usernames for the rest of an administrator’s current console session.</p>
+              <a href="#question-temporary-identity-disclosure">Question 65</a>
+            </div>
+          </section>
+          <section class="topic" id="log-delivery">
+            <h2>Log delivery and recovery</h2>
+            <div class="finding" id="finding-direct-service-transfers" data-kind="contingent">
+              <span>Contingent</span>
+              <p>ZIA can use Cloud Nanolog Streaming Service (Cloud NSS) to send web logs directly to a compatible cloud security information and event management (SIEM) system.</p>
+              <a href="#question-direct-service-transfers">Question 66</a>
+            </div>
+            <div class="finding" id="finding-log-replay-overlap" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Duplicate Logs enabled, a Nanolog Streaming Service (NSS) virtual machine can resend records from before it detected a lost connection to the SIEM.</p>
+              <a href="#question-log-replay-overlap">Question 67</a>
+            </div>
+            <div class="finding" id="finding-cloud-replay-window" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With one-hour recovery enabled for Cloud NSS, Zscaler’s Nanolog service can replay up to an hour of logs after the SIEM reconnects.</p>
+              <a href="#question-cloud-replay-window">Question 68</a>
+            </div>
+            <div class="finding" id="finding-log-batch-rejection" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If the SIEM returns HTTP 400, Cloud NSS discards the entire batch of logs without retrying it.</p>
+              <a href="#question-log-batch-rejection">Question 69</a>
+            </div>
+            <div class="finding" id="finding-log-export-rate-loss" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A Cloud NSS web feed can lose records if its configured event rate is too low for the volume of traffic.</p>
+              <a href="#question-log-export-rate-loss">Question 70</a>
+            </div>
+          </section>
+        </section>
+        <section id="questions" aria-labelledby="questions-title">
+          <div class="section-intro">
+            <h2 id="questions-title">Research questions</h2>
+            <div>
+              <p>Each question tests whether a property is present.</p>
+              <div class="jumps">
+                <a href="#findings">Findings</a>
+                <a href="#references">Technical references</a>
+              </div>
+            </div>
+          </div>
+          <section class="question" id="question-inline-enforcement">
+            <h3>Inline Enforcement</h3>
+            <p>Does the gateway need to receive web traffic to enforce its rules on that traffic?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
+            <a href="#finding-inline-enforcement">Finding 1</a>
+          </section>
+          <section class="question" id="question-packet-memory">
+            <h3>In-Memory Inspection</h3>
+            <p>Does the gateway inspect packets without writing them to disk?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+            <a href="#finding-packet-memory">Finding 2</a>
+          </section>
+          <section class="question" id="question-central-policy">
+            <h3>User Policy Calculation</h3>
+            <p>Does a central service determine which rules apply to a user at the gateway?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+            <a href="#finding-central-policy">Finding 3</a>
+          </section>
+          <section class="question" id="question-transaction-logs">
+            <h3>Log Routing</h3>
+            <p>Does a separate service route transaction records to the organisation’s log store?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+            <a href="#finding-transaction-logs">Finding 4</a>
+          </section>
+          <section class="question" id="question-internal-source-addresses">
+            <h3>Internal Source Addresses</h3>
+            <p>Can a security gateway apply policy to a client’s private IP address inside a tunnel?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+            <a href="#finding-internal-source-addresses">Finding 5</a>
+          </section>
+          <section class="question" id="question-tunnel-affinity">
+            <h3>Tunnel Affinity</h3>
+            <p>Can spreading one client’s traffic across tunnels cause repeated sign-in prompts?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+            <a href="#finding-tunnel-affinity">Finding 6</a>
+          </section>
+          <section class="question" id="question-failover-sensitivity">
+            <h3>Failover Sensitivity</h3>
+            <p>Can a faster failover configuration increase the risk of abandoning a working path?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+            <a href="#finding-failover-sensitivity">Finding 7</a>
+          </section>
+          <section class="question" id="question-dynamic-tunnel-source">
+            <h3>Dynamic Tunnel Source</h3>
+            <p>Can a site establish a tunnel from a dynamically assigned public IP address?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+            <a href="#finding-dynamic-tunnel-source">Finding 8</a>
+          </section>
+          <section class="question" id="question-service-location-exclusion">
+            <h3>Service Location Exclusion</h3>
+            <p>Can one administrative action suspend an organisation’s tunnels to a selected service location?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+            <a href="#finding-service-location-exclusion">Finding 9</a>
+          </section>
+          <section class="question" id="question-proxy-selection">
+            <h3>Proxy Selection</h3>
+            <p>Can the client’s location determine which proxy addresses its browser receives?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
+            <a href="#finding-proxy-selection">Finding 10</a>
+          </section>
+          <section class="question" id="question-trusted-network-forwarding">
+            <h3>Trusted Network Forwarding</h3>
+            <p>Can recognising a trusted network shift forwarding from a device to its gateway?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
+            <a href="#finding-trusted-network-forwarding">Finding 11</a>
+          </section>
+          <section class="question" id="question-persistent-proxy-settings">
+            <h3>Persistent Proxy Settings</h3>
+            <p>Can a device reuse cached proxy instructions after a restart without contacting their source?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
+            <a href="#finding-persistent-proxy-settings">Finding 12</a>
+          </section>
+          <section class="question" id="question-gateway-fallback">
+            <h3>Gateway Fallback</h3>
+            <p>Can traffic take a different route when all tunnels to its security gateway fail?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
+            <a href="#finding-gateway-fallback">Finding 13</a>
+          </section>
+          <section class="question" id="question-web-only-failover">
+            <h3>Web-Only Failover Block</h3>
+            <p>Can a client block only web traffic when its security gateway becomes unreachable?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
+            <a href="#finding-web-only-failover">Finding 14</a>
+          </section>
+          <section class="question" id="question-recovery-destinations">
+            <h3>Recovery Destinations</h3>
+            <p>Can a client restrict web access to preselected destinations during a service outage?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
+            <a href="#finding-recovery-destinations">Finding 15</a>
+          </section>
+          <section class="question" id="question-location-policy">
+            <h3>Location Policy</h3>
+            <p>Can a gateway enforce a location’s web policy without identifying the user?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
+            <a href="#finding-location-policy">Finding 16</a>
+          </section>
+          <section class="question" id="question-address-identity">
+            <h3>Address-Based Identity</h3>
+            <p>Can a gateway use an IP address to apply a user’s policy to a request it cannot authenticate?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
+            <a href="#finding-address-identity">Finding 17</a>
+          </section>
+          <section class="question" id="question-shared-address">
+            <h3>Shared Address Attribution</h3>
+            <p>Can users sharing an IP address have their activity logged under the wrong name?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
+            <a href="#finding-shared-address">Finding 18</a>
+          </section>
+          <section class="question" id="question-reauthentication-coverage">
+            <h3>Reauthentication Exclusions</h3>
+            <p>Can a service exclude users of a particular client from an organisation-wide reauthentication request?<sup><a class="noteref" id="ref-19" href="#note-19" role="doc-noteref" aria-label="Footnote 19">19</a></sup></p>
+            <a href="#finding-reauthentication-coverage">Finding 19</a>
+          </section>
+          <section class="question" id="question-separate-tls-sessions">
+            <h3>Separate TLS Sessions</h3>
+            <p>Can a proxy inspect HTTPS traffic using separate TLS sessions with the client and server?<sup><a class="noteref" id="ref-20" href="#note-20" role="doc-noteref" aria-label="Footnote 20">20</a></sup></p>
+            <a href="#finding-separate-tls-sessions">Finding 20</a>
+          </section>
+          <section class="question" id="question-transitive-trust">
+            <h3>Transitive Trust</h3>
+            <p>Does trust extend automatically through an intermediary?<sup><a class="noteref" id="ref-21" href="#note-21" role="doc-noteref" aria-label="Footnote 21">21</a></sup></p>
+            <a href="#finding-transitive-trust">Finding 21</a>
+          </section>
+          <section class="question" id="question-certificate-pinning">
+            <h3>Certificate Pinning</h3>
+            <p>Can an application reject a trusted proxy’s certificate because it pins the server’s certificate?<sup><a class="noteref" id="ref-22" href="#note-22" role="doc-noteref" aria-label="Footnote 22">22</a></sup></p>
+            <a href="#finding-certificate-pinning">Finding 22</a>
+          </section>
+          <section class="question" id="question-mutual-tls-inspection-limit">
+            <h3>Mutual TLS Inspection Limit</h3>
+            <p>Does requiring mutual TLS prevent the proxy from decrypting HTTPS traffic?<sup><a class="noteref" id="ref-23" href="#note-23" role="doc-noteref" aria-label="Footnote 23">23</a></sup></p>
+            <a href="#finding-mutual-tls-inspection-limit">Finding 23</a>
+          </section>
+          <section class="question" id="question-independent-tls-minimums">
+            <h3>Independent TLS Minimums</h3>
+            <p>Can a proxy set different minimum TLS versions for clients and servers?<sup><a class="noteref" id="ref-24" href="#note-24" role="doc-noteref" aria-label="Footnote 24">24</a></sup></p>
+            <a href="#finding-independent-tls-minimums">Finding 24</a>
+          </section>
+          <section class="question" id="question-certificate-warning-override">
+            <h3>Certificate Warning Override</h3>
+            <p>Can a user proceed after the proxy warns that a site’s certificate is untrusted?<sup><a class="noteref" id="ref-25" href="#note-25" role="doc-noteref" aria-label="Footnote 25">25</a></sup></p>
+            <a href="#finding-certificate-warning-override">Finding 25</a>
+          </section>
+          <section class="question" id="question-category-inspection-exemptions">
+            <h3>Category Inspection Exemptions</h3>
+            <p>Can a policy exempt selected website categories from routine HTTPS decryption?<sup><a class="noteref" id="ref-26" href="#note-26" role="doc-noteref" aria-label="Footnote 26">26</a></sup></p>
+            <a href="#finding-category-inspection-exemptions">Finding 26</a>
+          </section>
+          <section class="question" id="question-address-category-exemptions">
+            <h3>Address Category Exemptions</h3>
+            <p>Can the forwarding mode change whether an IP address category exempts traffic from inspection?<sup><a class="noteref" id="ref-27" href="#note-27" role="doc-noteref" aria-label="Footnote 27">27</a></sup></p>
+            <a href="#finding-address-category-exemptions">Finding 27</a>
+          </section>
+          <section class="question" id="question-proxy-port-exceptions">
+            <h3>Proxy Port Exceptions</h3>
+            <p>Can the choice of proxy port prevent an inspection exemption from applying?<sup><a class="noteref" id="ref-28" href="#note-28" role="doc-noteref" aria-label="Footnote 28">28</a></sup></p>
+            <a href="#finding-proxy-port-exceptions">Finding 28</a>
+          </section>
+          <section class="question" id="question-domain-only-filtering">
+            <h3>Domain-Only Filtering</h3>
+            <p>Does URL filtering during the TLS handshake rely on the domain without seeing the path?<sup><a class="noteref" id="ref-29" href="#note-29" role="doc-noteref" aria-label="Footnote 29">29</a></sup></p>
+            <a href="#finding-domain-only-filtering">Finding 29</a>
+          </section>
+          <section class="question" id="question-block-notification-inspection">
+            <h3>Block Notification Inspection</h3>
+            <p>Can displaying a block notice trigger decryption when routine inspection is disabled?<sup><a class="noteref" id="ref-30" href="#note-30" role="doc-noteref" aria-label="Footnote 30">30</a></sup></p>
+            <a href="#finding-block-notification-inspection">Finding 30</a>
+          </section>
+          <section class="question" id="question-combined-conditions">
+            <h3>Combined Conditions</h3>
+            <p>Does a policy apply only when every configured type of condition matches?<sup><a class="noteref" id="ref-31" href="#note-31" role="doc-noteref" aria-label="Footnote 31">31</a></sup></p>
+            <a href="#finding-combined-conditions">Finding 31</a>
+          </section>
+          <section class="question" id="question-first-matching-rule">
+            <h3>First Matching Rule</h3>
+            <p>Does the first matching rule determine how a service request is handled?<sup><a class="noteref" id="ref-32" href="#note-32" role="doc-noteref" aria-label="Footnote 32">32</a></sup></p>
+            <a href="#finding-first-matching-rule">Finding 32</a>
+          </section>
+          <section class="question" id="question-administrative-rule-order">
+            <h3>Administrative Rule Order</h3>
+            <p>Can a rule’s administrative rank determine its priority?<sup><a class="noteref" id="ref-33" href="#note-33" role="doc-noteref" aria-label="Footnote 33">33</a></sup></p>
+            <a href="#finding-administrative-rule-order">Finding 33</a>
+          </section>
+          <section class="question" id="question-specific-url-categories">
+            <h3>URL Category Specificity</h3>
+            <p>Can a specific host entry take precedence over an earlier URL rule with a wildcard?<sup><a class="noteref" id="ref-34" href="#note-34" role="doc-noteref" aria-label="Footnote 34">34</a></sup></p>
+            <a href="#finding-specific-url-categories">Finding 34</a>
+          </section>
+          <section class="question" id="question-application-rule-precedence">
+            <h3>Application Rule Precedence</h3>
+            <p>Can an application rule allow a request without evaluating the URL filtering policy?<sup><a class="noteref" id="ref-35" href="#note-35" role="doc-noteref" aria-label="Footnote 35">35</a></sup></p>
+            <a href="#finding-application-rule-precedence">Finding 35</a>
+          </section>
+          <section class="question" id="question-messaging-file-transfers">
+            <h3>Messaging File Transfers</h3>
+            <p>Can a gateway block file transfers while allowing chat in the same application?<sup><a class="noteref" id="ref-36" href="#note-36" role="doc-noteref" aria-label="Footnote 36">36</a></sup></p>
+            <a href="#finding-messaging-file-transfers">Finding 36</a>
+          </section>
+          <section class="question" id="question-session-limited-override">
+            <h3>Session-Limited Override</h3>
+            <p>Can overriding a website block require fresh authentication in each browser session?<sup><a class="noteref" id="ref-37" href="#note-37" role="doc-noteref" aria-label="Footnote 37">37</a></sup></p>
+            <a href="#finding-session-limited-override">Finding 37</a>
+          </section>
+          <section class="question" id="question-rule-expiry">
+            <h3>Rule Expiry</h3>
+            <p>Can an access rule stop applying automatically at a specified time?<sup><a class="noteref" id="ref-38" href="#note-38" role="doc-noteref" aria-label="Footnote 38">38</a></sup></p>
+            <a href="#finding-rule-expiry">Finding 38</a>
+          </section>
+          <section class="question" id="question-cascading-disruption">
+            <h3>Cascading Disruption</h3>
+            <p>Can disruption spread from one system to another?<sup><a class="noteref" id="ref-39" href="#note-39" role="doc-noteref" aria-label="Footnote 39">39</a></sup></p>
+            <a href="#finding-cascading-disruption">Finding 39</a>
+          </section>
+          <section class="question" id="question-file-block-notification">
+            <h3>Suppressed Policy Alerts</h3>
+            <p>Can a file type block prevent a later content policy from notifying an auditor?<sup><a class="noteref" id="ref-40" href="#note-40" role="doc-noteref" aria-label="Footnote 40">40</a></sup></p>
+            <a href="#finding-file-block-notification">Finding 40</a>
+          </section>
+          <section class="question" id="question-download-before-verdict">
+            <h3>Download Before Verdict</h3>
+            <p>Can a user receive a file before its behavioural analysis finishes?<sup><a class="noteref" id="ref-41" href="#note-41" role="doc-noteref" aria-label="Footnote 41">41</a></sup></p>
+            <a href="#finding-download-before-verdict">Finding 41</a>
+          </section>
+          <section class="question" id="question-active-content">
+            <h3>Active Content Check</h3>
+            <p>Can a static check decide whether a document needs behavioural analysis?<sup><a class="noteref" id="ref-42" href="#note-42" role="doc-noteref" aria-label="Footnote 42">42</a></sup></p>
+            <a href="#finding-active-content">Finding 42</a>
+          </section>
+          <section class="question" id="question-quarantine-logs">
+            <h3>Repeated Quarantine Records</h3>
+            <p>Can refreshing a waiting page create another log entry for the same quarantined file?<sup><a class="noteref" id="ref-43" href="#note-43" role="doc-noteref" aria-label="Footnote 43">43</a></sup></p>
+            <a href="#finding-quarantine-logs">Finding 43</a>
+          </section>
+          <section class="question" id="question-prior-delivery">
+            <h3>Earlier Downloads</h3>
+            <p>Can a report count download requests allowed before a file was classified as malicious?<sup><a class="noteref" id="ref-44" href="#note-44" role="doc-noteref" aria-label="Footnote 44">44</a></sup></p>
+            <a href="#finding-prior-delivery">Finding 44</a>
+          </section>
+          <section class="question" id="question-rule-scope">
+            <h3>Departmental Authority</h3>
+            <p>Can an administrator’s rule changes be limited to selected departments?<sup><a class="noteref" id="ref-45" href="#note-45" role="doc-noteref" aria-label="Footnote 45">45</a></sup></p>
+            <a href="#finding-rule-scope">Finding 45</a>
+          </section>
+          <section class="question" id="question-rule-lifetime">
+            <h3>Rule Persistence</h3>
+            <p>Does a policy rule survive deletion of its author’s account?<sup><a class="noteref" id="ref-46" href="#note-46" role="doc-noteref" aria-label="Footnote 46">46</a></sup></p>
+            <a href="#finding-rule-lifetime">Finding 46</a>
+          </section>
+          <section class="question" id="question-api-source">
+            <h3>API Source Restrictions</h3>
+            <p>Can an API client’s requests be restricted to approved source addresses?<sup><a class="noteref" id="ref-47" href="#note-47" role="doc-noteref" aria-label="Footnote 47">47</a></sup></p>
+            <a href="#finding-api-source">Finding 47</a>
+          </section>
+          <section class="question" id="question-concurrent-edits">
+            <h3>Concurrent Overwrite</h3>
+            <p>Can a later save replace another administrator’s concurrent changes to the same rule?<sup><a class="noteref" id="ref-48" href="#note-48" role="doc-noteref" aria-label="Footnote 48">48</a></sup></p>
+            <a href="#finding-concurrent-edits">Finding 48</a>
+          </section>
+          <section class="question" id="question-api-edit-lock">
+            <h3>Edit Lock</h3>
+            <p>Can an administrator’s edit temporarily prevent an automated policy update?<sup><a class="noteref" id="ref-49" href="#note-49" role="doc-noteref" aria-label="Footnote 49">49</a></sup></p>
+            <a href="#finding-api-edit-lock">Finding 49</a>
+          </section>
+          <section class="question" id="question-policy-activation">
+            <h3>Policy Activation</h3>
+            <p>Does a saved policy change require activation before it takes effect?<sup><a class="noteref" id="ref-50" href="#note-50" role="doc-noteref" aria-label="Footnote 50">50</a></sup></p>
+            <a href="#finding-policy-activation">Finding 50</a>
+          </section>
+          <section class="question" id="question-shared-queue">
+            <h3>Shared Activation Queue</h3>
+            <p>Can one administrator’s unfinished edits delay another administrator’s policy change?<sup><a class="noteref" id="ref-51" href="#note-51" role="doc-noteref" aria-label="Footnote 51">51</a></sup></p>
+            <a href="#finding-shared-queue">Finding 51</a>
+          </section>
+          <section class="question" id="question-forced-activation">
+            <h3>Forced Activation</h3>
+            <p>Can an administrator activate other administrators’ pending changes together?<sup><a class="noteref" id="ref-52" href="#note-52" role="doc-noteref" aria-label="Footnote 52">52</a></sup></p>
+            <a href="#finding-forced-activation">Finding 52</a>
+          </section>
+          <section class="question" id="question-logout-activation">
+            <h3>Activation on Sign-Out</h3>
+            <p>Does signing out automatically submit an administrator’s saved changes for activation?<sup><a class="noteref" id="ref-53" href="#note-53" role="doc-noteref" aria-label="Footnote 53">53</a></sup></p>
+            <a href="#finding-logout-activation">Finding 53</a>
+          </section>
+          <section class="question" id="question-policy-purge">
+            <h3>Policy Cache Invalidation</h3>
+            <p>Does a policy change invalidate all cached policies for the organisation?<sup><a class="noteref" id="ref-54" href="#note-54" role="doc-noteref" aria-label="Footnote 54">54</a></sup></p>
+            <a href="#finding-policy-purge">Finding 54</a>
+          </section>
+          <section class="question" id="question-policy-refresh">
+            <h3>Policy Retrieval</h3>
+            <p>Does the gateway request the new policy when the user next sends a request?<sup><a class="noteref" id="ref-55" href="#note-55" role="doc-noteref" aria-label="Footnote 55">55</a></sup></p>
+            <a href="#finding-policy-refresh">Finding 55</a>
+          </section>
+          <section class="question" id="question-cached-enforcement">
+            <h3>Cached Policy Enforcement</h3>
+            <p>Does the gateway keep enforcing cached policies when it loses contact with the policy service?<sup><a class="noteref" id="ref-56" href="#note-56" role="doc-noteref" aria-label="Footnote 56">56</a></sup></p>
+            <a href="#finding-cached-enforcement">Finding 56</a>
+          </section>
+          <section class="question" id="question-default-url-policy">
+            <h3>Fallback Web Policy</h3>
+            <p>Does a default web policy apply when the gateway cannot obtain a user or site policy?<sup><a class="noteref" id="ref-57" href="#note-57" role="doc-noteref" aria-label="Footnote 57">57</a></sup></p>
+            <a href="#finding-default-url-policy">Finding 57</a>
+          </section>
+          <section class="question" id="question-offline-authentication">
+            <h3>Suspended Authentication</h3>
+            <p>Does the gateway stop requesting authentication while it cannot retrieve its configuration?<sup><a class="noteref" id="ref-58" href="#note-58" role="doc-noteref" aria-label="Footnote 58">58</a></sup></p>
+            <a href="#finding-offline-authentication">Finding 58</a>
+          </section>
+          <section class="question" id="question-different-verdicts">
+            <h3>Divergent Log Entries</h3>
+            <p>Can a firewall log show a request as allowed when the web gateway blocked it?<sup><a class="noteref" id="ref-59" href="#note-59" role="doc-noteref" aria-label="Footnote 59">59</a></sup></p>
+            <a href="#finding-different-verdicts">Finding 59</a>
+          </section>
+          <section class="question" id="question-audit-dependency">
+            <h3>Audit Dependency</h3>
+            <p>Does the customer depend on the provider for server-side audit records?<sup><a class="noteref" id="ref-60" href="#note-60" role="doc-noteref" aria-label="Footnote 60">60</a></sup></p>
+            <a href="#finding-audit-dependency">Finding 60</a>
+          </section>
+          <section class="question" id="question-change-history">
+            <h3>Change History</h3>
+            <p>Can the audit trail show a parameter’s value before and after a change?<sup><a class="noteref" id="ref-61" href="#note-61" role="doc-noteref" aria-label="Footnote 61">61</a></sup></p>
+            <a href="#finding-change-history">Finding 61</a>
+          </section>
+          <section class="question" id="question-incidental-rule-changes">
+            <h3>Incidental Rule Changes</h3>
+            <p>Does the audit log omit changes to other rules’ positions when a new rule is inserted?<sup><a class="noteref" id="ref-62" href="#note-62" role="doc-noteref" aria-label="Footnote 62">62</a></sup></p>
+            <a href="#finding-incidental-rule-changes">Finding 62</a>
+          </section>
+          <section class="question" id="question-global-log-ordering">
+            <h3>Global Log Ordering</h3>
+            <p>Does the service combine logs from different locations in time order?<sup><a class="noteref" id="ref-63" href="#note-63" role="doc-noteref" aria-label="Footnote 63">63</a></sup></p>
+            <a href="#finding-global-log-ordering">Finding 63</a>
+          </section>
+          <section class="question" id="question-url-truncation">
+            <h3>URL Truncation</h3>
+            <p>Does the report truncate long URLs?<sup><a class="noteref" id="ref-64" href="#note-64" role="doc-noteref" aria-label="Footnote 64">64</a></sup></p>
+            <a href="#finding-url-truncation">Finding 64</a>
+          </section>
+          <section class="question" id="question-temporary-identity-disclosure">
+            <h3>Temporary Identity Disclosure</h3>
+            <p>Can an auditor reveal masked usernames for one administrator session?<sup><a class="noteref" id="ref-65" href="#note-65" role="doc-noteref" aria-label="Footnote 65">65</a></sup></p>
+            <a href="#finding-temporary-identity-disclosure">Finding 65</a>
+          </section>
+          <section class="question" id="question-direct-service-transfers">
+            <h3>Direct Service Transfers</h3>
+            <p>Can data pass between services without traversing the customer’s network?<sup><a class="noteref" id="ref-66" href="#note-66" role="doc-noteref" aria-label="Footnote 66">66</a></sup></p>
+            <a href="#finding-direct-service-transfers">Finding 66</a>
+          </section>
+          <section class="question" id="question-log-replay-overlap">
+            <h3>Log Replay Overlap</h3>
+            <p>Can a log forwarder replay records from before it detected a disconnection?<sup><a class="noteref" id="ref-67" href="#note-67" role="doc-noteref" aria-label="Footnote 67">67</a></sup></p>
+            <a href="#finding-log-replay-overlap">Finding 67</a>
+          </section>
+          <section class="question" id="question-cloud-replay-window">
+            <h3>Log Recovery Window</h3>
+            <p>Can a disconnection outlast the period available for log replay?<sup><a class="noteref" id="ref-68" href="#note-68" role="doc-noteref" aria-label="Footnote 68">68</a></sup></p>
+            <a href="#finding-cloud-replay-window">Finding 68</a>
+          </section>
+          <section class="question" id="question-log-batch-rejection">
+            <h3>Log Batch Rejection</h3>
+            <p>Can a collector’s error response cause the sender to discard a whole batch of logs?<sup><a class="noteref" id="ref-69" href="#note-69" role="doc-noteref" aria-label="Footnote 69">69</a></sup></p>
+            <a href="#finding-log-batch-rejection">Finding 69</a>
+          </section>
+          <section class="question" id="question-log-export-rate-loss">
+            <h3>Log Loss Under Load</h3>
+            <p>Can a rate limit cause a log feed to lose records?<sup><a class="noteref" id="ref-70" href="#note-70" role="doc-noteref" aria-label="Footnote 70">70</a></sup></p>
+            <a href="#finding-log-export-rate-loss">Finding 70</a>
+          </section>
+        </section>
+      </article>
+      <h2 id="references">Technical references</h2>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://www.zscaler.com/resources/reference-architectures/traffic-forwarding-in-zscaler-internet-access.pdf#page=6" rel="noreferrer">Zscaler — Traffic forwarding to a ZIA Service Edge</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401041.pdf#page=1" rel="noreferrer">Zscaler — Packet handling on a Public Service Edge</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401041.pdf#page=2" rel="noreferrer">Zscaler — Public Service Edges and the Central Authority</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399756.pdf#page=1" rel="noreferrer">Zscaler — Public Service Edges and regional log routing</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://www.zscaler.com/resources/reference-architectures/traffic-forwarding-in-zscaler-internet-access.pdf#page=11" rel="noreferrer">Zscaler — Original IP headers in GRE tunnels</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://www.zscaler.com/resources/reference-architectures/traffic-forwarding-in-zscaler-internet-access.pdf#page=13" rel="noreferrer">Zscaler — Client persistence across GRE tunnels</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399746.pdf#page=6" rel="noreferrer">Zscaler — False positives in the two GRE failover examples</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1398846.pdf#page=4" rel="noreferrer">Zscaler — IPsec forwarding for sites with dynamic addresses</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1474516.pdf#page=1" rel="noreferrer">Zscaler — Service location exclusion and IPsec failover</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://www.zscaler.com/resources/reference-architectures/traffic-forwarding-in-zscaler-internet-access.pdf#page=33" rel="noreferrer">Zscaler — Location selection in the default PAC file</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
+        </li>
+        <li id="note-11" tabindex="-1">
+          <a class="reference" href="https://www.zscaler.com/resources/reference-architectures/traffic-forwarding-in-zscaler-internet-access.pdf#page=30" rel="noreferrer">Zscaler — Trusted network detection and gateway forwarding</a>
+          <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
+        </li>
+        <li id="note-12" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1285401.pdf#page=5" rel="noreferrer">Zscaler — Client Connector storage of custom PAC files</a>
+          <a class="backlink" href="#ref-12" aria-label="Back to question 12">↩</a>
+        </li>
+        <li id="note-13" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1285411.pdf#page=24" rel="noreferrer">Zscaler — Direct access on Z-Tunnel 1.0 failure</a>
+          <a class="backlink" href="#ref-13" aria-label="Back to question 13">↩</a>
+        </li>
+        <li id="note-14" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1285411.pdf#page=24" rel="noreferrer">Zscaler — Windows failover when the ZIA cloud is unreachable</a>
+          <a class="backlink" href="#ref-14" aria-label="Back to question 14">↩</a>
+        </li>
+        <li id="note-15" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1285411.pdf#page=12" rel="noreferrer">Zscaler — Web access to preselected destinations during ZIA disaster recovery</a>
+          <a class="backlink" href="#ref-15" aria-label="Back to question 15">↩</a>
+        </li>
+        <li id="note-16" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399496.pdf#page=1" rel="noreferrer">Zscaler — Known locations with authentication disabled</a>
+          <a class="backlink" href="#ref-16" aria-label="Back to question 16">↩</a>
+        </li>
+        <li id="note-17" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399531.pdf#page=1" rel="noreferrer">Zscaler — Surrogate IP for applications without cookies</a>
+          <a class="backlink" href="#ref-17" aria-label="Back to question 17">↩</a>
+        </li>
+        <li id="note-18" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399531.pdf#page=1" rel="noreferrer">Zscaler — Surrogate IP on shared virtual desktops</a>
+          <a class="backlink" href="#ref-18" aria-label="Back to question 18">↩</a>
+        </li>
+        <li id="note-19" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1458906.pdf#page=1" rel="noreferrer">Zscaler — Scope of forced reauthentication</a>
+          <a class="backlink" href="#ref-19" aria-label="Back to question 19">↩</a>
+        </li>
+        <li id="note-20" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399966.pdf#page=1" rel="noreferrer">Zscaler — TLS sessions on either side of the inspection proxy</a>
+          <a class="backlink" href="#ref-20" aria-label="Back to question 20">↩</a>
+        </li>
+        <li id="note-21" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401906.pdf#page=5" rel="noreferrer">Zscaler — Site certificates issued through an organisation’s intermediate certificate</a>
+          <a class="backlink" href="#ref-21" aria-label="Back to question 21">↩</a>
+        </li>
+        <li id="note-22" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1400776.pdf#page=1" rel="noreferrer">Zscaler — How certificate pinning can interrupt inspection</a>
+          <a class="backlink" href="#ref-22" aria-label="Back to question 22">↩</a>
+        </li>
+        <li id="note-23" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1398696.pdf#page=1" rel="noreferrer">Zscaler — Client certificate authentication and the limits of TLS inspection</a>
+          <a class="backlink" href="#ref-23" aria-label="Back to question 23">↩</a>
+        </li>
+        <li id="note-24" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401851.pdf#page=7" rel="noreferrer">Zscaler — Minimum client and server TLS versions in an Inspect rule</a>
+          <a class="backlink" href="#ref-24" aria-label="Back to question 24">↩</a>
+        </li>
+        <li id="note-25" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401851.pdf#page=7" rel="noreferrer">Zscaler — User choice after an untrusted server certificate warning</a>
+          <a class="backlink" href="#ref-25" aria-label="Back to question 25">↩</a>
+        </li>
+        <li id="note-26" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1398696.pdf#page=1" rel="noreferrer">Zscaler — URL category exceptions for financial and health sites</a>
+          <a class="backlink" href="#ref-26" aria-label="Back to question 26">↩</a>
+        </li>
+        <li id="note-27" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1400251.pdf#page=2" rel="noreferrer">Zscaler — How proxy mode affects IP address category exceptions</a>
+          <a class="backlink" href="#ref-27" aria-label="Back to question 27">↩</a>
+        </li>
+        <li id="note-28" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401941.pdf#page=2" rel="noreferrer">Zscaler — URL category exceptions for remote users on TCP port 9443</a>
+          <a class="backlink" href="#ref-28" aria-label="Back to question 28">↩</a>
+        </li>
+        <li id="note-29" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399856.pdf#page=13" rel="noreferrer">Zscaler — Domain checks during CONNECT and the TLS handshake</a>
+          <a class="backlink" href="#ref-29" aria-label="Back to question 29">↩</a>
+        </li>
+        <li id="note-30" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399856.pdf#page=13" rel="noreferrer">Zscaler — Inspection of the first HTTPS transaction for a block notice</a>
+          <a class="backlink" href="#ref-30" aria-label="Back to question 30">↩</a>
+        </li>
+        <li id="note-31" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399426.pdf#page=1" rel="noreferrer">Zscaler — How URL Filtering combines conditions</a>
+          <a class="backlink" href="#ref-31" aria-label="Back to question 31">↩</a>
+        </li>
+        <li id="note-32" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399426.pdf#page=17" rel="noreferrer">Zscaler — URL Filtering rule order and status</a>
+          <a class="backlink" href="#ref-32" aria-label="Back to question 32">↩</a>
+        </li>
+        <li id="note-33" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399726.pdf#page=1" rel="noreferrer">Zscaler — Admin rank and rule precedence</a>
+          <a class="backlink" href="#ref-33" aria-label="Back to question 33">↩</a>
+        </li>
+        <li id="note-34" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1414586.pdf#page=2" rel="noreferrer">Zscaler — URL Filtering considerations for overlapping custom categories</a>
+          <a class="backlink" href="#ref-34" aria-label="Back to question 34">↩</a>
+        </li>
+        <li id="note-35" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399146.pdf#page=1" rel="noreferrer">Zscaler — Advanced Web App Control Options and URL Filtering</a>
+          <a class="backlink" href="#ref-35" aria-label="Back to question 35">↩</a>
+        </li>
+        <li id="note-36" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1400156.pdf#page=9" rel="noreferrer">Zscaler — Instant messaging rules for chat and file transfers</a>
+          <a class="backlink" href="#ref-36" aria-label="Back to question 36">↩</a>
+        </li>
+        <li id="note-37" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399426.pdf#page=14" rel="noreferrer">Zscaler — URL block overrides and browser sessions</a>
+          <a class="backlink" href="#ref-37" aria-label="Back to question 37">↩</a>
+        </li>
+        <li id="note-38" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399426.pdf#page=18" rel="noreferrer">Zscaler — URL Filtering rule validity and expiry</a>
+          <a class="backlink" href="#ref-38" aria-label="Back to question 38">↩</a>
+        </li>
+        <li id="note-39" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1414586.pdf#page=3" rel="noreferrer">Zscaler — URL Filtering troubleshooting for partially loaded sites</a>
+          <a class="backlink" href="#ref-39" aria-label="Back to question 39">↩</a>
+        </li>
+        <li id="note-40" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1456801.pdf#page=4" rel="noreferrer">Zscaler — File type blocks and auditor notifications</a>
+          <a class="backlink" href="#ref-40" aria-label="Back to question 40">↩</a>
+        </li>
+        <li id="note-41" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399811.pdf#page=8" rel="noreferrer">Zscaler — First download of an unknown file</a>
+          <a class="backlink" href="#ref-41" aria-label="Back to question 41">↩</a>
+        </li>
+        <li id="note-42" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399811.pdf#page=8" rel="noreferrer">Zscaler — Static analysis of unknown PDF and Office files</a>
+          <a class="backlink" href="#ref-42" aria-label="Back to question 42">↩</a>
+        </li>
+        <li id="note-43" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1400381.pdf#page=2" rel="noreferrer">Zscaler — Quarantine page refreshes and transaction logs</a>
+          <a class="backlink" href="#ref-43" aria-label="Back to question 43">↩</a>
+        </li>
+        <li id="note-44" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1400916.pdf#page=3" rel="noreferrer">Zscaler — Allowed transactions before a malicious verdict</a>
+          <a class="backlink" href="#ref-44" aria-label="Back to question 44">↩</a>
+        </li>
+        <li id="note-45" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399731.pdf#page=1" rel="noreferrer">Zscaler — Department scope and rule criteria</a>
+          <a class="backlink" href="#ref-45" aria-label="Back to question 45">↩</a>
+        </li>
+        <li id="note-46" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399731.pdf#page=8" rel="noreferrer">Zscaler — Rule ownership after an administrator leaves</a>
+          <a class="backlink" href="#ref-46" aria-label="Back to question 46">↩</a>
+        </li>
+        <li id="note-47" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1499386.pdf#page=1" rel="noreferrer">Zscaler — OneAPI client access by source address</a>
+          <a class="backlink" href="#ref-47" aria-label="Back to question 47">↩</a>
+        </li>
+        <li id="note-48" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1544527.pdf#page=1" rel="noreferrer">Zscaler — Concurrent edits in the Admin Console</a>
+          <a class="backlink" href="#ref-48" aria-label="Back to question 48">↩</a>
+        </li>
+        <li id="note-49" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1400481.pdf#page=6" rel="noreferrer">Zscaler — Conflicting edits through the ZIA cloud service API</a>
+          <a class="backlink" href="#ref-49" aria-label="Back to question 49">↩</a>
+        </li>
+        <li id="note-50" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1544527.pdf#page=1" rel="noreferrer">Zscaler — Saving changes and queuing activation</a>
+          <a class="backlink" href="#ref-50" aria-label="Back to question 50">↩</a>
+        </li>
+        <li id="note-51" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1544527.pdf#page=3" rel="noreferrer">Zscaler — Activation status when several administrators are editing</a>
+          <a class="backlink" href="#ref-51" aria-label="Back to question 51">↩</a>
+        </li>
+        <li id="note-52" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1544527.pdf#page=3" rel="noreferrer">Zscaler — Who can force activation of all saved changes</a>
+          <a class="backlink" href="#ref-52" aria-label="Back to question 52">↩</a>
+        </li>
+        <li id="note-53" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1544527.pdf#page=3" rel="noreferrer">Zscaler — Automatic activation on administrator logout</a>
+          <a class="backlink" href="#ref-53" aria-label="Back to question 53">↩</a>
+        </li>
+        <li id="note-54" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401041.pdf#page=2" rel="noreferrer">Zscaler — Invalidation of cached policies</a>
+          <a class="backlink" href="#ref-54" aria-label="Back to question 54">↩</a>
+        </li>
+        <li id="note-55" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401041.pdf#page=2" rel="noreferrer">Zscaler — Policy retrieval after a change</a>
+          <a class="backlink" href="#ref-55" aria-label="Back to question 55">↩</a>
+        </li>
+        <li id="note-56" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401041.pdf#page=3" rel="noreferrer">Zscaler — Enforcement of cached policies in Safe mode</a>
+          <a class="backlink" href="#ref-56" aria-label="Back to question 56">↩</a>
+        </li>
+        <li id="note-57" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401041.pdf#page=3" rel="noreferrer">Zscaler — Default URL policy in Safe mode</a>
+          <a class="backlink" href="#ref-57" aria-label="Back to question 57">↩</a>
+        </li>
+        <li id="note-58" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401041.pdf#page=3" rel="noreferrer">Zscaler — Authentication in Safe mode</a>
+          <a class="backlink" href="#ref-58" aria-label="Back to question 58">↩</a>
+        </li>
+        <li id="note-59" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399856.pdf#page=2" rel="noreferrer">Zscaler — Firewall and web log entries for one request</a>
+          <a class="backlink" href="#ref-59" aria-label="Back to question 59">↩</a>
+        </li>
+        <li id="note-60" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399126.pdf#page=1" rel="noreferrer">Zscaler — Audit records for console and API actions</a>
+          <a class="backlink" href="#ref-60" aria-label="Back to question 60">↩</a>
+        </li>
+        <li id="note-61" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399126.pdf#page=9" rel="noreferrer">Zscaler — Policy schedule before and after an update</a>
+          <a class="backlink" href="#ref-61" aria-label="Back to question 61">↩</a>
+        </li>
+        <li id="note-62" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399126.pdf#page=8" rel="noreferrer">Zscaler — Rule order changes omitted from audit logs</a>
+          <a class="backlink" href="#ref-62" aria-label="Back to question 62">↩</a>
+        </li>
+        <li id="note-63" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1400986.pdf#page=1" rel="noreferrer">Zscaler — Time order and delay in consolidated logs</a>
+          <a class="backlink" href="#ref-63" aria-label="Back to question 63">↩</a>
+        </li>
+        <li id="note-64" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1400986.pdf#page=3" rel="noreferrer">Zscaler — URL length in log displays and CSV exports</a>
+          <a class="backlink" href="#ref-64" aria-label="Back to question 64">↩</a>
+        </li>
+        <li id="note-65" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399001.pdf#page=2" rel="noreferrer">Zscaler — Auditor approval to reveal usernames for one session</a>
+          <a class="backlink" href="#ref-65" aria-label="Back to question 65">↩</a>
+        </li>
+        <li id="note-66" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401836.pdf#page=1" rel="noreferrer">Zscaler — Direct delivery of web logs to a cloud SIEM</a>
+          <a class="backlink" href="#ref-66" aria-label="Back to question 66">↩</a>
+        </li>
+        <li id="note-67" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1400786.pdf#page=3" rel="noreferrer">Zscaler — Duplicate Logs and the start of replay</a>
+          <a class="backlink" href="#ref-67" aria-label="Back to question 67">↩</a>
+        </li>
+        <li id="note-68" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1399061.pdf#page=4" rel="noreferrer">Zscaler — Cloud NSS recovery after a connection loss</a>
+          <a class="backlink" href="#ref-68" aria-label="Back to question 68">↩</a>
+        </li>
+        <li id="note-69" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401836.pdf#page=2" rel="noreferrer">Zscaler — Cloud NSS responses to upload errors</a>
+          <a class="backlink" href="#ref-69" aria-label="Back to question 69">↩</a>
+        </li>
+        <li id="note-70" tabindex="-1">
+          <a class="reference" href="https://help.zscaler.com/pdf/com/en/1401861.pdf#page=1" rel="noreferrer">Zscaler — Event rate limits on Cloud NSS web feeds</a>
+          <a class="backlink" href="#ref-70" aria-label="Back to question 70">↩</a>
+        </li>
+      </ol>
+      <div class="jumps">
+        <a href="#card">Back to card</a>
+        <a href="#findings">Findings</a>
+        <a href="#questions">Research questions</a>
+      </div>
+    </main>
+    <footer>
+      <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="How Qubes OS 4.3 separates workloads and controls transfers between them, with security findings, research questions and technical references.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quodlibet Cyber — Qubes OS">
+    <meta property="og:description" content="How Qubes OS 4.3 separates workloads and controls transfers between them, with security findings, research questions and technical references.">
+    <title>Quodlibet Cyber — Qubes OS</title>
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../../../styles.css?v=77f5caa14ac7">
+    <link rel="stylesheet" href="../cards.css?v=ec9705a7f6bb">
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../" aria-current="true">Research</a>
+    </nav>
+    <main class="technology">
+      <article class="card" id="card" aria-labelledby="name">
+        <div class="overview">
+          <header><span>Quodlibet Cyber</span><span>Record No. 002</span></header>
+          <div class="identity">
+            <h1 id="name">Qubes OS</h1>
+          </div>
+          <figure>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390" role="img"
+                 aria-labelledby="architecture diagram-desc" fill="none" stroke="#fff" stroke-linejoin="round">
+              <title id="architecture">One authorised service call between two Qubes OS guests</title>
+              <desc id="diagram-desc">The caller, the service and the administrative domain dom0 run on Xen. Dashed lines show qrexec control messages passing through dom0 for a policy decision. Once allowed, the two guests exchange data directly over the solid red channel.</desc>
+              <defs>
+                <pattern id="mesh" width="12" height="6" patternUnits="userSpaceOnUse">
+                  <path stroke="#888" stroke-width=".48" d="m0 0 12 6M0 6 12 0"/>
+                </pattern>
+                <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <path stroke="#f80000" stroke-width=".8" d="M-1 1 1-1M0 4 4 0M3 5 5 3"/>
+                </pattern>
+                <g id="vents" stroke="#aaa">
+                  <path d="M0 0v7m4-7v7m4-7v7m4-7v7m4-7v7m4-7v7m4-7v7m4-7v7m4-7v7"/>
+                </g>
+                <g id="guest" fill="#000" stroke-width="1.25">
+                  <path d="M-44 0 0-22 44 0v52L0 74l-44-22Z"/>
+                  <path fill="url(#mesh)" d="M-36 0 0-18 36 0 0 18Z"/>
+                  <path d="M-44 0 0 22 44 0M0 22v52M-44 43 0 65 44 43"/>
+                  <path fill="url(#hatch)" stroke="#f80000" d="M7 26 37 11v27L7 53Z"/>
+                  <use href="#vents" transform="matrix(1 .5 0 1 -38 28)"/>
+                  <path stroke="#f80000" stroke-width="2.5" d="m-37 15 7 3.5m4 2 4 2"/>
+                </g>
+                <g id="terminal" fill="#000" stroke="#f80000" stroke-width="2">
+                  <circle r="4.5"/>
+                  <circle r="1" fill="#f80000"/>
+                </g>
+              </defs>
+              <g stroke-width="1.2">
+                <path fill="url(#mesh)" d="M12 228 180 144 348 228 180 312Z"/>
+                <path fill="black" d="M12 228 180 312 348 228v26l-168 84L12 254Z"/>
+                <path d="M12 235 180 319 348 235M180 312v26"/>
+                <use href="#vents" transform="matrix(1 .5 0 1 22 246)"/>
+                <use href="#vents" transform="matrix(1 .5 0 1 62 266)"/>
+                <use href="#vents" transform="matrix(1 -.5 0 1 306 262)"/>
+                <path stroke="#f80000" stroke-width="3" d="m139 307 9 4.5m6 3 9 4.5"/>
+                <path d="m195 318 21-10.5v7L195 325Zm29-14.5 21-10.5v7l-21 10.5Z"/>
+              </g>
+              <g stroke="#f80000" stroke-width="1.6">
+                <path fill="black" d="M126 99 180 72 234 99v56l-54 27-54-27Z"/>
+                <path fill="url(#hatch)" d="M180 126 234 99v56l-54 27Z"/>
+                <path d="M126 99 180 126 234 99M180 126v56M126 146 180 173 234 146"/>
+                <path d="M136 99 180 77 224 99 180 121Z"/>
+                <path stroke-width="2.4" d="m161 96 17 8.5 22-11m-37 9 15 7.5 13-6.5"/>
+                <path d="m136 116 32 16m-32-9 32 16m-32-9 18 9"/>
+              </g>
+              <g stroke="#eee" stroke-width="1.8" stroke-dasharray="5 4">
+                <path d="M80 185v-39l46-23M280 185v-39l-46-23"/>
+              </g>
+              <use href="#guest" x="80" y="185"/>
+              <use href="#guest" transform="translate(280 185) scale(-1 1)"/>
+              <path stroke="#f80000" stroke-width="3" d="M124 217H236"/>
+              <use href="#terminal" x="124" y="217"/>
+              <use href="#terminal" x="236" y="217"/>
+              <g fill="white" stroke-width=".9">
+                <path fill="none" d="M16 34h110l28 28v23M344 91h-54l-44 38M12 164h32l16 16M348 164h-32l-16 16M180 217v32M344 353h-98l-29-34"/>
+                <circle cx="154" cy="85" r="2"/>
+                <circle cx="246" cy="129" r="2"/>
+                <circle cx="60" cy="180" r="2"/>
+                <circle cx="300" cy="180" r="2"/>
+                <circle cx="180" cy="217" r="2"/>
+                <circle cx="217" cy="319" r="2"/>
+              </g>
+              <g fill="white" stroke="none" font-size="17">
+                <text x="16" y="25">dom0 · qrexec policy</text>
+                <text x="344" y="82" text-anchor="end">Control</text>
+                <text x="12" y="155">Caller</text>
+                <text x="348" y="155" text-anchor="end">Target</text>
+                <rect x="155" y="252" width="50" height="22" fill="#000"/>
+                <text x="180" y="269" text-anchor="middle">Data</text>
+                <text x="344" y="375" text-anchor="end">Xen hypervisor</text>
+              </g>
+            </svg>
+          </figure>
+          <dl class="fields">
+            <div><dt>Abbreviation</dt><dd>Qubes OS</dd></div>
+            <div><dt>Provider</dt><dd>Qubes OS Project</dd></div>
+            <div class="wide"><dt>Category</dt><dd>Desktop operating system</dd></div>
+            <div class="wide"><dt>Purpose</dt><dd>Keep activities with different levels of trust in separate virtual machines.</dd></div>
+            <div class="wide"><dt>Principal components</dt><dd>Xen hypervisor, administrative domain (dom0), application and service qubes, templates and qrexec</dd></div>
+            <div class="wide"><dt>Research scope</dt><dd>Qubes OS 4.3 on x86-64 with supported Fedora and Debian guests</dd></div>
+            <div><dt>Operating modes</dt><dd>PVH and HVM</dd></div>
+            <div><dt>Review date</dt><dd><time datetime="2026-12-19">19 Dec 2026</time></dd></div>
+          </dl>
+        </div>
+        <section id="findings" aria-label="Findings">
+          <section class="topic" id="isolation-and-control">
+            <h2>Isolation and control</h2>
+            <div class="finding" id="finding-virtual-machine-isolation" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Xen runs each qube as a separate virtual machine. Applications in the same qube share that boundary.</p>
+              <a href="#question-virtual-machine-isolation">Question 1</a>
+            </div>
+            <div class="finding" id="finding-concentrated-authority" data-kind="necessary">
+              <span>Necessary</span>
+              <p>The user who controls the administrative domain (dom0) controls the whole installation.</p>
+              <a href="#question-concentrated-authority">Question 2</a>
+            </div>
+            <div class="finding" id="finding-offline-administration" data-kind="necessary">
+              <span>Necessary</span>
+              <p>In the Qubes OS architecture, dom0 manages the system without a network connection.</p>
+              <a href="#question-offline-administration">Question 3</a>
+            </div>
+            <div class="finding" id="finding-guest-memory-access" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Xen permits dom0 to map any guest’s memory, including pages outside the buffers that the guest shares for display.</p>
+              <a href="#question-guest-memory-access">Question 4</a>
+            </div>
+            <div class="finding" id="finding-device-emulation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In HVM mode, QEMU emulates devices in a separate virtual machine called a stub domain. PVH guests run without it.</p>
+              <a href="#question-device-emulation">Question 5</a>
+            </div>
+            <div class="finding" id="finding-window-origin" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On the standard dom0 desktop, the window manager adds the qube’s name and label colour to ordinary application windows.</p>
+              <a href="#question-window-origin">Question 6</a>
+            </div>
+          </section>
+          <section class="topic" id="service-calls-between-qubes">
+            <h2>Service calls between qubes</h2>
+            <div class="finding" id="finding-first-matching-rule" data-kind="necessary">
+              <span>Necessary</span>
+              <p>When a guest requests a service through qrexec, the first matching policy rule determines the action.</p>
+              <a href="#question-first-matching-rule">Question 7</a>
+            </div>
+            <div class="finding" id="finding-default-denial" data-kind="necessary">
+              <span>Necessary</span>
+              <p>If no policy rule matches a guest’s request, qrexec denies it.</p>
+              <a href="#question-default-denial">Question 8</a>
+            </div>
+            <div class="finding" id="finding-interactive-approval" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a qrexec rule specifies “ask”, the user must choose or confirm a permitted destination before the call proceeds.</p>
+              <a href="#question-interactive-approval">Question 9</a>
+            </div>
+            <div class="finding" id="finding-redirected-authority" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a qrexec rule redirects an allowed call, the original decision stands even if policy would deny a direct call to the new destination.</p>
+              <a href="#question-redirected-authority">Question 10</a>
+            </div>
+            <div class="finding" id="finding-direct-data-channel" data-kind="necessary">
+              <span>Necessary</span>
+              <p>For an authorised qrexec call between two guests, dom0 sets up the connection. The guests then exchange data directly over a Xen channel.</p>
+              <a href="#question-direct-data-channel">Question 11</a>
+            </div>
+            <div class="finding" id="finding-read-side-effects" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If an Admin API rule allows a firewall query but omits redirection to dom0, qrexec can start the stopped qube before the query fails.</p>
+              <a href="#question-read-side-effects">Question 12</a>
+            </div>
+          </section>
+          <section class="topic" id="clipboard-and-file-transfers">
+            <h2>Clipboard and file transfers</h2>
+            <div class="finding" id="finding-single-use-clipboard" data-kind="necessary">
+              <span>Necessary</span>
+              <p>When the global clipboard transfers text to another qube’s local clipboard, Qubes OS clears the global copy.</p>
+              <a href="#question-single-use-clipboard">Question 13</a>
+            </div>
+            <div class="finding" id="finding-clipboard-recipient" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When Xfce gives new windows focus automatically, a window that takes focus just before a global paste can receive the text.</p>
+              <a href="#question-clipboard-recipient">Question 14</a>
+            </div>
+            <div class="finding" id="finding-restricted-file-delivery" data-kind="necessary">
+              <span>Necessary</span>
+              <p>The built-in file copy service prevents the sending qube from overwriting arbitrary files in the receiving qube.</p>
+              <a href="#question-restricted-file-delivery">Question 15</a>
+            </div>
+          </section>
+          <section class="topic" id="templates-and-persistent-data">
+            <h2>Templates and persistent data</h2>
+            <div class="finding" id="finding-read-only-base-image" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In a template-based app qube, changes to the root file system stay local to the qube. The template remains read-only to that guest.</p>
+              <a href="#question-read-only-base-image">Question 16</a>
+            </div>
+            <div class="finding" id="finding-persistent-home-directory" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Restarting a template-based app qube discards changes to its inherited system files while preserving the user’s home directory.</p>
+              <a href="#question-persistent-home-directory">Question 17</a>
+            </div>
+            <div class="finding" id="finding-shared-template-trust" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A compromised template can supply altered software to every app qube that uses it.</p>
+              <a href="#question-shared-template-trust">Question 18</a>
+            </div>
+            <div class="finding" id="finding-update-adoption" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A running app qube adopts a template update only after the template shuts down and the app qube restarts.</p>
+              <a href="#question-update-adoption">Question 19</a>
+            </div>
+          </section>
+          <section class="topic" id="disposable-qubes">
+            <h2>Disposable qubes</h2>
+            <div class="finding" id="finding-disposable-storage" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On shutdown, a disposable qube discards changes to all its own volumes. This also applies to named disposables.</p>
+              <a href="#question-disposable-storage">Question 20</a>
+            </div>
+            <div class="finding" id="finding-application-lifetime" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In a disposable launched for one application, closing that application can shut down the qube and discard unsaved work in other applications.</p>
+              <a href="#question-application-lifetime">Question 21</a>
+            </div>
+            <div class="finding" id="finding-file-write-back" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a user opens a file from an app qube for editing in a disposable, saving changes can replace the original in the source qube.</p>
+              <a href="#question-file-write-back">Question 22</a>
+            </div>
+            <div class="finding" id="finding-document-reconstruction" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Converting a PDF in a disposable rebuilds the pages from pixels. Searching the result requires text recognition.</p>
+              <a href="#question-document-reconstruction">Question 23</a>
+            </div>
+            <div class="finding" id="finding-guest-preloading" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With preloading enabled, Qubes OS starts disposable qubes in the background before a user requests them.</p>
+              <a href="#question-guest-preloading">Question 24</a>
+            </div>
+          </section>
+          <section class="topic" id="private-key-use">
+            <h2>Private key use</h2>
+            <div class="finding" id="finding-delegated-signing" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Split GPG-2, a client qube can request a signature while the private key stays in a separate qube.</p>
+              <a href="#question-delegated-signing">Question 25</a>
+            </div>
+            <div class="finding" id="finding-approval-window" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With timed approval enabled, a successful signing request starts an interval in which Split GPG-2 can sign again without another prompt.</p>
+              <a href="#question-approval-window">Question 26</a>
+            </div>
+            <div class="finding" id="finding-signing-context" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a Split GPG-2 signature, the server receives a hash of the content. From that hash it cannot tell a document signature from a key certification.</p>
+              <a href="#question-signing-context">Question 27</a>
+            </div>
+          </section>
+          <section class="topic" id="network-controls">
+            <h2>Network controls</h2>
+            <div class="finding" id="finding-network-disconnection" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An app qube with its network provider set to None runs without a virtual network connection.</p>
+              <a href="#question-network-disconnection">Question 28</a>
+            </div>
+            <div class="finding" id="finding-separate-update-channel" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When policy permits access to the updates proxy, the qube contacts it through a service call outside the network firewall’s control.</p>
+              <a href="#question-separate-update-channel">Question 29</a>
+            </div>
+            <div class="finding" id="finding-external-firewall" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When an app qube connects through sys-firewall, the firewall service there enforces the app qube’s outbound rules.</p>
+              <a href="#question-external-firewall">Question 30</a>
+            </div>
+            <div class="finding" id="finding-shared-network-permissions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When the network qube enforces qvm-firewall rules, the same rules apply to every program in the client qube.</p>
+              <a href="#question-shared-network-permissions">Question 31</a>
+            </div>
+            <div class="finding" id="finding-network-policy-delay" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a qube loads its own firewall rules from rc.local, its network is already up before those rules take effect.</p>
+              <a href="#question-network-policy-delay">Question 32</a>
+            </div>
+            <div class="finding" id="finding-unenforced-network-rules" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If the firewall service stops, changes to the rules for already connected qubes have no effect until the service restarts.</p>
+              <a href="#question-unenforced-network-rules">Question 33</a>
+            </div>
+            <div class="finding" id="finding-fail-closed-networking" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If the firewall service in the network qube is down when a client starts, no traffic from that client passes through the network qube. Even permitted destinations become unreachable.</p>
+              <a href="#question-fail-closed-networking">Question 34</a>
+            </div>
+            <div class="finding" id="finding-fixed-address-resolution" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a rule that names a host, the Qubes firewall resolves the name when the rule takes effect. A later address change can leave the rule matching an old address.</p>
+              <a href="#question-fixed-address-resolution">Question 35</a>
+            </div>
+            <div class="finding" id="finding-cascading-disruption" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If a network qube stops, qubes that depend on it can lose connectivity. Some connections need manual repair after it restarts.</p>
+              <a href="#question-cascading-disruption">Question 36</a>
+            </div>
+          </section>
+          <section class="topic" id="device-access">
+            <h2>Device access</h2>
+            <div class="finding" id="finding-controller-isolation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When the network and USB service qubes are enabled at installation, Qubes OS assigns network controllers to sys-net and USB controllers to sys-usb by default.</p>
+              <a href="#question-controller-isolation">Question 37</a>
+            </div>
+            <div class="finding" id="finding-port-assignment" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An automatic assignment that matches only a port can attach a replacement device to the same qube, regardless of the identity the device reports.</p>
+              <a href="#question-port-assignment">Question 38</a>
+            </div>
+            <div class="finding" id="finding-delayed-revocation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Removing an automatic device assignment while the device is attached leaves the qube’s current access in place.</p>
+              <a href="#question-delayed-revocation">Question 39</a>
+            </div>
+            <div class="finding" id="finding-device-reset-requirement" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With strict reset checks enabled, Qubes OS refuses to attach a PCI device that Xen cannot reset.</p>
+              <a href="#question-device-reset-requirement">Question 40</a>
+            </div>
+            <div class="finding" id="finding-exclusive-device-dependency" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When two qubes require the same PCI device, the second cannot start while the first is using it.</p>
+              <a href="#question-exclusive-device-dependency">Question 41</a>
+            </div>
+            <div class="finding" id="finding-coupled-authority" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A USB qube trusted to forward keyboard input to dom0 can issue keystrokes that control the desktop.</p>
+              <a href="#question-coupled-authority">Question 42</a>
+            </div>
+          </section>
+          <section class="topic" id="storage-and-recovery">
+            <h2>Storage and recovery</h2>
+            <div class="finding" id="finding-unencrypted-boot-partition" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In the default encrypted installation, Qubes OS uses LUKS and dm-crypt for disk encryption and leaves the /boot partition unencrypted.</p>
+              <a href="#question-unencrypted-boot-partition">Question 43</a>
+            </div>
+            <div class="finding" id="finding-volume-rollback" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With the qube stopped and an earlier revision available, an administrator can revert its private volume without reverting its other volumes.</p>
+              <a href="#question-volume-rollback">Question 44</a>
+            </div>
+            <div class="finding" id="finding-substitute-dependencies" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If the operator chooses to ignore missing dependencies during a restore, the tool replaces missing templates and network qubes with system defaults.</p>
+              <a href="#question-substitute-dependencies">Question 45</a>
+            </div>
+            <div class="finding" id="finding-backup-completeness" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When an operator runs the optional integrity check, a correctly structured backup can pass even if it omits data.</p>
+              <a href="#question-backup-completeness">Question 46</a>
+            </div>
+          </section>
+        </section>
+        <section id="questions" aria-labelledby="questions-title">
+          <div class="section-intro">
+            <h2 id="questions-title">Research questions</h2>
+            <div>
+              <p>Each question tests whether a property is present.</p>
+              <div class="jumps">
+                <a href="#findings">Findings</a>
+                <a href="#references">Technical references</a>
+              </div>
+            </div>
+          </div>
+          <section class="question" id="question-virtual-machine-isolation">
+            <h3>Virtual Machine Isolation</h3>
+            <p>Does each security domain run in its own virtual machine?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
+            <a href="#finding-virtual-machine-isolation">Finding 1</a>
+          </section>
+          <section class="question" id="question-concentrated-authority">
+            <h3>Concentrated Authority</h3>
+            <p>Can one authority control the whole system?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+            <a href="#finding-concentrated-authority">Finding 2</a>
+          </section>
+          <section class="question" id="question-offline-administration">
+            <h3>Offline Administration</h3>
+            <p>Does the administrative domain operate without a network connection?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+            <a href="#finding-offline-administration">Finding 3</a>
+          </section>
+          <section class="question" id="question-guest-memory-access">
+            <h3>Guest Memory Access</h3>
+            <p>Can the administrative domain read any guest’s memory?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+            <a href="#finding-guest-memory-access">Finding 4</a>
+          </section>
+          <section class="question" id="question-device-emulation">
+            <h3>Device Emulation</h3>
+            <p>Does a separate virtual machine emulate devices for a guest?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+            <a href="#finding-device-emulation">Finding 5</a>
+          </section>
+          <section class="question" id="question-window-origin">
+            <h3>Window Origin</h3>
+            <p>Does the desktop label each ordinary window with its source domain?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+            <a href="#finding-window-origin">Finding 6</a>
+          </section>
+          <section class="question" id="question-first-matching-rule">
+            <h3>First Matching Rule</h3>
+            <p>Does the first matching rule determine how a service request is handled?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+            <a href="#finding-first-matching-rule">Finding 7</a>
+          </section>
+          <section class="question" id="question-default-denial">
+            <h3>Default Denial</h3>
+            <p>Does the system reject a service request that matches no rule?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+            <a href="#finding-default-denial">Finding 8</a>
+          </section>
+          <section class="question" id="question-interactive-approval">
+            <h3>Interactive Approval</h3>
+            <p>Can a service call require the user’s approval?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+            <a href="#finding-interactive-approval">Finding 9</a>
+          </section>
+          <section class="question" id="question-redirected-authority">
+            <h3>Redirected Authority</h3>
+            <p>Can redirection reach a destination that policy blocks for direct calls?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
+            <a href="#finding-redirected-authority">Finding 10</a>
+          </section>
+          <section class="question" id="question-direct-data-channel">
+            <h3>Direct Data Channel</h3>
+            <p>Can two guests exchange service data without routing it through the authorising domain?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
+            <a href="#finding-direct-data-channel">Finding 11</a>
+          </section>
+          <section class="question" id="question-read-side-effects">
+            <h3>Read Side Effects</h3>
+            <p>Can a read request start a stopped virtual machine?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
+            <a href="#finding-read-side-effects">Finding 12</a>
+          </section>
+          <section class="question" id="question-single-use-clipboard">
+            <h3>Single-Use Clipboard</h3>
+            <p>Does a successful transfer clear the shared clipboard?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
+            <a href="#finding-single-use-clipboard">Finding 13</a>
+          </section>
+          <section class="question" id="question-clipboard-recipient">
+            <h3>Clipboard Recipient</h3>
+            <p>Can a change in window focus redirect a clipboard transfer?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
+            <a href="#finding-clipboard-recipient">Finding 14</a>
+          </section>
+          <section class="question" id="question-restricted-file-delivery">
+            <h3>Restricted File Delivery</h3>
+            <p>Does the receiving service prevent the sender from overwriting arbitrary files?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
+            <a href="#finding-restricted-file-delivery">Finding 15</a>
+          </section>
+          <section class="question" id="question-read-only-base-image">
+            <h3>Read-Only Base Image</h3>
+            <p>Does the guest have read-only access to its shared base image?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
+            <a href="#finding-read-only-base-image">Finding 16</a>
+          </section>
+          <section class="question" id="question-persistent-home-directory">
+            <h3>Persistent Home Directory</h3>
+            <p>Can a restart discard system changes while retaining user files?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
+            <a href="#finding-persistent-home-directory">Finding 17</a>
+          </section>
+          <section class="question" id="question-shared-template-trust">
+            <h3>Shared Template Trust</h3>
+            <p>Can a single compromised base image affect the integrity of several guests?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
+            <a href="#finding-shared-template-trust">Finding 18</a>
+          </section>
+          <section class="question" id="question-update-adoption">
+            <h3>Update Adoption</h3>
+            <p>Does a running guest need to restart to use an updated base image?<sup><a class="noteref" id="ref-19" href="#note-19" role="doc-noteref" aria-label="Footnote 19">19</a></sup></p>
+            <a href="#finding-update-adoption">Finding 19</a>
+          </section>
+          <section class="question" id="question-disposable-storage">
+            <h3>Disposable Storage</h3>
+            <p>Does shutting down a temporary guest discard changes to all its local volumes?<sup><a class="noteref" id="ref-20" href="#note-20" role="doc-noteref" aria-label="Footnote 20">20</a></sup></p>
+            <a href="#finding-disposable-storage">Finding 20</a>
+          </section>
+          <section class="question" id="question-application-lifetime">
+            <h3>Application Lifetime</h3>
+            <p>Can closing the first application shut down other applications in the same guest?<sup><a class="noteref" id="ref-21" href="#note-21" role="doc-noteref" aria-label="Footnote 21">21</a></sup></p>
+            <a href="#finding-application-lifetime">Finding 21</a>
+          </section>
+          <section class="question" id="question-file-write-back">
+            <h3>File Write-Back</h3>
+            <p>Can edits made in a temporary guest replace the original file outside it?<sup><a class="noteref" id="ref-22" href="#note-22" role="doc-noteref" aria-label="Footnote 22">22</a></sup></p>
+            <a href="#finding-file-write-back">Finding 22</a>
+          </section>
+          <section class="question" id="question-document-reconstruction">
+            <h3>Document Reconstruction</h3>
+            <p>Can a document be rebuilt from pixels rendered in a separate guest?<sup><a class="noteref" id="ref-23" href="#note-23" role="doc-noteref" aria-label="Footnote 23">23</a></sup></p>
+            <a href="#finding-document-reconstruction">Finding 23</a>
+          </section>
+          <section class="question" id="question-guest-preloading">
+            <h3>Guest Preloading</h3>
+            <p>Can a temporary guest start before an application requests it?<sup><a class="noteref" id="ref-24" href="#note-24" role="doc-noteref" aria-label="Footnote 24">24</a></sup></p>
+            <a href="#finding-guest-preloading">Finding 24</a>
+          </section>
+          <section class="question" id="question-delegated-signing">
+            <h3>Delegated Signing</h3>
+            <p>Can an application request a signature without receiving the private key?<sup><a class="noteref" id="ref-25" href="#note-25" role="doc-noteref" aria-label="Footnote 25">25</a></sup></p>
+            <a href="#finding-delegated-signing">Finding 25</a>
+          </section>
+          <section class="question" id="question-approval-window">
+            <h3>Approval Window</h3>
+            <p>Can a successful signing request temporarily remove the need for further approval?<sup><a class="noteref" id="ref-26" href="#note-26" role="doc-noteref" aria-label="Footnote 26">26</a></sup></p>
+            <a href="#finding-approval-window">Finding 26</a>
+          </section>
+          <section class="question" id="question-signing-context">
+            <h3>Signing Context</h3>
+            <p>Can a signing service sign a digest without seeing the original content?<sup><a class="noteref" id="ref-27" href="#note-27" role="doc-noteref" aria-label="Footnote 27">27</a></sup></p>
+            <a href="#finding-signing-context">Finding 27</a>
+          </section>
+          <section class="question" id="question-network-disconnection">
+            <h3>Network Disconnection</h3>
+            <p>Can a guest run without a virtual network connection?<sup><a class="noteref" id="ref-28" href="#note-28" role="doc-noteref" aria-label="Footnote 28">28</a></sup></p>
+            <a href="#finding-network-disconnection">Finding 28</a>
+          </section>
+          <section class="question" id="question-separate-update-channel">
+            <h3>Separate Update Channel</h3>
+            <p>Can a guest reach an update proxy independently of its network firewall?<sup><a class="noteref" id="ref-29" href="#note-29" role="doc-noteref" aria-label="Footnote 29">29</a></sup></p>
+            <a href="#finding-separate-update-channel">Finding 29</a>
+          </section>
+          <section class="question" id="question-external-firewall">
+            <h3>External Firewall</h3>
+            <p>Can a separate guest enforce a workload’s outbound network rules?<sup><a class="noteref" id="ref-30" href="#note-30" role="doc-noteref" aria-label="Footnote 30">30</a></sup></p>
+            <a href="#finding-external-firewall">Finding 30</a>
+          </section>
+          <section class="question" id="question-shared-network-permissions">
+            <h3>Shared Network Permissions</h3>
+            <p>Does outbound network policy treat all programs in a workload alike?<sup><a class="noteref" id="ref-31" href="#note-31" role="doc-noteref" aria-label="Footnote 31">31</a></sup></p>
+            <a href="#finding-shared-network-permissions">Finding 31</a>
+          </section>
+          <section class="question" id="question-network-policy-delay">
+            <h3>Network Policy Delay</h3>
+            <p>Can a workload start before a newly created network policy takes effect?<sup><a class="noteref" id="ref-32" href="#note-32" role="doc-noteref" aria-label="Footnote 32">32</a></sup></p>
+            <a href="#finding-network-policy-delay">Finding 32</a>
+          </section>
+          <section class="question" id="question-unenforced-network-rules">
+            <h3>Unenforced Network Rules</h3>
+            <p>Can a system accept network rules without enforcing them?<sup><a class="noteref" id="ref-33" href="#note-33" role="doc-noteref" aria-label="Footnote 33">33</a></sup></p>
+            <a href="#finding-unenforced-network-rules">Finding 33</a>
+          </section>
+          <section class="question" id="question-fail-closed-networking">
+            <h3>Fail-Closed Networking</h3>
+            <p>Does a firewall block traffic from newly started guests if its enforcement service stops?<sup><a class="noteref" id="ref-34" href="#note-34" role="doc-noteref" aria-label="Footnote 34">34</a></sup></p>
+            <a href="#finding-fail-closed-networking">Finding 34</a>
+          </section>
+          <section class="question" id="question-fixed-address-resolution">
+            <h3>Fixed Address Resolution</h3>
+            <p>Does a firewall keep using the addresses resolved when a rule took effect?<sup><a class="noteref" id="ref-35" href="#note-35" role="doc-noteref" aria-label="Footnote 35">35</a></sup></p>
+            <a href="#finding-fixed-address-resolution">Finding 35</a>
+          </section>
+          <section class="question" id="question-cascading-disruption">
+            <h3>Cascading Disruption</h3>
+            <p>Can disruption spread from one system to another?<sup><a class="noteref" id="ref-36" href="#note-36" role="doc-noteref" aria-label="Footnote 36">36</a></sup></p>
+            <a href="#finding-cascading-disruption">Finding 36</a>
+          </section>
+          <section class="question" id="question-controller-isolation">
+            <h3>Controller Isolation</h3>
+            <p>Can a dedicated guest manage a physical controller for other guests?<sup><a class="noteref" id="ref-37" href="#note-37" role="doc-noteref" aria-label="Footnote 37">37</a></sup></p>
+            <a href="#finding-controller-isolation">Finding 37</a>
+          </section>
+          <section class="question" id="question-port-assignment">
+            <h3>Port Assignment</h3>
+            <p>Can a device be assigned to a guest solely by its port?<sup><a class="noteref" id="ref-38" href="#note-38" role="doc-noteref" aria-label="Footnote 38">38</a></sup></p>
+            <a href="#finding-port-assignment">Finding 38</a>
+          </section>
+          <section class="question" id="question-delayed-revocation">
+            <h3>Delayed Revocation</h3>
+            <p>Can access persist after revocation?<sup><a class="noteref" id="ref-39" href="#note-39" role="doc-noteref" aria-label="Footnote 39">39</a></sup></p>
+            <a href="#finding-delayed-revocation">Finding 39</a>
+          </section>
+          <section class="question" id="question-device-reset-requirement">
+            <h3>Device Reset Requirement</h3>
+            <p>Does attachment require a device the hypervisor can reset?<sup><a class="noteref" id="ref-40" href="#note-40" role="doc-noteref" aria-label="Footnote 40">40</a></sup></p>
+            <a href="#finding-device-reset-requirement">Finding 40</a>
+          </section>
+          <section class="question" id="question-exclusive-device-dependency">
+            <h3>Exclusive Device Dependency</h3>
+            <p>Can one guest prevent another from starting by holding a required device?<sup><a class="noteref" id="ref-41" href="#note-41" role="doc-noteref" aria-label="Footnote 41">41</a></sup></p>
+            <a href="#finding-exclusive-device-dependency">Finding 41</a>
+          </section>
+          <section class="question" id="question-coupled-authority">
+            <h3>Coupled Authority</h3>
+            <p>Does control of one function confer control of another?<sup><a class="noteref" id="ref-42" href="#note-42" role="doc-noteref" aria-label="Footnote 42">42</a></sup></p>
+            <a href="#finding-coupled-authority">Finding 42</a>
+          </section>
+          <section class="question" id="question-unencrypted-boot-partition">
+            <h3>Unencrypted Boot Partition</h3>
+            <p>Can the boot partition remain unencrypted on an otherwise encrypted system disk?<sup><a class="noteref" id="ref-43" href="#note-43" role="doc-noteref" aria-label="Footnote 43">43</a></sup></p>
+            <a href="#finding-unencrypted-boot-partition">Finding 43</a>
+          </section>
+          <section class="question" id="question-volume-rollback">
+            <h3>Volume Rollback</h3>
+            <p>Can one storage volume be restored independently of the others?<sup><a class="noteref" id="ref-44" href="#note-44" role="doc-noteref" aria-label="Footnote 44">44</a></sup></p>
+            <a href="#finding-volume-rollback">Finding 44</a>
+          </section>
+          <section class="question" id="question-substitute-dependencies">
+            <h3>Substitute Dependencies</h3>
+            <p>Can restoration replace a missing dependency with a system default?<sup><a class="noteref" id="ref-45" href="#note-45" role="doc-noteref" aria-label="Footnote 45">45</a></sup></p>
+            <a href="#finding-substitute-dependencies">Finding 45</a>
+          </section>
+          <section class="question" id="question-backup-completeness">
+            <h3>Backup Completeness</h3>
+            <p>Can an incomplete backup pass an integrity check?<sup><a class="noteref" id="ref-46" href="#note-46" role="doc-noteref" aria-label="Footnote 46">46</a></sup></p>
+            <a href="#finding-backup-completeness">Finding 46</a>
+          </section>
+        </section>
+      </article>
+      <h2 id="references">Technical references</h2>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/developer/system/security-design-goals.html#security-design-goals" rel="noreferrer">Qubes OS — Isolation between qubes</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/introduction/faq.html#is-qubes-a-multi-user-system" rel="noreferrer">Qubes OS — The authority of the dom0 user</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/introduction/getting-started.html#the-basics" rel="noreferrer">Qubes OS — The administrative domain and network services</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/developer/system/gui.html#window-content-updates-implementation" rel="noreferrer">Qubes OS — Memory mapping privileges and display buffers</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/advanced-topics/standalones-and-hvms.html#understanding-virtualization-modes" rel="noreferrer">Qubes OS — Device emulation in HVM and PVH</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/developer/system/gui.html#security-markers-on-dom0-windows" rel="noreferrer">Qubes OS — Names and coloured frames on decorated windows</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/developer/services/qrexec.html#policy-files" rel="noreferrer">Qubes OS — Order of qrexec policy rules</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/developer/services/qrexec.html#policy-files" rel="noreferrer">Qubes OS — Unmatched requests from guests</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/developer/services/qrexec.html#specifying-vms-tags-types-targets-etc" rel="noreferrer">Qubes OS — User confirmation and eligible destinations</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/developer/services/qrexec.html#specifying-vms-tags-types-targets-etc" rel="noreferrer">Qubes OS — Policy decisions after target redirection</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
+        </li>
+        <li id="note-11" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/developer/services/qrexec-internals.html#domx-invoke-execution-of-qubes-service-qubes-service-in-domy" rel="noreferrer">Qubes OS — Control messages and the guest-to-guest data channel</a>
+          <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
+        </li>
+        <li id="note-12" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/developer/services/admin-api.html#writing-qrexec-policy-for-admin-api-calls" rel="noreferrer">Qubes OS — Routing a firewall read to the administrative service</a>
+          <a class="backlink" href="#ref-12" aria-label="Back to question 12">↩</a>
+        </li>
+        <li id="note-13" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/how-to-guides/how-to-copy-and-paste-text.html#how-to-copy-and-paste-text" rel="noreferrer">Qubes OS — Transfer from the global clipboard to a local clipboard</a>
+          <a class="backlink" href="#ref-13" aria-label="Back to question 13">↩</a>
+        </li>
+        <li id="note-14" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/how-to-guides/how-to-copy-and-paste-text.html#focus-stealing" rel="noreferrer">Qubes OS — Window focus at the moment of a paste</a>
+          <a class="backlink" href="#ref-14" aria-label="Back to question 14">↩</a>
+        </li>
+        <li id="note-15" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/how-to-guides/how-to-copy-and-move-files.html#security" rel="noreferrer">Qubes OS — Destination restrictions on incoming files</a>
+          <a class="backlink" href="#ref-15" aria-label="Back to question 15">↩</a>
+        </li>
+        <li id="note-16" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/templates/templates.html#templates" rel="noreferrer">Qubes OS — App qube writes and the parent template</a>
+          <a class="backlink" href="#ref-16" aria-label="Back to question 16">↩</a>
+        </li>
+        <li id="note-17" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/templates/templates.html#inheritance-and-persistence" rel="noreferrer">Qubes OS — Persistent paths in app qubes</a>
+          <a class="backlink" href="#ref-17" aria-label="Back to question 17">↩</a>
+        </li>
+        <li id="note-18" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/templates/templates.html#trusting-your-templates" rel="noreferrer">Qubes OS — How compromise spreads through a template</a>
+          <a class="backlink" href="#ref-18" aria-label="Back to question 18">↩</a>
+        </li>
+        <li id="note-19" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/how-to-guides/how-to-update.html#restarting-after-updating" rel="noreferrer">Qubes OS — Applying template updates to running qubes</a>
+          <a class="backlink" href="#ref-19" aria-label="Back to question 19">↩</a>
+        </li>
+        <li id="note-20" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/developer/services/disposablevm-implementation.html#disposable-behavior" rel="noreferrer">Qubes OS — Volume changes in ordinary and named disposables</a>
+          <a class="backlink" href="#ref-20" aria-label="Back to question 20">↩</a>
+        </li>
+        <li id="note-21" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/reference/glossary.html#term-disposable" rel="noreferrer">Qubes OS — Closing the initial application in a disposable</a>
+          <a class="backlink" href="#ref-21" aria-label="Back to question 21">↩</a>
+        </li>
+        <li id="note-22" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/how-to-guides/how-to-use-disposables.html#open-a-file-in-a-disposable-from-app-qube" rel="noreferrer">Qubes OS — Returning saved edits to the original qube</a>
+          <a class="backlink" href="#ref-22" aria-label="Back to question 22">↩</a>
+        </li>
+        <li id="note-23" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/how-to-guides/how-to-use-disposables.html#sanitize-a-file-in-a-disposable-from-app-qube" rel="noreferrer">Qubes OS — Reconstructing a PDF from bitmap data</a>
+          <a class="backlink" href="#ref-23" aria-label="Back to question 23">↩</a>
+        </li>
+        <li id="note-24" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/how-to-guides/how-to-use-disposables.html#faster-disposable-startup-preloading" rel="noreferrer">Qubes OS — Preparing disposables in advance</a>
+          <a class="backlink" href="#ref-24" aria-label="Back to question 24">↩</a>
+        </li>
+        <li id="note-25" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/security-in-qubes/split-gpg-2.html#how-to-split-your-gpg-keys-between-two-qubes" rel="noreferrer">Qubes OS — Delegating private key operations to a separate qube</a>
+          <a class="backlink" href="#ref-25" aria-label="Back to question 25">↩</a>
+        </li>
+        <li id="note-26" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/security-in-qubes/split-gpg-2.html#server-options" rel="noreferrer">Qubes OS — Timed acceptance of signing requests</a>
+          <a class="backlink" href="#ref-26" aria-label="Back to question 26">↩</a>
+        </li>
+        <li id="note-27" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/security-in-qubes/split-gpg-2.html#subkeys-vs-primary-keys" rel="noreferrer">Qubes OS — What the signing service can infer from a hash</a>
+          <a class="backlink" href="#ref-27" aria-label="Back to question 27">↩</a>
+        </li>
+        <li id="note-28" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/reference/glossary.html#term-net-qube" rel="noreferrer">Qubes OS — Running a qube without a network provider</a>
+          <a class="backlink" href="#ref-28" aria-label="Back to question 28">↩</a>
+        </li>
+        <li id="note-29" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/security-in-qubes/firewall.html#understanding-firewalling-in-qubes" rel="noreferrer">Qubes OS — Policy for access to the updates proxy</a>
+          <a class="backlink" href="#ref-29" aria-label="Back to question 29">↩</a>
+        </li>
+        <li id="note-30" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/security-in-qubes/firewall.html#where-are-the-rules" rel="noreferrer">Qubes OS — Where the firewall service enforces rules</a>
+          <a class="backlink" href="#ref-30" aria-label="Back to question 30">↩</a>
+        </li>
+        <li id="note-31" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/projects/core-admin-client/en/stable/manpages/qvm-firewall.html#rule-syntax" rel="noreferrer">Qubes OS — Packet criteria for a qube’s outbound firewall</a>
+          <a class="backlink" href="#ref-31" aria-label="Back to question 31">↩</a>
+        </li>
+        <li id="note-32" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/security-in-qubes/firewall.html#how-to-edit-rules-from-the-qube-itself" rel="noreferrer">Qubes OS — When local startup rules take effect</a>
+          <a class="backlink" href="#ref-32" aria-label="Back to question 32">↩</a>
+        </li>
+        <li id="note-33" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/security-in-qubes/firewall.html#where-are-the-rules" rel="noreferrer">Qubes OS — Rule changes while the firewall service is stopped</a>
+          <a class="backlink" href="#ref-33" aria-label="Back to question 33">↩</a>
+        </li>
+        <li id="note-34" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/security-in-qubes/firewall.html#where-are-the-rules" rel="noreferrer">Qubes OS — New connections while the firewall service is down</a>
+          <a class="backlink" href="#ref-34" aria-label="Back to question 34">↩</a>
+        </li>
+        <li id="note-35" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/security-in-qubes/firewall.html#understanding-firewalling-in-qubes" rel="noreferrer">Qubes OS — When the firewall resolves host names</a>
+          <a class="backlink" href="#ref-35" aria-label="Back to question 35">↩</a>
+        </li>
+        <li id="note-36" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/security-in-qubes/firewall.html#reconnecting-qubes-after-a-net-qube-reboot" rel="noreferrer">Qubes OS — Restoring downstream connections after a provider stops</a>
+          <a class="backlink" href="#ref-36" aria-label="Back to question 36">↩</a>
+        </li>
+        <li id="note-37" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/how-to-guides/how-to-use-pci-devices.html#introduction" rel="noreferrer">Qubes OS — Default PCI controller assignments</a>
+          <a class="backlink" href="#ref-37" aria-label="Back to question 37">↩</a>
+        </li>
+        <li id="note-38" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/projects/core-admin/en/stable/qubes-devices.html#port-assignment" rel="noreferrer">Qubes OS — Automatic attachment by port</a>
+          <a class="backlink" href="#ref-38" aria-label="Back to question 38">↩</a>
+        </li>
+        <li id="note-39" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/projects/core-admin/en/stable/qubes-devices.html#assignment-management" rel="noreferrer">Qubes OS — Removing an assignment from a connected device</a>
+          <a class="backlink" href="#ref-39" aria-label="Back to question 39">↩</a>
+        </li>
+        <li id="note-40" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/security-in-qubes/device-handling-security.html#pci-security" rel="noreferrer">Qubes OS — PCI reset checks before attachment</a>
+          <a class="backlink" href="#ref-40" aria-label="Back to question 40">↩</a>
+        </li>
+        <li id="note-41" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/projects/core-admin/en/stable/qubes-devices.html#pci-devices" rel="noreferrer">Qubes OS — Startup with a required PCI device</a>
+          <a class="backlink" href="#ref-41" aria-label="Back to question 41">↩</a>
+        </li>
+        <li id="note-42" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/security-in-qubes/device-handling-security.html#security-warning-on-usb-input-devices" rel="noreferrer">Qubes OS — System control through a USB input qube</a>
+          <a class="backlink" href="#ref-42" aria-label="Back to question 42">↩</a>
+        </li>
+        <li id="note-43" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/introduction/faq.html#does-qubes-use-full-disk-encryption-fde" rel="noreferrer">Qubes OS — Disk encryption and the boot partition</a>
+          <a class="backlink" href="#ref-43" aria-label="Back to question 43">↩</a>
+        </li>
+        <li id="note-44" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/advanced-topics/volume-backup-revert.html#volume-backup-and-revert" rel="noreferrer">Qubes OS — Reverting a single volume to a retained snapshot</a>
+          <a class="backlink" href="#ref-44" aria-label="Back to question 44">↩</a>
+        </li>
+        <li id="note-45" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/how-to-guides/how-to-back-up-restore-and-migrate.html#restoring-from-a-backup" rel="noreferrer">Qubes OS — Default replacements for missing templates and network qubes</a>
+          <a class="backlink" href="#ref-45" aria-label="Back to question 45">↩</a>
+        </li>
+        <li id="note-46" tabindex="-1">
+          <a class="reference" href="https://doc.qubes-os.org/en/r4.3/user/how-to-guides/how-to-back-up-restore-and-migrate.html#restoring-from-a-backup" rel="noreferrer">Qubes OS — Limits of backup integrity verification</a>
+          <a class="backlink" href="#ref-46" aria-label="Back to question 46">↩</a>
+        </li>
+      </ol>
+      <div class="jumps">
+        <a href="#card">Back to card</a>
+        <a href="#findings">Findings</a>
+        <a href="#questions">Research questions</a>
+      </div>
+    </main>
+    <footer>
+      <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>
+    </footer>
+  </body>
+</html>

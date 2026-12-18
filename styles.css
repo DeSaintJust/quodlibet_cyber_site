@@ -143,3 +143,10 @@ a:focus-visible {
   .statement-page { row-gap: 1rem; }
   .services li { padding-block: .3em; }
 }
+
+/* Keep four rows and the contact link in view on short landscape screens. */
+@media (min-width: 34rem) and (max-height: 22rem) {
+  .statement-page { row-gap: .5rem; }
+  .services ul { grid-template-columns: 1fr minmax(max-content, 1fr); }
+  .services li { padding-block: .15em; }
+}

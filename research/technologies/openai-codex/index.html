@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Security properties of OpenAI Codex across local, remote and cloud tasks, with research questions and technical references.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quodlibet Cyber — OpenAI Codex">
+    <meta property="og:description" content="Security properties of OpenAI Codex across local, remote and cloud tasks, with research questions and technical references.">
+    <title>Quodlibet Cyber — OpenAI Codex</title>
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../../../styles.css?v=77f5caa14ac7">
+    <link rel="stylesheet" href="../cards.css?v=ec9705a7f6bb">
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../" aria-current="true">Research</a>
+    </nav>
+    <main class="technology">
+      <article class="card" id="card" aria-labelledby="name">
+        <div class="overview">
+          <header><span>Quodlibet Cyber</span><span>Record No. 009</span></header>
+          <div class="identity">
+            <h1 id="name">OpenAI Codex</h1>
+          </div>
+          <figure>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390" role="img" aria-labelledby="architecture diagram-desc"
+                 fill="none" stroke="white" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+              <title id="architecture">Network secrets in a Codex Cloud task</title>
+              <desc id="diagram-desc">A program in a cloud task’s virtual machine sends a placeholder. The proxy replaces it with the credential for a permitted HTTPS service on port 443. The hollow and filled diamonds mark the two stages of this request.</desc>
+              <defs>
+                <pattern id="red-hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <path d="M-1 1 1-1M0 4 4 0M3 5 5 3" stroke="#f80000" stroke-width=".8"/>
+                </pattern>
+                <pattern id="grid" width="12" height="6" patternUnits="userSpaceOnUse">
+                  <path d="M0 0 12 6M0 6 12 0" stroke="#868686" stroke-width=".55"/>
+                </pattern>
+                <g id="vents" stroke="#bbb" stroke-width="1.4">
+                  <path d="M0 0v6m4-6v6m4-6v6m4-6v6m4-6v6m4-6v6m4-6v6"/>
+                </g>
+                <g id="unit">
+                  <path fill="black" d="M-64 0 0-32 64 0v22L0 54-64 22Z"/>
+                  <path d="M-64 0 0 32 64 0M0 32v22M-64 5 0 37 64 5"/>
+                  <path d="M-54 0 0-27 54 0 0 27Z" fill="url(#grid)" stroke="#999" stroke-width=".8"/>
+                  <use href="#vents" transform="matrix(1 .5 0 1 -56 14)"/>
+                  <use href="#vents" transform="matrix(1 -.5 0 1 30 27)"/>
+                  <path d="M7 39 23 31v7L7 46Z"/>
+                  <path d="m-23 33 5 2.5m5 2.5 5 2.5" stroke="#f80000" stroke-width="3"/>
+                </g>
+                <path id="packet" d="M-10 0 0-5 10 0 0 5Z" stroke="#f80000" stroke-width="2"/>
+                <circle id="pin" r="2.2" stroke="none" fill="white"/>
+              </defs>
+              <g stroke="#f80000" stroke-width="2.2">
+                <path d="m124 95 118 59M234 212 99 279"/>
+                <path d="m195 129 9 6-12-1m-51 120-9 8 12-2" fill="#f80000" stroke-width="1.2"/>
+                <use href="#packet" x="171" y="118.5" fill="black"/>
+                <use href="#packet" x="171" y="243.3" fill="#f80000"/>
+              </g>
+              <g transform="translate(97 67)">
+                <use href="#unit"/>
+                <path d="M-64 0v-31L0-63l64 32V0M0-63v31" stroke="#aaa" stroke-dasharray="3 4" stroke-width=".9"/>
+                <g transform="matrix(1 .5 0 1 -37 -50)">
+                  <path d="M0 0 6-6H80V44l-6 6H0Z" fill="black"/>
+                  <path d="M0 0H74V50M74 0l6-6M0 11h74"/>
+                  <g stroke="#f80000" stroke-width="2.2">
+                    <path d="M7 5.5h2m5 0h2m5 0h2M9 21l7 5-7 5m13 0h11"/>
+                    <path d="M42 20h22M42 26h13M42 32h19M9 41h30m5 0h7"/>
+                  </g>
+                </g>
+                <path d="M-64-31 0 1 64-31M0 1v31" stroke="#888" stroke-dasharray="3 4" stroke-width=".85"/>
+              </g>
+              <g transform="translate(251 160)">
+                <path fill="black" d="M-63 0 0-31.5 63 0v32L0 63.5-63 32Z"/>
+                <path d="M-63 0 0 31.5 63 0M0 31.5v32M-63 6 0 37.5 63 6"/>
+                <g stroke="#f80000" stroke-width="1.6">
+                  <path d="M-52 0 0-26 52 0 0 26Z" fill="url(#red-hatch)"/>
+                  <path fill="black" d="M-35 0 0-17.5 35 0 0 17.5Z"/>
+                  <g transform="matrix(1 -.5 1 .5 0 0)">
+                    <path d="M-5 3a7 7 0 1 1 0-6H16v6h-5V0H7v3Z" fill="#f80000"/>
+                    <circle cx="-12" cy="0" r="2.5" stroke="none" fill="black"/>
+                  </g>
+                  <path d="M-55 17-9 40v11l-46-23Z" fill="url(#red-hatch)"/>
+                  <path d="M8 44l9-4.5m5-2.5 9-4.5" stroke-width="3"/>
+                </g>
+                <use href="#vents" transform="matrix(.8 -.4 0 1 36 26)"/>
+              </g>
+              <g transform="translate(102 294)">
+                <use href="#unit" y="26"/>
+                <use href="#unit" y="4"/>
+                <use href="#unit" y="-18"/>
+                <g stroke="#f80000" stroke-width="1.5">
+                  <path d="M-29-22 0-36.5 29-22v9L0 1.5-29-13Z" fill="black"/>
+                  <path d="M-29-22 0-7.5 29-22v9L0 1.5v-9" fill="url(#red-hatch)"/>
+                  <path d="M-14-22 0-29 14-22 0-15Z" fill="#f80000"/>
+                </g>
+              </g>
+              <g stroke-width=".95">
+                <path d="M340 42H204l-43 22M16 153h111l37-29M16 201h121l51-25M342 271h-116l-47-23M342 325H201l-35-17"/>
+                <use href="#pin" x="161" y="64"/>
+                <use href="#pin" x="164" y="124"/>
+                <use href="#pin" x="188" y="176"/>
+                <use href="#pin" x="179" y="248"/>
+                <use href="#pin" x="166" y="308"/>
+              </g>
+              <g fill="white" stroke="none" font-size="17">
+                <text x="340" y="34" text-anchor="end">Cloud task VM</text>
+                <text x="16" y="145">Placeholder</text>
+                <text x="16" y="193">Proxy</text>
+                <text x="342" y="263" text-anchor="end">Credential</text>
+                <text x="342" y="317" text-anchor="end">HTTPS service</text>
+                <text x="342" y="347" text-anchor="end" fill="#bbb" font-size="15">Port 443</text>
+              </g>
+            </svg>
+          </figure>
+          <dl class="fields">
+            <div><dt>Abbreviation</dt><dd>Codex</dd></div>
+            <div><dt>Provider</dt><dd>OpenAI</dd></div>
+            <div class="wide"><dt>Category</dt><dd>AI coding agent</dd></div>
+            <div class="wide"><dt>Purpose</dt><dd>Read and edit code, run commands and review changes.</dd></div>
+            <div class="wide"><dt>Principal components</dt><dd>Codex clients, App Server, agent, tools and execution environments</dd></div>
+            <div class="wide"><dt>Research scope</dt><dd>Access to files, credentials and services, approval decisions and audit evidence</dd></div>
+            <div><dt>Operating modes</dt><dd>Local and remote hosts, Cloud and Cloud (Legacy)</dd></div>
+            <div><dt>Review date</dt><dd><time datetime="2026-12-19">19 Dec 2026</time></dd></div>
+          </dl>
+        </div>
+        <section id="findings" aria-label="Findings">
+          <section class="topic" id="execution-environments">
+            <h2>Execution environments</h2>
+            <div class="finding" id="finding-local-working-copies" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In local Worktree mode, Codex creates a second checkout of the project on the developer’s computer.</p>
+              <a href="#question-local-working-copies">Question 1</a>
+            </div>
+            <div class="finding" id="finding-shared-repository-metadata" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Git worktrees for the same project have separate files but share repository data about branches and commits.</p>
+              <a href="#question-shared-repository-metadata">Question 2</a>
+            </div>
+            <div class="finding" id="finding-remote-approval" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With a remote connection, a user can approve a command on a phone for execution on the connected computer.</p>
+              <a href="#question-remote-approval">Question 3</a>
+            </div>
+            <div class="finding" id="finding-separate-task-files" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In current Codex Cloud, each new task starts in its own workspace. Reopening that task on another device continues work in the same workspace.</p>
+              <a href="#question-separate-task-files">Question 4</a>
+            </div>
+            <div class="finding" id="finding-independent-execution" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A task in current Codex Cloud can keep running while the computer that started it is asleep.</p>
+              <a href="#question-independent-execution">Question 5</a>
+            </div>
+          </section>
+          <section class="topic" id="sign-in-and-automation">
+            <h2>Sign-in and automation</h2>
+            <div class="finding" id="finding-shared-login-cache" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When the command-line interface (CLI) and editor extension share a cached login, signing out of either requires a fresh sign-in the next time either starts.</p>
+              <a href="#question-shared-login-cache">Question 6</a>
+            </div>
+            <div class="finding" id="finding-credential-store-fallback" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In automatic storage mode, the CLI falls back to an auth.json file if it cannot use the operating system’s credential store.</p>
+              <a href="#question-credential-store-fallback">Question 7</a>
+            </div>
+            <div class="finding" id="finding-workspace-restriction" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With a required ChatGPT workspace ID, Codex signs out a user whose active ChatGPT credentials belong to another workspace and exits.</p>
+              <a href="#question-workspace-restriction">Question 8</a>
+            </div>
+            <div class="finding" id="finding-automation-identity" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In supported Business and Enterprise workspaces, a local job using a personal Codex access token runs as the workspace member who created it.</p>
+              <a href="#question-automation-identity">Question 9</a>
+            </div>
+            <div class="finding" id="finding-token-reactivation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Removing a member’s local Codex permission suspends their active Codex tokens. Restoring it reactivates tokens that remain valid.</p>
+              <a href="#question-token-reactivation">Question 10</a>
+            </div>
+            <div class="finding" id="finding-prospective-token-limits" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a workspace owner shortens the maximum lifetime for new access tokens, existing tokens retain their original validity periods.</p>
+              <a href="#question-prospective-token-limits">Question 11</a>
+            </div>
+          </section>
+          <section class="topic" id="project-instructions-and-trust">
+            <h2>Project instructions and trust</h2>
+            <div class="finding" id="finding-nested-instructions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When Codex loads project instructions, guidance nearer the working directory takes precedence over earlier guidance from the project root.</p>
+              <a href="#question-nested-instructions">Question 12</a>
+            </div>
+            <div class="finding" id="finding-instruction-size-limit" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When loading AGENTS.md files, Codex stops adding instructions at a combined size limit of 32 KiB by default.</p>
+              <a href="#question-instruction-size-limit">Question 13</a>
+            </div>
+            <div class="finding" id="finding-project-configuration-trust" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Local CLI and editor sessions ignore project .codex configuration layers unless the project is trusted.</p>
+              <a href="#question-project-configuration-trust">Question 14</a>
+            </div>
+            <div class="finding" id="finding-persistent-project-trust" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A local codex exec run can save the operator’s decision to trust a project even when ephemeral mode prevents it from saving the session to disk.</p>
+              <a href="#question-persistent-project-trust">Question 15</a>
+            </div>
+            <div class="finding" id="finding-instruction-sources" data-kind="contingent">
+              <span>Contingent</span>
+              <p>The Codex App Server returns the paths of loaded instruction files when a client starts, resumes or forks a thread.</p>
+              <a href="#question-instruction-sources">Question 16</a>
+            </div>
+          </section>
+          <section class="topic" id="local-file-access">
+            <h2>Local file access</h2>
+            <div class="finding" id="finding-command-sandbox" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When the local sandbox is active, its restrictions apply to commands Codex starts, including test runners and package managers.</p>
+              <a href="#question-command-sandbox">Question 17</a>
+            </div>
+            <div class="finding" id="finding-read-scope" data-kind="contingent">
+              <span>Contingent</span>
+              <p>By default, the App Server’s workspace-write policy lets commands read files outside the directories they can change, subject to operating system permissions.</p>
+              <a href="#question-read-scope">Question 18</a>
+            </div>
+            <div class="finding" id="finding-protected-subdirectories" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In the default workspace-write sandbox, .git and the existing .agents, .codex and .aws directories at each writable root are read-only.</p>
+              <a href="#question-protected-subdirectories">Question 19</a>
+            </div>
+            <div class="finding" id="finding-interface-permissions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On native Windows, a managed read denial restricts direct file tools. It does not apply to reads by shell subprocesses.</p>
+              <a href="#question-interface-permissions">Question 20</a>
+            </div>
+            <div class="finding" id="finding-deferred-execution" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A local profile that permits script edits lets Codex change a file that a user or another tool may later run outside the sandbox.</p>
+              <a href="#question-deferred-execution">Question 21</a>
+            </div>
+            <div class="finding" id="finding-user-command-privileges" data-kind="contingent">
+              <span>Contingent</span>
+              <p>The App Server runs an explicit user shell command submitted through thread/shellCommand outside the thread’s sandbox.</p>
+              <a href="#question-user-command-privileges">Question 22</a>
+            </div>
+          </section>
+          <section class="topic" id="approval-decisions">
+            <h2>Approval decisions</h2>
+            <div class="finding" id="finding-independent-sandbox-limits" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Setting the local approval policy to “never” suppresses prompts even in a read-only sandbox. Commands remain subject to that sandbox.</p>
+              <a href="#question-independent-sandbox-limits">Question 23</a>
+            </div>
+            <div class="finding" id="finding-interactive-approval" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a connected app call that can change data, the App Server can ask the user for permission. Declining prevents the call.</p>
+              <a href="#question-interactive-approval">Question 24</a>
+            </div>
+            <div class="finding" id="finding-automated-approval" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Auto-review and an interactive approval policy, Codex sends eligible requests to a separate AI reviewer for a decision.</p>
+              <a href="#question-automated-approval">Question 25</a>
+            </div>
+            <div class="finding" id="finding-review-timeout" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If the automatic reviewer times out, Codex blocks the action even when it would otherwise be legitimate.</p>
+              <a href="#question-review-timeout">Question 26</a>
+            </div>
+            <div class="finding" id="finding-fresh-approval-on-retry" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In Codex CLI 0.179.0, retrying a sandboxed command without its sandbox restrictions requires separate approval.</p>
+              <a href="#question-fresh-approval-on-retry">Question 27</a>
+            </div>
+            <div class="finding" id="finding-bounded-permission-grants" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a request from the built-in permissions tool, the App Server ignores permissions the client returns beyond those requested.</p>
+              <a href="#question-bounded-permission-grants">Question 28</a>
+            </div>
+            <div class="finding" id="finding-session-grants" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An App Server client can extend a file or network grant to later turns by selecting session scope. The default grant ends with the turn.</p>
+              <a href="#question-session-grants">Question 29</a>
+            </div>
+            <div class="finding" id="finding-grouped-network-approval" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For managed network access, the App Server can group concurrent requests for the same host, protocol and port under one approval.</p>
+              <a href="#question-grouped-network-approval">Question 30</a>
+            </div>
+          </section>
+          <section class="topic" id="command-rules-and-delegation">
+            <h2>Command rules and delegation</h2>
+            <div class="finding" id="finding-argument-restrictions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A local command rule can forbid a request to run a program outside the sandbox when its arguments match a particular subcommand.</p>
+              <a href="#question-argument-restrictions">Question 31</a>
+            </div>
+            <div class="finding" id="finding-prohibition-precedence" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If several command rules match the same request to run outside the sandbox, a prohibition overrides both permission and a request for approval.</p>
+              <a href="#question-prohibition-precedence">Question 32</a>
+            </div>
+            <div class="finding" id="finding-compound-command-checks" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When asked to run a simple shell sequence outside the sandbox, Codex checks each command separately if the sequence uses only literal words and supported operators.</p>
+              <a href="#question-compound-command-checks">Question 33</a>
+            </div>
+            <div class="finding" id="finding-persistent-command-approval" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Adding a command to the terminal interface’s allowlist saves a rule that can authorise later runs outside the sandbox without another prompt.</p>
+              <a href="#question-persistent-command-approval">Question 34</a>
+            </div>
+            <div class="finding" id="finding-subagent-permissions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When local Codex delegates work, a subagent inherits the parent turn’s sandbox. A custom agent file cannot assign a different sandbox.</p>
+              <a href="#question-subagent-permissions">Question 35</a>
+            </div>
+            <div class="finding" id="finding-unattended-approval-failure" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a subagent needs fresh approval and the workflow cannot present the request, the action fails and the parent receives the error.</p>
+              <a href="#question-unattended-approval-failure">Question 36</a>
+            </div>
+            <div class="finding" id="finding-selective-agent-stop" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When several subagents are working on a task, the user can ask Codex to stop one of them individually.</p>
+              <a href="#question-selective-agent-stop">Question 37</a>
+            </div>
+          </section>
+          <section class="topic" id="tools-and-hooks">
+            <h2>Tools and hooks</h2>
+            <div class="finding" id="finding-external-tool-processes" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A local Model Context Protocol (MCP) server communicating over standard input and output runs outside the command sandbox.</p>
+              <a href="#question-external-tool-processes">Question 38</a>
+            </div>
+            <div class="finding" id="finding-tool-server-identity" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With a managed MCP allowlist, a local server using standard input and output must match an approved name and command.</p>
+              <a href="#question-tool-server-identity">Question 39</a>
+            </div>
+            <div class="finding" id="finding-cached-tool-discovery" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When configured to accept a valid cached catalogue for a required MCP server, Codex can start without a live connection. Calling a tool still requires one.</p>
+              <a href="#question-cached-tool-discovery">Question 40</a>
+            </div>
+            <div class="finding" id="finding-hook-trust-renewal" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Under normal local trust checks, Codex skips a changed, unmanaged hook until the user trusts its new definition.</p>
+              <a href="#question-hook-trust-renewal">Question 41</a>
+            </div>
+            <div class="finding" id="finding-tool-argument-revision" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A synchronous PreToolUse hook can replace the input to a supported local tool call before it runs.</p>
+              <a href="#question-tool-argument-revision">Question 42</a>
+            </div>
+            <div class="finding" id="finding-tool-hook-coverage" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Local tool hooks see MCP calls from the model. A direct call from an MCP app widget skips those hooks.</p>
+              <a href="#question-tool-hook-coverage">Question 43</a>
+            </div>
+          </section>
+          <section class="topic" id="command-networking">
+            <h2>Command networking</h2>
+            <div class="finding" id="finding-unenforced-network-rules" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If command networking is enabled without an active proxy, Codex can accept domain rules in a local permission profile while commands connect directly.</p>
+              <a href="#question-unenforced-network-rules">Question 44</a>
+            </div>
+            <div class="finding" id="finding-private-address-filtering" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With the local proxy’s default private network restrictions, a hostname that resolves to a private address remains blocked even if it matches an allow rule.</p>
+              <a href="#question-private-address-filtering">Question 45</a>
+            </div>
+            <div class="finding" id="finding-independent-web-search" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A local Codex session can use hosted web search even when its sandbox blocks outbound connections from commands.</p>
+              <a href="#question-independent-web-search">Question 46</a>
+            </div>
+            <div class="finding" id="finding-cumulative-policies" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Where Codex Cloud applies the managed command proxy, allowing a domain in the organisation’s policy still leaves the environment’s internet restrictions in force.</p>
+              <a href="#question-cumulative-policies">Question 47</a>
+            </div>
+            <div class="finding" id="finding-independent-private-networking" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Restricting public internet access in current Codex Cloud leaves a configured virtual private network (VPN) available to the task.</p>
+              <a href="#question-independent-private-networking">Question 48</a>
+            </div>
+            <div class="finding" id="finding-shared-vpn-identity" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Tasks in the same shared Cloud environment use its configured Tailscale identity to reach private services.</p>
+              <a href="#question-shared-vpn-identity">Question 49</a>
+            </div>
+          </section>
+          <section class="topic" id="cloud-credentials">
+            <h2>Cloud credentials</h2>
+            <div class="finding" id="finding-proxy-credential-substitution" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a network secret in current Codex Cloud, the program receives a placeholder. The proxy inserts the credential for an allowed HTTPS destination on port 443 during setup or a task.</p>
+              <a href="#question-proxy-credential-substitution">Question 50</a>
+            </div>
+            <div class="finding" id="finding-automatic-destination-access" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In current Codex Cloud, saving an environment-owned network secret adds its destinations to the environment’s restricted internet access list.</p>
+              <a href="#question-automatic-destination-access">Question 51</a>
+            </div>
+            <div class="finding" id="finding-personal-credentials" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A shared Cloud environment can require each user to supply a credential from their personal vault. Other users share the setup without receiving that credential.</p>
+              <a href="#question-personal-credentials">Question 52</a>
+            </div>
+            <div class="finding" id="finding-task-identity" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For supported OpenID Connect connections, the configured identity determines a Cloud task’s access to cloud resources. The operator’s personal provider permissions do not transfer.</p>
+              <a href="#question-task-identity">Question 53</a>
+            </div>
+            <div class="finding" id="finding-tunnel-credential-handling" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a TCP connection through the Cloud VPN’s CONNECT proxy, the client must supply any credentials the service requires. The tunnel does not substitute network secrets.</p>
+              <a href="#question-tunnel-credential-handling">Question 54</a>
+            </div>
+          </section>
+          <section class="topic" id="cloud-workspaces-and-repositories">
+            <h2>Cloud workspaces and repositories</h2>
+            <div class="finding" id="finding-separate-environment-administration" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An Enterprise member can use a shared Codex Cloud environment without the separate permission to manage workspace environments.</p>
+              <a href="#question-separate-environment-administration">Question 55</a>
+            </div>
+            <div class="finding" id="finding-repository-restrictions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With restricted internet access, a Cloud environment can limit Git and GitHub CLI access to selected GitHub repositories. The user’s GitHub permissions still apply.</p>
+              <a href="#question-repository-restrictions">Question 56</a>
+            </div>
+            <div class="finding" id="finding-connector-suspension" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Enabling the selected-repository limit in a Cloud environment disables the GitHub connector in its chats, even for selected repositories.</p>
+              <a href="#question-connector-suspension">Question 57</a>
+            </div>
+            <div class="finding" id="finding-retained-task-files" data-kind="contingent">
+              <span>Contingent</span>
+              <p>After an owner republishes a Cloud environment, existing tasks keep their own files and installed tools. New tasks start from the updated setup.</p>
+              <a href="#question-retained-task-files">Question 58</a>
+            </div>
+            <div class="finding" id="finding-task-recovery-window" data-kind="contingent">
+              <span>Contingent</span>
+              <p>By default, current Codex Cloud can recover saved virtual machine state for up to seven days from the last turn start or task resumption.</p>
+              <a href="#question-task-recovery-window">Question 59</a>
+            </div>
+            <div class="finding" id="finding-delayed-revocation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Where a Cloud task supports Secure Shell (SSH) access, switching it off can leave existing connections active.</p>
+              <a href="#question-delayed-revocation">Question 60</a>
+            </div>
+          </section>
+          <section class="topic" id="legacy-cloud-integrations">
+            <h2>Legacy cloud integrations</h2>
+            <div class="finding" id="finding-setup-secret-removal" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In Codex Cloud (Legacy), configured secrets are available to setup scripts and removed before the agent phase. Ordinary environment variables remain available.</p>
+              <a href="#question-setup-secret-removal">Question 61</a>
+            </div>
+            <div class="finding" id="finding-phase-network-controls" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Codex Cloud (Legacy) gives setup scripts internet access. The agent phase starts with internet access off by default.</p>
+              <a href="#question-phase-network-controls">Question 62</a>
+            </div>
+            <div class="finding" id="finding-shared-setup-cache" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In Business and Enterprise workspaces, Codex Cloud (Legacy) shares the environment’s setup cache across users with access to that environment.</p>
+              <a href="#question-shared-setup-cache">Question 63</a>
+            </div>
+          </section>
+          <section class="topic" id="managed-policy-and-monitoring">
+            <h2>Managed policy and monitoring</h2>
+            <div class="finding" id="finding-permission-profile-limits" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When an administrator lists permitted profiles, Codex rejects omitted profiles, including built-in profiles added in later versions.</p>
+              <a href="#question-permission-profile-limits">Question 64</a>
+            </div>
+            <div class="finding" id="finding-policy-loading-failure" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a local client loads cloud-managed requirements after ChatGPT sign-in, it reports an error if retrieval fails and no valid copy is cached for that identity.</p>
+              <a href="#question-policy-loading-failure">Question 65</a>
+            </div>
+            <div class="finding" id="finding-delayed-intervention" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With GPT-6 Astra, safety monitoring runs asynchronously. Codex can pause a task after the activity that triggered the intervention.</p>
+              <a href="#question-delayed-intervention">Question 66</a>
+            </div>
+            <div class="finding" id="finding-inherited-logging-settings" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In Codex CLI and the macOS desktop app, a managed OpenTelemetry log exporter overrides the exporter a local administrator selects in the client configuration.</p>
+              <a href="#question-inherited-logging-settings">Question 67</a>
+            </div>
+            <div class="finding" id="finding-approval-records" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With OpenTelemetry export enabled, Codex tool decision events can identify whether configuration or the user determined the outcome.</p>
+              <a href="#question-approval-records">Question 68</a>
+            </div>
+            <div class="finding" id="finding-command-output-omission" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In Enterprise Agent Traces, a shell command observed on the cloud computer can appear without its result.</p>
+              <a href="#question-command-output-omission">Question 69</a>
+            </div>
+            <div class="finding" id="finding-trace-availability" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For supported Enterprise cloud tasks, OpenAI starts constructing Agent Traces only after the turn ends. An investigation during the turn can lack that evidence.</p>
+              <a href="#question-trace-availability">Question 70</a>
+            </div>
+          </section>
+          <section class="topic" id="resumption-and-recovery">
+            <h2>Resumption and recovery</h2>
+            <div class="finding" id="finding-resumed-permissions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>By default, resuming a saved local CLI automation session reuses the session’s sandbox permissions and workspace roots.</p>
+              <a href="#question-resumed-permissions">Question 71</a>
+            </div>
+            <div class="finding" id="finding-independent-file-changes" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a persistent thread with paginated history, the App Server’s thread/revert operation removes the selected turn and later turns while leaving local edits intact.</p>
+              <a href="#question-independent-file-changes">Question 72</a>
+            </div>
+          </section>
+        </section>
+        <section id="questions" aria-labelledby="questions-title">
+          <div class="section-intro">
+            <h2 id="questions-title">Research questions</h2>
+            <div>
+              <p>Each question tests whether a property is present.</p>
+              <div class="jumps">
+                <a href="#findings">Findings</a>
+                <a href="#references">Technical references</a>
+              </div>
+            </div>
+          </div>
+          <section class="question" id="question-local-working-copies">
+            <h3>Local Working Copies</h3>
+            <p>Does the developer’s device receive a working copy of the source?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
+            <a href="#finding-local-working-copies">Finding 1</a>
+          </section>
+          <section class="question" id="question-shared-repository-metadata">
+            <h3>Shared Repository Metadata</h3>
+            <p>Can separate working copies share branch references?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+            <a href="#finding-shared-repository-metadata">Finding 2</a>
+          </section>
+          <section class="question" id="question-remote-approval">
+            <h3>Remote Approval</h3>
+            <p>Can a user approve an action from a device other than the one running it?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+            <a href="#finding-remote-approval">Finding 3</a>
+          </section>
+          <section class="question" id="question-separate-task-files">
+            <h3>Separate Task Files</h3>
+            <p>Does each hosted task have its own working files?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+            <a href="#finding-separate-task-files">Finding 4</a>
+          </section>
+          <section class="question" id="question-independent-execution">
+            <h3>Independent Execution</h3>
+            <p>Can a task keep running while the initiating computer sleeps?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+            <a href="#finding-independent-execution">Finding 5</a>
+          </section>
+          <section class="question" id="question-shared-login-cache">
+            <h3>Shared Login Cache</h3>
+            <p>Can signing out of one client require a fresh sign-in to another?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+            <a href="#finding-shared-login-cache">Finding 6</a>
+          </section>
+          <section class="question" id="question-credential-store-fallback">
+            <h3>Credential Store Fallback</h3>
+            <p>Can a client save credentials to a file when the system credential store is unavailable?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+            <a href="#finding-credential-store-fallback">Finding 7</a>
+          </section>
+          <section class="question" id="question-workspace-restriction">
+            <h3>Workspace Restriction</h3>
+            <p>Can an administrator restrict sign-in to one workspace?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+            <a href="#finding-workspace-restriction">Finding 8</a>
+          </section>
+          <section class="question" id="question-automation-identity">
+            <h3>Automation Identity</h3>
+            <p>Can a scheduled job act under the identity of the person who created its token?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+            <a href="#finding-automation-identity">Finding 9</a>
+          </section>
+          <section class="question" id="question-token-reactivation">
+            <h3>Token Reactivation</h3>
+            <p>Can restoring a user’s permission reactivate an existing access token?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
+            <a href="#finding-token-reactivation">Finding 10</a>
+          </section>
+          <section class="question" id="question-prospective-token-limits">
+            <h3>Prospective Token Limits</h3>
+            <p>Can existing tokens keep their expiry dates when the maximum lifetime falls?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
+            <a href="#finding-prospective-token-limits">Finding 11</a>
+          </section>
+          <section class="question" id="question-nested-instructions">
+            <h3>Nested Instructions</h3>
+            <p>Can instructions in a subdirectory override guidance from the project root?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
+            <a href="#finding-nested-instructions">Finding 12</a>
+          </section>
+          <section class="question" id="question-instruction-size-limit">
+            <h3>Instruction Size Limit</h3>
+            <p>Can a size limit exclude later instruction files from an agent’s prompt?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
+            <a href="#finding-instruction-size-limit">Finding 13</a>
+          </section>
+          <section class="question" id="question-project-configuration-trust">
+            <h3>Project Configuration Trust</h3>
+            <p>Does loading project settings require trust in the project?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
+            <a href="#finding-project-configuration-trust">Finding 14</a>
+          </section>
+          <section class="question" id="question-persistent-project-trust">
+            <h3>Persistent Project Trust</h3>
+            <p>Can project trust survive a run that saves no session transcript?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
+            <a href="#finding-persistent-project-trust">Finding 15</a>
+          </section>
+          <section class="question" id="question-instruction-sources">
+            <h3>Instruction Sources</h3>
+            <p>Can a client identify which instruction files an agent loaded?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
+            <a href="#finding-instruction-sources">Finding 16</a>
+          </section>
+          <section class="question" id="question-command-sandbox">
+            <h3>Command Sandbox</h3>
+            <p>Does the agent’s sandbox apply to the commands it starts?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
+            <a href="#finding-command-sandbox">Finding 17</a>
+          </section>
+          <section class="question" id="question-read-scope">
+            <h3>Read Scope</h3>
+            <p>Can a command read files outside the directories it can change?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
+            <a href="#finding-read-scope">Finding 18</a>
+          </section>
+          <section class="question" id="question-protected-subdirectories">
+            <h3>Protected Subdirectories</h3>
+            <p>Can selected directories stay read-only inside a writable workspace?<sup><a class="noteref" id="ref-19" href="#note-19" role="doc-noteref" aria-label="Footnote 19">19</a></sup></p>
+            <a href="#finding-protected-subdirectories">Finding 19</a>
+          </section>
+          <section class="question" id="question-interface-permissions">
+            <h3>Interface Permissions</h3>
+            <p>Can two interfaces enforce different permissions for the same control?<sup><a class="noteref" id="ref-20" href="#note-20" role="doc-noteref" aria-label="Footnote 20">20</a></sup></p>
+            <a href="#finding-interface-permissions">Finding 20</a>
+          </section>
+          <section class="question" id="question-deferred-execution">
+            <h3>Deferred Execution</h3>
+            <p>Can a script edited inside a sandbox later run outside it?<sup><a class="noteref" id="ref-21" href="#note-21" role="doc-noteref" aria-label="Footnote 21">21</a></sup></p>
+            <a href="#finding-deferred-execution">Finding 21</a>
+          </section>
+          <section class="question" id="question-user-command-privileges">
+            <h3>User Command Privileges</h3>
+            <p>Can a user’s own shell command run outside the agent’s sandbox in the same conversation?<sup><a class="noteref" id="ref-22" href="#note-22" role="doc-noteref" aria-label="Footnote 22">22</a></sup></p>
+            <a href="#finding-user-command-privileges">Finding 22</a>
+          </section>
+          <section class="question" id="question-independent-sandbox-limits">
+            <h3>Independent Sandbox Limits</h3>
+            <p>Can a client suppress approval prompts while keeping its sandbox read-only?<sup><a class="noteref" id="ref-23" href="#note-23" role="doc-noteref" aria-label="Footnote 23">23</a></sup></p>
+            <a href="#finding-independent-sandbox-limits">Finding 23</a>
+          </section>
+          <section class="question" id="question-interactive-approval">
+            <h3>Interactive Approval</h3>
+            <p>Can a service call require the user’s approval?<sup><a class="noteref" id="ref-24" href="#note-24" role="doc-noteref" aria-label="Footnote 24">24</a></sup></p>
+            <a href="#finding-interactive-approval">Finding 24</a>
+          </section>
+          <section class="question" id="question-automated-approval">
+            <h3>Automated Approval</h3>
+            <p>Can a separate agent authorise an action before it runs?<sup><a class="noteref" id="ref-25" href="#note-25" role="doc-noteref" aria-label="Footnote 25">25</a></sup></p>
+            <a href="#finding-automated-approval">Finding 25</a>
+          </section>
+          <section class="question" id="question-review-timeout">
+            <h3>Review Timeout</h3>
+            <p>Does a review timeout prevent the requested action from running?<sup><a class="noteref" id="ref-26" href="#note-26" role="doc-noteref" aria-label="Footnote 26">26</a></sup></p>
+            <a href="#finding-review-timeout">Finding 26</a>
+          </section>
+          <section class="question" id="question-fresh-approval-on-retry">
+            <h3>Fresh Approval on Retry</h3>
+            <p>Does retrying a command outside its original sandbox require a separate approval?<sup><a class="noteref" id="ref-27" href="#note-27" role="doc-noteref" aria-label="Footnote 27">27</a></sup></p>
+            <a href="#finding-fresh-approval-on-retry">Finding 27</a>
+          </section>
+          <section class="question" id="question-bounded-permission-grants">
+            <h3>Bounded Permission Grants</h3>
+            <p>Does a permission request limit what the approving client can grant?<sup><a class="noteref" id="ref-28" href="#note-28" role="doc-noteref" aria-label="Footnote 28">28</a></sup></p>
+            <a href="#finding-bounded-permission-grants">Finding 28</a>
+          </section>
+          <section class="question" id="question-session-grants">
+            <h3>Session Grants</h3>
+            <p>Can one permission grant cover later turns in the same conversation?<sup><a class="noteref" id="ref-29" href="#note-29" role="doc-noteref" aria-label="Footnote 29">29</a></sup></p>
+            <a href="#finding-session-grants">Finding 29</a>
+          </section>
+          <section class="question" id="question-grouped-network-approval">
+            <h3>Grouped Network Approval</h3>
+            <p>Can one approval release several pending connections to the same destination?<sup><a class="noteref" id="ref-30" href="#note-30" role="doc-noteref" aria-label="Footnote 30">30</a></sup></p>
+            <a href="#finding-grouped-network-approval">Finding 30</a>
+          </section>
+          <section class="question" id="question-argument-restrictions">
+            <h3>Argument Restrictions</h3>
+            <p>Can the value of a tool argument determine whether a call is allowed?<sup><a class="noteref" id="ref-31" href="#note-31" role="doc-noteref" aria-label="Footnote 31">31</a></sup></p>
+            <a href="#finding-argument-restrictions">Finding 31</a>
+          </section>
+          <section class="question" id="question-prohibition-precedence">
+            <h3>Prohibition Precedence</h3>
+            <p>Does a matching prohibition override a permission for the same action?<sup><a class="noteref" id="ref-32" href="#note-32" role="doc-noteref" aria-label="Footnote 32">32</a></sup></p>
+            <a href="#finding-prohibition-precedence">Finding 32</a>
+          </section>
+          <section class="question" id="question-compound-command-checks">
+            <h3>Compound Command Checks</h3>
+            <p>Can a policy check each command in a sequence separately?<sup><a class="noteref" id="ref-33" href="#note-33" role="doc-noteref" aria-label="Footnote 33">33</a></sup></p>
+            <a href="#finding-compound-command-checks">Finding 33</a>
+          </section>
+          <section class="question" id="question-persistent-command-approval">
+            <h3>Persistent Command Approval</h3>
+            <p>Can approving a command prefix remove prompts in future sessions?<sup><a class="noteref" id="ref-34" href="#note-34" role="doc-noteref" aria-label="Footnote 34">34</a></sup></p>
+            <a href="#finding-persistent-command-approval">Finding 34</a>
+          </section>
+          <section class="question" id="question-subagent-permissions">
+            <h3>Subagent Permissions</h3>
+            <p>Does a delegated agent inherit the parent’s sandbox restrictions?<sup><a class="noteref" id="ref-35" href="#note-35" role="doc-noteref" aria-label="Footnote 35">35</a></sup></p>
+            <a href="#finding-subagent-permissions">Finding 35</a>
+          </section>
+          <section class="question" id="question-unattended-approval-failure">
+            <h3>Unattended Approval Failure</h3>
+            <p>Can lack of an interactive approval channel prevent a delegated action?<sup><a class="noteref" id="ref-36" href="#note-36" role="doc-noteref" aria-label="Footnote 36">36</a></sup></p>
+            <a href="#finding-unattended-approval-failure">Finding 36</a>
+          </section>
+          <section class="question" id="question-selective-agent-stop">
+            <h3>Selective Agent Stop</h3>
+            <p>Can one agent be stopped while others in the same session continue running?<sup><a class="noteref" id="ref-37" href="#note-37" role="doc-noteref" aria-label="Footnote 37">37</a></sup></p>
+            <a href="#finding-selective-agent-stop">Finding 37</a>
+          </section>
+          <section class="question" id="question-external-tool-processes">
+            <h3>External Tool Processes</h3>
+            <p>Can a local tool server run outside the agent’s command sandbox?<sup><a class="noteref" id="ref-38" href="#note-38" role="doc-noteref" aria-label="Footnote 38">38</a></sup></p>
+            <a href="#finding-external-tool-processes">Finding 38</a>
+          </section>
+          <section class="question" id="question-tool-server-identity">
+            <h3>Tool Server Identity</h3>
+            <p>Can a client require a tool server’s name and launch command to match an approved entry?<sup><a class="noteref" id="ref-39" href="#note-39" role="doc-noteref" aria-label="Footnote 39">39</a></sup></p>
+            <a href="#finding-tool-server-identity">Finding 39</a>
+          </section>
+          <section class="question" id="question-cached-tool-discovery">
+            <h3>Cached Tool Discovery</h3>
+            <p>Can a client start with a required tool server offline by using a cached catalogue?<sup><a class="noteref" id="ref-40" href="#note-40" role="doc-noteref" aria-label="Footnote 40">40</a></sup></p>
+            <a href="#finding-cached-tool-discovery">Finding 40</a>
+          </section>
+          <section class="question" id="question-hook-trust-renewal">
+            <h3>Hook Trust Renewal</h3>
+            <p>Can changing a hook definition suspend it until someone reviews it again?<sup><a class="noteref" id="ref-41" href="#note-41" role="doc-noteref" aria-label="Footnote 41">41</a></sup></p>
+            <a href="#finding-hook-trust-renewal">Finding 41</a>
+          </section>
+          <section class="question" id="question-tool-argument-revision">
+            <h3>Tool Argument Revision</h3>
+            <p>Can a hook change a tool’s arguments before execution?<sup><a class="noteref" id="ref-42" href="#note-42" role="doc-noteref" aria-label="Footnote 42">42</a></sup></p>
+            <a href="#finding-tool-argument-revision">Finding 42</a>
+          </section>
+          <section class="question" id="question-tool-hook-coverage">
+            <h3>Tool Hook Coverage</h3>
+            <p>Can the same tool receive calls through an interface that skips the agent’s hooks?<sup><a class="noteref" id="ref-43" href="#note-43" role="doc-noteref" aria-label="Footnote 43">43</a></sup></p>
+            <a href="#finding-tool-hook-coverage">Finding 43</a>
+          </section>
+          <section class="question" id="question-unenforced-network-rules">
+            <h3>Unenforced Network Rules</h3>
+            <p>Can a system accept network rules without enforcing them?<sup><a class="noteref" id="ref-44" href="#note-44" role="doc-noteref" aria-label="Footnote 44">44</a></sup></p>
+            <a href="#finding-unenforced-network-rules">Finding 44</a>
+          </section>
+          <section class="question" id="question-private-address-filtering">
+            <h3>Private Address Filtering</h3>
+            <p>Can a proxy block an allowed hostname because it resolves to a private address?<sup><a class="noteref" id="ref-45" href="#note-45" role="doc-noteref" aria-label="Footnote 45">45</a></sup></p>
+            <a href="#finding-private-address-filtering">Finding 45</a>
+          </section>
+          <section class="question" id="question-independent-web-search">
+            <h3>Independent Web Search</h3>
+            <p>Can an agent search the web while its shell commands lack network access?<sup><a class="noteref" id="ref-46" href="#note-46" role="doc-noteref" aria-label="Footnote 46">46</a></sup></p>
+            <a href="#finding-independent-web-search">Finding 46</a>
+          </section>
+          <section class="question" id="question-cumulative-policies">
+            <h3>Cumulative Policies</h3>
+            <p>Does access require compliance with all applicable policies in force?<sup><a class="noteref" id="ref-47" href="#note-47" role="doc-noteref" aria-label="Footnote 47">47</a></sup></p>
+            <a href="#finding-cumulative-policies">Finding 47</a>
+          </section>
+          <section class="question" id="question-independent-private-networking">
+            <h3>Independent Private Networking</h3>
+            <p>Can a hosted task retain private network access when public internet access is restricted?<sup><a class="noteref" id="ref-48" href="#note-48" role="doc-noteref" aria-label="Footnote 48">48</a></sup></p>
+            <a href="#finding-independent-private-networking">Finding 48</a>
+          </section>
+          <section class="question" id="question-shared-vpn-identity">
+            <h3>Shared VPN Identity</h3>
+            <p>Can tasks started by different users share a VPN identity?<sup><a class="noteref" id="ref-49" href="#note-49" role="doc-noteref" aria-label="Footnote 49">49</a></sup></p>
+            <a href="#finding-shared-vpn-identity">Finding 49</a>
+          </section>
+          <section class="question" id="question-proxy-credential-substitution">
+            <h3>Proxy Credential Substitution</h3>
+            <p>Can a proxy supply a credential without revealing it to the requesting program?<sup><a class="noteref" id="ref-50" href="#note-50" role="doc-noteref" aria-label="Footnote 50">50</a></sup></p>
+            <a href="#finding-proxy-credential-substitution">Finding 50</a>
+          </section>
+          <section class="question" id="question-automatic-destination-access">
+            <h3>Automatic Destination Access</h3>
+            <p>Can storing a credential add its destination to a network allowlist?<sup><a class="noteref" id="ref-51" href="#note-51" role="doc-noteref" aria-label="Footnote 51">51</a></sup></p>
+            <a href="#finding-automatic-destination-access">Finding 51</a>
+          </section>
+          <section class="question" id="question-personal-credentials">
+            <h3>Personal Credentials</h3>
+            <p>Can users share a task environment while supplying separate credentials?<sup><a class="noteref" id="ref-52" href="#note-52" role="doc-noteref" aria-label="Footnote 52">52</a></sup></p>
+            <a href="#finding-personal-credentials">Finding 52</a>
+          </section>
+          <section class="question" id="question-task-identity">
+            <h3>Task Identity</h3>
+            <p>Can a task use cloud permissions independent of its operator’s personal permissions?<sup><a class="noteref" id="ref-53" href="#note-53" role="doc-noteref" aria-label="Footnote 53">53</a></sup></p>
+            <a href="#finding-task-identity">Finding 53</a>
+          </section>
+          <section class="question" id="question-tunnel-credential-handling">
+            <h3>Tunnel Credential Handling</h3>
+            <p>Can a tunnel leave service authentication to the client?<sup><a class="noteref" id="ref-54" href="#note-54" role="doc-noteref" aria-label="Footnote 54">54</a></sup></p>
+            <a href="#finding-tunnel-credential-handling">Finding 54</a>
+          </section>
+          <section class="question" id="question-separate-environment-administration">
+            <h3>Separate Environment Administration</h3>
+            <p>Can a user run tasks in a shared environment without permission to edit its configuration?<sup><a class="noteref" id="ref-55" href="#note-55" role="doc-noteref" aria-label="Footnote 55">55</a></sup></p>
+            <a href="#finding-separate-environment-administration">Finding 55</a>
+          </section>
+          <section class="question" id="question-repository-restrictions">
+            <h3>Repository Restrictions</h3>
+            <p>Can an environment limit a user’s repository access to a selected subset?<sup><a class="noteref" id="ref-56" href="#note-56" role="doc-noteref" aria-label="Footnote 56">56</a></sup></p>
+            <a href="#finding-repository-restrictions">Finding 56</a>
+          </section>
+          <section class="question" id="question-connector-suspension">
+            <h3>Connector Suspension</h3>
+            <p>Can limiting terminal access to selected repositories disable a separate repository connector?<sup><a class="noteref" id="ref-57" href="#note-57" role="doc-noteref" aria-label="Footnote 57">57</a></sup></p>
+            <a href="#finding-connector-suspension">Finding 57</a>
+          </section>
+          <section class="question" id="question-retained-task-files">
+            <h3>Retained Task Files</h3>
+            <p>Can an existing task retain its installed tools after an update to the shared environment?<sup><a class="noteref" id="ref-58" href="#note-58" role="doc-noteref" aria-label="Footnote 58">58</a></sup></p>
+            <a href="#finding-retained-task-files">Finding 58</a>
+          </section>
+          <section class="question" id="question-task-recovery-window">
+            <h3>Task Recovery Window</h3>
+            <p>Can resuming a task extend the time available to recover its saved state?<sup><a class="noteref" id="ref-59" href="#note-59" role="doc-noteref" aria-label="Footnote 59">59</a></sup></p>
+            <a href="#finding-task-recovery-window">Finding 59</a>
+          </section>
+          <section class="question" id="question-delayed-revocation">
+            <h3>Delayed Revocation</h3>
+            <p>Can access persist after revocation?<sup><a class="noteref" id="ref-60" href="#note-60" role="doc-noteref" aria-label="Footnote 60">60</a></sup></p>
+            <a href="#finding-delayed-revocation">Finding 60</a>
+          </section>
+          <section class="question" id="question-setup-secret-removal">
+            <h3>Setup Secret Removal</h3>
+            <p>Does the runtime remove setup secrets before the agent starts?<sup><a class="noteref" id="ref-61" href="#note-61" role="doc-noteref" aria-label="Footnote 61">61</a></sup></p>
+            <a href="#finding-setup-secret-removal">Finding 61</a>
+          </section>
+          <section class="question" id="question-phase-network-controls">
+            <h3>Phase Network Controls</h3>
+            <p>Can setup download dependencies while the agent has no internet access?<sup><a class="noteref" id="ref-62" href="#note-62" role="doc-noteref" aria-label="Footnote 62">62</a></sup></p>
+            <a href="#finding-phase-network-controls">Finding 62</a>
+          </section>
+          <section class="question" id="question-shared-setup-cache">
+            <h3>Shared Setup Cache</h3>
+            <p>Can tasks from different users reuse the same cached setup?<sup><a class="noteref" id="ref-63" href="#note-63" role="doc-noteref" aria-label="Footnote 63">63</a></sup></p>
+            <a href="#finding-shared-setup-cache">Finding 63</a>
+          </section>
+          <section class="question" id="question-permission-profile-limits">
+            <h3>Permission Profile Limits</h3>
+            <p>Can a policy exclude new permission profiles until an administrator allows them?<sup><a class="noteref" id="ref-64" href="#note-64" role="doc-noteref" aria-label="Footnote 64">64</a></sup></p>
+            <a href="#finding-permission-profile-limits">Finding 64</a>
+          </section>
+          <section class="question" id="question-policy-loading-failure">
+            <h3>Policy Loading Failure</h3>
+            <p>Does a policy load fail when both the download and a valid cached copy are unavailable?<sup><a class="noteref" id="ref-65" href="#note-65" role="doc-noteref" aria-label="Footnote 65">65</a></sup></p>
+            <a href="#finding-policy-loading-failure">Finding 65</a>
+          </section>
+          <section class="question" id="question-delayed-intervention">
+            <h3>Delayed Intervention</h3>
+            <p>Can a monitor pause a task after the action that triggered the pause?<sup><a class="noteref" id="ref-66" href="#note-66" role="doc-noteref" aria-label="Footnote 66">66</a></sup></p>
+            <a href="#finding-delayed-intervention">Finding 66</a>
+          </section>
+          <section class="question" id="question-inherited-logging-settings">
+            <h3>Inherited Logging Settings</h3>
+            <p>Can a central logging rule prevent a local administrator from changing it?<sup><a class="noteref" id="ref-67" href="#note-67" role="doc-noteref" aria-label="Footnote 67">67</a></sup></p>
+            <a href="#finding-inherited-logging-settings">Finding 67</a>
+          </section>
+          <section class="question" id="question-approval-records">
+            <h3>Approval Records</h3>
+            <p>Can a log distinguish a user’s approval from a decision made by a rule?<sup><a class="noteref" id="ref-68" href="#note-68" role="doc-noteref" aria-label="Footnote 68">68</a></sup></p>
+            <a href="#finding-approval-records">Finding 68</a>
+          </section>
+          <section class="question" id="question-command-output-omission">
+            <h3>Command Output Omission</h3>
+            <p>Can a service log a shell command without recording its output?<sup><a class="noteref" id="ref-69" href="#note-69" role="doc-noteref" aria-label="Footnote 69">69</a></sup></p>
+            <a href="#finding-command-output-omission">Finding 69</a>
+          </section>
+          <section class="question" id="question-trace-availability">
+            <h3>Trace Availability</h3>
+            <p>Does trace construction wait until the agent’s turn ends?<sup><a class="noteref" id="ref-70" href="#note-70" role="doc-noteref" aria-label="Footnote 70">70</a></sup></p>
+            <a href="#finding-trace-availability">Finding 70</a>
+          </section>
+          <section class="question" id="question-resumed-permissions">
+            <h3>Resumed Permissions</h3>
+            <p>Can resuming an automated job restore its earlier sandbox permissions?<sup><a class="noteref" id="ref-71" href="#note-71" role="doc-noteref" aria-label="Footnote 71">71</a></sup></p>
+            <a href="#finding-resumed-permissions">Finding 71</a>
+          </section>
+          <section class="question" id="question-independent-file-changes">
+            <h3>Independent File Changes</h3>
+            <p>Can reverting conversation history leave the agent’s file changes in place?<sup><a class="noteref" id="ref-72" href="#note-72" role="doc-noteref" aria-label="Footnote 72">72</a></sup></p>
+            <a href="#finding-independent-file-changes">Finding 72</a>
+          </section>
+        </section>
+      </article>
+      <h2 id="references">Technical references</h2>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/git-worktrees#whats-a-worktree" rel="noreferrer">OpenAI — Local worktree checkouts</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/git-worktrees#whats-a-worktree" rel="noreferrer">OpenAI — Repository data shared by worktrees</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/remote-connections#what-comes-from-the-connected-host" rel="noreferrer">OpenAI — Mobile approvals and the connected host</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#continue-on-web-or-mobile" rel="noreferrer">OpenAI — Workspaces and cross-device continuation</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#continue-on-web-or-mobile" rel="noreferrer">OpenAI — Cloud execution while the initiating computer sleeps</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/auth#login-caching" rel="noreferrer">OpenAI — Login state shared by the CLI and editor extension</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/auth#credential-storage" rel="noreferrer">OpenAI — CLI credential storage modes</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/auth#enforce-a-login-method-or-workspace" rel="noreferrer">OpenAI — Enforced workspace selection</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/access-tokens#how-access-tokens-work" rel="noreferrer">OpenAI — Identity of a token-authenticated job</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/access-tokens#enable-access-token-creation" rel="noreferrer">OpenAI — Suspension and reactivation of Codex tokens</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
+        </li>
+        <li id="note-11" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/access-tokens#set-an-access-token-expiration-limit" rel="noreferrer">OpenAI — Expiry limits for newly created tokens</a>
+          <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
+        </li>
+        <li id="note-12" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance" rel="noreferrer">OpenAI — Order of project instruction files</a>
+          <a class="backlink" href="#ref-12" aria-label="Back to question 12">↩</a>
+        </li>
+        <li id="note-13" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance" rel="noreferrer">OpenAI — Combined size limit for project guidance</a>
+          <a class="backlink" href="#ref-13" aria-label="Back to question 13">↩</a>
+        </li>
+        <li id="note-14" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence" rel="noreferrer">OpenAI — Trust and precedence of project settings</a>
+          <a class="backlink" href="#ref-14" aria-label="Back to question 14">↩</a>
+        </li>
+        <li id="note-15" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/non-interactive-mode#permissions-and-safety" rel="noreferrer">OpenAI — Project trust in ephemeral runs</a>
+          <a class="backlink" href="#ref-15" aria-label="Back to question 15">↩</a>
+        </li>
+        <li id="note-16" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/app-server#start-or-resume-a-thread" rel="noreferrer">OpenAI — Instruction sources returned to clients</a>
+          <a class="backlink" href="#ref-16" aria-label="Back to question 16">↩</a>
+        </li>
+        <li id="note-17" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/sandboxing#what-the-sandbox-does" rel="noreferrer">OpenAI — Sandbox limits on spawned commands</a>
+          <a class="backlink" href="#ref-17" aria-label="Back to question 17">↩</a>
+        </li>
+        <li id="note-18" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/app-server#sandbox-read-access-readonlyaccess" rel="noreferrer">OpenAI — Read access under workspace-write</a>
+          <a class="backlink" href="#ref-18" aria-label="Back to question 18">↩</a>
+        </li>
+        <li id="note-19" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-approvals-security#protected-paths-in-writable-roots" rel="noreferrer">OpenAI — Read-only paths inside writable roots</a>
+          <a class="backlink" href="#ref-19" aria-label="Back to question 19">↩</a>
+        </li>
+        <li id="note-20" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/managed-configuration#enforce-deny-read-requirements" rel="noreferrer">OpenAI — Native Windows limits on managed read restrictions</a>
+          <a class="backlink" href="#ref-20" aria-label="Back to question 20">↩</a>
+        </li>
+        <li id="note-21" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/permissions#what-profiles-control" rel="noreferrer">OpenAI — Persistent edits to executable files</a>
+          <a class="backlink" href="#ref-21" aria-label="Back to question 21">↩</a>
+        </li>
+        <li id="note-22" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/app-server#run-a-thread-shell-command" rel="noreferrer">OpenAI — User-initiated shell commands</a>
+          <a class="backlink" href="#ref-22" aria-label="Back to question 22">↩</a>
+        </li>
+        <li id="note-23" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-approvals-security#run-without-approval-prompts" rel="noreferrer">OpenAI — Sandbox modes without approval prompts</a>
+          <a class="backlink" href="#ref-23" aria-label="Back to question 23">↩</a>
+        </li>
+        <li id="note-24" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/app-server#mcp-tool-call-approvals-apps" rel="noreferrer">OpenAI — User decisions on connected app calls</a>
+          <a class="backlink" href="#ref-24" aria-label="Back to question 24">↩</a>
+        </li>
+        <li id="note-25" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-approvals-security#automatic-approval-reviews" rel="noreferrer">OpenAI — Automated decisions on eligible requests</a>
+          <a class="backlink" href="#ref-25" aria-label="Back to question 25">↩</a>
+        </li>
+        <li id="note-26" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/sandboxing/auto-review#denials-and-failure-behavior" rel="noreferrer">OpenAI — Consequences of an automatic review timeout</a>
+          <a class="backlink" href="#ref-26" aria-label="Back to question 26">↩</a>
+        </li>
+        <li id="note-27" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/changelog#github-release-487135826" rel="noreferrer">OpenAI — CLI 0.179.0 approval for retries outside the sandbox</a>
+          <a class="backlink" href="#ref-27" aria-label="Back to question 27">↩</a>
+        </li>
+        <li id="note-28" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/app-server#permission-requests" rel="noreferrer">OpenAI — Limits on client permission grants</a>
+          <a class="backlink" href="#ref-28" aria-label="Back to question 28">↩</a>
+        </li>
+        <li id="note-29" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/app-server#permission-requests" rel="noreferrer">OpenAI — Turn and session permission scopes</a>
+          <a class="backlink" href="#ref-29" aria-label="Back to question 29">↩</a>
+        </li>
+        <li id="note-30" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/app-server#command-execution-approvals" rel="noreferrer">OpenAI — Grouping concurrent network approvals</a>
+          <a class="backlink" href="#ref-30" aria-label="Back to question 30">↩</a>
+        </li>
+        <li id="note-31" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-configuration/rules#understand-rule-fields" rel="noreferrer">OpenAI — Command prefixes and positional arguments</a>
+          <a class="backlink" href="#ref-31" aria-label="Back to question 31">↩</a>
+        </li>
+        <li id="note-32" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-configuration/rules#understand-rule-fields" rel="noreferrer">OpenAI — Precedence of conflicting command rules</a>
+          <a class="backlink" href="#ref-32" aria-label="Back to question 32">↩</a>
+        </li>
+        <li id="note-33" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-configuration/rules#when-codex-can-safely-split-the-script" rel="noreferrer">OpenAI — Rule evaluation for simple command sequences</a>
+          <a class="backlink" href="#ref-33" aria-label="Back to question 33">↩</a>
+        </li>
+        <li id="note-34" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-configuration/rules#create-a-rules-file" rel="noreferrer">OpenAI — Where the terminal saves command rules</a>
+          <a class="backlink" href="#ref-34" aria-label="Back to question 34">↩</a>
+        </li>
+        <li id="note-35" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls" rel="noreferrer">OpenAI — Parent permissions and delegated agents</a>
+          <a class="backlink" href="#ref-35" aria-label="Back to question 35">↩</a>
+        </li>
+        <li id="note-36" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls" rel="noreferrer">OpenAI — Approval requests in non-interactive workflows</a>
+          <a class="backlink" href="#ref-36" aria-label="Back to question 36">↩</a>
+        </li>
+        <li id="note-37" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-configuration/subagents#managing-subagents" rel="noreferrer">OpenAI — Stopping a selected subagent</a>
+          <a class="backlink" href="#ref-37" aria-label="Back to question 37">↩</a>
+        </li>
+        <li id="note-38" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/security-cookbook#boundaries-2" rel="noreferrer">OpenAI — Local MCP server process permissions</a>
+          <a class="backlink" href="#ref-38" aria-label="Back to question 38">↩</a>
+        </li>
+        <li id="note-39" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/security-cookbook#configure-2" rel="noreferrer">OpenAI — Matching local tool server identities</a>
+          <a class="backlink" href="#ref-39" aria-label="Back to question 39">↩</a>
+        </li>
+        <li id="note-40" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/extend/mcp#other-configuration-options" rel="noreferrer">OpenAI — Startup checks for required tool servers</a>
+          <a class="backlink" href="#ref-40" aria-label="Back to question 40">↩</a>
+        </li>
+        <li id="note-41" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks" rel="noreferrer">OpenAI — Trust for changed hook definitions</a>
+          <a class="backlink" href="#ref-41" aria-label="Back to question 41">↩</a>
+        </li>
+        <li id="note-42" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/hooks#pretooluse" rel="noreferrer">OpenAI — Replacing tool input before a call</a>
+          <a class="backlink" href="#ref-42" aria-label="Back to question 42">↩</a>
+        </li>
+        <li id="note-43" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/hooks#tool-coverage" rel="noreferrer">OpenAI — Model calls and direct app calls</a>
+          <a class="backlink" href="#ref-43" aria-label="Back to question 43">↩</a>
+        </li>
+        <li id="note-44" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-approvals-security#network-isolation" rel="noreferrer">OpenAI — Network access and proxy enforcement</a>
+          <a class="backlink" href="#ref-44" aria-label="Back to question 44">↩</a>
+        </li>
+        <li id="note-45" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-approvals-security#local-and-private-destinations" rel="noreferrer">OpenAI — Private addresses behind allowed hostnames</a>
+          <a class="backlink" href="#ref-45" aria-label="Back to question 45">↩</a>
+        </li>
+        <li id="note-46" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-approvals-security#traffic-outside-the-command-network-proxy" rel="noreferrer">OpenAI — Web search outside the command proxy</a>
+          <a class="backlink" href="#ref-46" aria-label="Back to question 46">↩</a>
+        </li>
+        <li id="note-47" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/agent-security#execution-controls-executor" rel="noreferrer">OpenAI — Managed Cloud and environment restrictions</a>
+          <a class="backlink" href="#ref-47" aria-label="Back to question 47">↩</a>
+        </li>
+        <li id="note-48" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#connect-to-services" rel="noreferrer">OpenAI — Independent public internet and VPN settings</a>
+          <a class="backlink" href="#ref-48" aria-label="Back to question 48">↩</a>
+        </li>
+        <li id="note-49" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#private-networking-vpn" rel="noreferrer">OpenAI — VPN identity of shared environments</a>
+          <a class="backlink" href="#ref-49" aria-label="Back to question 49">↩</a>
+        </li>
+        <li id="note-50" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#configure-environment-variables-and-network-secrets" rel="noreferrer">OpenAI — Network secrets and HTTPS substitution</a>
+          <a class="backlink" href="#ref-50" aria-label="Back to question 50">↩</a>
+        </li>
+        <li id="note-51" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#configure-environment-variables-and-network-secrets" rel="noreferrer">OpenAI — Network entries added with environment secrets</a>
+          <a class="backlink" href="#ref-51" aria-label="Back to question 51">↩</a>
+        </li>
+        <li id="note-52" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#supply-personal-values" rel="noreferrer">OpenAI — Per-user values in shared environments</a>
+          <a class="backlink" href="#ref-52" aria-label="Back to question 52">↩</a>
+        </li>
+        <li id="note-53" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#access-cloud-resources-with-oidc" rel="noreferrer">OpenAI — Federated identity for cloud resources</a>
+          <a class="backlink" href="#ref-53" aria-label="Back to question 53">↩</a>
+        </li>
+        <li id="note-54" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#connect-to-tcp-services" rel="noreferrer">OpenAI — Credentials on TCP tunnels over the VPN</a>
+          <a class="backlink" href="#ref-54" aria-label="Back to question 54">↩</a>
+        </li>
+        <li id="note-55" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/roles-and-workspace-permissions#review-codex-cloud-access-and-environment-administration" rel="noreferrer">OpenAI — Using and administering shared environments</a>
+          <a class="backlink" href="#ref-55" aria-label="Back to question 55">↩</a>
+        </li>
+        <li id="note-56" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#limit-github-repository-access" rel="noreferrer">OpenAI — Repository limits on terminal clients</a>
+          <a class="backlink" href="#ref-56" aria-label="Back to question 56">↩</a>
+        </li>
+        <li id="note-57" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#limit-github-repository-access" rel="noreferrer">OpenAI — Effect of the repository limit on the connector</a>
+          <a class="backlink" href="#ref-57" aria-label="Back to question 57">↩</a>
+        </li>
+        <li id="note-58" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#reuse-and-update-saved-state" rel="noreferrer">OpenAI — Existing tasks after an environment update</a>
+          <a class="backlink" href="#ref-58" aria-label="Back to question 58">↩</a>
+        </li>
+        <li id="note-59" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#vm-specifications" rel="noreferrer">OpenAI — Recovery period for saved virtual machine state</a>
+          <a class="backlink" href="#ref-59" aria-label="Back to question 59">↩</a>
+        </li>
+        <li id="note-60" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environments#preview-an-app-or-connect-over-ssh" rel="noreferrer">OpenAI — Existing SSH connections after access is disabled</a>
+          <a class="backlink" href="#ref-60" aria-label="Back to question 60">↩</a>
+        </li>
+        <li id="note-61" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environment#environment-variables-and-secrets" rel="noreferrer">OpenAI — Legacy setup secrets and ordinary variables</a>
+          <a class="backlink" href="#ref-61" aria-label="Back to question 61">↩</a>
+        </li>
+        <li id="note-62" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environment#internet-access-and-network-proxy" rel="noreferrer">OpenAI — Legacy network access by execution phase</a>
+          <a class="backlink" href="#ref-62" aria-label="Back to question 62">↩</a>
+        </li>
+        <li id="note-63" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/environments/cloud-environment#container-caching" rel="noreferrer">OpenAI — Sharing and invalidation of legacy container caches</a>
+          <a class="backlink" href="#ref-63" aria-label="Back to question 63">↩</a>
+        </li>
+        <li id="note-64" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/managed-configuration#control-available-permission-profiles" rel="noreferrer">OpenAI — Treatment of omitted and future profiles</a>
+          <a class="backlink" href="#ref-64" aria-label="Back to question 64">↩</a>
+        </li>
+        <li id="note-65" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/managed-configuration#how-local-clients-apply-cloud-managed-requirements" rel="noreferrer">OpenAI — Identity checks and policy loading failures</a>
+          <a class="backlink" href="#ref-65" aria-label="Back to question 65">↩</a>
+        </li>
+        <li id="note-66" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-approvals-security#safety-monitoring-and-paused-tasks" rel="noreferrer">OpenAI — Timing of safety monitoring and task pauses</a>
+          <a class="backlink" href="#ref-66" aria-label="Back to question 66">↩</a>
+        </li>
+        <li id="note-67" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/managed-configuration#enforce-opentelemetry-settings" rel="noreferrer">OpenAI — Precedence of managed log exporters</a>
+          <a class="backlink" href="#ref-67" aria-label="Back to question 67">↩</a>
+        </li>
+        <li id="note-68" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/agent-approvals-security#event-categories" rel="noreferrer">OpenAI — Origin of recorded tool decisions</a>
+          <a class="backlink" href="#ref-68" aria-label="Back to question 68">↩</a>
+        </li>
+        <li id="note-69" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/compliance-api#interpret-the-recorded-activity" rel="noreferrer">OpenAI — Missing tool results in cloud traces</a>
+          <a class="backlink" href="#ref-69" aria-label="Back to question 69">↩</a>
+        </li>
+        <li id="note-70" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/enterprise/compliance-api#verify-your-first-agent-trace" rel="noreferrer">OpenAI — When a turn becomes available for tracing</a>
+          <a class="backlink" href="#ref-70" aria-label="Back to question 70">↩</a>
+        </li>
+        <li id="note-71" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/non-interactive-mode#resume-a-non-interactive-session" rel="noreferrer">OpenAI — Permissions on resumed command-line jobs</a>
+          <a class="backlink" href="#ref-71" aria-label="Back to question 71">↩</a>
+        </li>
+        <li id="note-72" tabindex="-1">
+          <a class="reference" href="https://learn.chatgpt.com/docs/app-server#revert-thread-history" rel="noreferrer">OpenAI — File changes after a conversation is reverted</a>
+          <a class="backlink" href="#ref-72" aria-label="Back to question 72">↩</a>
+        </li>
+      </ol>
+      <div class="jumps">
+        <a href="#card">Back to card</a>
+        <a href="#findings">Findings</a>
+        <a href="#questions">Research questions</a>
+      </div>
+    </main>
+    <footer>
+      <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="How AWS WAF groups web requests, estimates their rate and decides which requests to block when traffic rises.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quodlibet Cyber — AWS WAF">
+    <meta property="og:description" content="How AWS WAF groups web requests, estimates their rate and decides which requests to block when traffic rises.">
+    <title>Quodlibet Cyber — AWS WAF</title>
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../../../styles.css?v=77f5caa14ac7">
+    <link rel="stylesheet" href="../cards.css?v=ec9705a7f6bb">
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../" aria-current="true">Research</a>
+    </nav>
+    <main class="technology">
+      <article class="card" id="card" aria-labelledby="name">
+        <div class="overview">
+          <header><span>Quodlibet Cyber</span><span>Record No. 024</span></header>
+          <div class="identity">
+            <h1 id="name">AWS WAF</h1>
+          </div>
+          <figure>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 424" role="img"
+                 aria-labelledby="architecture diagram-desc" fill="none" stroke="white" stroke-width="1.5" stroke-linejoin="round">
+              <title id="architecture">Three clients and two source IP limits</title>
+              <desc id="diagram-desc">Clients A and B use the same outbound proxy. In this example their combined rate exceeds the limit for its address, so the rule blocks both clients’ requests. Client C has a different address below the limit. Its request continues to the next rule in the web ACL.</desc>
+              <defs>
+                <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <path d="M0 5 5 0" stroke="#999" stroke-width=".8"/>
+                </pattern>
+                <g id="client" fill="black">
+                  <rect x="-31" width="62" height="39" rx="3"/>
+                  <path d="M-31 30H31M-7 39l-2 7H9l-2-7M-17 46h34"/>
+                  <path stroke="#bfbfbf" d="M-21 8l7 6-7 6m12 0H7"/>
+                </g>
+                <g id="dial">
+                  <path d="M-49 0a49 49 0 0 1 98 0Z" fill="black"/>
+                  <path d="M-40-5a40 40 0 0 1 80 0" stroke="#999"/>
+                  <path d="M-44-8l9 1m-4-15 7 4m3-16 6 7m8-15 3 8M0-45v10m15-7-3 8m17 0-6 7m16 5-7 4m12 10-9 1"/>
+                  <path d="M23-27l13-16" stroke-width="3" stroke="#f80000"/>
+                </g>
+                <g id="pivot">
+                  <circle r="5" fill="black"/>
+                  <circle r="1.8" fill="white" stroke="none"/>
+                </g>
+                <g id="arrow">
+                  <path d="M-5-7 0 0 5-7" stroke-width="2.5"/>
+                </g>
+              </defs>
+              <use href="#client" x="47" y="28"/>
+              <use href="#client" x="151" y="28"/>
+              <use href="#client" x="267" y="28"/>
+              <g stroke="#f80000" stroke-width="2.5">
+                <path d="M47 74v24m104-24v24M99 134v59"/>
+                <use href="#arrow" x="99" y="183"/>
+              </g>
+              <path fill="url(#hatch)" d="M25 105l8-8h132l8 8z"/>
+              <rect x="25" y="105" width="148" height="29"/>
+              <path d="M34 115h7m-7 7h7" stroke="#f80000" stroke-width="3"/>
+              <path d="M153 113v13m5-13v13m5-13v13" stroke="#999"/>
+              <path d="M267 74v119" stroke-width="2"/>
+              <use href="#arrow" x="267" y="183"/>
+              <rect x="14" y="193" width="332" height="131" rx="5"/>
+              <path d="M14 224h332M182 224v100" stroke="#888"/>
+              <use href="#dial" x="99" y="288"/>
+              <use href="#dial" x="267" y="288"/>
+              <path d="M99 283l33-13" stroke="#f80000" stroke-width="3"/>
+              <path d="M267 283l-21-25" stroke-width="2.5"/>
+              <use href="#pivot" x="99" y="283"/>
+              <use href="#pivot" x="267" y="283"/>
+              <path d="M99 324v36m-19 0h38" stroke-width="4" stroke="#f80000"/>
+              <path d="M267 324v50" stroke-width="2"/>
+              <use href="#arrow" x="267" y="366"/>
+              <rect x="198" y="374" width="138" height="35" rx="3"/>
+              <g fill="white" stroke="none" text-anchor="middle" font-size="16">
+                <text x="47" y="18">Client A</text>
+                <text x="151" y="18">Client B</text>
+                <text x="267" y="18">Client C</text>
+                <text x="99" y="125">Proxy</text>
+                <text x="57" y="164">IP 1</text>
+                <text x="225" y="164">IP 2</text>
+                <text x="180" y="214" font-size="18">AWS WAF · Rate-based rule</text>
+                <text x="99" y="311">Over limit</text>
+                <text x="267" y="311">Below limit</text>
+                <text x="99" y="397" fill="#f80000" font-size="18">Block A + B</text>
+                <text x="267" y="397" font-size="18">Next rule</text>
+              </g>
+            </svg>
+          </figure>
+          <dl class="fields">
+            <div><dt>Abbreviation</dt><dd>AWS WAF</dd></div>
+            <div><dt>Provider</dt><dd>Amazon Web Services (AWS)</dd></div>
+            <div class="wide"><dt>Category</dt><dd>Web application firewall</dd></div>
+            <div class="wide"><dt>Purpose</dt><dd>Protect web applications from excessive request rates.</dd></div>
+            <div class="wide"><dt>Principal components</dt><dd>Web access control list (web ACL), rate-based rule, request groups and rule action</dd></div>
+            <div class="wide"><dt>Research scope</dt><dd>Rate-based rules in AWS WAFV2 web ACLs and rule groups</dd></div>
+            <div><dt>Operating modes</dt><dd>Source IP, forwarded IP, custom keys and Count all</dd></div>
+            <div><dt>Review date</dt><dd><time datetime="2026-12-19">19 Dec 2026</time></dd></div>
+          </dl>
+        </div>
+        <section id="findings" aria-label="Findings">
+          <section class="topic" id="request-groups">
+            <h2>Which requests share a limit</h2>
+            <div class="finding" id="finding-shared-proxy-limit" data-kind="contingent">
+              <span>Contingent</span>
+              <p>By default, AWS WAF groups requests by source IP address. Users behind the same outbound proxy can therefore trigger rate limiting for one another.</p>
+              <a href="#question-shared-proxy-limit">Question 1</a>
+            </div>
+            <div class="finding" id="finding-combined-rate-keys" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When the rule groups requests by IP address and HTTP method, it counts GET and POST requests from the same address separately.</p>
+              <a href="#question-combined-rate-keys">Question 2</a>
+            </div>
+            <div class="finding" id="finding-common-request-limit" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Count all, the rule combines all requests it receives that match its filter into one count. Every client using a sign-in page can contribute to the same total.</p>
+              <a href="#question-common-request-limit">Question 3</a>
+            </div>
+            <div class="finding" id="finding-independent-rule-counts" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Each use of a rate-based rule has its own counts. Two web ACLs that use the same rule group track traffic independently.</p>
+              <a href="#question-independent-rule-counts">Question 4</a>
+            </div>
+          </section>
+          <section class="topic" id="inspection">
+            <h2>Which requests enter the count</h2>
+            <div class="finding" id="finding-rate-limit-scope" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a rule has a scope-down statement, only matching requests count towards the limit. A rule scoped to sign-ins leaves other pages outside that limit even for the same address.</p>
+              <a href="#question-rate-limit-scope">Question 5</a>
+            </div>
+            <div class="finding" id="finding-filter-transformations" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If a scope-down statement transforms a query string for comparison, the rate-based rule still receives the original string for grouping.</p>
+              <a href="#question-filter-transformations">Question 6</a>
+            </div>
+            <div class="finding" id="finding-missing-rate-key" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If a custom key requires a named cookie, the rule omits requests without that cookie from its count and rate limiting.</p>
+              <a href="#question-missing-rate-key">Question 7</a>
+            </div>
+            <div class="finding" id="finding-forwarded-address-selection" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When the rule groups requests by forwarded IP address, it uses the first address in the chosen header. The result depends on how proxies populate that header.</p>
+              <a href="#question-forwarded-address-selection">Question 8</a>
+            </div>
+            <div class="finding" id="finding-malformed-address-group" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With forwarded IP as the sole key and the fallback set to Match, the rule groups requests with malformed addresses together. With No match, it excludes them.</p>
+              <a href="#question-malformed-address-group">Question 9</a>
+            </div>
+          </section>
+          <section class="topic" id="timing">
+            <h2>When the limit takes effect</h2>
+            <div class="finding" id="finding-rolling-window" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Each rate check looks back from the time of the check. The window defaults to five minutes and can also span one, two or ten minutes.</p>
+              <a href="#question-rolling-window">Question 10</a>
+            </div>
+            <div class="finding" id="finding-recent-request-weight" data-kind="necessary">
+              <span>Necessary</span>
+              <p>AWS WAF gives newer requests more weight when estimating the rate. The configured limit is an approximate threshold.</p>
+              <a href="#question-recent-request-weight">Question 11</a>
+            </div>
+            <div class="finding" id="finding-enforcement-delay" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Even with an unchanged rule, AWS WAF can take several minutes to detect a rise above the limit and start applying the action.</p>
+              <a href="#question-enforcement-delay">Question 12</a>
+            </div>
+            <div class="finding" id="finding-release-delay" data-kind="necessary">
+              <span>Necessary</span>
+              <p>AWS WAF can keep applying the action after traffic falls below the limit. With Block, ordinary requests can still fail as traffic returns to normal.</p>
+              <a href="#question-release-delay">Question 13</a>
+            </div>
+            <div class="finding" id="finding-rate-count-reset" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Changing the request limit on an active rule resets its counts. This can interrupt rate limiting for up to a minute.</p>
+              <a href="#question-rate-count-reset">Question 14</a>
+            </div>
+          </section>
+          <section class="topic" id="rule-action">
+            <h2>What happens above the limit</h2>
+            <div class="finding" id="finding-policy-trial" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With the Count action, the rule counts requests over the limit and passes them to the remaining rules. Those rules can still block a request.</p>
+              <a href="#question-policy-trial">Question 15</a>
+            </div>
+            <div class="finding" id="finding-challenge-token" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Challenge, a valid, unexpired challenge token lets an over-limit request proceed to further checks. Without one, the rule blocks the request and returns a browser challenge.</p>
+              <a href="#question-challenge-token">Question 16</a>
+            </div>
+            <div class="finding" id="finding-address-priority" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Block and IP address as the sole key, a rule can block up to 10,000 addresses at once. If more exceed the limit, it blocks those with the highest rates.</p>
+              <a href="#question-address-priority">Question 17</a>
+            </div>
+            <div class="finding" id="finding-active-address-list" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For source IP or forwarded IP alone, the API lists the addresses currently subject to rate limiting. Combining the address with another key removes this option.</p>
+              <a href="#question-active-address-list">Question 18</a>
+            </div>
+          </section>
+        </section>
+        <section id="questions" aria-labelledby="questions-title">
+          <div class="section-intro">
+            <h2 id="questions-title">Research questions</h2>
+            <div>
+              <p>Each question tests whether a property is present.</p>
+              <div class="jumps">
+                <a href="#findings">Findings</a>
+                <a href="#references">Technical references</a>
+              </div>
+            </div>
+          </div>
+          <section class="question" id="question-shared-proxy-limit">
+            <h3>Shared Proxy Limit</h3>
+            <p>Can a proxy’s IP address determine which users share a rate limit?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
+            <a href="#finding-shared-proxy-limit">Finding 1</a>
+          </section>
+          <section class="question" id="question-combined-rate-keys">
+            <h3>Combined Rate Keys</h3>
+            <p>Can a rate limit apply separately to each combination of request attributes?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+            <a href="#finding-combined-rate-keys">Finding 2</a>
+          </section>
+          <section class="question" id="question-common-request-limit">
+            <h3>Common Request Limit</h3>
+            <p>Can all clients share one rate limit for a selected set of requests?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+            <a href="#finding-common-request-limit">Finding 3</a>
+          </section>
+          <section class="question" id="question-independent-rule-counts">
+            <h3>Independent Rule Counts</h3>
+            <p>Does each use of a shared rule maintain separate request counts?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+            <a href="#finding-independent-rule-counts">Finding 4</a>
+          </section>
+          <section class="question" id="question-rate-limit-scope">
+            <h3>Rate Limit Scope</h3>
+            <p>Can a filter restrict a rate limit to requests for one page?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+            <a href="#finding-rate-limit-scope">Finding 5</a>
+          </section>
+          <section class="question" id="question-filter-transformations">
+            <h3>Filter Transformations</h3>
+            <p>Can a filter transform a request value without changing the value used to group requests?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+            <a href="#finding-filter-transformations">Finding 6</a>
+          </section>
+          <section class="question" id="question-missing-rate-key">
+            <h3>Missing Rate Key</h3>
+            <p>Can a missing field exclude a request from a rate limit?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+            <a href="#finding-missing-rate-key">Finding 7</a>
+          </section>
+          <section class="question" id="question-forwarded-address-selection">
+            <h3>Forwarded Address Selection</h3>
+            <p>Can the first address in a forwarded list determine which requests share a limit?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+            <a href="#finding-forwarded-address-selection">Finding 8</a>
+          </section>
+          <section class="question" id="question-malformed-address-group">
+            <h3>Malformed Address Group</h3>
+            <p>Can a rate limiter group malformed forwarded addresses under one key?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+            <a href="#finding-malformed-address-group">Finding 9</a>
+          </section>
+          <section class="question" id="question-rolling-window">
+            <h3>Rolling Window</h3>
+            <p>Does the counting window move with each rate check?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
+            <a href="#finding-rolling-window">Finding 10</a>
+          </section>
+          <section class="question" id="question-recent-request-weight">
+            <h3>Recent Request Weight</h3>
+            <p>Does the rate estimate give newer requests more weight?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
+            <a href="#finding-recent-request-weight">Finding 11</a>
+          </section>
+          <section class="question" id="question-enforcement-delay">
+            <h3>Enforcement Delay</h3>
+            <p>Can a rise above an established rate limit go undetected for a time?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
+            <a href="#finding-enforcement-delay">Finding 12</a>
+          </section>
+          <section class="question" id="question-release-delay">
+            <h3>Release Delay</h3>
+            <p>Can enforcement continue after the request rate falls below the limit?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
+            <a href="#finding-release-delay">Finding 13</a>
+          </section>
+          <section class="question" id="question-rate-count-reset">
+            <h3>Rate Count Reset</h3>
+            <p>Can editing a rate limit clear the accumulated request counts?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
+            <a href="#finding-rate-count-reset">Finding 14</a>
+          </section>
+          <section class="question" id="question-policy-trial">
+            <h3>Policy Trial</h3>
+            <p>Can a gateway test one rule on live traffic while enforcing the others?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
+            <a href="#finding-policy-trial">Finding 15</a>
+          </section>
+          <section class="question" id="question-challenge-token">
+            <h3>Challenge Token</h3>
+            <p>Can a valid challenge token let an over-limit request proceed to further checks?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
+            <a href="#finding-challenge-token">Finding 16</a>
+          </section>
+          <section class="question" id="question-address-priority">
+            <h3>Address Priority</h3>
+            <p>Can a rate limiter prioritise the busiest addresses when it reaches capacity?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
+            <a href="#finding-address-priority">Finding 17</a>
+          </section>
+          <section class="question" id="question-active-address-list">
+            <h3>Active Address List</h3>
+            <p>Can an operator list the addresses currently subject to a rate limit?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
+            <a href="#finding-active-address-list">Finding 18</a>
+          </section>
+        </section>
+      </article>
+      <h2 id="references">Technical references</h2>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-aggregation-options.html#waf-rule-statement-type-rate-based-aggregation-options" rel="noreferrer">AWS WAF — Source IP addresses behind proxies</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-aggregation-instances.html#waf-rule-statement-type-rate-based-aggregation-instances" rel="noreferrer">AWS WAF — Separate counts for address and method pairs</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rate-based-example-limit-login-page.html#waf-rate-based-example-limit-login-page" rel="noreferrer">AWS WAF — One limit for all requests to a login page</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html#waf-rule-statement-type-rate-based" rel="noreferrer">AWS WAF — Tracking each use of a rule group</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedStatement.html#WAF-Type-RateBasedStatement-ScopeDownStatement" rel="noreferrer">AWS WAFV2 API — Restricting tracking and enforcement to matching requests</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-scope-down-statements.html#waf-rule-scope-down-statements" rel="noreferrer">AWS WAF — Query string transformations inside a filter</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedStatementCustomKey.html#API_RateBasedStatementCustomKey" rel="noreferrer">AWS WAFV2 API — Missing request components in custom keys</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-forwarded-ip-address.html#waf-rule-statement-forwarded-ip-address" rel="noreferrer">AWS WAF — Address selection for rate-based rules</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-aggregation-options.html#waf-rule-statement-type-rate-based-aggregation-options" rel="noreferrer">AWS WAF — Fallback for a malformed address in a header</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedStatement.html#WAF-Type-RateBasedStatement-EvaluationWindowSec" rel="noreferrer">AWS WAFV2 API — Evaluation window duration and default</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
+        </li>
+        <li id="note-11" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-caveats.html#waf-rule-statement-type-rate-based-caveats" rel="noreferrer">AWS WAF — Weighting recent requests in the rate estimate</a>
+          <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
+        </li>
+        <li id="note-12" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-caveats.html#waf-rule-statement-type-rate-based-caveats" rel="noreferrer">AWS WAF — Delay before rate limiting begins</a>
+          <a class="backlink" href="#ref-12" aria-label="Back to question 12">↩</a>
+        </li>
+        <li id="note-13" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-caveats.html#waf-rule-statement-type-rate-based-caveats" rel="noreferrer">AWS WAF — Delay before rate limiting ends</a>
+          <a class="backlink" href="#ref-13" aria-label="Back to question 13">↩</a>
+        </li>
+        <li id="note-14" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/APIReference/API_RateBasedStatement.html#API_RateBasedStatement" rel="noreferrer">AWS WAFV2 API — Count reset when rate settings change</a>
+          <a class="backlink" href="#ref-14" aria-label="Back to question 14">↩</a>
+        </li>
+        <li id="note-15" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-request-limiting.html#waf-rule-statement-type-rate-based-request-limiting" rel="noreferrer">AWS WAF — Continuing evaluation with the Count action</a>
+          <a class="backlink" href="#ref-15" aria-label="Back to question 15">↩</a>
+        </li>
+        <li id="note-16" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-request-limiting.html#waf-rule-statement-type-rate-based-request-limiting" rel="noreferrer">AWS WAF — Challenge handling with and without a valid token</a>
+          <a class="backlink" href="#ref-16" aria-label="Back to question 16">↩</a>
+        </li>
+        <li id="note-17" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/APIReference/API_GetRateBasedStatementManagedKeys.html#API_GetRateBasedStatementManagedKeys" rel="noreferrer">AWS WAFV2 API — Selection above the limit of 10,000 addresses</a>
+          <a class="backlink" href="#ref-17" aria-label="Back to question 17">↩</a>
+        </li>
+        <li id="note-18" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/waf/latest/developerguide/listing-managed-ips.html#listing-managed-ips" rel="noreferrer">AWS WAF — Managed IP lists and custom keys</a>
+          <a class="backlink" href="#ref-18" aria-label="Back to question 18">↩</a>
+        </li>
+      </ol>
+      <div class="jumps">
+        <a href="#card">Back to card</a>
+        <a href="#findings">Findings</a>
+        <a href="#questions">Research questions</a>
+      </div>
+    </main>
+    <footer>
+      <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>
+    </footer>
+  </body>
+</html>

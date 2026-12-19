@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="How Amazon Simple Queue Service (SQS) handles retries, message isolation and recovery in standard and FIFO queues, with research questions and technical references.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quodlibet Cyber — Amazon Simple Queue Service (SQS)">
+    <meta property="og:description" content="How Amazon Simple Queue Service (SQS) handles retries, message isolation and recovery in standard and FIFO queues, with research questions and technical references.">
+    <title>Quodlibet Cyber — Amazon Simple Queue Service (SQS)</title>
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../../../styles.css?v=77f5caa14ac7">
+    <link rel="stylesheet" href="../cards.css?v=ec9705a7f6bb">
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../" aria-current="true">Research</a>
+    </nav>
+    <main class="technology">
+      <article class="card" id="card" aria-labelledby="name">
+        <div class="overview">
+          <header><span>Quodlibet Cyber</span><span>Record No. 018</span></header>
+          <div class="identity">
+            <h1 id="name">Amazon Simple Queue Service</h1>
+          </div>
+          <figure>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 392" role="img" aria-labelledby="architecture diagram-desc" fill="none" stroke="white" stroke-linejoin="round">
+              <title id="architecture">Amazon SQS message flow with a dead-letter queue</title>
+              <desc id="diagram-desc">A producer sends messages to the source queue and a consumer receives them. When a message exceeds the receive limit, SQS moves it to the dead-letter queue. An operator can start a redrive to return messages to the source queue.</desc>
+              <defs>
+                <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <path stroke="#f80000" stroke-width=".8" d="M-1 1 1-1M0 4 4 0M3 5 5 3"/>
+                </pattern>
+                <pattern id="vent" width="4" height="8" patternUnits="userSpaceOnUse">
+                  <path stroke="#aaa" d="M1 0v8"/>
+                </pattern>
+                <g id="host" stroke-width="1.2">
+                  <path fill="black" d="M-48 0 0-22 48 0V26L0 48-48 26Z"/>
+                  <path d="M-48 0 0 22 48 0M0 22v26M-48 6 0 28 48 6"/>
+                  <path fill="#181818" stroke="#999" d="M-34 0 0-15 34 0 0 15Z"/>
+                  <path stroke="#f80000" stroke-width="2" d="m-14 0 14-6 14 6-14 6Z"/>
+                  <path fill="url(#vent)" stroke="none" d="M-42 14-18 25v9L-42 23Z"/>
+                  <path stroke="#f80000" stroke-width="3" d="m-14 32 4 2m2 1 4 2"/>
+                  <path d="m7 31 14-6v6L7 37Zm19-9 14-6v6l-14 6Z"/>
+                </g>
+                <g id="envelope" stroke-width="1.4">
+                  <rect x="-22" y="-15" width="44" height="30" fill="black"/>
+                  <path d="m-22-15 22 17 22-17m-44 30 15-18M22 15 7-3"/>
+                </g>
+                <g id="marked" stroke="#f80000">
+                  <use href="#envelope"/>
+                  <path fill="url(#hatch)" d="M-22-15 0 2 22-15Z"/>
+                </g>
+                <g id="down" stroke="none" fill="#f80000">
+                  <path d="M-5-9 0 0 5-9Z"/>
+                </g>
+              </defs>
+              <use href="#host" x="70" y="49"/>
+              <use href="#host" x="290" y="49"/>
+              <g stroke="#f80000" stroke-width="1.8">
+                <path d="M70 100v53m220 0v-53"/>
+                <use href="#down" x="70" y="153"/>
+                <use href="#down" transform="translate(290 100) rotate(180)"/>
+                <path d="M117 221v84m126 0v-84"/>
+                <use href="#down" x="117" y="305"/>
+                <use href="#down" transform="translate(243 221) rotate(180)"/>
+              </g>
+              <g stroke-width="1.2">
+                <path stroke="#999" d="M24 170 43 157h292v47l-19 13M316 170l19-13"/>
+                <path fill="black" d="M24 170h292v47H24Z"/>
+                <path stroke="#666" stroke-dasharray="2 3" d="M82 174v39m58-39v39m58-39v39m58-39v39"/>
+                <use href="#envelope" x="53" y="193"/>
+                <use href="#marked" x="111" y="193"/>
+                <use href="#envelope" x="169" y="193"/>
+                <use href="#envelope" x="227" y="193"/>
+                <use href="#envelope" x="285" y="193"/>
+                <path stroke="#999" d="M83 322 102 309h174v47l-19 13M257 322l19-13"/>
+                <path fill="black" d="M83 322h174v47H83Z"/>
+                <path stroke="#666" stroke-dasharray="2 3" d="M141 326v39m58-39v39"/>
+                <use href="#marked" x="112" y="345"/>
+              </g>
+              <g stroke="none" fill="white" font-size="15" text-anchor="middle">
+                <text x="70" y="16">Producer</text>
+                <text x="290" y="16">Consumer</text>
+                <text x="180" y="148">Source queue</text>
+                <text x="180" y="389">Dead-letter queue</text>
+                <g fill="#ccc" font-size="14">
+                  <text x="41" y="127">Send</text>
+                  <text x="251" y="127">Receive</text>
+                  <text x="62" y="258">Receive</text>
+                  <text x="62" y="276">limit</text>
+                  <text x="288" y="267">Redrive</text>
+                </g>
+              </g>
+            </svg>
+          </figure>
+          <dl class="fields">
+            <div><dt>Abbreviation</dt><dd>SQS</dd></div>
+            <div><dt>Provider</dt><dd>Amazon Web Services (AWS)</dd></div>
+            <div class="wide"><dt>Category</dt><dd>Managed message queue</dd></div>
+            <div class="wide"><dt>Purpose</dt><dd>Pass work between applications through a queue.</dd></div>
+            <div class="wide"><dt>Principal components</dt><dd>Producer, source queue, consumer and optional dead-letter queue</dd></div>
+            <div class="wide"><dt>Research scope</dt><dd>Message delivery, isolation of failed work and recovery</dd></div>
+            <div><dt>Operating modes</dt><dd>Standard and first-in, first-out (FIFO)</dd></div>
+            <div><dt>Review date</dt><dd><time datetime="2026-12-19">19 Dec 2026</time></dd></div>
+          </dl>
+        </div>
+        <section id="findings" aria-label="Findings">
+          <section class="topic" id="receipt-and-retry">
+            <h2>Receipt and retry</h2>
+            <div class="finding" id="finding-separate-deletion" data-kind="necessary">
+              <span>Necessary</span>
+              <p>When a consumer receives a message, SQS keeps the message in the queue. Deletion is a separate step, even when a client library performs it automatically.</p>
+              <a href="#question-separate-deletion">Question 1</a>
+            </div>
+            <div class="finding" id="finding-delivery-without-receipt" data-kind="necessary">
+              <span>Necessary</span>
+              <p>SQS can record a successful delivery even if the response never reaches the consumer.</p>
+              <a href="#question-delivery-without-receipt">Question 2</a>
+            </div>
+            <div class="finding" id="finding-early-release" data-kind="contingent">
+              <span>Contingent</span>
+              <p>The visibility timeout normally hides a received message from other consumers. Setting it to zero makes the message available again immediately.</p>
+              <a href="#question-early-release">Question 3</a>
+            </div>
+            <div class="finding" id="finding-temporary-override" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A timeout set with ChangeMessageVisibility applies only to the current receipt. The next delivery uses the normal timeout unless the consumer specifies another one.</p>
+              <a href="#question-temporary-override">Question 4</a>
+            </div>
+            <div class="finding" id="finding-retry-extension" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On a FIFO queue, retrying a receive with the same attempt ID within five minutes resets the visibility timeout if the messages are still in flight and unchanged.</p>
+              <a href="#question-retry-extension">Question 5</a>
+            </div>
+          </section>
+          <section class="topic" id="shared-queues">
+            <h2>Shared queues</h2>
+            <div class="finding" id="finding-group-blocking" data-kind="contingent">
+              <span>Contingent</span>
+              <p>After a FIFO consumer receives a batch, SQS withholds further messages from each affected group until the messages from that group are deleted or become visible again. Other groups can continue.</p>
+              <a href="#question-group-blocking">Question 6</a>
+            </div>
+            <div class="finding" id="finding-tenant-priority" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On a standard queue with tenant identifiers, SQS gives other tenants priority when one tenant accounts for a disproportionate share of messages in flight.</p>
+              <a href="#question-tenant-priority">Question 7</a>
+            </div>
+            <div class="finding" id="finding-duplicate-suppression" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If a producer repeats a FIFO send with the same deduplication ID in the same group within five minutes, SQS acknowledges the retry without delivering another copy.</p>
+              <a href="#question-duplicate-suppression">Question 8</a>
+            </div>
+            <div class="finding" id="finding-message-comparison" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When FIFO content-based deduplication generates the ID, it uses only the message body. Different attributes alone cannot distinguish two otherwise identical sends.</p>
+              <a href="#question-message-comparison">Question 9</a>
+            </div>
+            <div class="finding" id="finding-unreported-delivery-limit" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a standard queue reaches its limit for messages in flight, long polling returns no new messages and gives no quota error until the count falls below the limit.</p>
+              <a href="#question-unreported-delivery-limit">Question 10</a>
+            </div>
+          </section>
+          <section class="topic" id="message-isolation">
+            <h2>Message isolation</h2>
+            <div class="finding" id="finding-automatic-isolation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With a redrive policy, SQS moves a message to a dead-letter queue when its receive count exceeds the configured limit.</p>
+              <a href="#question-automatic-isolation">Question 11</a>
+            </div>
+            <div class="finding" id="finding-inspection-side-effects" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Viewing a message in the SQS console counts towards the receive limit. Repeated inspection can send a valid message to the dead-letter queue.</p>
+              <a href="#question-inspection-side-effects">Question 12</a>
+            </div>
+            <div class="finding" id="finding-source-restrictions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>The byQueue setting lets a dead-letter queue limit automatic transfers to as many as ten named sources. The default permits all eligible queues in the same account and region.</p>
+              <a href="#question-source-restrictions">Question 13</a>
+            </div>
+            <div class="finding" id="finding-inherited-message-age" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For standard queues, the dead-letter queue measures retention from the original send. A message that spent one day in the source queue has three days left under a four-day retention period.</p>
+              <a href="#question-inherited-message-age">Question 14</a>
+            </div>
+          </section>
+          <section class="topic" id="queue-evidence">
+            <h2>Queue evidence</h2>
+            <div class="finding" id="finding-uncounted-transfers" data-kind="contingent">
+              <span>Contingent</span>
+              <p>The CloudWatch metric NumberOfMessagesSent for a dead-letter queue includes direct sends and excludes messages SQS moves there automatically after repeated receives.</p>
+              <a href="#question-uncounted-transfers">Question 15</a>
+            </div>
+            <div class="finding" id="finding-hidden-message-age" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On a standard queue with a receive limit above three, SQS moves an undeleted message to the back after three receives. The reported age of the oldest message then reflects the next eligible message.</p>
+              <a href="#question-hidden-message-age">Question 16</a>
+            </div>
+            <div class="finding" id="finding-audit-exclusions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With the default CloudTrail settings, message receives and individual message deletions leave no data events. Recording those calls requires advanced event selectors.</p>
+              <a href="#question-audit-exclusions">Question 17</a>
+            </div>
+          </section>
+          <section class="topic" id="stored-messages">
+            <h2>Stored messages</h2>
+            <div class="finding" id="finding-server-side-decryption" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With SQS-managed encryption, SQS decrypts the message body for an authorised consumer without requiring the consumer to supply a key.</p>
+              <a href="#question-server-side-decryption">Question 18</a>
+            </div>
+            <div class="finding" id="finding-message-metadata" data-kind="contingent">
+              <span>Contingent</span>
+              <p>SQS server-side encryption protects the message body and leaves message attributes outside its scope.</p>
+              <a href="#question-message-metadata">Question 19</a>
+            </div>
+            <div class="finding" id="finding-encryption-on-transfer" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When SQS moves an unencrypted message from an unencrypted source to an encrypted dead-letter queue, the message remains unencrypted.</p>
+              <a href="#question-encryption-on-transfer">Question 20</a>
+            </div>
+            <div class="finding" id="finding-key-dependency" data-kind="contingent">
+              <span>Contingent</span>
+              <p>After a queue switches to a different AWS Key Management Service (KMS) key, messages encrypted with the previous key still need it for decryption.</p>
+              <a href="#question-key-dependency">Question 21</a>
+            </div>
+          </section>
+          <section class="topic" id="return-to-processing">
+            <h2>Return to processing</h2>
+            <div class="finding" id="finding-recovery-permissions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A redrive moves messages out of a dead-letter queue for reprocessing. Starting one requires permission to delete messages from that queue.</p>
+              <a href="#question-recovery-permissions">Question 22</a>
+            </div>
+            <div class="finding" id="finding-replay-destination" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A redrive normally returns messages to their source queues. An operator can instead choose a different destination of the same queue type.</p>
+              <a href="#question-replay-destination">Question 23</a>
+            </div>
+            <div class="finding" id="finding-unfiltered-recovery" data-kind="contingent">
+              <span>Contingent</span>
+              <p>During a dead-letter queue redrive, SQS offers no filter to select individual messages. Valid and faulty work can return together.</p>
+              <a href="#question-unfiltered-recovery">Question 24</a>
+            </div>
+            <div class="finding" id="finding-recovery-rate" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An operator can set a redrive rate of up to 500 messages per second. If the operator leaves the rate unset, SQS adjusts it to the backlog.</p>
+              <a href="#question-recovery-rate">Question 25</a>
+            </div>
+            <div class="finding" id="finding-replay-identity" data-kind="contingent">
+              <span>Contingent</span>
+              <p>SQS assigns a new message ID to each message it moves out of a dead-letter queue during redrive.</p>
+              <a href="#question-replay-identity">Question 26</a>
+            </div>
+            <div class="finding" id="finding-replay-order" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Even on a FIFO queue, new sends can arrive between redriven messages when producers keep sending to the destination during recovery.</p>
+              <a href="#question-replay-order">Question 27</a>
+            </div>
+            <div class="finding" id="finding-transfer-cancellation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If an operator cancels a running redrive, SQS leaves messages it has already moved at the destination.</p>
+              <a href="#question-transfer-cancellation">Question 28</a>
+            </div>
+          </section>
+          <section class="topic" id="deletion-and-expiry">
+            <h2>Deletion and expiry</h2>
+            <div class="finding" id="finding-receipt-requirement" data-kind="necessary">
+              <span>Necessary</span>
+              <p>DeleteMessage requires the receipt handle from the latest receive. The message ID returned to the producer is insufficient.</p>
+              <a href="#question-receipt-requirement">Question 29</a>
+            </div>
+            <div class="finding" id="finding-redelivery-after-deletion" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On a standard queue, a server that was unreachable during deletion can later supply its surviving copy of the message.</p>
+              <a href="#question-redelivery-after-deletion">Question 30</a>
+            </div>
+            <div class="finding" id="finding-retrospective-expiry" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Reducing retention below the age of queued messages can cause SQS to delete them. The new period can take up to 15 minutes to apply.</p>
+              <a href="#question-retrospective-expiry">Question 31</a>
+            </div>
+            <div class="finding" id="finding-purge-overlap" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A purge can take up to 60 seconds. SQS can delete legitimate messages sent while the purge is still running.</p>
+              <a href="#question-purge-overlap">Question 32</a>
+            </div>
+          </section>
+        </section>
+        <section id="questions" aria-labelledby="questions-title">
+          <div class="section-intro">
+            <h2 id="questions-title">Research questions</h2>
+            <div>
+              <p>Each question tests whether a property is present.</p>
+              <div class="jumps">
+                <a href="#findings">Findings</a>
+                <a href="#references">Technical references</a>
+              </div>
+            </div>
+          </div>
+          <section class="question" id="question-separate-deletion">
+            <h3>Separate Deletion</h3>
+            <p>Does receiving a message leave it in the queue?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
+            <a href="#finding-separate-deletion">Finding 1</a>
+          </section>
+          <section class="question" id="question-delivery-without-receipt">
+            <h3>Delivery Without Receipt</h3>
+            <p>Can a service record delivery even if the consumer never receives the message?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+            <a href="#finding-delivery-without-receipt">Finding 2</a>
+          </section>
+          <section class="question" id="question-early-release">
+            <h3>Early Release</h3>
+            <p>Can a consumer make an unfinished message available again immediately?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+            <a href="#finding-early-release">Finding 3</a>
+          </section>
+          <section class="question" id="question-temporary-override">
+            <h3>Temporary Override</h3>
+            <p>Does a change to one message’s visibility timeout expire with that delivery?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+            <a href="#finding-temporary-override">Finding 4</a>
+          </section>
+          <section class="question" id="question-retry-extension">
+            <h3>Retry Extension</h3>
+            <p>Can repeating a receive request restart the visibility timeout?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+            <a href="#finding-retry-extension">Finding 5</a>
+          </section>
+          <section class="question" id="question-group-blocking">
+            <h3>Group Blocking</h3>
+            <p>Can an unfinished message block further deliveries from just its own group?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+            <a href="#finding-group-blocking">Finding 6</a>
+          </section>
+          <section class="question" id="question-tenant-priority">
+            <h3>Tenant Priority</h3>
+            <p>Can one tenant’s share of work in flight change which tenant receives priority?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+            <a href="#finding-tenant-priority">Finding 7</a>
+          </section>
+          <section class="question" id="question-duplicate-suppression">
+            <h3>Duplicate Suppression</h3>
+            <p>Can a queue accept a repeated send without delivering a second message?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+            <a href="#finding-duplicate-suppression">Finding 8</a>
+          </section>
+          <section class="question" id="question-message-comparison">
+            <h3>Message Comparison</h3>
+            <p>Can duplicate detection ignore differences in message attributes?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+            <a href="#finding-message-comparison">Finding 9</a>
+          </section>
+          <section class="question" id="question-unreported-delivery-limit">
+            <h3>Unreported Delivery Limit</h3>
+            <p>Can a queue at its delivery limit return no messages without reporting an error?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
+            <a href="#finding-unreported-delivery-limit">Finding 10</a>
+          </section>
+          <section class="question" id="question-automatic-isolation">
+            <h3>Automatic Isolation</h3>
+            <p>Can repeated receives move a message to a separate queue automatically?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
+            <a href="#finding-automatic-isolation">Finding 11</a>
+          </section>
+          <section class="question" id="question-inspection-side-effects">
+            <h3>Inspection Side Effects</h3>
+            <p>Can inspecting a message move it out of the processing queue?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
+            <a href="#finding-inspection-side-effects">Finding 12</a>
+          </section>
+          <section class="question" id="question-source-restrictions">
+            <h3>Source Restrictions</h3>
+            <p>Can a dead-letter queue restrict which queues may send it failed messages?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
+            <a href="#finding-source-restrictions">Finding 13</a>
+          </section>
+          <section class="question" id="question-inherited-message-age">
+            <h3>Inherited Message Age</h3>
+            <p>Can time in the source queue count towards expiry in the dead-letter queue?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
+            <a href="#finding-inherited-message-age">Finding 14</a>
+          </section>
+          <section class="question" id="question-uncounted-transfers">
+            <h3>Uncounted Transfers</h3>
+            <p>Can a queue’s send count omit messages it receives automatically?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
+            <a href="#finding-uncounted-transfers">Finding 15</a>
+          </section>
+          <section class="question" id="question-hidden-message-age">
+            <h3>Hidden Message Age</h3>
+            <p>Can the reported age of the oldest message exclude one that keeps failing?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
+            <a href="#finding-hidden-message-age">Finding 16</a>
+          </section>
+          <section class="question" id="question-audit-exclusions">
+            <h3>Audit Exclusions</h3>
+            <p>Does the audit policy omit some API requests entirely?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
+            <a href="#finding-audit-exclusions">Finding 17</a>
+          </section>
+          <section class="question" id="question-server-side-decryption">
+            <h3>Server-Side Decryption</h3>
+            <p>Can the service decrypt stored content without a user-held key?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
+            <a href="#finding-server-side-decryption">Finding 18</a>
+          </section>
+          <section class="question" id="question-message-metadata">
+            <h3>Message Metadata</h3>
+            <p>Can message attributes fall outside the encryption that protects the body?<sup><a class="noteref" id="ref-19" href="#note-19" role="doc-noteref" aria-label="Footnote 19">19</a></sup></p>
+            <a href="#finding-message-metadata">Finding 19</a>
+          </section>
+          <section class="question" id="question-encryption-on-transfer">
+            <h3>Encryption on Transfer</h3>
+            <p>Can a message arrive unencrypted in a dead-letter queue with encryption enabled?<sup><a class="noteref" id="ref-20" href="#note-20" role="doc-noteref" aria-label="Footnote 20">20</a></sup></p>
+            <a href="#finding-encryption-on-transfer">Finding 20</a>
+          </section>
+          <section class="question" id="question-key-dependency">
+            <h3>Key Dependency</h3>
+            <p>Can losing an encryption key make retained data unreadable?<sup><a class="noteref" id="ref-21" href="#note-21" role="doc-noteref" aria-label="Footnote 21">21</a></sup></p>
+            <a href="#finding-key-dependency">Finding 21</a>
+          </section>
+          <section class="question" id="question-recovery-permissions">
+            <h3>Recovery Permissions</h3>
+            <p>Does moving failed messages back require permission to delete them from the dead-letter queue?<sup><a class="noteref" id="ref-22" href="#note-22" role="doc-noteref" aria-label="Footnote 22">22</a></sup></p>
+            <a href="#finding-recovery-permissions">Finding 22</a>
+          </section>
+          <section class="question" id="question-replay-destination">
+            <h3>Replay Destination</h3>
+            <p>Can failed messages go to a queue other than their source for reprocessing?<sup><a class="noteref" id="ref-23" href="#note-23" role="doc-noteref" aria-label="Footnote 23">23</a></sup></p>
+            <a href="#finding-replay-destination">Finding 23</a>
+          </section>
+          <section class="question" id="question-unfiltered-recovery">
+            <h3>Unfiltered Recovery</h3>
+            <p>Does the built-in transfer from a dead-letter queue lack a message filter?<sup><a class="noteref" id="ref-24" href="#note-24" role="doc-noteref" aria-label="Footnote 24">24</a></sup></p>
+            <a href="#finding-unfiltered-recovery">Finding 24</a>
+          </section>
+          <section class="question" id="question-recovery-rate">
+            <h3>Recovery Rate</h3>
+            <p>Can an operator cap how many failed messages return per second?<sup><a class="noteref" id="ref-25" href="#note-25" role="doc-noteref" aria-label="Footnote 25">25</a></sup></p>
+            <a href="#finding-recovery-rate">Finding 25</a>
+          </section>
+          <section class="question" id="question-replay-identity">
+            <h3>Replay Identity</h3>
+            <p>Can a failed message receive a new identifier when it returns for processing?<sup><a class="noteref" id="ref-26" href="#note-26" role="doc-noteref" aria-label="Footnote 26">26</a></sup></p>
+            <a href="#finding-replay-identity">Finding 26</a>
+          </section>
+          <section class="question" id="question-replay-order">
+            <h3>Replay Order</h3>
+            <p>Can new messages arrive between messages returning from a dead-letter queue?<sup><a class="noteref" id="ref-27" href="#note-27" role="doc-noteref" aria-label="Footnote 27">27</a></sup></p>
+            <a href="#finding-replay-order">Finding 27</a>
+          </section>
+          <section class="question" id="question-transfer-cancellation">
+            <h3>Transfer Cancellation</h3>
+            <p>Can cancelling a queue transfer leave earlier messages at the destination?<sup><a class="noteref" id="ref-28" href="#note-28" role="doc-noteref" aria-label="Footnote 28">28</a></sup></p>
+            <a href="#finding-transfer-cancellation">Finding 28</a>
+          </section>
+          <section class="question" id="question-receipt-requirement">
+            <h3>Receipt Requirement</h3>
+            <p>Does deleting one message require a handle from a receive operation?<sup><a class="noteref" id="ref-29" href="#note-29" role="doc-noteref" aria-label="Footnote 29">29</a></sup></p>
+            <a href="#finding-receipt-requirement">Finding 29</a>
+          </section>
+          <section class="question" id="question-redelivery-after-deletion">
+            <h3>Redelivery After Deletion</h3>
+            <p>Can a queue deliver a message again after deletion?<sup><a class="noteref" id="ref-30" href="#note-30" role="doc-noteref" aria-label="Footnote 30">30</a></sup></p>
+            <a href="#finding-redelivery-after-deletion">Finding 30</a>
+          </section>
+          <section class="question" id="question-retrospective-expiry">
+            <h3>Retrospective Expiry</h3>
+            <p>Can shortening retention delete messages that are already waiting?<sup><a class="noteref" id="ref-31" href="#note-31" role="doc-noteref" aria-label="Footnote 31">31</a></sup></p>
+            <a href="#finding-retrospective-expiry">Finding 31</a>
+          </section>
+          <section class="question" id="question-purge-overlap">
+            <h3>Purge Overlap</h3>
+            <p>Can a purge delete messages sent after the purge request?<sup><a class="noteref" id="ref-32" href="#note-32" role="doc-noteref" aria-label="Footnote 32">32</a></sup></p>
+            <a href="#finding-purge-overlap">Finding 32</a>
+          </section>
+        </section>
+      </article>
+      <h2 id="references">Technical references</h2>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html#sqs-visibility-timeout" rel="noreferrer">Amazon SQS — Deletion after receipt</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/avoiding-inconsistent-message-processing.html#avoiding-inconsistent-message-processing" rel="noreferrer">Amazon SQS — A recorded delivery that the consumer misses</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html#changing-terminating-visibility-timeout" rel="noreferrer">Amazon SQS — Ending a visibility timeout</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html#API_ChangeMessageVisibility" rel="noreferrer">Amazon SQS — Duration of a change to one message</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html#SQS-ReceiveMessage-request-ReceiveRequestAttemptId" rel="noreferrer">Amazon SQS — Retrying a FIFO receive with the same attempt ID</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html#FIFO-receiving-messages" rel="noreferrer">Amazon SQS — Further receives from a FIFO message group</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html#sqs-fair-queues" rel="noreferrer">Amazon SQS — Fair delivery across tenants</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html#SQS-SendMessage-request-MessageDeduplicationId" rel="noreferrer">Amazon SQS — The FIFO deduplication interval</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html#SQS-SendMessage-request-MessageDeduplicationId" rel="noreferrer">Amazon SQS — Inputs to content-based deduplication</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html#inflight-messages" rel="noreferrer">Amazon SQS — Long polling at the in-flight limit</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
+        </li>
+        <li id="note-11" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SetQueueAttributes.html#SQS-SetQueueAttributes-request-Attributes" rel="noreferrer">Amazon SQS — The source queue’s receive limit</a>
+          <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
+        </li>
+        <li id="note-12" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/troubleshooting-dlq-redrive.html#sqs-dlq-console" rel="noreferrer">Amazon SQS — Console views and the receive limit</a>
+          <a class="backlink" href="#ref-12" aria-label="Back to question 12">↩</a>
+        </li>
+        <li id="note-13" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SetQueueAttributes.html#SQS-SetQueueAttributes-request-Attributes" rel="noreferrer">Amazon SQS — Allowed sources for a dead-letter queue</a>
+          <a class="backlink" href="#ref-13" aria-label="Back to question 13">↩</a>
+        </li>
+        <li id="note-14" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html#understanding-message-retention-periods" rel="noreferrer">Amazon SQS — Expiry after transfer to a dead-letter queue</a>
+          <a class="backlink" href="#ref-14" aria-label="Back to question 14">↩</a>
+        </li>
+        <li id="note-15" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html#dlq-cloudwatch-metrics" rel="noreferrer">Amazon SQS — Dead-letter transfers and the send metric</a>
+          <a class="backlink" href="#ref-15" aria-label="Back to question 15">↩</a>
+        </li>
+        <li id="note-16" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html#policies-for-dead-letter-queues" rel="noreferrer">Amazon SQS — Reordering and the age of the oldest message</a>
+          <a class="backlink" href="#ref-16" aria-label="Back to question 16">↩</a>
+        </li>
+        <li id="note-17" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/logging-using-cloudtrail.html#cloudtrail-data-events" rel="noreferrer">Amazon SQS — Data events for message operations</a>
+          <a class="backlink" href="#ref-17" aria-label="Back to question 17">↩</a>
+        </li>
+        <li id="note-18" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-server-side-encryption" rel="noreferrer">Amazon SQS — Decryption on delivery to an authorised consumer</a>
+          <a class="backlink" href="#ref-18" aria-label="Back to question 18">↩</a>
+        </li>
+        <li id="note-19" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-encryption-what-does-sse-encrypt" rel="noreferrer">Amazon SQS — Message body and metadata</a>
+          <a class="backlink" href="#ref-19" aria-label="Back to question 19">↩</a>
+        </li>
+        <li id="note-20" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html#sqs-encryption-what-does-sse-encrypt" rel="noreferrer">Amazon SQS — Encryption state on a dead-letter transfer</a>
+          <a class="backlink" href="#ref-20" aria-label="Back to question 20">↩</a>
+        </li>
+        <li id="note-21" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-key-management.html#compatibility-with-aws-services" rel="noreferrer">Amazon SQS — Access to messages after a change of KMS key</a>
+          <a class="backlink" href="#ref-21" aria-label="Back to question 21">↩</a>
+        </li>
+        <li id="note-22" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html#sqs-configure-dead-letter-queue-redrive-permissions" rel="noreferrer">Amazon SQS — Permissions to start a redrive</a>
+          <a class="backlink" href="#ref-22" aria-label="Back to question 22">↩</a>
+        </li>
+        <li id="note-23" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html#sqs-configure-dead-letter-queue-redrive" rel="noreferrer">Amazon SQS — Original and custom destinations</a>
+          <a class="backlink" href="#ref-23" aria-label="Back to question 23">↩</a>
+        </li>
+        <li id="note-24" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html#sqs-configure-dead-letter-queue-redrive-console" rel="noreferrer">Amazon SQS — Limits on filtering during redrive</a>
+          <a class="backlink" href="#ref-24" aria-label="Back to question 24">↩</a>
+        </li>
+        <li id="note-25" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_StartMessageMoveTask.html#SQS-StartMessageMoveTask-request-MaxNumberOfMessagesPerSecond" rel="noreferrer">Amazon SQS — Setting a message movement rate</a>
+          <a class="backlink" href="#ref-25" aria-label="Back to question 25">↩</a>
+        </li>
+        <li id="note-26" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html#sqs-configure-dead-letter-queue-redrive" rel="noreferrer">Amazon SQS — Message identifiers after redrive</a>
+          <a class="backlink" href="#ref-26" aria-label="Back to question 26">↩</a>
+        </li>
+        <li id="note-27" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html#sqs-configure-dead-letter-queue-redrive" rel="noreferrer">Amazon SQS — Arrival order during concurrent sends and redrive</a>
+          <a class="backlink" href="#ref-27" aria-label="Back to question 27">↩</a>
+        </li>
+        <li id="note-28" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html#sqs-configure-dead-letter-queue-redrive-console" rel="noreferrer">Amazon SQS — Cancellation after messages have moved</a>
+          <a class="backlink" href="#ref-28" aria-label="Back to question 28">↩</a>
+        </li>
+        <li id="note-29" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html#API_DeleteMessage" rel="noreferrer">Amazon SQS — Selecting a message for deletion</a>
+          <a class="backlink" href="#ref-29" aria-label="Back to question 29">↩</a>
+        </li>
+        <li id="note-30" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html#API_DeleteMessage" rel="noreferrer">Amazon SQS — A surviving copy on a standard queue</a>
+          <a class="backlink" href="#ref-30" aria-label="Back to question 30">↩</a>
+        </li>
+        <li id="note-31" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SetQueueAttributes.html#API_SetQueueAttributes" rel="noreferrer">Amazon SQS — Shorter retention for an existing backlog</a>
+          <a class="backlink" href="#ref-31" aria-label="Back to question 31">↩</a>
+        </li>
+        <li id="note-32" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_PurgeQueue.html#API_PurgeQueue" rel="noreferrer">Amazon SQS — Messages sent during a purge</a>
+          <a class="backlink" href="#ref-32" aria-label="Back to question 32">↩</a>
+        </li>
+      </ol>
+      <div class="jumps">
+        <a href="#card">Back to card</a>
+        <a href="#findings">Findings</a>
+        <a href="#questions">Research questions</a>
+      </div>
+    </main>
+    <footer>
+      <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>
+    </footer>
+  </body>
+</html>

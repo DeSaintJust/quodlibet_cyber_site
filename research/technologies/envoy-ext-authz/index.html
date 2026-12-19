@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="How Envoy checks HTTP requests, handles missing decisions and changes requests before forwarding them, with research questions and technical references.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quodlibet Cyber — Envoy HTTP External Authorisation (ext_authz)">
+    <meta property="og:description" content="How Envoy checks HTTP requests, handles missing decisions and changes requests before forwarding them, with research questions and technical references.">
+    <title>Quodlibet Cyber — Envoy HTTP External Authorisation (ext_authz)</title>
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../../../styles.css?v=77f5caa14ac7">
+    <link rel="stylesheet" href="../cards.css?v=ec9705a7f6bb">
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../" aria-current="true">Research</a>
+    </nav>
+    <main class="technology">
+      <article class="card" id="card" aria-labelledby="name">
+        <div class="overview">
+          <header><span>Quodlibet Cyber</span><span>Record No. 019</span></header>
+          <div class="identity">
+            <h1 id="name">Envoy HTTP External Authorisation</h1>
+          </div>
+          <figure>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 410" role="img" aria-labelledby="flow-title flow-desc"
+                 fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round">
+              <title id="flow-title">An HTTP request through Envoy</title>
+              <desc id="flow-desc">A client sends a request to Envoy. The filter sends a check to a separate authorisation service and receives its decision. The vertical path shows a permitted request continuing to the application.</desc>
+              <defs>
+                <pattern id="vents" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <path stroke="#888" stroke-width=".8" d="M-1 1 1-1M0 5 5 0M4 6 6 4"/>
+                </pattern>
+                <pattern id="slats" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <path stroke="#f80000" d="M1 0v4"/>
+                </pattern>
+                <g id="unit" stroke-width="1.25">
+                  <path fill="black" d="M-45 0 0-21 45 0v17L0 38-45 17Z"/>
+                  <path fill="url(#vents)" d="m-38 0 38-17 38 17-38 17Z"/>
+                  <path d="M-45 0 0 21 45 0M0 21v17M-39 8l19 9v5l-19-9Z"/>
+                  <path stroke="#888" stroke-width="2" d="M8 24v6m4-8v6m4-8v6m4-8v6m4-8v6m4-8v6m4-8v6m4-8v6"/>
+                  <path stroke="#f80000" stroke-width="3" d="m-13 22 2 1m4 2 1 0.5"/>
+                </g>
+                <g id="service">
+                  <use href="#unit" y="20"/>
+                  <use href="#unit"/>
+                </g>
+                <path id="tip" d="M-4-7 0 0 4-7" stroke-width="2"/>
+              </defs>
+              <g transform="translate(78 55)" stroke-width="1.35">
+                <path d="M-38 0v-37h76V0M-32-31h64v25h-64ZM-38 0h76l9 9v5h-94V9Zm-8 9h92"/>
+                <path stroke="#888" d="M-26 4h14m6 0H6m6 0h14"/>
+                <path stroke="#f80000" stroke-width="2" d="m-23-23 5 4-5 4m10 0h10"/>
+              </g>
+              <path stroke="#888" stroke-dasharray="4 4" d="M12 137h132v120H12Z"/>
+              <g transform="translate(78 183)">
+                <use href="#unit" y="18"/>
+                <path fill="black" stroke="#f80000" stroke-width="1.6" d="M-45 0 0-21 45 0v18L0 39-45 18Z"/>
+                <path stroke="#f80000" stroke-width="1.6" d="M-45 0 0 21 45 0M0 21v18M-30 0 0-14 30 0 0 14Z"/>
+                <path stroke="none" fill="url(#slats)" d="M4 23 41 6v9L4 32Z"/>
+                <path stroke="#f80000" stroke-width="2" d="m-37 11 20 9M-8 0l8-4 8 4-8 4Z"/>
+              </g>
+              <use href="#service" x="292" y="176"/>
+              <use href="#service" x="78" y="327"/>
+              <g stroke-width="1.6">
+                <path d="M78 70v86M78 240v60"/>
+                <use href="#tip" x="78" y="156"/>
+                <use href="#tip" x="78" y="300"/>
+                <g stroke="#f80000">
+                  <path d="M124 185h117M245 210H124"/>
+                  <use href="#tip" transform="translate(241 185) rotate(-90)"/>
+                  <use href="#tip" transform="translate(124 210) rotate(90)"/>
+                </g>
+              </g>
+              <g stroke="none" fill="white" font-size="16">
+                <text x="143" y="46">Client</text>
+                <text x="92" y="108">HTTP request</text>
+                <text x="18" y="155">Envoy</text>
+                <text x="158" y="175">Check</text>
+                <text x="152" y="232">Decision</text>
+                <text x="350" y="111" text-anchor="end">Authorisation</text>
+                <text x="350" y="131" text-anchor="end">service</text>
+                <text x="92" y="283">If permitted</text>
+                <text x="146" y="354">Application</text>
+              </g>
+              <path stroke="#aaa" d="M292 140v14M130 345h8"/>
+            </svg>
+          </figure>
+          <dl class="fields">
+            <div><dt>Abbreviation</dt><dd>ext_authz</dd></div>
+            <div><dt>Provider</dt><dd>Envoy Project</dd></div>
+            <div class="wide"><dt>Category</dt><dd>HTTP access control</dd></div>
+            <div class="wide"><dt>Purpose</dt><dd>Ask a separate service whether an HTTP request may proceed.</dd></div>
+            <div class="wide"><dt>Principal components</dt><dd>Envoy proxy, HTTP filter, authorisation service and upstream application</dd></div>
+            <div class="wide"><dt>Research scope</dt><dd>Envoy 1.40.2 downstream HTTP filter, before routing to the application</dd></div>
+            <div><dt>Operating modes</dt><dd>HTTP or gRPC checks, enforced or in shadow mode</dd></div>
+            <div><dt>Review date</dt><dd><time datetime="2026-12-19">19 Dec 2026</time></dd></div>
+          </dl>
+        </div>
+        <section id="findings" aria-label="Findings">
+          <section class="topic" id="who-decides">
+            <h2>Who decides</h2>
+            <div class="finding" id="finding-automated-approval" data-kind="necessary">
+              <span>Necessary</span>
+              <p>For each check it sends, Envoy asks an external HTTP or gRPC service whether the request may proceed to the application.</p>
+              <a href="#question-automated-approval">Question 1</a>
+            </div>
+            <div class="finding" id="finding-public-path-exception" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A virtual host can require checks on all paths except a public path such as the one serving static files. The route for that path disables the filter.</p>
+              <a href="#question-public-path-exception">Question 2</a>
+            </div>
+            <div class="finding" id="finding-route-specific-authority" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An HTTP service configured for one route can replace the default gRPC service for that route’s checks.</p>
+              <a href="#question-route-specific-authority">Question 3</a>
+            </div>
+            <div class="finding" id="finding-conditional-checks" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a matcher uses metadata from an earlier filter, that filter can determine whether Envoy invokes the authorisation service.</p>
+              <a href="#question-conditional-checks">Question 4</a>
+            </div>
+          </section>
+          <section class="topic" id="what-the-service-receives">
+            <h2>What the service receives</h2>
+            <div class="finding" id="finding-interceptor-header-access" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With the default HTTP header settings, Envoy includes the client’s Authorization header in the check if the client supplied one.</p>
+              <a href="#question-interceptor-header-access">Question 5</a>
+            </div>
+            <div class="finding" id="finding-header-scope" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With no header selection rules, a gRPC check includes all client request headers. An HTTP check includes only a default set, so a custom header can become visible after a switch to gRPC.</p>
+              <a href="#question-header-scope">Question 6</a>
+            </div>
+            <div class="finding" id="finding-header-exclusions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If a client header matches both lists, Envoy withholds it from the authorisation service even though the inclusion list selects it.</p>
+              <a href="#question-header-exclusions">Question 7</a>
+            </div>
+            <div class="finding" id="finding-repeated-headers" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With raw header encoding enabled, Envoy preserves separate entries for the same header name in a check. By default it joins the values with commas.</p>
+              <a href="#question-repeated-headers">Question 8</a>
+            </div>
+            <div class="finding" id="finding-certificate-disclosure" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When certificate forwarding is enabled and the client certificate is available, Envoy can include it in the gRPC check.</p>
+              <a href="#question-certificate-disclosure">Question 9</a>
+            </div>
+          </section>
+          <section class="topic" id="large-requests">
+            <h2>Large requests</h2>
+            <div class="finding" id="finding-buffer-limit-rejection" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With body buffering enabled and partial checks off, an upload that fills the buffer gets HTTP 413 before Envoy asks for a decision. This takes precedence over allowing requests on service failure.</p>
+              <a href="#question-buffer-limit-rejection">Question 10</a>
+            </div>
+            <div class="finding" id="finding-partial-body-check" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If partial bodies are allowed, Envoy sends the buffered part of a large upload for authorisation when the buffer fills.</p>
+              <a href="#question-partial-body-check">Question 11</a>
+            </div>
+            <div class="finding" id="finding-incomplete-body-signal" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With request body forwarding enabled, Envoy marks the check with a header indicating whether the body is partial.</p>
+              <a href="#question-incomplete-body-signal">Question 12</a>
+            </div>
+          </section>
+          <section class="topic" id="service-failure-and-denial">
+            <h2>Service failure and denial</h2>
+            <div class="finding" id="finding-screening-dependency" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If the service checking request content is unreachable, the default enforcement setting blocks even a legitimate request. Enabling fail open lets the request continue past this filter.</p>
+              <a href="#question-screening-dependency">Question 13</a>
+            </div>
+            <div class="finding" id="finding-ambiguous-refusal" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With default enforcement and status settings, a gRPC service error and an explicit denial can both produce HTTP 403.</p>
+              <a href="#question-ambiguous-refusal">Question 14</a>
+            </div>
+            <div class="finding" id="finding-failure-marker" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If fail open and its request header option are both enabled, Envoy adds a header to requests it admits after losing contact with the service.</p>
+              <a href="#question-failure-marker">Question 15</a>
+            </div>
+            <div class="finding" id="finding-unenforced-denial" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In shadow mode Envoy records the denial in the request’s filter state and continues. A later filter can still enforce that decision.</p>
+              <a href="#question-unenforced-denial">Question 16</a>
+            </div>
+            <div class="finding" id="finding-request-changes-in-shadow-mode" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In shadow mode an approval can still change request headers or query parameters before the application sees them.</p>
+              <a href="#question-request-changes-in-shadow-mode">Question 17</a>
+            </div>
+          </section>
+          <section class="topic" id="changes-before-forwarding">
+            <h2>Changes before forwarding</h2>
+            <div class="finding" id="finding-credential-removal" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On approval, the service can ask Envoy to remove the Authorization header before forwarding the request. The application can then receive the request without that credential.</p>
+              <a href="#question-credential-removal">Question 18</a>
+            </div>
+            <div class="finding" id="finding-protected-host-header" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Envoy ignores a request from the authorisation service to remove the Host header. This restriction applies to both service types.</p>
+              <a href="#question-protected-host-header">Question 19</a>
+            </div>
+            <div class="finding" id="finding-query-replacement" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A gRPC approval can replace the value of a query parameter on the request that Envoy sends to the application.</p>
+              <a href="#question-query-replacement">Question 20</a>
+            </div>
+            <div class="finding" id="finding-invalid-header-rejection" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With change validation enabled, an invalid character in a header value that the service asks Envoy to set can cause Envoy to return HTTP 500 instead of forwarding the request.</p>
+              <a href="#question-invalid-header-rejection">Question 21</a>
+            </div>
+            <div class="finding" id="finding-header-change-restrictions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Configured header rules can prevent the service from changing selected request headers even when the new values are valid.</p>
+              <a href="#question-header-change-restrictions">Question 22</a>
+            </div>
+          </section>
+          <section class="topic" id="route-selection">
+            <h2>Route selection</h2>
+            <div class="finding" id="finding-selective-route-lookup" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With route cache clearing enabled, an operator can list the headers that trigger a fresh route lookup on approval. If the only change is to an unlisted header, Envoy keeps the cached route. A query parameter change still triggers a lookup.</p>
+              <a href="#question-selective-route-lookup">Question 23</a>
+            </div>
+            <div class="finding" id="finding-route-check-omission" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If a later filter clears the cached route and Envoy selects a different route, the request can miss the authorisation check that the new route requires.</p>
+              <a href="#question-route-check-omission">Question 24</a>
+            </div>
+          </section>
+          <section class="topic" id="what-operators-can-see">
+            <h2>What operators can see</h2>
+            <div class="finding" id="finding-failure-admission-count" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When fail open is enabled, Envoy counts requests allowed through on error separately from successful authorisation responses.</p>
+              <a href="#question-failure-admission-count">Question 25</a>
+            </div>
+            <div class="finding" id="finding-check-traffic-volume" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With per-request statistics enabled, the Envoy gRPC client exposes bytes sent and received for access logging. An HTTP check exposes latency alone through this option.</p>
+              <a href="#question-check-traffic-volume">Question 26</a>
+            </div>
+            <div class="finding" id="finding-trace-propagation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If an operator disables client spans for authorisation calls, Envoy still sends trace context to the service. A missing client span alone cannot show that the check was skipped.</p>
+              <a href="#question-trace-propagation">Question 27</a>
+            </div>
+          </section>
+        </section>
+        <section id="questions" aria-labelledby="questions-title">
+          <div class="section-intro">
+            <h2 id="questions-title">Research questions</h2>
+            <div>
+              <p>Each question tests whether a property is present.</p>
+              <div class="jumps">
+                <a href="#findings">Findings</a>
+                <a href="#references">Technical references</a>
+              </div>
+            </div>
+          </div>
+          <section class="question" id="question-automated-approval">
+            <h3>Automated Approval</h3>
+            <p>Can a separate agent authorise an action before it runs?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
+            <a href="#finding-automated-approval">Finding 1</a>
+          </section>
+          <section class="question" id="question-public-path-exception">
+            <h3>Public Path Exception</h3>
+            <p>Can a public path remain outside a catch-all access policy?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+            <a href="#finding-public-path-exception">Finding 2</a>
+          </section>
+          <section class="question" id="question-route-specific-authority">
+            <h3>Route-Specific Authority</h3>
+            <p>Can a route select a different authorisation service?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+            <a href="#finding-route-specific-authority">Finding 3</a>
+          </section>
+          <section class="question" id="question-conditional-checks">
+            <h3>Conditional Checks</h3>
+            <p>Can an earlier filter decide whether a later access check runs?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+            <a href="#finding-conditional-checks">Finding 4</a>
+          </section>
+          <section class="question" id="question-interceptor-header-access">
+            <h3>Interceptor Header Access</h3>
+            <p>Can custom request handlers receive authentication headers from a gateway?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+            <a href="#finding-interceptor-header-access">Finding 5</a>
+          </section>
+          <section class="question" id="question-header-scope">
+            <h3>Header Scope</h3>
+            <p>Can changing the check protocol expose more request headers by default?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+            <a href="#finding-header-scope">Finding 6</a>
+          </section>
+          <section class="question" id="question-header-exclusions">
+            <h3>Header Exclusions</h3>
+            <p>Does a header exclusion override a matching forwarding rule?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+            <a href="#finding-header-exclusions">Finding 7</a>
+          </section>
+          <section class="question" id="question-repeated-headers">
+            <h3>Repeated Headers</h3>
+            <p>Can an access check receive repeated header values separately?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+            <a href="#finding-repeated-headers">Finding 8</a>
+          </section>
+          <section class="question" id="question-certificate-disclosure">
+            <h3>Certificate Disclosure</h3>
+            <p>Can the proxy send a client certificate to a separate authorisation service?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+            <a href="#finding-certificate-disclosure">Finding 9</a>
+          </section>
+          <section class="question" id="question-buffer-limit-rejection">
+            <h3>Buffer Limit Rejection</h3>
+            <p>Can a request size limit block a request before the access check starts?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
+            <a href="#finding-buffer-limit-rejection">Finding 10</a>
+          </section>
+          <section class="question" id="question-partial-body-check">
+            <h3>Partial Body Check</h3>
+            <p>Can an authorisation service decide on only the beginning of an upload?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
+            <a href="#finding-partial-body-check">Finding 11</a>
+          </section>
+          <section class="question" id="question-incomplete-body-signal">
+            <h3>Incomplete Body Signal</h3>
+            <p>Can the checker tell whether the proxy sent only part of the request body?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
+            <a href="#finding-incomplete-body-signal">Finding 12</a>
+          </section>
+          <section class="question" id="question-screening-dependency">
+            <h3>Screening Dependency</h3>
+            <p>Can an unavailable content checker block an otherwise permitted request?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
+            <a href="#finding-screening-dependency">Finding 13</a>
+          </section>
+          <section class="question" id="question-ambiguous-refusal">
+            <h3>Ambiguous Refusal</h3>
+            <p>Can a service error and an explicit denial return the same status code?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
+            <a href="#finding-ambiguous-refusal">Finding 14</a>
+          </section>
+          <section class="question" id="question-failure-marker">
+            <h3>Failure Marker</h3>
+            <p>Can a proxy mark individual requests allowed through after a check failed?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
+            <a href="#finding-failure-marker">Finding 15</a>
+          </section>
+          <section class="question" id="question-unenforced-denial">
+            <h3>Unenforced Denial</h3>
+            <p>Can a filter record a denial and let the request continue?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
+            <a href="#finding-unenforced-denial">Finding 16</a>
+          </section>
+          <section class="question" id="question-request-changes-in-shadow-mode">
+            <h3>Request Changes in Shadow Mode</h3>
+            <p>Can an authorisation check change a request even when its denials are unenforced?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
+            <a href="#finding-request-changes-in-shadow-mode">Finding 17</a>
+          </section>
+          <section class="question" id="question-credential-removal">
+            <h3>Credential Removal</h3>
+            <p>Can a checker have a credential removed before the request reaches the application?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
+            <a href="#finding-credential-removal">Finding 18</a>
+          </section>
+          <section class="question" id="question-protected-host-header">
+            <h3>Protected Host Header</h3>
+            <p>Does the proxy ignore a checker’s instruction to remove the Host header?<sup><a class="noteref" id="ref-19" href="#note-19" role="doc-noteref" aria-label="Footnote 19">19</a></sup></p>
+            <a href="#finding-protected-host-header">Finding 19</a>
+          </section>
+          <section class="question" id="question-query-replacement">
+            <h3>Query Replacement</h3>
+            <p>Can the authorisation service overwrite a query parameter before forwarding?<sup><a class="noteref" id="ref-20" href="#note-20" role="doc-noteref" aria-label="Footnote 20">20</a></sup></p>
+            <a href="#finding-query-replacement">Finding 20</a>
+          </section>
+          <section class="question" id="question-invalid-header-rejection">
+            <h3>Invalid Header Rejection</h3>
+            <p>Can a malformed header change from the checker stop an approved request?<sup><a class="noteref" id="ref-21" href="#note-21" role="doc-noteref" aria-label="Footnote 21">21</a></sup></p>
+            <a href="#finding-invalid-header-rejection">Finding 21</a>
+          </section>
+          <section class="question" id="question-header-change-restrictions">
+            <h3>Header Change Restrictions</h3>
+            <p>Can a proxy forbid the checker from changing particular request headers?<sup><a class="noteref" id="ref-22" href="#note-22" role="doc-noteref" aria-label="Footnote 22">22</a></sup></p>
+            <a href="#finding-header-change-restrictions">Finding 22</a>
+          </section>
+          <section class="question" id="question-selective-route-lookup">
+            <h3>Selective Route Lookup</h3>
+            <p>Can a proxy limit which header changes trigger a fresh route lookup?<sup><a class="noteref" id="ref-23" href="#note-23" role="doc-noteref" aria-label="Footnote 23">23</a></sup></p>
+            <a href="#finding-selective-route-lookup">Finding 23</a>
+          </section>
+          <section class="question" id="question-route-check-omission">
+            <h3>Route Check Omission</h3>
+            <p>Can a request change routes without undergoing the new route’s access check?<sup><a class="noteref" id="ref-24" href="#note-24" role="doc-noteref" aria-label="Footnote 24">24</a></sup></p>
+            <a href="#finding-route-check-omission">Finding 24</a>
+          </section>
+          <section class="question" id="question-failure-admission-count">
+            <h3>Failure Admission Count</h3>
+            <p>Can operators count requests allowed through on error separately from approvals?<sup><a class="noteref" id="ref-25" href="#note-25" role="doc-noteref" aria-label="Footnote 25">25</a></sup></p>
+            <a href="#finding-failure-admission-count">Finding 25</a>
+          </section>
+          <section class="question" id="question-check-traffic-volume">
+            <h3>Check Traffic Volume</h3>
+            <p>Can a log show byte counts for each access check?<sup><a class="noteref" id="ref-26" href="#note-26" role="doc-noteref" aria-label="Footnote 26">26</a></sup></p>
+            <a href="#finding-check-traffic-volume">Finding 26</a>
+          </section>
+          <section class="question" id="question-trace-propagation">
+            <h3>Trace Propagation</h3>
+            <p>Can a proxy pass trace context to a checker without exporting a span for that call?<sup><a class="noteref" id="ref-27" href="#note-27" role="doc-noteref" aria-label="Footnote 27">27</a></sup></p>
+            <a href="#finding-trace-propagation">Finding 27</a>
+          </section>
+        </section>
+      </article>
+      <h2 id="references">Technical references</h2>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/configuration/http/http_filters/ext_authz_filter#external-authorization" rel="noreferrer">Envoy — External decisions on HTTP requests</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/configuration/http/http_filters/ext_authz_filter#per-route-configuration" rel="noreferrer">Envoy — A static path outside the host’s checks</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-checksettings-http-service" rel="noreferrer">Envoy — Overriding the service for one route</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/configuration/http/http_filters/ext_authz_filter#conditional-filter-activation-with-dynamic-metadata" rel="noreferrer">Envoy — Filter activation from earlier metadata</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-allowed-headers" rel="noreferrer">Envoy — Default HTTP check headers</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-allowed-headers" rel="noreferrer">Envoy — Default header sets for gRPC and HTTP</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-disallowed-headers" rel="noreferrer">Envoy — Overlapping header lists</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-encode-raw-headers" rel="noreferrer">Envoy — Representation of repeated headers</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-include-peer-certificate" rel="noreferrer">Envoy — Including the peer certificate</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-buffersettings-max-request-bytes" rel="noreferrer">Envoy — The body limit before authorisation</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
+        </li>
+        <li id="note-11" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-buffersettings-allow-partial-message" rel="noreferrer">Envoy — Dispatch at the request body limit</a>
+          <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
+        </li>
+        <li id="note-12" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-with-request-body" rel="noreferrer">Envoy — The partial body indicator</a>
+          <a class="backlink" href="#ref-12" aria-label="Back to question 12">↩</a>
+        </li>
+        <li id="note-13" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-failure-mode-allow" rel="noreferrer">Envoy — Communication failures and HTTP server errors</a>
+          <a class="backlink" href="#ref-13" aria-label="Back to question 13">↩</a>
+        </li>
+        <li id="note-14" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/service/auth/v3/external_auth.proto#service-auth-v3-checkresponse" rel="noreferrer">Envoy — Status codes for gRPC denials and service errors</a>
+          <a class="backlink" href="#ref-14" aria-label="Back to question 14">↩</a>
+        </li>
+        <li id="note-15" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-failure-mode-allow-header-add" rel="noreferrer">Envoy — Request header on admission after failure</a>
+          <a class="backlink" href="#ref-15" aria-label="Back to question 15">↩</a>
+        </li>
+        <li id="note-16" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-shadow-mode" rel="noreferrer">Envoy — Recording a decision in shadow mode</a>
+          <a class="backlink" href="#ref-16" aria-label="Back to question 16">↩</a>
+        </li>
+        <li id="note-17" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-shadow-mode" rel="noreferrer">Envoy — Request changes on approval in shadow mode</a>
+          <a class="backlink" href="#ref-17" aria-label="Back to question 17">↩</a>
+        </li>
+        <li id="note-18" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/service/auth/v3/external_auth.proto#envoy-v3-api-field-service-auth-v3-okhttpresponse-headers-to-remove" rel="noreferrer">Envoy — Removing credentials from an approved request</a>
+          <a class="backlink" href="#ref-18" aria-label="Back to question 18">↩</a>
+        </li>
+        <li id="note-19" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/service/auth/v3/external_auth.proto#envoy-v3-api-field-service-auth-v3-okhttpresponse-headers-to-remove" rel="noreferrer">Envoy — Headers protected from removal</a>
+          <a class="backlink" href="#ref-19" aria-label="Back to question 19">↩</a>
+        </li>
+        <li id="note-20" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/service/auth/v3/external_auth.proto#envoy-v3-api-field-service-auth-v3-okhttpresponse-query-parameters-to-set" rel="noreferrer">Envoy — Setting query parameters on approval</a>
+          <a class="backlink" href="#ref-20" aria-label="Back to question 20">↩</a>
+        </li>
+        <li id="note-21" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-validate-mutations" rel="noreferrer">Envoy — Validation of header and query changes</a>
+          <a class="backlink" href="#ref-21" aria-label="Back to question 21">↩</a>
+        </li>
+        <li id="note-22" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-decoder-header-mutation-rules" rel="noreferrer">Envoy — Restrictions on which headers may change</a>
+          <a class="backlink" href="#ref-22" aria-label="Back to question 22">↩</a>
+        </li>
+        <li id="note-23" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-clear-route-cache-headers" rel="noreferrer">Envoy — Which changes trigger a fresh route lookup</a>
+          <a class="backlink" href="#ref-23" aria-label="Back to question 23">↩</a>
+        </li>
+        <li id="note-24" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/configuration/http/http_filters/ext_authz_filter#security-considerations" rel="noreferrer">Envoy — Route changes after an access check</a>
+          <a class="backlink" href="#ref-24" aria-label="Back to question 24">↩</a>
+        </li>
+        <li id="note-25" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/configuration/http/http_filters/ext_authz_filter#statistics" rel="noreferrer">Envoy — Separate counts for approvals and errors allowed through</a>
+          <a class="backlink" href="#ref-25" aria-label="Back to question 25">↩</a>
+        </li>
+        <li id="note-26" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/configuration/http/http_filters/ext_authz_filter#logging" rel="noreferrer">Envoy — Per-check byte counts and latency</a>
+          <a class="backlink" href="#ref-26" aria-label="Back to question 26">↩</a>
+        </li>
+        <li id="note-27" tabindex="-1">
+          <a class="reference" href="https://www.envoyproxy.io/docs/envoy/v1.40.2/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto#envoy-v3-api-field-extensions-filters-http-ext-authz-v3-extauthz-emit-client-span" rel="noreferrer">Envoy — Trace context when client spans are disabled</a>
+          <a class="backlink" href="#ref-27" aria-label="Back to question 27">↩</a>
+        </li>
+      </ol>
+      <div class="jumps">
+        <a href="#card">Back to card</a>
+        <a href="#findings">Findings</a>
+        <a href="#questions">Research questions</a>
+      </div>
+    </main>
+    <footer>
+      <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="How systemd handles missed service heartbeats, who can change the deadline and when a restart can leave users waiting.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quodlibet Cyber — systemd Service Watchdog">
+    <meta property="og:description" content="How systemd handles missed service heartbeats, who can change the deadline and when a restart can leave users waiting.">
+    <title>Quodlibet Cyber — systemd Service Watchdog</title>
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../../../styles.css?v=77f5caa14ac7">
+    <link rel="stylesheet" href="../cards.css?v=ec9705a7f6bb">
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../" aria-current="true">Research</a>
+    </nav>
+    <main class="technology">
+      <article class="card" id="card" aria-labelledby="name">
+        <div class="overview">
+          <header><span>Quodlibet Cyber</span><span>Record No. 026</span></header>
+          <div class="identity">
+            <h1 id="name">systemd Service Watchdog</h1>
+          </div>
+          <figure>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 372" role="img"
+                 aria-labelledby="architecture diagram-desc" fill="none" stroke="white" stroke-linejoin="round">
+              <title id="architecture">Service heartbeat and watchdog timeout</title>
+              <desc id="diagram-desc">The service sends WATCHDOG=1 through the notification socket to reset the system manager’s timer. If the timer expires, the manager sends SIGABRT back to the service by default.</desc>
+              <defs>
+                <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <path d="M-1 1 1-1M0 5 5 0M4 6 6 4" stroke="#888" stroke-width=".8"/>
+                </pattern>
+                <g id="case">
+                  <path d="M12 18 30 7h317v82l-18 11H12Z" fill="url(#hatch)"/>
+                  <path d="M12 18h317l18-11H30Z" fill="#191919"/>
+                  <path d="M12 18h317v82H12Z" fill="black"/>
+                  <path d="M297 30h19m-19 5h19m-19 5h19" stroke="#999"/>
+                  <path d="M300 85h6m4 0h6" stroke="#f80000" stroke-width="3"/>
+                </g>
+                <g id="tick" stroke="#aaa" stroke-width="1.4"><path d="M0-27v5M0 27v-5"/></g>
+              </defs>
+              <use href="#case"/>
+              <use href="#case" y="261"/>
+              <path stroke="#888" d="M64 33v52M38 59h52M38 44h52M38 74h52"/>
+              <path d="M34 60h14l5-9 7 21 8-36 7 24h19" stroke="#f80000" stroke-width="2.5"/>
+              <g transform="translate(64 320)">
+                <circle r="31"/>
+                <use href="#tick"/>
+                <use href="#tick" transform="rotate(30)"/>
+                <use href="#tick" transform="rotate(60)"/>
+                <use href="#tick" transform="rotate(90)"/>
+                <use href="#tick" transform="rotate(120)"/>
+                <use href="#tick" transform="rotate(150)"/>
+                <path d="M0-31A31 31 0 0 1 27-15M0 0l13-15" stroke="#f80000" stroke-width="3"/>
+                <circle r="3" fill="#f80000" stroke="none"/>
+              </g>
+              <g stroke="#f80000" stroke-width="2">
+                <path d="M64 100v67m0 32v78"/>
+                <path fill="#f80000" d="m59 154 5 10 5-10Zm0 110 5 10 5-10Z"/>
+                <path d="M305 279V103" stroke-dasharray="5 4"/>
+                <path fill="#f80000" d="m300 115 5-11 5 11Z"/>
+              </g>
+              <g stroke-width="1.2">
+                <path d="M40 174 51 167h37v24l-11 8H40Z" fill="url(#hatch)"/>
+                <path d="M40 174h37l11-7H51Z" fill="#191919"/>
+                <path d="M40 174h37v25H40Z" fill="black"/>
+                <path d="M47 181h23v11H47Z" stroke="#f80000"/>
+                <path d="M52 186.5h13" stroke-width="2"/>
+              </g>
+              <g fill="white" stroke="none" font-size="18">
+                <text x="114" y="65">Service process</text>
+                <text x="90" y="140">WATCHDOG=1</text>
+                <text x="103" y="190" font-size="17">Notification socket</text>
+                <text x="283" y="234" text-anchor="end">SIGABRT</text>
+                <text x="283" y="255" text-anchor="end" fill="#ccc" font-size="16">on expiry</text>
+                <text x="114" y="315">System manager</text>
+                <text x="114" y="338" fill="#ccc" font-size="16">Watchdog timer</text>
+              </g>
+            </svg>
+          </figure>
+          <dl class="fields">
+            <div><dt>Abbreviation</dt><dd>Watchdog</dd></div>
+            <div><dt>Provider</dt><dd>systemd Project</dd></div>
+            <div class="wide"><dt>Category</dt><dd>Linux service supervision</dd></div>
+            <div class="wide"><dt>Purpose</dt><dd>Detect missed heartbeats and restart a stalled service if configured.</dd></div>
+            <div class="wide"><dt>Principal components</dt><dd>Service process, notification socket and system manager</dd></div>
+            <div class="wide"><dt>Research scope</dt><dd>Long-running system services on Linux with systemd 263</dd></div>
+            <div><dt>Operating modes</dt><dd>Explicit or automatic pings</dd></div>
+            <div><dt>Review date</dt><dd><time datetime="2026-12-19">19 Dec 2026</time></dd></div>
+          </dl>
+        </div>
+        <section id="findings" aria-label="Findings">
+          <section class="topic" id="heartbeat-timing">
+            <h2>What a heartbeat tells the manager</h2>
+            <div class="finding" id="finding-startup-notification" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With Type=notify, a successful start requires a READY=1 message before systemd starts units ordered after the service. Type=exec lets those units proceed once the service program begins to run.</p>
+              <a href="#question-startup-notification">Question 1</a>
+            </div>
+            <div class="finding" id="finding-heartbeat-renewal" data-kind="necessary">
+              <span>Necessary</span>
+              <p>A running service sends WATCHDOG=1 as a heartbeat. Each heartbeat that systemd accepts resets the active watchdog timer.</p>
+              <a href="#question-heartbeat-renewal">Question 2</a>
+            </div>
+            <div class="finding" id="finding-blocked-event-loop" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When the event loop sends heartbeats automatically, it schedules a wake-up halfway through each watchdog interval. A handler that takes too long to return can make the service miss its deadline during legitimate work.</p>
+              <a href="#question-blocked-event-loop">Question 3</a>
+            </div>
+          </section>
+          <section class="topic" id="notification-senders">
+            <h2>Whose messages count</h2>
+            <div class="finding" id="finding-helper-heartbeats" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With NotifyAccess=all, systemd accepts heartbeats it can attribute to other processes in the service’s control group. With NotifyAccess=main, it accepts only heartbeats attributed to the main process.</p>
+              <a href="#question-helper-heartbeats">Question 4</a>
+            </div>
+            <div class="finding" id="finding-sender-exit" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If an untracked helper exits immediately after sending a notification, systemd can lose the link to its service and ignore the message even with NotifyAccess=all.</p>
+              <a href="#question-sender-exit">Question 5</a>
+            </div>
+            <div class="finding" id="finding-queued-notification" data-kind="necessary">
+              <span>Necessary</span>
+              <p>A positive return from sd_notify() confirms that the message entered the queue. The caller still lacks confirmation that systemd acted on it.</p>
+              <a href="#question-queued-notification">Question 6</a>
+            </div>
+          </section>
+          <section class="topic" id="watchdog-control">
+            <h2>Who controls the deadline</h2>
+            <div class="finding" id="finding-adjustable-watchdog" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A service can change its interval with a WATCHDOG_USEC message unless it uses sd_event_set_watchdog() or sd_watchdog_enabled().</p>
+              <a href="#question-adjustable-watchdog">Question 7</a>
+            </div>
+            <div class="finding" id="finding-immediate-watchdog-action" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An authorised sender can report an internal failure with WATCHDOG=trigger. If the manager permits watchdog actions, it responds as it would to a missed deadline, even when the service has no periodic timer.</p>
+              <a href="#question-immediate-watchdog-action">Question 8</a>
+            </div>
+            <div class="finding" id="finding-host-watchdog-override" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Disabling service watchdogs in the system manager suspends watchdog enforcement for every system service. The hardware watchdog remains unaffected.</p>
+              <a href="#question-host-watchdog-override">Question 9</a>
+            </div>
+          </section>
+          <section class="topic" id="timeout-response">
+            <h2>What happens after a missed deadline</h2>
+            <div class="finding" id="finding-timeout-signal" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a service watchdog expires, systemd normally sends SIGABRT. WatchdogSignal= lets the administrator choose another signal for that service.</p>
+              <a href="#question-timeout-signal">Question 10</a>
+            </div>
+            <div class="finding" id="finding-incomplete-core-dump" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If systemd forces a service to stop when TimeoutAbortSec= expires, a core dump still in progress is truncated. A longer wait gives the dump more time to finish and can delay recovery.</p>
+              <a href="#question-incomplete-core-dump">Question 11</a>
+            </div>
+            <div class="finding" id="finding-watchdog-restart" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With the watchdog active and Restart=on-watchdog, systemd can restart a service that misses its heartbeat deadline. The default WatchdogSec=0 disables periodic checks.</p>
+              <a href="#question-watchdog-restart">Question 12</a>
+            </div>
+            <div class="finding" id="finding-deliberate-stop" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Even with Restart=always, stopping the unit with systemctl stop prevents that stop from triggering an automatic restart.</p>
+              <a href="#question-deliberate-stop">Question 13</a>
+            </div>
+            <div class="finding" id="finding-hidden-dependency-failure" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With RestartMode=direct, systemd skips the failed or inactive state during an automatic restart. Dependent units receive no notice of the temporary failure.</p>
+              <a href="#question-hidden-dependency-failure">Question 14</a>
+            </div>
+          </section>
+          <section class="topic" id="repeated-starts">
+            <h2>When failures recur</h2>
+            <div class="finding" id="finding-restart-backoff" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With a positive initial delay, a higher maximum and RestartSteps= set above zero, the base delay increases in steps up to RestartMaxDelaySec=. A successful restart alone does not reset the counter.</p>
+              <a href="#question-restart-backoff">Question 15</a>
+            </div>
+            <div class="finding" id="finding-backoff-reset" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When restart delays increase in steps, a running service can send RESTART_RESET=1 to restore the initial base delay for its next automatic restart.</p>
+              <a href="#question-backoff-reset">Question 16</a>
+            </div>
+            <div class="finding" id="finding-shared-start-limit" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a service reaches its start limit, systemd stops trying to restart it. An operator’s start request can also be refused until the interval expires or the count is cleared.</p>
+              <a href="#question-shared-start-limit">Question 17</a>
+            </div>
+            <div class="finding" id="finding-failure-reset" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a service at its start limit, systemctl reset-failed clears the start count along with the failure state. An operator can then request a start without waiting for the interval to expire.</p>
+              <a href="#question-failure-reset">Question 18</a>
+            </div>
+          </section>
+        </section>
+        <section id="questions" aria-labelledby="questions-title">
+          <div class="section-intro">
+            <h2 id="questions-title">Research questions</h2>
+            <div>
+              <p>Each question tests whether a property is present.</p>
+              <div class="jumps">
+                <a href="#findings">Findings</a>
+                <a href="#references">Technical references</a>
+              </div>
+            </div>
+          </div>
+          <section class="question" id="question-startup-notification">
+            <h3>Startup Notification</h3>
+            <p>Can a service delay the start of other services until it reports readiness?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
+            <a href="#finding-startup-notification">Finding 1</a>
+          </section>
+          <section class="question" id="question-heartbeat-renewal">
+            <h3>Heartbeat Renewal</h3>
+            <p>Does each accepted heartbeat reset the watchdog timer?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+            <a href="#finding-heartbeat-renewal">Finding 2</a>
+          </section>
+          <section class="question" id="question-blocked-event-loop">
+            <h3>Blocked Event Loop</h3>
+            <p>Can a long event handler delay a heartbeat past its deadline?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+            <a href="#finding-blocked-event-loop">Finding 3</a>
+          </section>
+          <section class="question" id="question-helper-heartbeats">
+            <h3>Helper Heartbeats</h3>
+            <p>Can the manager accept service heartbeats from a helper process?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+            <a href="#finding-helper-heartbeats">Finding 4</a>
+          </section>
+          <section class="question" id="question-sender-exit">
+            <h3>Sender Exit</h3>
+            <p>Can a helper’s exit prevent the manager from identifying its service?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+            <a href="#finding-sender-exit">Finding 5</a>
+          </section>
+          <section class="question" id="question-queued-notification">
+            <h3>Queued Notification</h3>
+            <p>Can a send call report success before the manager processes the notification?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+            <a href="#finding-queued-notification">Finding 6</a>
+          </section>
+          <section class="question" id="question-adjustable-watchdog">
+            <h3>Adjustable Watchdog</h3>
+            <p>Can a service change its own watchdog interval while running?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+            <a href="#finding-adjustable-watchdog">Finding 7</a>
+          </section>
+          <section class="question" id="question-immediate-watchdog-action">
+            <h3>Immediate Watchdog Action</h3>
+            <p>Can a service request watchdog action without waiting for a timeout?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+            <a href="#finding-immediate-watchdog-action">Finding 8</a>
+          </section>
+          <section class="question" id="question-host-watchdog-override">
+            <h3>Host Watchdog Override</h3>
+            <p>Can one host setting suspend watchdog enforcement for every system service?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+            <a href="#finding-host-watchdog-override">Finding 9</a>
+          </section>
+          <section class="question" id="question-timeout-signal">
+            <h3>Timeout Signal</h3>
+            <p>Can the administrator choose which signal the manager sends on watchdog expiry?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
+            <a href="#finding-timeout-signal">Finding 10</a>
+          </section>
+          <section class="question" id="question-incomplete-core-dump">
+            <h3>Incomplete Core Dump</h3>
+            <p>Can the time limit for stopping a failed service cut short its core dump?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
+            <a href="#finding-incomplete-core-dump">Finding 11</a>
+          </section>
+          <section class="question" id="question-watchdog-restart">
+            <h3>Watchdog Restart</h3>
+            <p>Can a missed heartbeat trigger an automatic service restart?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
+            <a href="#finding-watchdog-restart">Finding 12</a>
+          </section>
+          <section class="question" id="question-deliberate-stop">
+            <h3>Deliberate Stop</h3>
+            <p>Does an explicit stop suppress automatic restart under an unconditional restart policy?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
+            <a href="#finding-deliberate-stop">Finding 13</a>
+          </section>
+          <section class="question" id="question-hidden-dependency-failure">
+            <h3>Hidden Dependency Failure</h3>
+            <p>Can a service restart automatically without notifying dependent units of a temporary failure?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
+            <a href="#finding-hidden-dependency-failure">Finding 14</a>
+          </section>
+          <section class="question" id="question-restart-backoff">
+            <h3>Restart Backoff</h3>
+            <p>Can the delay between restart attempts increase after successive failures?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
+            <a href="#finding-restart-backoff">Finding 15</a>
+          </section>
+          <section class="question" id="question-backoff-reset">
+            <h3>Backoff Reset</h3>
+            <p>Can a running service reset its own restart delay?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
+            <a href="#finding-backoff-reset">Finding 16</a>
+          </section>
+          <section class="question" id="question-shared-start-limit">
+            <h3>Shared Start Limit</h3>
+            <p>Can automatic restarts exhaust the allowance for manual starts?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
+            <a href="#finding-shared-start-limit">Finding 17</a>
+          </section>
+          <section class="question" id="question-failure-reset">
+            <h3>Failure Reset</h3>
+            <p>Can clearing a service’s failure state also restore its start allowance?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
+            <a href="#finding-failure-reset">Finding 18</a>
+          </section>
+        </section>
+      </article>
+      <h2 id="references">Technical references</h2>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/systemd.service.html#Type=" rel="noreferrer">systemd 263 — Startup ordering with notify and exec</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/sd_notify.html#WATCHDOG=1" rel="noreferrer">systemd 263 — Updating the watchdog timestamp</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/sd_event_set_watchdog.html#Description" rel="noreferrer">systemd 263 — Automatic heartbeats between event handlers</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/systemd.service.html#NotifyAccess=" rel="noreferrer">systemd 263 — Access to the notification socket</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/sd_notify.html#Description" rel="noreferrer">systemd 263 — Attributing notifications from short-lived processes</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/sd_notify.html#Return%20Value" rel="noreferrer">systemd 263 — What a successful notification call confirms</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/sd_notify.html#WATCHDOG_USEC=%E2%80%A6" rel="noreferrer">systemd 263 — Changing the watchdog interval at runtime</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/sd_notify.html#WATCHDOG=trigger" rel="noreferrer">systemd 263 — Reporting a failure without waiting for expiry</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/systemd.html#systemd.service_watchdogs=" rel="noreferrer">systemd 263 — System-wide control of service watchdogs</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/systemd.kill.html#WatchdogSignal=" rel="noreferrer">systemd 263 — Signal selection on watchdog expiry</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
+        </li>
+        <li id="note-11" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/systemd.service.html#TimeoutAbortSec=" rel="noreferrer">systemd 263 — Time available for a core dump after a watchdog failure</a>
+          <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
+        </li>
+        <li id="note-12" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/systemd.service.html#WatchdogSec=" rel="noreferrer">systemd 263 — Restart policies for watchdog failures</a>
+          <a class="backlink" href="#ref-12" aria-label="Back to question 12">↩</a>
+        </li>
+        <li id="note-13" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/systemd.service.html#Restart=" rel="noreferrer">systemd 263 — Explicit stops under the restart policy</a>
+          <a class="backlink" href="#ref-13" aria-label="Back to question 13">↩</a>
+        </li>
+        <li id="note-14" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/systemd.service.html#RestartMode=" rel="noreferrer">systemd 263 — Direct restart and dependent units</a>
+          <a class="backlink" href="#ref-14" aria-label="Back to question 14">↩</a>
+        </li>
+        <li id="note-15" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/systemd.service.html#RestartSteps=" rel="noreferrer">systemd 263 — Progressive delays and the restart counter</a>
+          <a class="backlink" href="#ref-15" aria-label="Back to question 15">↩</a>
+        </li>
+        <li id="note-16" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/sd_notify.html#RESTART_RESET=1" rel="noreferrer">systemd 263 — Restoring the original restart delay</a>
+          <a class="backlink" href="#ref-16" aria-label="Back to question 16">↩</a>
+        </li>
+        <li id="note-17" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/systemd.unit.html#StartLimitIntervalSec=interval" rel="noreferrer">systemd 263 — Rate limits on automatic and manual starts</a>
+          <a class="backlink" href="#ref-17" aria-label="Back to question 17">↩</a>
+        </li>
+        <li id="note-18" tabindex="-1">
+          <a class="reference" href="https://www.freedesktop.org/software/systemd/man/263/systemctl.html#reset-failed%20%5BPATTERN%E2%80%A6%5D" rel="noreferrer">systemd 263 — Resetting a failed unit and its start counter</a>
+          <a class="backlink" href="#ref-18" aria-label="Back to question 18">↩</a>
+        </li>
+      </ol>
+      <div class="jumps">
+        <a href="#card">Back to card</a>
+        <a href="#findings">Findings</a>
+        <a href="#questions">Research questions</a>
+      </div>
+    </main>
+    <footer>
+      <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="How the AWS Nitro System separates host management from customer workloads on virtualised and bare metal Amazon EC2 instances, with research questions and technical references.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quodlibet Cyber — AWS Nitro System (Nitro)">
+    <meta property="og:description" content="How the AWS Nitro System separates host management from customer workloads on virtualised and bare metal Amazon EC2 instances, with research questions and technical references.">
+    <title>Quodlibet Cyber — AWS Nitro System (Nitro)</title>
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../../../styles.css?v=77f5caa14ac7">
+    <link rel="stylesheet" href="../cards.css?v=ec9705a7f6bb">
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../" aria-current="true">Research</a>
+    </nav>
+    <main class="technology">
+      <article class="card" id="card" aria-labelledby="name">
+        <div class="overview">
+          <header><span>Quodlibet Cyber</span><span>Record No. 008</span></header>
+          <div class="identity">
+            <h1 id="name">AWS Nitro System</h1>
+          </div>
+          <figure>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 492" role="img" aria-labelledby="nitro-title nitro-desc" fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round">
+              <title id="nitro-title">Inside a virtualised EC2 host</title>
+              <desc id="nitro-desc">Two EC2 instances run above the Nitro Hypervisor on the host processors. The Nitro Controller is a separate card connected over PCIe. It controls the Nitro Security Chip on the main board. A bare metal host omits the Nitro Hypervisor.</desc>
+              <defs>
+                <pattern id="mesh" patternUnits="userSpaceOnUse" width="12" height="5">
+                  <path d="m0 0 12 5M0 5 12 0" stroke="#888" stroke-width=".55"/>
+                </pattern>
+                <pattern id="red-lines" patternUnits="userSpaceOnUse" width="4" height="4">
+                  <path d="M-1 1 1-1M0 4 4 0M3 5 5 3" stroke="#f80000" stroke-width=".95"/>
+                </pattern>
+                <g id="contacts" stroke-width="1.5">
+                  <path d="M0 0v5m4-5v5m4-5v5m4-5v5m4-5v5m4-5v5m4-5v5m4-5v5m4-5v5m4-5v5m4-5v5m4-5v5"/>
+                </g>
+                <g id="vm" stroke="#f80000" stroke-width="1.6">
+                  <path fill="#000" d="M-52 0 0-22 52 0v36L0 58l-52-22Z"/>
+                  <path fill="url(#red-lines)" d="M0 22 52 0v36L0 58Z"/>
+                  <path d="M-52 0 0 22 52 0M0 22v36M-38 0 0-16 38 0 0 16Z"/>
+                  <path d="m-43 13 32 13.5m-32-6.5 22 9.3m-22-2.3 27 11.4"/>
+                  <path stroke-width="3.2" d="m-6 0 6-2.5L6 0 0 2.5Z"/>
+                </g>
+                <g id="chip" stroke-width="1.35">
+                  <g stroke="#aaa" stroke-width="1">
+                    <path d="M-42 0 0-18 42 0 0 18Z" transform="translate(0 12)"/>
+                    <use href="#contacts" transform="matrix(.72 .31 -.9 .4 -33 17)"/>
+                    <use href="#contacts" transform="matrix(.72 -.31 .9 .4 2 30)"/>
+                  </g>
+                  <path fill="#000" d="M-38 0 0-16 38 0v12L0 28l-38-16Z"/>
+                  <path d="M-38 0 0 16 38 0M0 16v12M-26 0 0-11 26 0 0 11Z"/>
+                  <path d="m-32 8 24 10m16 0L32 8" stroke-width="2"/>
+                </g>
+                <g id="bank" transform="skewY(23)">
+                  <path fill="black" d="M0 0 6-5h67v18l-6 5H0Z"/>
+                  <path d="M0 0h67l6-5M67 0v18"/>
+                  <path stroke="#aaa" stroke-width="6" d="M7 5v8m10-8v8m10-8v8m10-8v8m10-8v8m10-8v8"/>
+                </g>
+                <g id="socket" transform="skewY(23)">
+                  <path fill="black" d="M0 0 19-16h25V2L25 18H0Z"/>
+                  <path d="M0 0h25l19-16M25 0v18M4 4h17v10H4Z"/>
+                  <path stroke="#aaa" d="M8 5v3m4-3v3m4-3v3"/>
+                </g>
+                <g id="traces" stroke="#929292" stroke-width=".9">
+                  <path d="m0 0 17 7h18l31 13m-70-18 17 7h17l31 13m-69-18 17 7h17l30 13m-68-18 17 7h16l30 13"/>
+                  <circle cx="66" cy="20" r="1.6"/><circle cx="51" cy="26" r="1.6"/>
+                </g>
+              </defs>
+              <path stroke="#888" stroke-dasharray="3 4" d="M50 109v44m0 45v40M310 109v37m0 47v45M180 156v51"/>
+              <g stroke-width="1.2">
+                <path fill="black" d="M50 102 180 47l130 55v12l-130 55-130-55Z"/>
+                <path d="m50 102 130 55 130-55m-130 55v12"/>
+                <path fill="url(#mesh)" stroke="#aaa" d="m62 102 118-50 118 50-118 50Z"/>
+                <path d="m57 111 116 49m14 0 116-49" stroke="#f80000" stroke-width="2.5"/>
+                <use href="#vm" x="121" y="59"/>
+                <use href="#vm" x="239" y="59"/>
+              </g>
+              <g transform="translate(0 14)">
+                <g stroke-width="1.15">
+                  <path fill="#000" d="M26 236 180 171l154 65v8l-154 65-154-65Z"/>
+                  <path d="m26 236 154 65 154-65m-154 65v8"/>
+                  <path stroke="#888" d="m40 236 140-59 140 59-140 59Z"/>
+                  <use href="#traces" x="83" y="237"/>
+                  <use href="#traces" transform="translate(276 242) scale(-1 1)"/>
+                  <use href="#traces" transform="translate(172 189) rotate(45) scale(.86)"/>
+                  <use href="#bank" x="194" y="185"/>
+                  <use href="#bank" x="182" y="191"/>
+                  <use href="#bank" x="170" y="197"/>
+                  <use href="#chip" x="126" y="212"/>
+                  <path d="m101 212 25-10.5 25 10.5-25 10.5Z" stroke="none" fill="url(#mesh)"/>
+                  <use href="#chip" transform="translate(180 252) scale(.83)" stroke="#f80000"/>
+                  <path fill="url(#red-lines)" stroke="none" d="m159 252 21-9 21 9-21 9Z"/>
+                  <use href="#contacts" transform="matrix(1 .42 0 1 65 255)" stroke="#aaa"/>
+                  <use href="#contacts" transform="matrix(1 -.42 0 1 247 275)" stroke="#aaa"/>
+                </g>
+                <g stroke="#f80000" stroke-width="1.7">
+                  <path d="M106 279v34l44 19v34m-50-90v41l44 19v30m-50-93v48l44 19v26"/>
+                </g>
+                <g stroke-width="1.25">
+                  <path fill="black" d="M49 392 155 347l156 66v7l-106 45-156-66Z"/>
+                  <path d="m49 392 156 66 106-45m-106 45v7"/>
+                  <path stroke="#999" d="m61 392 94-40 144 61-94 40Z"/>
+                  <use href="#traces" x="117" y="393"/>
+                  <use href="#traces" transform="translate(252 404) scale(-1 1)"/>
+                  <use href="#traces" transform="translate(180 370) scale(.9)"/>
+                  <use href="#chip" x="175" y="378" stroke="#f80000"/>
+                  <path fill="url(#red-lines)" stroke="none" d="m150 378 25-10.5 25 10.5-25 10.5Z"/>
+                  <use href="#socket" x="75" y="390"/>
+                  <use href="#socket" x="105" y="403"/>
+                  <use href="#contacts" transform="matrix(1 -.42 0 1 233 449)"/>
+                  <path d="m153 430 11 4.7m7 3 11 4.7" stroke="#f80000" stroke-width="3"/>
+                </g>
+                <g stroke-width="1">
+                  <path d="M9 14h66l24 24M351 138h-77l-30-12M9 184h65l37 28M351 304H246l-54-44M9 328h61l28-21M351 363h-88l-63 15"/>
+                  <g fill="white">
+                    <circle cx="99" cy="38" r="2"/><circle cx="244" cy="126" r="2"/>
+                    <circle cx="111" cy="212" r="2"/><circle cx="192" cy="260" r="2"/>
+                    <circle cx="98" cy="307" r="2"/><circle cx="200" cy="378" r="2"/>
+                  </g>
+                </g>
+                <g font-size="17" stroke="none" fill="white">
+                  <text x="9" y="6">EC2 instances</text>
+                  <text x="351" y="166" text-anchor="end">Nitro Hypervisor</text>
+                  <text x="9" y="176">Host CPU</text>
+                  <text x="351" y="325" text-anchor="end">Nitro Security Chip</text>
+                  <text x="9" y="320">PCIe</text>
+                  <text x="351" y="355" text-anchor="end">Nitro Controller</text>
+                </g>
+              </g>
+            </svg>
+          </figure>
+          <dl class="fields">
+            <div><dt>Abbreviation</dt><dd>Nitro</dd></div>
+            <div><dt>Provider</dt><dd>Amazon Web Services (AWS)</dd></div>
+            <div class="wide"><dt>Category</dt><dd>Amazon EC2 infrastructure</dd></div>
+            <div class="wide"><dt>Purpose</dt><dd>Isolate customer workloads and manage the servers, networks and storage they use.</dd></div>
+            <div class="wide"><dt>Principal components</dt><dd>Nitro Cards (including the Nitro Controller), Nitro Security Chip and Nitro Hypervisor</dd></div>
+            <div class="wide"><dt>Research scope</dt><dd>Production EC2 hosts with Intel, AMD or AWS Graviton processors in AWS Regions</dd></div>
+            <div><dt>Operating modes</dt><dd>Virtualised and bare metal</dd></div>
+            <div><dt>Review date</dt><dd><time datetime="2026-12-19">19 Dec 2026</time></dd></div>
+          </dl>
+        </div>
+        <section id="findings" aria-label="Findings">
+          <section class="topic" id="host-management">
+            <h2>Host management</h2>
+            <div class="finding" id="finding-separate-management-hardware" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Nitro Cards run EC2 management functions on their own processors, separate from those that run customer workloads.</p>
+              <a href="#question-separate-management-hardware">Question 1</a>
+            </div>
+            <div class="finding" id="finding-single-management-gateway" data-kind="necessary">
+              <span>Necessary</span>
+              <p>The Nitro Controller is the only route from the EC2, storage and virtual network control planes to the server.</p>
+              <a href="#question-single-management-gateway">Question 2</a>
+            </div>
+            <div class="finding" id="finding-control-plane-polling" data-kind="necessary">
+              <span>Necessary</span>
+              <p>The EC2 control plane retrieves instance metrics by polling the Nitro Controller. The controller never initiates a connection to the control plane.</p>
+              <a href="#question-control-plane-polling">Question 3</a>
+            </div>
+            <div class="finding" id="finding-mandatory-logging" data-kind="necessary">
+              <span>Necessary</span>
+              <p>The Nitro Controller logs every action on its management API.</p>
+              <a href="#question-mandatory-logging">Question 4</a>
+            </div>
+            <div class="finding" id="finding-host-login-restriction" data-kind="necessary">
+              <span>Necessary</span>
+              <p>AWS operators can maintain a production Nitro host only through restricted APIs. They cannot log in to the host.</p>
+              <a href="#question-host-login-restriction">Question 5</a>
+            </div>
+            <div class="finding" id="finding-operator-memory-restriction" data-kind="necessary">
+              <span>Necessary</span>
+              <p>The maintenance APIs give AWS operators no way to read customer instance memory.</p>
+              <a href="#question-operator-memory-restriction">Question 6</a>
+            </div>
+            <div class="finding" id="finding-out-of-band-console" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With EC2 Serial Console access enabled, an authorised user can troubleshoot a supported instance through its serial port even when its network is down.</p>
+              <a href="#question-out-of-band-console">Question 7</a>
+            </div>
+          </section>
+          <section class="topic" id="host-boot-and-firmware">
+            <h2>Host boot and firmware</h2>
+            <div class="finding" id="finding-processor-reset-control" data-kind="necessary">
+              <span>Necessary</span>
+              <p>The Nitro Security Chip keeps the main processors in reset until the Nitro Controller has verified the server firmware.</p>
+              <a href="#question-processor-reset-control">Question 8</a>
+            </div>
+            <div class="finding" id="finding-firmware-write-control" data-kind="necessary">
+              <span>Necessary</span>
+              <p>The Nitro Security Chip intercepts firmware writes so that the Nitro Controller can check updates even on bare metal.</p>
+              <a href="#question-firmware-write-control">Question 9</a>
+            </div>
+            <div class="finding" id="finding-boot-failure-isolation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On recent Nitro Controllers, EC2 takes the host out of service if firmware measurements at restart differ from the signed baseline.</p>
+              <a href="#question-boot-failure-isolation">Question 10</a>
+            </div>
+            <div class="finding" id="finding-early-running-state" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A bare metal instance can enter the running state while the server is still checking hardware and firmware, before network access is available.</p>
+              <a href="#question-early-running-state">Question 11</a>
+            </div>
+          </section>
+          <section class="topic" id="platform-updates">
+            <h2>Platform updates</h2>
+            <div class="finding" id="finding-independent-change-approval" data-kind="necessary">
+              <span>Necessary</span>
+              <p>AWS requires several people to review and approve Nitro code and configuration changes.</p>
+              <a href="#question-independent-change-approval">Question 12</a>
+            </div>
+            <div class="finding" id="finding-restricted-release-signing" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Only the automated deployment pipeline can use the private key that signs Nitro software and firmware.</p>
+              <a href="#question-restricted-release-signing">Question 13</a>
+            </div>
+            <div class="finding" id="finding-automatic-deployment-rollback" data-kind="necessary">
+              <span>Necessary</span>
+              <p>AWS monitors staged Nitro deployments and automatically rolls back a release if it detects abnormal behaviour.</p>
+              <a href="#question-automatic-deployment-rollback">Question 14</a>
+            </div>
+            <div class="finding" id="finding-live-hypervisor-replacement" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On virtualised hosts, AWS can replace the running Nitro Hypervisor in place while the customer instances keep running.</p>
+              <a href="#question-live-hypervisor-replacement">Question 15</a>
+            </div>
+          </section>
+          <section class="topic" id="virtualisation-and-devices">
+            <h2>Virtualisation and devices</h2>
+            <div class="finding" id="finding-virtual-machine-isolation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In virtualised mode, the Nitro Hypervisor isolates each EC2 instance in its own virtual machine (VM).</p>
+              <a href="#question-virtual-machine-isolation">Question 16</a>
+            </div>
+            <div class="finding" id="finding-bare-metal-management" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On bare metal, the Nitro Controller controls the main board directly through the Nitro Security Chip and the private management connection.</p>
+              <a href="#question-bare-metal-management">Question 17</a>
+            </div>
+            <div class="finding" id="finding-hardware-i-o-offload" data-kind="necessary">
+              <span>Necessary</span>
+              <p>Nitro Cards handle network and storage requests on their own processors in both operating modes.</p>
+              <a href="#question-hardware-i-o-offload">Question 18</a>
+            </div>
+            <div class="finding" id="finding-direct-device-assignment" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On a virtualised host, the Nitro Hypervisor assigns a virtual function of a Nitro Card to the VM, which exchanges data directly with that function.</p>
+              <a href="#question-direct-device-assignment">Question 19</a>
+            </div>
+            <div class="finding" id="finding-nested-virtualisation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On supported Intel instances with nested virtualisation enabled, a customer can run KVM or Hyper-V inside an EC2 VM.</p>
+              <a href="#question-nested-virtualisation">Question 20</a>
+            </div>
+          </section>
+          <section class="topic" id="processor-and-memory-isolation">
+            <h2>Processor and memory isolation</h2>
+            <div class="finding" id="finding-core-isolation" data-kind="necessary">
+              <span>Necessary</span>
+              <p>EC2 keeps different customers off the same physical core at the same time, even on processors with multiple hardware threads per core.</p>
+              <a href="#question-core-isolation">Question 21</a>
+            </div>
+            <div class="finding" id="finding-sequential-core-sharing" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On burstable instance types, the Nitro Hypervisor can schedule different instances on the same core at different times.</p>
+              <a href="#question-sequential-core-sharing">Question 22</a>
+            </div>
+            <div class="finding" id="finding-shared-processor-cache" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Depending on processor layout and instance size, separate EC2 instances can share a last-level cache even when each has dedicated cores.</p>
+              <a href="#question-shared-processor-cache">Question 23</a>
+            </div>
+            <div class="finding" id="finding-memory-encryption" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On instances using AWS Graviton2 or a later Graviton processor, memory encryption is always on.</p>
+              <a href="#question-memory-encryption">Question 24</a>
+            </div>
+          </section>
+          <section class="topic" id="nitro-isolation-engine">
+            <h2>Nitro Isolation Engine</h2>
+            <div class="finding" id="finding-restricted-hypervisor-access" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On virtualised Graviton5 hosts, the Nitro Isolation Engine requires the rest of the hypervisor to use a restricted interface to access guest memory.</p>
+              <a href="#question-restricted-hypervisor-access">Question 25</a>
+            </div>
+            <div class="finding" id="finding-memory-clearing" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When the Nitro Isolation Engine transfers a physical memory page to a new owner, it clears the page before granting access.</p>
+              <a href="#question-memory-clearing">Question 26</a>
+            </div>
+            <div class="finding" id="finding-device-memory-limits" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On hosts with the Nitro Isolation Engine, the engine limits each assigned device’s direct memory access to pages belonging to its guest.</p>
+              <a href="#question-device-memory-limits">Question 27</a>
+            </div>
+          </section>
+          <section class="topic" id="local-storage">
+            <h2>Local storage</h2>
+            <div class="finding" id="finding-mandatory-disk-encryption" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On instances with local NVMe drives, hardware encrypts each instance store device. Customers cannot disable this encryption.</p>
+              <a href="#question-mandatory-disk-encryption">Question 28</a>
+            </div>
+            <div class="finding" id="finding-local-key-destruction" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Stopping an instance with local NVMe storage destroys its hardware encryption keys. Starting the instance again cannot recover those files.</p>
+              <a href="#question-local-key-destruction">Question 29</a>
+            </div>
+          </section>
+          <section class="topic" id="attached-storage">
+            <h2>Attached storage</h2>
+            <div class="finding" id="finding-host-bound-key-delivery" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When an encrypted Amazon Elastic Block Store (EBS) volume is attached, AWS Key Management Service (KMS) encrypts its data key for the Nitro Card on that host.</p>
+              <a href="#question-host-bound-key-delivery">Question 30</a>
+            </div>
+            <div class="finding" id="finding-disk-key-isolation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For an encrypted EBS volume, the host’s copy of the plaintext data key stays in protected volatile memory on a Nitro Card.</p>
+              <a href="#question-disk-key-isolation">Question 31</a>
+            </div>
+            <div class="finding" id="finding-cached-decryption" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If the imported material in a KMS key is deleted, Nitro can still decrypt an attached EBS volume with its cached data key.</p>
+              <a href="#question-cached-decryption">Question 32</a>
+            </div>
+            <div class="finding" id="finding-key-removal-on-detachment" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Detaching an encrypted EBS volume removes its data key from the Nitro hardware on that host.</p>
+              <a href="#question-key-removal-on-detachment">Question 33</a>
+            </div>
+          </section>
+          <section class="topic" id="network-traffic">
+            <h2>Network traffic</h2>
+            <div class="finding" id="finding-path-dependent-encryption" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Nitro automatically encrypts traffic between supported instances in the same Region and the same or peered virtual private clouds. This layer requires a path without an intervening virtual network device or service.</p>
+              <a href="#question-path-dependent-encryption">Question 34</a>
+            </div>
+            <div class="finding" id="finding-loss-of-traffic-mirroring" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Moving from Nitro v4 to v5 or v6 removes support for VPC Traffic Mirroring.</p>
+              <a href="#question-loss-of-traffic-mirroring">Question 35</a>
+            </div>
+            <div class="finding" id="finding-stateful-replies" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a tracked connection, an EC2 security group allows reply traffic even if no rule permits a new connection in that direction.</p>
+              <a href="#question-stateful-replies">Question 36</a>
+            </div>
+            <div class="finding" id="finding-delayed-revocation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>After a security group rule is withdrawn, an existing tracked connection can continue to carry traffic until it times out.</p>
+              <a href="#question-delayed-revocation">Question 37</a>
+            </div>
+            <div class="finding" id="finding-idle-connection-timeout" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With the default interface settings, EC2 tracks an idle established TCP connection for 350 seconds on Nitro v6 and 432,000 seconds on Nitro v4.</p>
+              <a href="#question-idle-connection-timeout">Question 38</a>
+            </div>
+            <div class="finding" id="finding-connection-tracking-exhaustion" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When an instance reaches its connection tracking limit, EC2 can drop packets for new connections, including legitimate ones.</p>
+              <a href="#question-connection-tracking-exhaustion">Question 39</a>
+            </div>
+          </section>
+          <section class="topic" id="guest-boot-and-recovery">
+            <h2>Guest boot and recovery</h2>
+            <div class="finding" id="finding-verified-boot" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With UEFI Secure Boot enabled on a supported instance, the guest firmware checks boot binaries against its trust database before loading them.</p>
+              <a href="#question-verified-boot">Question 40</a>
+            </div>
+            <div class="finding" id="finding-fixed-security-device" data-kind="contingent">
+              <span>Contingent</span>
+              <p>On supported virtualised instances, the choice to enable a virtual trusted platform module (NitroTPM) is fixed at launch.</p>
+              <a href="#question-fixed-security-device">Question 41</a>
+            </div>
+            <div class="finding" id="finding-measured-boot" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With NitroTPM enabled, an instance can present signed measurements of its boot software to a remote verifier.</p>
+              <a href="#question-measured-boot">Question 42</a>
+            </div>
+            <div class="finding" id="finding-sealed-secrets" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If a secret is sealed to a NitroTPM register value, the instance cannot retrieve it through that policy when the value changes.</p>
+              <a href="#question-sealed-secrets">Question 43</a>
+            </div>
+            <div class="finding" id="finding-snapshot-state-omission" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An EBS snapshot of a NitroTPM-enabled instance omits the module’s state. A restored disk alone cannot reproduce keys bound to the original module.</p>
+              <a href="#question-snapshot-state-omission">Question 44</a>
+            </div>
+          </section>
+          <section class="topic" id="instance-attestation">
+            <h2>Instance attestation</h2>
+            <div class="finding" id="finding-constant-firmware-measurements" data-kind="contingent">
+              <span>Contingent</span>
+              <p>In NitroTPM attestation documents, the first two platform configuration registers (PCR0 and PCR1) have fixed values across AWS early boot firmware updates.</p>
+              <a href="#question-constant-firmware-measurements">Question 45</a>
+            </div>
+            <div class="finding" id="finding-attested-key-use" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For an instance launched from an Attestable Amazon Machine Image (AMI), a KMS key policy can require matching NitroTPM measurements before permitting decryption.</p>
+              <a href="#question-attested-key-use">Question 46</a>
+            </div>
+            <div class="finding" id="finding-attested-recipient" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When KMS accepts a Decrypt request with a NitroTPM attestation document, it encrypts the result for the public key in that document.</p>
+              <a href="#question-attested-recipient">Question 47</a>
+            </div>
+            <div class="finding" id="finding-attestation-after-restart" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If an update changes measured files on an Attestable AMI and persists across a restart, the new measurements can fail an unchanged KMS policy.</p>
+              <a href="#question-attestation-after-restart">Question 48</a>
+            </div>
+          </section>
+          <section class="topic" id="nitro-enclaves">
+            <h2>Nitro Enclaves</h2>
+            <div class="finding" id="finding-processor-reallocation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a parent instance creates a Nitro Enclave, the virtual CPUs it assigns to the enclave become unavailable to the parent.</p>
+              <a href="#question-processor-reallocation">Question 49</a>
+            </div>
+            <div class="finding" id="finding-parent-memory-exclusion" data-kind="contingent">
+              <span>Contingent</span>
+              <p>The Nitro Hypervisor prevents even an administrator on the parent instance from reading the memory assigned to a Nitro Enclave.</p>
+              <a href="#question-parent-memory-exclusion">Question 50</a>
+            </div>
+            <div class="finding" id="finding-network-disconnection" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A Nitro Enclave runs without an external network interface. Its only communication path is a local socket to its parent instance.</p>
+              <a href="#question-network-disconnection">Question 51</a>
+            </div>
+            <div class="finding" id="finding-protected-proxy-traffic" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a Nitro Enclave uses the KMS proxy on its parent, the parent relays the session but cannot read its contents.</p>
+              <a href="#question-protected-proxy-traffic">Question 52</a>
+            </div>
+            <div class="finding" id="finding-debug-measurement-loss" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Launching a Nitro Enclave in debug mode or attaching its console at launch sets every reported attestation register to zero.</p>
+              <a href="#question-debug-measurement-loss">Question 53</a>
+            </div>
+            <div class="finding" id="finding-cascading-disruption" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Stopping or terminating a parent instance terminates every Nitro Enclave running on it.</p>
+              <a href="#question-cascading-disruption">Question 54</a>
+            </div>
+          </section>
+          <section class="topic" id="nitro-sandboxes">
+            <h2>Nitro Sandboxes</h2>
+            <div class="finding" id="finding-device-emulation" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a Nitro Sandbox runs alongside its parent VM, Firecracker on the parent implements the sandbox’s virtual devices.</p>
+              <a href="#question-device-emulation">Question 55</a>
+            </div>
+            <div class="finding" id="finding-fixed-memory-access-mode" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Changing between confidential mode (the default) and direct mode requires a new Nitro Sandbox.</p>
+              <a href="#question-fixed-memory-access-mode">Question 56</a>
+            </div>
+            <div class="finding" id="finding-parent-memory-writes" data-kind="contingent">
+              <span>Contingent</span>
+              <p>The parent can read and write sandbox memory in direct mode. Confidential mode blocks this access.</p>
+              <a href="#question-parent-memory-writes">Question 57</a>
+            </div>
+            <div class="finding" id="finding-parent-disk-access" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Even in confidential mode, the parent can read the blocks it presents to a Nitro Sandbox on an EBS-encrypted volume.</p>
+              <a href="#question-parent-disk-access">Question 58</a>
+            </div>
+            <div class="finding" id="finding-host-metadata-access" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If a parent routes sandbox traffic to its instance metadata service, the sandbox can retrieve the parent’s role credentials when a role is attached.</p>
+              <a href="#question-host-metadata-access">Question 59</a>
+            </div>
+            <div class="finding" id="finding-unmeasured-disk-contents" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a confidential Nitro Sandbox outside debug mode, the boot measurements cover the image but omit the contents of attached disks.</p>
+              <a href="#question-unmeasured-disk-contents">Question 60</a>
+            </div>
+            <div class="finding" id="finding-device-measurement-omission" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When hot plug is enabled on a confidential Nitro Sandbox, PCR5 records that setting in place of the list of devices present at boot.</p>
+              <a href="#question-device-measurement-omission">Question 61</a>
+            </div>
+            <div class="finding" id="finding-debug-policy-match" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A confidential Nitro Sandbox in debug mode retains the parent’s identity measurements. A KMS policy that checks only those measurements can still allow decryption.</p>
+              <a href="#question-debug-policy-match">Question 62</a>
+            </div>
+            <div class="finding" id="finding-shared-connection-limit" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A Nitro Sandbox can consume the parent’s shared connection tracking table and prevent other sandboxes from establishing connections.</p>
+              <a href="#question-shared-connection-limit">Question 63</a>
+            </div>
+            <div class="finding" id="finding-virtualisation-conflict" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An instance with nested virtualisation enabled cannot run Nitro Sandboxes.</p>
+              <a href="#question-virtualisation-conflict">Question 64</a>
+            </div>
+          </section>
+        </section>
+        <section id="questions" aria-labelledby="questions-title">
+          <div class="section-intro">
+            <h2 id="questions-title">Research questions</h2>
+            <div>
+              <p>Each question tests whether a property is present.</p>
+              <div class="jumps">
+                <a href="#findings">Findings</a>
+                <a href="#references">Technical references</a>
+              </div>
+            </div>
+          </div>
+          <section class="question" id="question-separate-management-hardware">
+            <h3>Separate Management Hardware</h3>
+            <p>Does host management run on different processors from customer workloads?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
+            <a href="#finding-separate-management-hardware">Finding 1</a>
+          </section>
+          <section class="question" id="question-single-management-gateway">
+            <h3>Single Management Gateway</h3>
+            <p>Does every control plane command to the server pass through one controller?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+            <a href="#finding-single-management-gateway">Finding 2</a>
+          </section>
+          <section class="question" id="question-control-plane-polling">
+            <h3>Control Plane Polling</h3>
+            <p>Does the control plane collect host metrics without the host initiating a connection?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+            <a href="#finding-control-plane-polling">Finding 3</a>
+          </section>
+          <section class="question" id="question-mandatory-logging">
+            <h3>Mandatory Logging</h3>
+            <p>Does administrative audit logging remain active regardless of customer settings?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+            <a href="#finding-mandatory-logging">Finding 4</a>
+          </section>
+          <section class="question" id="question-host-login-restriction">
+            <h3>Host Login Restriction</h3>
+            <p>Does the platform prevent even privileged provider staff from logging in to production hosts?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+            <a href="#finding-host-login-restriction">Finding 5</a>
+          </section>
+          <section class="question" id="question-operator-memory-restriction">
+            <h3>Operator Memory Restriction</h3>
+            <p>Does the host management interface prevent provider staff from reading instance memory?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+            <a href="#finding-operator-memory-restriction">Finding 6</a>
+          </section>
+          <section class="question" id="question-out-of-band-console">
+            <h3>Out-of-Band Console</h3>
+            <p>Can an administrator enter instance commands without a working instance network?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+            <a href="#finding-out-of-band-console">Finding 7</a>
+          </section>
+          <section class="question" id="question-processor-reset-control">
+            <h3>Processor Reset Control</h3>
+            <p>Does an independent controller hold the host processors in reset until it verifies the firmware?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+            <a href="#finding-processor-reset-control">Finding 8</a>
+          </section>
+          <section class="question" id="question-firmware-write-control">
+            <h3>Firmware Write Control</h3>
+            <p>Does hardware outside the main processors control writes to system firmware?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+            <a href="#finding-firmware-write-control">Finding 9</a>
+          </section>
+          <section class="question" id="question-boot-failure-isolation">
+            <h3>Boot Failure Isolation</h3>
+            <p>Can a change in firmware measurements automatically remove a host from service?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
+            <a href="#finding-boot-failure-isolation">Finding 10</a>
+          </section>
+          <section class="question" id="question-early-running-state">
+            <h3>Early Running State</h3>
+            <p>Can the platform report a running instance before it is reachable over the network?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
+            <a href="#finding-early-running-state">Finding 11</a>
+          </section>
+          <section class="question" id="question-independent-change-approval">
+            <h3>Independent Change Approval</h3>
+            <p>Does a platform change require approval from someone other than its author?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
+            <a href="#finding-independent-change-approval">Finding 12</a>
+          </section>
+          <section class="question" id="question-restricted-release-signing">
+            <h3>Restricted Release Signing</h3>
+            <p>Does the platform restrict use of the signing key to the automated release process?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
+            <a href="#finding-restricted-release-signing">Finding 13</a>
+          </section>
+          <section class="question" id="question-automatic-deployment-rollback">
+            <h3>Automatic Deployment Rollback</h3>
+            <p>Can monitoring reverse a deployment automatically when the new software behaves abnormally?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
+            <a href="#finding-automatic-deployment-rollback">Finding 14</a>
+          </section>
+          <section class="question" id="question-live-hypervisor-replacement">
+            <h3>Live Hypervisor Replacement</h3>
+            <p>Can the platform replace a running hypervisor while preserving its guests?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
+            <a href="#finding-live-hypervisor-replacement">Finding 15</a>
+          </section>
+          <section class="question" id="question-virtual-machine-isolation">
+            <h3>Virtual Machine Isolation</h3>
+            <p>Does each security domain run in its own virtual machine?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
+            <a href="#finding-virtual-machine-isolation">Finding 16</a>
+          </section>
+          <section class="question" id="question-bare-metal-management">
+            <h3>Bare Metal Management</h3>
+            <p>Can the provider manage the server without running a hypervisor on its main processors?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
+            <a href="#finding-bare-metal-management">Finding 17</a>
+          </section>
+          <section class="question" id="question-hardware-i-o-offload">
+            <h3>Hardware I/O Offload</h3>
+            <p>Does dedicated hardware handle input and output independently of the main processors?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
+            <a href="#finding-hardware-i-o-offload">Finding 18</a>
+          </section>
+          <section class="question" id="question-direct-device-assignment">
+            <h3>Direct Device Assignment</h3>
+            <p>Can a guest exchange data directly with a virtual function of a physical device?<sup><a class="noteref" id="ref-19" href="#note-19" role="doc-noteref" aria-label="Footnote 19">19</a></sup></p>
+            <a href="#finding-direct-device-assignment">Finding 19</a>
+          </section>
+          <section class="question" id="question-nested-virtualisation">
+            <h3>Nested Virtualisation</h3>
+            <p>Can a virtual machine run a hypervisor that creates its own guests?<sup><a class="noteref" id="ref-20" href="#note-20" role="doc-noteref" aria-label="Footnote 20">20</a></sup></p>
+            <a href="#finding-nested-virtualisation">Finding 20</a>
+          </section>
+          <section class="question" id="question-core-isolation">
+            <h3>Core Isolation</h3>
+            <p>Does the platform prevent different customers from using the same processor core simultaneously?<sup><a class="noteref" id="ref-21" href="#note-21" role="doc-noteref" aria-label="Footnote 21">21</a></sup></p>
+            <a href="#finding-core-isolation">Finding 21</a>
+          </section>
+          <section class="question" id="question-sequential-core-sharing">
+            <h3>Sequential Core Sharing</h3>
+            <p>Can separate instances take turns on one physical processor core?<sup><a class="noteref" id="ref-22" href="#note-22" role="doc-noteref" aria-label="Footnote 22">22</a></sup></p>
+            <a href="#finding-sequential-core-sharing">Finding 22</a>
+          </section>
+          <section class="question" id="question-shared-processor-cache">
+            <h3>Shared Processor Cache</h3>
+            <p>Can instances on separate cores share a last-level cache?<sup><a class="noteref" id="ref-23" href="#note-23" role="doc-noteref" aria-label="Footnote 23">23</a></sup></p>
+            <a href="#finding-shared-processor-cache">Finding 23</a>
+          </section>
+          <section class="question" id="question-memory-encryption">
+            <h3>Memory Encryption</h3>
+            <p>Does the processor encrypt data written to main memory?<sup><a class="noteref" id="ref-24" href="#note-24" role="doc-noteref" aria-label="Footnote 24">24</a></sup></p>
+            <a href="#finding-memory-encryption">Finding 24</a>
+          </section>
+          <section class="question" id="question-restricted-hypervisor-access">
+            <h3>Restricted Hypervisor Access</h3>
+            <p>Does a separate component restrict the rest of the hypervisor’s access to guest memory?<sup><a class="noteref" id="ref-25" href="#note-25" role="doc-noteref" aria-label="Footnote 25">25</a></sup></p>
+            <a href="#finding-restricted-hypervisor-access">Finding 25</a>
+          </section>
+          <section class="question" id="question-memory-clearing">
+            <h3>Memory Clearing</h3>
+            <p>Does the platform clear each memory page before a new owner can read it?<sup><a class="noteref" id="ref-26" href="#note-26" role="doc-noteref" aria-label="Footnote 26">26</a></sup></p>
+            <a href="#finding-memory-clearing">Finding 26</a>
+          </section>
+          <section class="question" id="question-device-memory-limits">
+            <h3>Device Memory Limits</h3>
+            <p>Does the platform limit a device’s direct memory access to its assigned guest’s memory?<sup><a class="noteref" id="ref-27" href="#note-27" role="doc-noteref" aria-label="Footnote 27">27</a></sup></p>
+            <a href="#finding-device-memory-limits">Finding 27</a>
+          </section>
+          <section class="question" id="question-mandatory-disk-encryption">
+            <h3>Mandatory Disk Encryption</h3>
+            <p>Does hardware prevent customers from disabling encryption on local disks?<sup><a class="noteref" id="ref-28" href="#note-28" role="doc-noteref" aria-label="Footnote 28">28</a></sup></p>
+            <a href="#finding-mandatory-disk-encryption">Finding 28</a>
+          </section>
+          <section class="question" id="question-local-key-destruction">
+            <h3>Local Key Destruction</h3>
+            <p>Does stopping an instance destroy the encryption key for its local disk?<sup><a class="noteref" id="ref-29" href="#note-29" role="doc-noteref" aria-label="Footnote 29">29</a></sup></p>
+            <a href="#finding-local-key-destruction">Finding 29</a>
+          </section>
+          <section class="question" id="question-host-bound-key-delivery">
+            <h3>Host-Bound Key Delivery</h3>
+            <p>Does the key service encrypt a disk key for one specific host before sending it?<sup><a class="noteref" id="ref-30" href="#note-30" role="doc-noteref" aria-label="Footnote 30">30</a></sup></p>
+            <a href="#finding-host-bound-key-delivery">Finding 30</a>
+          </section>
+          <section class="question" id="question-disk-key-isolation">
+            <h3>Disk Key Isolation</h3>
+            <p>Does the storage hardware keep the plaintext disk key out of reach of the host CPUs?<sup><a class="noteref" id="ref-31" href="#note-31" role="doc-noteref" aria-label="Footnote 31">31</a></sup></p>
+            <a href="#finding-disk-key-isolation">Finding 31</a>
+          </section>
+          <section class="question" id="question-cached-decryption">
+            <h3>Cached Decryption</h3>
+            <p>Can a cached data key permit decryption after its wrapping key is destroyed?<sup><a class="noteref" id="ref-32" href="#note-32" role="doc-noteref" aria-label="Footnote 32">32</a></sup></p>
+            <a href="#finding-cached-decryption">Finding 32</a>
+          </section>
+          <section class="question" id="question-key-removal-on-detachment">
+            <h3>Key Removal on Detachment</h3>
+            <p>Does detaching a disk remove its data key from the host?<sup><a class="noteref" id="ref-33" href="#note-33" role="doc-noteref" aria-label="Footnote 33">33</a></sup></p>
+            <a href="#finding-key-removal-on-detachment">Finding 33</a>
+          </section>
+          <section class="question" id="question-path-dependent-encryption">
+            <h3>Path-Dependent Encryption</h3>
+            <p>Can an intermediate network service remove a layer of automatic encryption between hosts?<sup><a class="noteref" id="ref-34" href="#note-34" role="doc-noteref" aria-label="Footnote 34">34</a></sup></p>
+            <a href="#finding-path-dependent-encryption">Finding 34</a>
+          </section>
+          <section class="question" id="question-loss-of-traffic-mirroring">
+            <h3>Loss of Traffic Mirroring</h3>
+            <p>Can moving a workload to a different hardware generation prevent network traffic mirroring?<sup><a class="noteref" id="ref-35" href="#note-35" role="doc-noteref" aria-label="Footnote 35">35</a></sup></p>
+            <a href="#finding-loss-of-traffic-mirroring">Finding 35</a>
+          </section>
+          <section class="question" id="question-stateful-replies">
+            <h3>Stateful Replies</h3>
+            <p>Can a firewall admit replies without a separate rule for the reverse direction?<sup><a class="noteref" id="ref-36" href="#note-36" role="doc-noteref" aria-label="Footnote 36">36</a></sup></p>
+            <a href="#finding-stateful-replies">Finding 36</a>
+          </section>
+          <section class="question" id="question-delayed-revocation">
+            <h3>Delayed Revocation</h3>
+            <p>Can access persist after revocation?<sup><a class="noteref" id="ref-37" href="#note-37" role="doc-noteref" aria-label="Footnote 37">37</a></sup></p>
+            <a href="#finding-delayed-revocation">Finding 37</a>
+          </section>
+          <section class="question" id="question-idle-connection-timeout">
+            <h3>Idle Connection Timeout</h3>
+            <p>Can the hardware generation change the default timeout for tracking idle connections?<sup><a class="noteref" id="ref-38" href="#note-38" role="doc-noteref" aria-label="Footnote 38">38</a></sup></p>
+            <a href="#finding-idle-connection-timeout">Finding 38</a>
+          </section>
+          <section class="question" id="question-connection-tracking-exhaustion">
+            <h3>Connection Tracking Exhaustion</h3>
+            <p>Can a full connection tracking table cause the platform to drop packets from new connections?<sup><a class="noteref" id="ref-39" href="#note-39" role="doc-noteref" aria-label="Footnote 39">39</a></sup></p>
+            <a href="#finding-connection-tracking-exhaustion">Finding 39</a>
+          </section>
+          <section class="question" id="question-verified-boot">
+            <h3>Verified Boot</h3>
+            <p>Does the worker verify boot components before loading them?<sup><a class="noteref" id="ref-40" href="#note-40" role="doc-noteref" aria-label="Footnote 40">40</a></sup></p>
+            <a href="#finding-verified-boot">Finding 40</a>
+          </section>
+          <section class="question" id="question-fixed-security-device">
+            <h3>Fixed Security Device</h3>
+            <p>Does the choice to enable a virtual trusted platform module become fixed at launch?<sup><a class="noteref" id="ref-41" href="#note-41" role="doc-noteref" aria-label="Footnote 41">41</a></sup></p>
+            <a href="#finding-fixed-security-device">Finding 41</a>
+          </section>
+          <section class="question" id="question-measured-boot">
+            <h3>Measured Boot</h3>
+            <p>Can a machine provide a remote verifier with signed measurements of its boot software?<sup><a class="noteref" id="ref-42" href="#note-42" role="doc-noteref" aria-label="Footnote 42">42</a></sup></p>
+            <a href="#finding-measured-boot">Finding 42</a>
+          </section>
+          <section class="question" id="question-sealed-secrets">
+            <h3>Sealed Secrets</h3>
+            <p>Can a machine restrict access to a local secret to a particular measured boot state?<sup><a class="noteref" id="ref-43" href="#note-43" role="doc-noteref" aria-label="Footnote 43">43</a></sup></p>
+            <a href="#finding-sealed-secrets">Finding 43</a>
+          </section>
+          <section class="question" id="question-snapshot-state-omission">
+            <h3>Snapshot State Omission</h3>
+            <p>Can a disk snapshot omit the state of a virtual security device needed to use the disk?<sup><a class="noteref" id="ref-44" href="#note-44" role="doc-noteref" aria-label="Footnote 44">44</a></sup></p>
+            <a href="#finding-snapshot-state-omission">Finding 44</a>
+          </section>
+          <section class="question" id="question-constant-firmware-measurements">
+            <h3>Constant Firmware Measurements</h3>
+            <p>Can a signed boot report keep the same firmware measurements across firmware updates?<sup><a class="noteref" id="ref-45" href="#note-45" role="doc-noteref" aria-label="Footnote 45">45</a></sup></p>
+            <a href="#finding-constant-firmware-measurements">Finding 45</a>
+          </section>
+          <section class="question" id="question-attested-key-use">
+            <h3>Attested Key Use</h3>
+            <p>Can a key service require a match against expected boot measurements before allowing a key operation?<sup><a class="noteref" id="ref-46" href="#note-46" role="doc-noteref" aria-label="Footnote 46">46</a></sup></p>
+            <a href="#finding-attested-key-use">Finding 46</a>
+          </section>
+          <section class="question" id="question-attested-recipient">
+            <h3>Attested Recipient</h3>
+            <p>Can a decryption service encrypt its response for the public key in a signed attestation?<sup><a class="noteref" id="ref-47" href="#note-47" role="doc-noteref" aria-label="Footnote 47">47</a></sup></p>
+            <a href="#finding-attested-recipient">Finding 47</a>
+          </section>
+          <section class="question" id="question-attestation-after-restart">
+            <h3>Attestation After Restart</h3>
+            <p>Can a persistent software change cause a machine to fail attestation on its next boot?<sup><a class="noteref" id="ref-48" href="#note-48" role="doc-noteref" aria-label="Footnote 48">48</a></sup></p>
+            <a href="#finding-attestation-after-restart">Finding 48</a>
+          </section>
+          <section class="question" id="question-processor-reallocation">
+            <h3>Processor Reallocation</h3>
+            <p>Does assigning a processor core to an isolated guest take it away from the parent?<sup><a class="noteref" id="ref-49" href="#note-49" role="doc-noteref" aria-label="Footnote 49">49</a></sup></p>
+            <a href="#finding-processor-reallocation">Finding 49</a>
+          </section>
+          <section class="question" id="question-parent-memory-exclusion">
+            <h3>Parent Memory Exclusion</h3>
+            <p>Does hardware isolation prevent the parent administrator from reading an isolated guest’s private memory?<sup><a class="noteref" id="ref-50" href="#note-50" role="doc-noteref" aria-label="Footnote 50">50</a></sup></p>
+            <a href="#finding-parent-memory-exclusion">Finding 50</a>
+          </section>
+          <section class="question" id="question-network-disconnection">
+            <h3>Network Disconnection</h3>
+            <p>Can a guest run without a virtual network connection?<sup><a class="noteref" id="ref-51" href="#note-51" role="doc-noteref" aria-label="Footnote 51">51</a></sup></p>
+            <a href="#finding-network-disconnection">Finding 51</a>
+          </section>
+          <section class="question" id="question-protected-proxy-traffic">
+            <h3>Protected Proxy Traffic</h3>
+            <p>Can a guest use a service through its parent without exposing the session contents to that parent?<sup><a class="noteref" id="ref-52" href="#note-52" role="doc-noteref" aria-label="Footnote 52">52</a></sup></p>
+            <a href="#finding-protected-proxy-traffic">Finding 52</a>
+          </section>
+          <section class="question" id="question-debug-measurement-loss">
+            <h3>Debug Measurement Loss</h3>
+            <p>Does enabling debug access replace all reported attestation measurements with zeros?<sup><a class="noteref" id="ref-53" href="#note-53" role="doc-noteref" aria-label="Footnote 53">53</a></sup></p>
+            <a href="#finding-debug-measurement-loss">Finding 53</a>
+          </section>
+          <section class="question" id="question-cascading-disruption">
+            <h3>Cascading Disruption</h3>
+            <p>Can disruption spread from one system to another?<sup><a class="noteref" id="ref-54" href="#note-54" role="doc-noteref" aria-label="Footnote 54">54</a></sup></p>
+            <a href="#finding-cascading-disruption">Finding 54</a>
+          </section>
+          <section class="question" id="question-device-emulation">
+            <h3>Device Emulation</h3>
+            <p>Does a separate virtual machine emulate devices for a guest?<sup><a class="noteref" id="ref-55" href="#note-55" role="doc-noteref" aria-label="Footnote 55">55</a></sup></p>
+            <a href="#finding-device-emulation">Finding 55</a>
+          </section>
+          <section class="question" id="question-fixed-memory-access-mode">
+            <h3>Fixed Memory Access Mode</h3>
+            <p>Does the choice of parent access to guest memory remain fixed for the guest’s lifetime?<sup><a class="noteref" id="ref-56" href="#note-56" role="doc-noteref" aria-label="Footnote 56">56</a></sup></p>
+            <a href="#finding-fixed-memory-access-mode">Finding 56</a>
+          </section>
+          <section class="question" id="question-parent-memory-writes">
+            <h3>Parent Memory Writes</h3>
+            <p>Can a parent instance change a running guest’s memory directly?<sup><a class="noteref" id="ref-57" href="#note-57" role="doc-noteref" aria-label="Footnote 57">57</a></sup></p>
+            <a href="#finding-parent-memory-writes">Finding 57</a>
+          </section>
+          <section class="question" id="question-parent-disk-access">
+            <h3>Parent Disk Access</h3>
+            <p>Can the parent read a guest’s disk blocks even when the storage service encrypts the volume?<sup><a class="noteref" id="ref-58" href="#note-58" role="doc-noteref" aria-label="Footnote 58">58</a></sup></p>
+            <a href="#finding-parent-disk-access">Finding 58</a>
+          </section>
+          <section class="question" id="question-host-metadata-access">
+            <h3>Host Metadata Access</h3>
+            <p>Can a workload contact the host’s metadata service directly?<sup><a class="noteref" id="ref-59" href="#note-59" role="doc-noteref" aria-label="Footnote 59">59</a></sup></p>
+            <a href="#finding-host-metadata-access">Finding 59</a>
+          </section>
+          <section class="question" id="question-unmeasured-disk-contents">
+            <h3>Unmeasured Disk Contents</h3>
+            <p>Can guest attestation omit the contents of attached disks?<sup><a class="noteref" id="ref-60" href="#note-60" role="doc-noteref" aria-label="Footnote 60">60</a></sup></p>
+            <a href="#finding-unmeasured-disk-contents">Finding 60</a>
+          </section>
+          <section class="question" id="question-device-measurement-omission">
+            <h3>Device Measurement Omission</h3>
+            <p>Can enabling device hot plug remove device identities from a guest’s attestation?<sup><a class="noteref" id="ref-61" href="#note-61" role="doc-noteref" aria-label="Footnote 61">61</a></sup></p>
+            <a href="#finding-device-measurement-omission">Finding 61</a>
+          </section>
+          <section class="question" id="question-debug-policy-match">
+            <h3>Debug Policy Match</h3>
+            <p>Can a guest in debug mode satisfy an attestation rule that checks only its parent’s identity?<sup><a class="noteref" id="ref-62" href="#note-62" role="doc-noteref" aria-label="Footnote 62">62</a></sup></p>
+            <a href="#finding-debug-policy-match">Finding 62</a>
+          </section>
+          <section class="question" id="question-shared-connection-limit">
+            <h3>Shared Connection Limit</h3>
+            <p>Can one guest exhaust the connection tracking capacity available to its siblings?<sup><a class="noteref" id="ref-63" href="#note-63" role="doc-noteref" aria-label="Footnote 63">63</a></sup></p>
+            <a href="#finding-shared-connection-limit">Finding 63</a>
+          </section>
+          <section class="question" id="question-virtualisation-conflict">
+            <h3>Virtualisation Conflict</h3>
+            <p>Does enabling nested virtualisation prevent the same instance from hosting hardware-isolated sandboxes?<sup><a class="noteref" id="ref-64" href="#note-64" role="doc-noteref" aria-label="Footnote 64">64</a></sup></p>
+            <a href="#finding-virtualisation-conflict">Finding 64</a>
+          </section>
+        </section>
+      </article>
+      <h2 id="references">Technical references</h2>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html#the-nitro-cards" rel="noreferrer">AWS — Physical separation of Nitro Cards from the host board</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html#the-nitro-controller-as-interface-between-ec2-servers-and-the-network" rel="noreferrer">AWS — The controller as the interface to the control planes</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/passive-communications-design.html#passive-communications-design" rel="noreferrer">AWS — How the control plane retrieves host metrics</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html#the-nitro-controller-as-interface-between-ec2-servers-and-the-network" rel="noreferrer">AWS — Logging of Nitro Controller API actions</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/no-aws-operator-access.html#no-aws-operator-access" rel="noreferrer">AWS — Limits on operator access to production hosts</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/no-aws-operator-access.html#no-aws-operator-access" rel="noreferrer">AWS — Limits on access to customer data during maintenance</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console.html#ec2-serial-console" rel="noreferrer">AWS — Serial access when instance networking fails</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html#the-nitro-security-chip-at-system-boot-or-reset" rel="noreferrer">AWS — How firmware checks control the processor reset pins</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html#the-nitro-security-chip-protection-of-system-hardware" rel="noreferrer">AWS — Hardware mediation of firmware writes</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html#the-nitro-controller-secure-boot-design" rel="noreferrer">AWS — Response to unexpected measurements at reboot</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
+        </li>
+        <li id="note-11" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html#nitro-bare-metal" rel="noreferrer">AWS — Bare metal launch checks and network availability</a>
+          <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
+        </li>
+        <li id="note-12" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/change-management-for-the-nitro-system.html#change-management-for-the-nitro-system" rel="noreferrer">AWS — Review and approval of Nitro changes</a>
+          <a class="backlink" href="#ref-12" aria-label="Back to question 12">↩</a>
+        </li>
+        <li id="note-13" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/change-management-for-the-nitro-system.html#change-management-for-the-nitro-system" rel="noreferrer">AWS — Control of the software and firmware signing key</a>
+          <a class="backlink" href="#ref-13" aria-label="Back to question 13">↩</a>
+        </li>
+        <li id="note-14" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/change-management-for-the-nitro-system.html#change-management-for-the-nitro-system" rel="noreferrer">AWS — Monitoring and rollback during fleet deployments</a>
+          <a class="backlink" href="#ref-14" aria-label="Back to question 14">↩</a>
+        </li>
+        <li id="note-15" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html#update-process-for-the-nitro-hypervisor" rel="noreferrer">AWS — Replacement of running hypervisor code</a>
+          <a class="backlink" href="#ref-15" aria-label="Back to question 15">↩</a>
+        </li>
+        <li id="note-16" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html#the-nitro-hypervisor" rel="noreferrer">AWS — Isolation of virtualised EC2 instances</a>
+          <a class="backlink" href="#ref-16" aria-label="Back to question 16">↩</a>
+        </li>
+        <li id="note-17" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/passive-communications-design.html#passive-communications-design" rel="noreferrer">AWS — Server control in bare metal mode</a>
+          <a class="backlink" href="#ref-17" aria-label="Back to question 17">↩</a>
+        </li>
+        <li id="note-18" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html#the-nitro-cards" rel="noreferrer">AWS — Network and storage interfaces on dedicated cards</a>
+          <a class="backlink" href="#ref-18" aria-label="Back to question 18">↩</a>
+        </li>
+        <li id="note-19" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html#nitro-cards-for-io" rel="noreferrer">AWS — Direct assignment of virtual functions to VMs</a>
+          <a class="backlink" href="#ref-19" aria-label="Back to question 19">↩</a>
+        </li>
+        <li id="note-20" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nested-virtualization.html#nested-virtualization-how-it-works" rel="noreferrer">AWS — The three layers of nested virtualisation</a>
+          <a class="backlink" href="#ref-20" aria-label="Back to question 20">↩</a>
+        </li>
+        <li id="note-21" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-ec2-approach-to-preventing-side-channels.html#side-channel-protections-in-the-broader-ec2-service" rel="noreferrer">AWS — Allocation of simultaneous hardware threads</a>
+          <a class="backlink" href="#ref-21" aria-label="Back to question 21">↩</a>
+        </li>
+        <li id="note-22" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-ec2-approach-to-preventing-side-channels.html#side-channel-protections-in-the-broader-ec2-service" rel="noreferrer">AWS — Scheduling of burstable instances</a>
+          <a class="backlink" href="#ref-22" aria-label="Back to question 22">↩</a>
+        </li>
+        <li id="note-23" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-ec2-approach-to-preventing-side-channels.html#side-channel-protections-in-the-broader-ec2-service" rel="noreferrer">AWS — Cache sharing across processor cores</a>
+          <a class="backlink" href="#ref-23" aria-label="Back to question 23">↩</a>
+        </li>
+        <li id="note-24" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/data-protection.html#encryption-rest" rel="noreferrer">AWS — Memory encryption by processor family</a>
+          <a class="backlink" href="#ref-24" aria-label="Back to question 24">↩</a>
+        </li>
+        <li id="note-25" tabindex="-1">
+          <a class="reference" href="https://aws.amazon.com/blogs/compute/aws-nitro-isolation-engine-formally-verifying-the-hypervisor-in-the-aws-nitro-system/#aws-nitro-isolation-engine" rel="noreferrer">AWS — Access to guest state through the Nitro Isolation Engine</a>
+          <a class="backlink" href="#ref-25" aria-label="Back to question 25">↩</a>
+        </li>
+        <li id="note-26" tabindex="-1">
+          <a class="reference" href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/whitepapers/compliance/nitro-isolation-engine-whitepaper.pdf#page=9" rel="noreferrer">AWS — Nitro Isolation Engine memory ownership and reuse, p. 9</a>
+          <a class="backlink" href="#ref-26" aria-label="Back to question 26">↩</a>
+        </li>
+        <li id="note-27" tabindex="-1">
+          <a class="reference" href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/whitepapers/compliance/nitro-isolation-engine-whitepaper.pdf#page=10" rel="noreferrer">AWS — Nitro Isolation Engine control of device memory access, p. 10</a>
+          <a class="backlink" href="#ref-27" aria-label="Back to question 27">↩</a>
+        </li>
+        <li id="note-28" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html#nvme-ssd-volumes" rel="noreferrer">AWS — Automatic encryption of local NVMe drives</a>
+          <a class="backlink" href="#ref-28" aria-label="Back to question 28">↩</a>
+        </li>
+        <li id="note-29" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html#nvme-ssd-volumes" rel="noreferrer">AWS — Loss of local NVMe keys when an instance stops</a>
+          <a class="backlink" href="#ref-29" aria-label="Back to question 29">↩</a>
+        </li>
+        <li id="note-30" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/putting-the-pieces-together-ebs-volume-attachment.html#putting-the-pieces-together-ebs-volume-attachment" rel="noreferrer">AWS — Delivery of the EBS data key to one Nitro host</a>
+          <a class="backlink" href="#ref-30" aria-label="Back to question 30">↩</a>
+        </li>
+        <li id="note-31" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html#nitro-cards-for-io" rel="noreferrer">AWS — Where Nitro Cards hold encryption keys</a>
+          <a class="backlink" href="#ref-31" aria-label="Back to question 31">↩</a>
+        </li>
+        <li id="note-32" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/kms/latest/developerguide/unusable-kms-keys.html#unusable-kms-keys" rel="noreferrer">AWS — Effect of losing a KMS key on an attached volume</a>
+          <a class="backlink" href="#ref-32" aria-label="Back to question 32">↩</a>
+        </li>
+        <li id="note-33" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/ebs/latest/userguide/how-ebs-encryption-works.html#unusable-keys" rel="noreferrer">AWS — EBS key removal and reattachment</a>
+          <a class="backlink" href="#ref-33" aria-label="Back to question 33">↩</a>
+        </li>
+        <li id="note-34" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/data-protection.html#encryption-transit" rel="noreferrer">AWS — Conditions for automatic encryption between instances</a>
+          <a class="backlink" href="#ref-34" aria-label="Back to question 34">↩</a>
+        </li>
+        <li id="note-35" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html#nitro-version-network-features" rel="noreferrer">AWS — Traffic Mirroring support by Nitro version</a>
+          <a class="backlink" href="#ref-35" aria-label="Back to question 35">↩</a>
+        </li>
+        <li id="note-36" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#security-group-connection-tracking" rel="noreferrer">AWS — Security group handling of responses</a>
+          <a class="backlink" href="#ref-36" aria-label="Back to question 36">↩</a>
+        </li>
+        <li id="note-37" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#untracked-connections" rel="noreferrer">AWS — Existing tracked and untracked flows after a rule change</a>
+          <a class="backlink" href="#ref-37" aria-label="Back to question 37">↩</a>
+        </li>
+        <li id="note-38" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts" rel="noreferrer">AWS — Configurable idle timeouts and the Nitro v6 default</a>
+          <a class="backlink" href="#ref-38" aria-label="Back to question 38">↩</a>
+        </li>
+        <li id="note-39" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-throttling" rel="noreferrer">AWS — Per-instance tracking limits and dropped packets</a>
+          <a class="backlink" href="#ref-39" aria-label="Back to question 39">↩</a>
+        </li>
+        <li id="note-40" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/launch-instance-with-uefi-sb.html#launch-instance-with-uefi-sb" rel="noreferrer">AWS — Guest checks with a compatible image and instance type</a>
+          <a class="backlink" href="#ref-40" aria-label="Back to question 40">↩</a>
+        </li>
+        <li id="note-41" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitrotpm-instance.html#nitrotpm-instance" rel="noreferrer">AWS — NitroTPM selection at launch</a>
+          <a class="backlink" href="#ref-41" aria-label="Back to question 41">↩</a>
+        </li>
+        <li id="note-42" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitrotpm.html#nitrotpm" rel="noreferrer">AWS — Signed boot measurements for remote attestation</a>
+          <a class="backlink" href="#ref-42" aria-label="Back to question 42">↩</a>
+        </li>
+        <li id="note-43" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitrotpm.html#nitrotpm" rel="noreferrer">AWS — Sealing keys to platform measurements</a>
+          <a class="backlink" href="#ref-43" aria-label="Back to question 43">↩</a>
+        </li>
+        <li id="note-44" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/enable-nitrotpm-prerequisites.html#nitrotpm-considerations" rel="noreferrer">AWS — NitroTPM state and the limits of EBS snapshots</a>
+          <a class="backlink" href="#ref-44" aria-label="Back to question 44">↩</a>
+        </li>
+        <li id="note-45" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitrotpm-attestation-document-content.html#nitrotpm-attestation-document-content" rel="noreferrer">AWS — Constant NitroTPM registers for early boot firmware</a>
+          <a class="backlink" href="#ref-45" aria-label="Back to question 45">↩</a>
+        </li>
+        <li id="note-46" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitrotpm-attestation.html#attestation-kms" rel="noreferrer">AWS — Measurement conditions in a KMS key policy</a>
+          <a class="backlink" href="#ref-46" aria-label="Back to question 46">↩</a>
+        </li>
+        <li id="note-47" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/attestation-attest.html#attestation-attest" rel="noreferrer">AWS — How KMS protects a response for the attested recipient</a>
+          <a class="backlink" href="#ref-47" aria-label="Back to question 47">↩</a>
+        </li>
+        <li id="note-48" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/attestable-ami.html#maintain-attestability" rel="noreferrer">AWS — How persistent changes affect attestation after restart</a>
+          <a class="backlink" href="#ref-48" aria-label="Back to question 48">↩</a>
+        </li>
+        <li id="note-49" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-ec2-approach-to-preventing-side-channels.html#nitro-enclaves" rel="noreferrer">AWS — Allocation of parent resources to a Nitro Enclave</a>
+          <a class="backlink" href="#ref-49" aria-label="Back to question 49">↩</a>
+        </li>
+        <li id="note-50" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/enclaves/latest/user/security.html#enclaves-security" rel="noreferrer">AWS — Protection of enclave memory from the parent</a>
+          <a class="backlink" href="#ref-50" aria-label="Back to question 50">↩</a>
+        </li>
+        <li id="note-51" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave.html#nitro-enclave" rel="noreferrer">AWS — Local socket as the only enclave connection</a>
+          <a class="backlink" href="#ref-51" aria-label="Back to question 51">↩</a>
+        </li>
+        <li id="note-52" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave-concepts.html#term-proxy" rel="noreferrer">AWS — Protection of enclave sessions through the KMS proxy</a>
+          <a class="backlink" href="#ref-52" aria-label="Back to question 52">↩</a>
+        </li>
+        <li id="note-53" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/enclaves/latest/user/set-up-attestation.html#where" rel="noreferrer">AWS — Enclave measurements in debug and console modes</a>
+          <a class="backlink" href="#ref-53" aria-label="Back to question 53">↩</a>
+        </li>
+        <li id="note-54" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave.html#nitro-enclave-considerations" rel="noreferrer">AWS — Enclave lifetime when the parent stops</a>
+          <a class="backlink" href="#ref-54" aria-label="Back to question 54">↩</a>
+        </li>
+        <li id="note-55" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html#nitro-sandboxes-how-it-works" rel="noreferrer">AWS — Virtual devices supplied by the parent instance</a>
+          <a class="backlink" href="#ref-55" aria-label="Back to question 55">↩</a>
+        </li>
+        <li id="note-56" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html#nitro-sandboxes-modes" rel="noreferrer">AWS — Choice of sandbox memory access at launch</a>
+          <a class="backlink" href="#ref-56" aria-label="Back to question 56">↩</a>
+        </li>
+        <li id="note-57" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html#nitro-sandboxes-modes" rel="noreferrer">AWS — Shared sandbox memory in direct mode</a>
+          <a class="backlink" href="#ref-57" aria-label="Back to question 57">↩</a>
+        </li>
+        <li id="note-58" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html#nitro-sandboxes-considerations" rel="noreferrer">AWS — Storage visible to a sandbox parent</a>
+          <a class="backlink" href="#ref-58" aria-label="Back to question 58">↩</a>
+        </li>
+        <li id="note-59" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html#nitro-sandboxes-considerations" rel="noreferrer">AWS — Access to parent instance metadata from a sandbox</a>
+          <a class="backlink" href="#ref-59" aria-label="Back to question 59">↩</a>
+        </li>
+        <li id="note-60" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitro-sandboxes-attestation.html#nitro-sandboxes-attestation" rel="noreferrer">AWS — Block device contents outside sandbox measurements</a>
+          <a class="backlink" href="#ref-60" aria-label="Back to question 60">↩</a>
+        </li>
+        <li id="note-61" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitro-sandboxes-attestation.html#nitro-sandboxes-attestation-pcrs" rel="noreferrer">AWS — How hot plug changes the sandbox device measurement</a>
+          <a class="backlink" href="#ref-61" aria-label="Back to question 61">↩</a>
+        </li>
+        <li id="note-62" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitro-sandboxes-attestation.html#nitro-sandboxes-attestation-pcrs" rel="noreferrer">AWS — Parent measurements retained by a debug sandbox</a>
+          <a class="backlink" href="#ref-62" aria-label="Back to question 62">↩</a>
+        </li>
+        <li id="note-63" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html#nitro-sandboxes-considerations" rel="noreferrer">AWS — Network resources shared by sandboxes</a>
+          <a class="backlink" href="#ref-63" aria-label="Back to question 63">↩</a>
+        </li>
+        <li id="note-64" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html#nitro-sandboxes-considerations" rel="noreferrer">AWS — Restrictions when nested virtualisation is enabled</a>
+          <a class="backlink" href="#ref-64" aria-label="Back to question 64">↩</a>
+        </li>
+      </ol>
+      <div class="jumps">
+        <a href="#card">Back to card</a>
+        <a href="#findings">Findings</a>
+        <a href="#questions">Research questions</a>
+      </div>
+    </main>
+    <footer>
+      <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>
+    </footer>
+  </body>
+</html>

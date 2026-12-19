@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="How Argo CD handles changes made directly in a cluster, deployment freezes, resource removal and rollback.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quodlibet Cyber — Argo CD">
+    <meta property="og:description" content="How Argo CD handles changes made directly in a cluster, deployment freezes, resource removal and rollback.">
+    <title>Quodlibet Cyber — Argo CD</title>
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../../../styles.css?v=77f5caa14ac7">
+    <link rel="stylesheet" href="../cards.css?v=ec9705a7f6bb">
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../../../index.html">Home</a>
+      <a href="../" aria-current="true">Research</a>
+    </nav>
+    <main class="technology">
+      <article class="card" id="card" aria-labelledby="name">
+        <div class="overview">
+          <header><span>Quodlibet Cyber</span><span>Record No. 017</span></header>
+          <div class="identity">
+            <h1 id="name">Argo CD</h1>
+          </div>
+          <figure>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 394" role="img" aria-labelledby="architecture diagram-desc" fill="none" stroke="#fff" stroke-linejoin="round">
+              <title id="architecture">How Argo CD compares and synchronises resources</title>
+              <desc id="diagram-desc">The repository server generates manifests from Git. The application controller compares them with live resources in the Kubernetes cluster. During a sync the controller sends changes back to the cluster.</desc>
+              <defs>
+                <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <path stroke="#f80000" stroke-width=".8" d="M-1 1 1-1M0 5 5 0M4 6 6 4"/>
+                </pattern>
+                <pattern id="grid" width="12" height="6" patternUnits="userSpaceOnUse">
+                  <path stroke="#888" stroke-width=".55" d="M0 0 12 6M0 6 12 0"/>
+                </pattern>
+                <g id="tray" fill="#000" stroke-width="1.25">
+                  <path d="M-51 0 0-24 51 0v17L0 41l-51-24Z"/>
+                  <path d="M-51 0 0 24 51 0M0 24v17"/>
+                  <path stroke="#aaa" d="M-42 1 0-19 42 1 0 20Z" fill="url(#grid)"/>
+                  <path d="M-44 8v6m4-4v6m4-4v6m4-4v6m4-4v6m4-4v6M18 21l25-12v5L18 26Z"/>
+                  <path stroke="#f80000" stroke-width="3" d="m-15 25 7 3m15 1 5-2"/>
+                </g>
+                <g id="manifest" stroke-width="1.3" fill="#000">
+                  <path d="M-30 0 0-14 30 0 0 14Z"/>
+                  <path stroke="#f80000" d="m-17 0 16-7m-10 10 21-9M-5 6l17-7"/>
+                </g>
+                <g id="resource" stroke="#f80000" stroke-width="1.5" fill="#000">
+                  <path d="M-15 0 0-7 15 0v16L0 23l-15-7Z"/>
+                  <path fill="url(#lines)" d="M0 7 15 0v16L0 23Z"/>
+                  <path d="M-15 0 0 7v16"/>
+                </g>
+                <path id="arrow" d="M-4-7 0 0 4-7" stroke-width="2"/>
+              </defs>
+              <g stroke="#aaa" stroke-width="1.4">
+                <path d="M77 64v22"/>
+                <use href="#arrow" x="77" y="86"/>
+                <path d="M77 157v48"/>
+                <use href="#arrow" x="77" y="205"/>
+                <path d="M118 310v-42"/>
+                <use href="#arrow" transform="translate(118 268) rotate(180)"/>
+              </g>
+              <path stroke="#f80000" stroke-width="2" d="M48 266v43"/>
+              <use href="#arrow" stroke="#f80000" x="48" y="309"/>
+              <g transform="translate(77 35)">
+                <use href="#manifest" y="15"/>
+                <use href="#manifest" y="7"/>
+                <path fill="#000" stroke-width="1.4" d="M-42 0 0-20 42 0 0 20Z"/>
+                <g stroke="#f80000" stroke-width="2" fill="#000">
+                  <path d="m-21 1 22-11M-8-5v10l12 6M-8 5 11-4"/>
+                  <circle cx="-21" cy="1" r="3"/>
+                  <circle cx="1" cy="-10" r="3"/>
+                  <circle cx="4" cy="11" r="3"/>
+                  <circle cx="11" cy="-4" r="3"/>
+                </g>
+              </g>
+              <g transform="translate(77 116)">
+                <use href="#tray"/>
+                <use href="#manifest" y="3"/>
+                <use href="#manifest" y="-4"/>
+                <use href="#manifest" y="-11"/>
+              </g>
+              <g transform="translate(77 235)">
+                <use href="#tray"/>
+                <path fill="#000" stroke="#f80000" stroke-width="1.6" d="m-31-10 31-15 31 15V2L0 17-31 2Z"/>
+                <path stroke="#f80000" fill="url(#lines)" d="M0 5 31-10V2L0 17Z"/>
+                <path stroke="#f80000" stroke-width="1.6" d="M-31-10 0 5v12m-14-28 14-7 14 7L0-4Z"/>
+              </g>
+              <g transform="translate(77 336)">
+                <use href="#tray"/>
+                <use href="#resource" x="-19" y="-15"/>
+                <use href="#resource" x="19" y="-15"/>
+                <use href="#resource" y="4"/>
+              </g>
+              <g stroke="#aaa" stroke-width=".9">
+                <path d="M124 36h32M132 125h24M81 185h75M132 242h24M122 288h34M132 350h24"/>
+                <path stroke="#f80000" d="M43 287H14v20"/>
+              </g>
+              <g fill="white" stroke="none" font-family="Ubuntu Sans Mono, monospace" font-size="15">
+                <text x="164" y="41">Git repository</text>
+                <text x="164" y="130">Repository server</text>
+                <text x="164" y="190" fill="#bbb">Desired state</text>
+                <text x="164" y="247">Application controller</text>
+                <text x="164" y="293" fill="#bbb">Live state</text>
+                <text x="164" y="355">Kubernetes cluster</text>
+                <text x="3" y="323" fill="#f80000">Sync</text>
+              </g>
+            </svg>
+          </figure>
+          <dl class="fields">
+            <div><dt>Abbreviation</dt><dd>Argo CD</dd></div>
+            <div><dt>Provider</dt><dd>Argo Project</dd></div>
+            <div class="wide"><dt>Category</dt><dd>Continuous delivery for Kubernetes</dd></div>
+            <div class="wide"><dt>Purpose</dt><dd>Bring running applications into line with configuration stored in Git.</dd></div>
+            <div class="wide"><dt>Principal components</dt><dd>Repository server, application controller and API server</dd></div>
+            <div class="wide"><dt>Research scope</dt><dd>Argo CD 3.6 applications with one or more Git sources</dd></div>
+            <div><dt>Operating modes</dt><dd>Manual and automated synchronisation (sync)</dd></div>
+            <div><dt>Review date</dt><dd><time datetime="2026-12-19">19 Dec 2026</time></dd></div>
+          </dl>
+        </div>
+        <section id="findings" aria-label="Findings">
+          <section class="topic" id="what-defines-the-desired-state">
+            <h2>What defines the desired state</h2>
+            <div class="finding" id="finding-drift-detection" data-kind="necessary">
+              <span>Necessary</span>
+              <p>The application controller compares live Kubernetes resources with the desired state described by the application’s manifests.</p>
+              <a href="#question-drift-detection">Question 1</a>
+            </div>
+            <div class="finding" id="finding-mutable-references" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When an application tracks a Git tag, Argo CD follows the tag to a new commit if the tag moves.</p>
+              <a href="#question-mutable-references">Question 2</a>
+            </div>
+            <div class="finding" id="finding-parameter-overrides" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Even when an application pins a Git commit, an operator can override parameters used to generate its manifests.</p>
+              <a href="#question-parameter-overrides">Question 3</a>
+            </div>
+            <div class="finding" id="finding-source-precedence" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If several sources define a resource with the same group, kind, name and namespace, Argo CD uses the last definition and issues a warning.</p>
+              <a href="#question-source-precedence">Question 4</a>
+            </div>
+            <div class="finding" id="finding-indirect-sources" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When a Kustomize configuration uses a remote base, Argo CD can fetch resources from a repository outside the project’s allowlist.</p>
+              <a href="#question-indirect-sources">Question 5</a>
+            </div>
+          </section>
+          <section class="topic" id="deployment-authority">
+            <h2>Deployment authority</h2>
+            <div class="finding" id="finding-deployment-destinations" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A project can limit its applications to a single destination namespace in one cluster.</p>
+              <a href="#question-deployment-destinations">Question 6</a>
+            </div>
+            <div class="finding" id="finding-local-manifests" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With automated sync off, an operator with sync and override permissions can deploy local manifests in place of the configured source until the next sync.</p>
+              <a href="#question-local-manifests">Question 7</a>
+            </div>
+            <div class="finding" id="finding-automatic-deployment" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With automated sync enabled, a pipeline can deploy a manifest change by pushing it to the tracked branch without calling the Argo CD API.</p>
+              <a href="#question-automatic-deployment">Question 8</a>
+            </div>
+          </section>
+          <section class="topic" id="changes-made-directly-in-the-cluster">
+            <h2>Changes made directly in the cluster</h2>
+            <div class="finding" id="finding-automatic-drift-correction" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With automated sync and self-healing enabled, Argo CD can reverse a direct cluster edit without a new commit. This can undo an emergency repair.</p>
+              <a href="#question-automatic-drift-correction">Question 9</a>
+            </div>
+            <div class="finding" id="finding-cross-source-deployment" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With automated sync enabled for multiple sources, a change in one source can overwrite a live edit to a resource from another, even with self-healing off.</p>
+              <a href="#question-cross-source-deployment">Question 10</a>
+            </div>
+            <div class="finding" id="finding-field-exclusions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An application can exclude the replica count from comparison so that scaling a Deployment alone does not mark it out of sync.</p>
+              <a href="#question-field-exclusions">Question 11</a>
+            </div>
+            <div class="finding" id="finding-writes-to-ignored-fields" data-kind="contingent">
+              <span>Contingent</span>
+              <p>By default, a sync can still apply a replica count excluded from comparison. RespectIgnoreDifferences protects the live value only if the resource already exists.</p>
+              <a href="#question-writes-to-ignored-fields">Question 12</a>
+            </div>
+          </section>
+          <section class="topic" id="deployment-windows">
+            <h2>Deployment windows</h2>
+            <div class="finding" id="finding-combined-conditions" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With the AND option, a sync window applies only when all configured selector types match. By default, a match on application, cluster or namespace is enough.</p>
+              <a href="#question-combined-conditions">Question 13</a>
+            </div>
+            <div class="finding" id="finding-prohibition-precedence" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When active allow and deny windows both match an application, the deny window blocks a new automated sync.</p>
+              <a href="#question-prohibition-precedence">Question 14</a>
+            </div>
+            <div class="finding" id="finding-emergency-override" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If the only matching deny window allows manual sync, an authorised operator can deploy an urgent fix while the window blocks new automated syncs.</p>
+              <a href="#question-emergency-override">Question 15</a>
+            </div>
+            <div class="finding" id="finding-deployment-overrun" data-kind="contingent">
+              <span>Contingent</span>
+              <p>An automated sync that began while permitted can continue into a freeze if every active deny window that matches the application allows overrun.</p>
+              <a href="#question-deployment-overrun">Question 16</a>
+            </div>
+          </section>
+          <section class="topic" id="deployment-checks">
+            <h2>Deployment checks</h2>
+            <div class="finding" id="finding-predeployment-checks" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If a check runs as a PreSync hook and fails, Argo CD stops the sync before applying the application manifests.</p>
+              <a href="#question-predeployment-checks">Question 17</a>
+            </div>
+            <div class="finding" id="finding-selective-deployment" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When an operator selects individual resources for a sync, Argo CD skips all hooks, including checks implemented as PreSync hooks.</p>
+              <a href="#question-selective-deployment">Question 18</a>
+            </div>
+            <div class="finding" id="finding-shared-resource-conflict" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With FailOnSharedResource enabled, Argo CD fails the sync if another application has already applied one of the resources.</p>
+              <a href="#question-shared-resource-conflict">Question 19</a>
+            </div>
+            <div class="finding" id="finding-retry-revision" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If a new revision arrives while Argo CD is retrying a failed sync, enabling retry refresh lets the next attempt use the newer revision.</p>
+              <a href="#question-retry-revision">Question 20</a>
+            </div>
+          </section>
+          <section class="topic" id="removing-resources">
+            <h2>Removing resources</h2>
+            <div class="finding" id="finding-automatic-pruning" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With automatic pruning enabled, a sync can delete a managed resource when its definition disappears from Git. Automated sync leaves it in place by default.</p>
+              <a href="#question-automatic-pruning">Question 21</a>
+            </div>
+            <div class="finding" id="finding-empty-configuration" data-kind="contingent">
+              <span>Contingent</span>
+              <p>If the application’s manifests define no resources, automatic pruning stops by default. Enabling allowEmpty lets Argo CD remove the last remaining resources.</p>
+              <a href="#question-empty-configuration">Question 22</a>
+            </div>
+            <div class="finding" id="finding-pruning-approval" data-kind="contingent">
+              <span>Contingent</span>
+              <p>A resource marked Prune=confirm keeps the sync waiting for manual confirmation before Argo CD removes it.</p>
+              <a href="#question-pruning-approval">Question 23</a>
+            </div>
+            <div class="finding" id="finding-deferred-pruning" data-kind="contingent">
+              <span>Contingent</span>
+              <p>With PruneLast enabled, Argo CD defers pruning until the other deployment stages succeed and the deployed resources are healthy.</p>
+              <a href="#question-deferred-pruning">Question 24</a>
+            </div>
+          </section>
+          <section class="topic" id="deployment-history-and-rollback">
+            <h2>Deployment history and rollback</h2>
+            <div class="finding" id="finding-deployment-attribution" data-kind="contingent">
+              <span>Contingent</span>
+              <p>For a manual sync, Argo CD can name the operator in a Kubernetes event even when someone else made the Git commit.</p>
+              <a href="#question-deployment-attribution">Question 25</a>
+            </div>
+            <div class="finding" id="finding-unrecorded-deployment" data-kind="contingent">
+              <span>Contingent</span>
+              <p>Argo CD omits a selective sync from the application’s revision history. An operator cannot select that sync as a rollback target.</p>
+              <a href="#question-unrecorded-deployment">Question 26</a>
+            </div>
+            <div class="finding" id="finding-rollback-restriction" data-kind="contingent">
+              <span>Contingent</span>
+              <p>While automated sync is enabled, Argo CD rejects requests to roll the application back to a previously deployed revision.</p>
+              <a href="#question-rollback-restriction">Question 27</a>
+            </div>
+            <div class="finding" id="finding-rollback-permission" data-kind="contingent">
+              <span>Contingent</span>
+              <p>When separate rollback authorisation is enabled, an operator with sync permission also needs an explicit rollback grant to restore an earlier deployment.</p>
+              <a href="#question-rollback-permission">Question 28</a>
+            </div>
+          </section>
+        </section>
+        <section id="questions" aria-labelledby="questions-title">
+          <div class="section-intro">
+            <h2 id="questions-title">Research questions</h2>
+            <div>
+              <p>Each question tests whether a property is present.</p>
+              <div class="jumps">
+                <a href="#findings">Findings</a>
+                <a href="#references">Technical references</a>
+              </div>
+            </div>
+          </div>
+          <section class="question" id="question-drift-detection">
+            <h3>Drift Detection</h3>
+            <p>Does the controller compare live resources with their declared state?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
+            <a href="#finding-drift-detection">Finding 1</a>
+          </section>
+          <section class="question" id="question-mutable-references">
+            <h3>Mutable References</h3>
+            <p>Can an unchanged reference resolve to different code?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+            <a href="#finding-mutable-references">Finding 2</a>
+          </section>
+          <section class="question" id="question-parameter-overrides">
+            <h3>Parameter Overrides</h3>
+            <p>Can deployment parameters change the desired state while the source revision stays fixed?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+            <a href="#finding-parameter-overrides">Finding 3</a>
+          </section>
+          <section class="question" id="question-source-precedence">
+            <h3>Source Precedence</h3>
+            <p>Does the last source listed determine which definition of a shared resource is deployed?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+            <a href="#finding-source-precedence">Finding 4</a>
+          </section>
+          <section class="question" id="question-indirect-sources">
+            <h3>Indirect Sources</h3>
+            <p>Can an approved repository draw deployment resources from an unlisted repository?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+            <a href="#finding-indirect-sources">Finding 5</a>
+          </section>
+          <section class="question" id="question-deployment-destinations">
+            <h3>Deployment Destinations</h3>
+            <p>Can a project limit deployments to specific namespaces in a cluster?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+            <a href="#finding-deployment-destinations">Finding 6</a>
+          </section>
+          <section class="question" id="question-local-manifests">
+            <h3>Local Manifests</h3>
+            <p>Can an operator deploy local resource definitions in place of the configured source?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+            <a href="#finding-local-manifests">Finding 7</a>
+          </section>
+          <section class="question" id="question-automatic-deployment">
+            <h3>Automatic Deployment</h3>
+            <p>Can a repository change trigger deployment without a separate request?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+            <a href="#finding-automatic-deployment">Finding 8</a>
+          </section>
+          <section class="question" id="question-automatic-drift-correction">
+            <h3>Automatic Drift Correction</h3>
+            <p>Can a change made directly in the cluster trigger its own reversal?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+            <a href="#finding-automatic-drift-correction">Finding 9</a>
+          </section>
+          <section class="question" id="question-cross-source-deployment">
+            <h3>Cross-Source Deployment</h3>
+            <p>Can a change in one source trigger a fresh deployment of resources from another?<sup><a class="noteref" id="ref-10" href="#note-10" role="doc-noteref" aria-label="Footnote 10">10</a></sup></p>
+            <a href="#finding-cross-source-deployment">Finding 10</a>
+          </section>
+          <section class="question" id="question-field-exclusions">
+            <h3>Field Exclusions</h3>
+            <p>Can the controller ignore selected fields when detecting drift?<sup><a class="noteref" id="ref-11" href="#note-11" role="doc-noteref" aria-label="Footnote 11">11</a></sup></p>
+            <a href="#finding-field-exclusions">Finding 11</a>
+          </section>
+          <section class="question" id="question-writes-to-ignored-fields">
+            <h3>Writes to Ignored Fields</h3>
+            <p>Can a deployment overwrite a field excluded from comparison?<sup><a class="noteref" id="ref-12" href="#note-12" role="doc-noteref" aria-label="Footnote 12">12</a></sup></p>
+            <a href="#finding-writes-to-ignored-fields">Finding 12</a>
+          </section>
+          <section class="question" id="question-combined-conditions">
+            <h3>Combined Conditions</h3>
+            <p>Does a policy apply only when every configured type of condition matches?<sup><a class="noteref" id="ref-13" href="#note-13" role="doc-noteref" aria-label="Footnote 13">13</a></sup></p>
+            <a href="#finding-combined-conditions">Finding 13</a>
+          </section>
+          <section class="question" id="question-prohibition-precedence">
+            <h3>Prohibition Precedence</h3>
+            <p>Does a matching prohibition override a permission for the same action?<sup><a class="noteref" id="ref-14" href="#note-14" role="doc-noteref" aria-label="Footnote 14">14</a></sup></p>
+            <a href="#finding-prohibition-precedence">Finding 14</a>
+          </section>
+          <section class="question" id="question-emergency-override">
+            <h3>Emergency Override</h3>
+            <p>Can an emergency exception override a deployment block?<sup><a class="noteref" id="ref-15" href="#note-15" role="doc-noteref" aria-label="Footnote 15">15</a></sup></p>
+            <a href="#finding-emergency-override">Finding 15</a>
+          </section>
+          <section class="question" id="question-deployment-overrun">
+            <h3>Deployment Overrun</h3>
+            <p>Can a deployment continue into a period that blocks new deployments?<sup><a class="noteref" id="ref-16" href="#note-16" role="doc-noteref" aria-label="Footnote 16">16</a></sup></p>
+            <a href="#finding-deployment-overrun">Finding 16</a>
+          </section>
+          <section class="question" id="question-predeployment-checks">
+            <h3>Predeployment Checks</h3>
+            <p>Can a failed check stop deployment before the application changes?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
+            <a href="#finding-predeployment-checks">Finding 17</a>
+          </section>
+          <section class="question" id="question-selective-deployment">
+            <h3>Selective Deployment</h3>
+            <p>Can deploying selected resources skip checks that run during a full deployment?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
+            <a href="#finding-selective-deployment">Finding 18</a>
+          </section>
+          <section class="question" id="question-shared-resource-conflict">
+            <h3>Shared Resource Conflict</h3>
+            <p>Can a deployment fail because another application already manages a resource?<sup><a class="noteref" id="ref-19" href="#note-19" role="doc-noteref" aria-label="Footnote 19">19</a></sup></p>
+            <a href="#finding-shared-resource-conflict">Finding 19</a>
+          </section>
+          <section class="question" id="question-retry-revision">
+            <h3>Retry Revision</h3>
+            <p>Can a deployment retry use a newer revision than the original attempt?<sup><a class="noteref" id="ref-20" href="#note-20" role="doc-noteref" aria-label="Footnote 20">20</a></sup></p>
+            <a href="#finding-retry-revision">Finding 20</a>
+          </section>
+          <section class="question" id="question-automatic-pruning">
+            <h3>Automatic Pruning</h3>
+            <p>Can removing a resource from the declared configuration automatically delete it from the cluster?<sup><a class="noteref" id="ref-21" href="#note-21" role="doc-noteref" aria-label="Footnote 21">21</a></sup></p>
+            <a href="#finding-automatic-pruning">Finding 21</a>
+          </section>
+          <section class="question" id="question-empty-configuration">
+            <h3>Empty Configuration</h3>
+            <p>Can an empty configuration trigger automatic removal of every managed resource?<sup><a class="noteref" id="ref-22" href="#note-22" role="doc-noteref" aria-label="Footnote 22">22</a></sup></p>
+            <a href="#finding-empty-configuration">Finding 22</a>
+          </section>
+          <section class="question" id="question-pruning-approval">
+            <h3>Pruning Approval</h3>
+            <p>Can removing a resource from the configuration leave deletion pending manual approval?<sup><a class="noteref" id="ref-23" href="#note-23" role="doc-noteref" aria-label="Footnote 23">23</a></sup></p>
+            <a href="#finding-pruning-approval">Finding 23</a>
+          </section>
+          <section class="question" id="question-deferred-pruning">
+            <h3>Deferred Pruning</h3>
+            <p>Can deletion wait until newly deployed resources are healthy?<sup><a class="noteref" id="ref-24" href="#note-24" role="doc-noteref" aria-label="Footnote 24">24</a></sup></p>
+            <a href="#finding-deferred-pruning">Finding 24</a>
+          </section>
+          <section class="question" id="question-deployment-attribution">
+            <h3>Deployment Attribution</h3>
+            <p>Can records distinguish who deployed a change from who committed it?<sup><a class="noteref" id="ref-25" href="#note-25" role="doc-noteref" aria-label="Footnote 25">25</a></sup></p>
+            <a href="#finding-deployment-attribution">Finding 25</a>
+          </section>
+          <section class="question" id="question-unrecorded-deployment">
+            <h3>Unrecorded Deployment</h3>
+            <p>Can a partial deployment leave no entry in the application’s revision history?<sup><a class="noteref" id="ref-26" href="#note-26" role="doc-noteref" aria-label="Footnote 26">26</a></sup></p>
+            <a href="#finding-unrecorded-deployment">Finding 26</a>
+          </section>
+          <section class="question" id="question-rollback-restriction">
+            <h3>Rollback Restriction</h3>
+            <p>Does enabling automatic deployment block the built-in rollback operation?<sup><a class="noteref" id="ref-27" href="#note-27" role="doc-noteref" aria-label="Footnote 27">27</a></sup></p>
+            <a href="#finding-rollback-restriction">Finding 27</a>
+          </section>
+          <section class="question" id="question-rollback-permission">
+            <h3>Rollback Permission</h3>
+            <p>Can an operator have permission to deploy without permission to roll back?<sup><a class="noteref" id="ref-28" href="#note-28" role="doc-noteref" aria-label="Footnote 28">28</a></sup></p>
+            <a href="#finding-rollback-permission">Finding 28</a>
+          </section>
+        </section>
+      </article>
+      <h2 id="references">Technical references</h2>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/#application-controller" rel="noreferrer">Argo CD — How the application controller detects differences</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/tracking_strategies/#tag-tracking" rel="noreferrer">Argo CD — Tracking a Git tag across commits</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/tracking_strategies/#commit-pinning" rel="noreferrer">Argo CD — Parameter overrides on a pinned commit</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/multiple_sources/#multiple-sources-for-an-application" rel="noreferrer">Argo CD — Repeated resources in a list of sources</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/operator-manual/security/#remote-bases-and-helm-chart-dependencies" rel="noreferrer">Argo CD — Repository limits for remote bases</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/projects/#creating-projects" rel="noreferrer">Argo CD — Limiting a project to a cluster and namespace</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/#the-override-action" rel="noreferrer">Argo CD — Local manifests and the override permission</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automated-sync-policy" rel="noreferrer">Argo CD — Deployment from a change in Git</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automatic-self-healing" rel="noreferrer">Argo CD — Self-healing after a cluster change</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+        <li id="note-10" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automatic-self-healing" rel="noreferrer">Argo CD — Changes to other sources when self-healing is off</a>
+          <a class="backlink" href="#ref-10" aria-label="Back to question 10">↩</a>
+        </li>
+        <li id="note-11" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/#application-level-configuration" rel="noreferrer">Argo CD — Ignoring a change to the replica count</a>
+          <a class="backlink" href="#ref-11" aria-label="Back to question 11">↩</a>
+        </li>
+        <li id="note-12" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/#respect-ignore-differences-configs" rel="noreferrer">Argo CD — Applying comparison exclusions during sync</a>
+          <a class="backlink" href="#ref-12" aria-label="Back to question 12">↩</a>
+        </li>
+        <li id="note-13" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/sync_windows/#sync-windows" rel="noreferrer">Argo CD — Combining application, cluster and namespace selectors</a>
+          <a class="backlink" href="#ref-13" aria-label="Back to question 13">↩</a>
+        </li>
+        <li id="note-14" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/sync_windows/#effect-of-sync-windows" rel="noreferrer">Argo CD — Overlapping allow and deny windows</a>
+          <a class="backlink" href="#ref-14" aria-label="Back to question 14">↩</a>
+        </li>
+        <li id="note-15" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/sync_windows/#effect-of-sync-windows" rel="noreferrer">Argo CD — Manual exceptions to a sync window</a>
+          <a class="backlink" href="#ref-15" aria-label="Back to question 15">↩</a>
+        </li>
+        <li id="note-16" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/sync_windows/#deny-window-overrun" rel="noreferrer">Argo CD — Continuing a sync during a deny window</a>
+          <a class="backlink" href="#ref-16" aria-label="Back to question 16">↩</a>
+        </li>
+        <li id="note-17" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/#how-phases-work" rel="noreferrer">Argo CD — Stopping a deployment when a PreSync hook fails</a>
+          <a class="backlink" href="#ref-17" aria-label="Back to question 17">↩</a>
+        </li>
+        <li id="note-18" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/selective_sync/#selective-sync" rel="noreferrer">Argo CD — Hooks during a selective sync</a>
+          <a class="backlink" href="#ref-18" aria-label="Back to question 18">↩</a>
+        </li>
+        <li id="note-19" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/#fail-the-sync-if-a-shared-resource-is-found" rel="noreferrer">Argo CD — Conflicts between applications</a>
+          <a class="backlink" href="#ref-19" aria-label="Back to question 19">↩</a>
+        </li>
+        <li id="note-20" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automatic-retry-refresh-on-new-revisions" rel="noreferrer">Argo CD — Refreshing the revision during retries</a>
+          <a class="backlink" href="#ref-20" aria-label="Back to question 20">↩</a>
+        </li>
+        <li id="note-21" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automatic-pruning" rel="noreferrer">Argo CD — Automatic deletion of resources removed from Git</a>
+          <a class="backlink" href="#ref-21" aria-label="Back to question 21">↩</a>
+        </li>
+        <li id="note-22" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automatic-pruning-with-allow-empty-v18" rel="noreferrer">Argo CD — Protection when the target contains no resources</a>
+          <a class="backlink" href="#ref-22" aria-label="Back to question 22">↩</a>
+        </li>
+        <li id="note-23" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/#resource-pruning-with-confirmation" rel="noreferrer">Argo CD — Manual confirmation before pruning</a>
+          <a class="backlink" href="#ref-23" aria-label="Back to question 23">↩</a>
+        </li>
+        <li id="note-24" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/#prune-last" rel="noreferrer">Argo CD — Health requirements for the final pruning wave</a>
+          <a class="backlink" href="#ref-24" aria-label="Back to question 24">↩</a>
+        </li>
+        <li id="note-25" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/operator-manual/security/#auditing" rel="noreferrer">Argo CD — Application events and Git commit history</a>
+          <a class="backlink" href="#ref-25" aria-label="Back to question 25">↩</a>
+        </li>
+        <li id="note-26" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/user-guide/selective_sync/#selective-sync" rel="noreferrer">Argo CD — Selective sync and rollback history</a>
+          <a class="backlink" href="#ref-26" aria-label="Back to question 26">↩</a>
+        </li>
+        <li id="note-27" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/#the-rollback-action" rel="noreferrer">Argo CD — Restrictions on the rollback operation</a>
+          <a class="backlink" href="#ref-27" aria-label="Back to question 27">↩</a>
+        </li>
+        <li id="note-28" tabindex="-1">
+          <a class="reference" href="https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/#enabling-separate-rollback-permission" rel="noreferrer">Argo CD — Separate permission for rollback</a>
+          <a class="backlink" href="#ref-28" aria-label="Back to question 28">↩</a>
+        </li>
+      </ol>
+      <div class="jumps">
+        <a href="#card">Back to card</a>
+        <a href="#findings">Findings</a>
+        <a href="#questions">Research questions</a>
+      </div>
+    </main>
+    <footer>
+      <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>
+    </footer>
+  </body>
+</html>

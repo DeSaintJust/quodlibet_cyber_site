@@ -60,6 +60,49 @@ body {
 
 .brand-statement .phrase { white-space: nowrap; }
 
+/* Stack the static sentences when the single-line setting would be small. */
+@media (max-width: 44rem) {
+  .brand-statement { font-size: min(11cqi, 36cqb); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .typewriter {
+    /* Reserve the longest sentence and one cursor cell. */
+    display: grid;
+    grid-template-columns: 14ch;
+    padding-inline-end: 1ch;
+    place-items: center start;
+    font-size: min(10cqi, max(3rem, 6.25cqi), 36cqb);
+  }
+
+  .typewriter .phrase {
+    grid-area: 1 / 1;
+    box-sizing: content-box;
+    max-width: max-content;
+    overflow: hidden;
+    border-right: 1ch solid transparent;
+    animation: type-phrase 5.6s step-end infinite;
+  }
+
+  .typewriter .phrase:last-child {
+    animation-delay: -2.8s;
+  }
+}
+
+@keyframes type-phrase {
+  0% { width: 0; border-right-color: currentColor; }
+  /* Use fractions of the 14-character track so a font swap keeps each step aligned. */
+  3% { width: 0; animation-timing-function: steps(6); }
+  12% { width: calc(100% * 6 / 14); }
+  14.75% { width: 50%; animation-timing-function: steps(7); }
+  23.75% { width: 100%; }
+  /* Blink once while idle, clear the line and hand over to the next sentence. */
+  32% { border-right-color: transparent; }
+  40% { border-right-color: currentColor; }
+  46% { width: 0; }
+  50%, 100% { width: 0; border-right-color: transparent; }
+}
+
 footer { grid-row: 3; }
 
 nav, footer {
@@ -93,9 +136,4 @@ a:is([aria-current], :hover, :focus-visible) {
 a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: .2em;
-}
-
-/* Each sentence sits on its own line when the single-line setting would be small. */
-@media (max-width: 44rem) {
-  .brand-statement { font-size: min(11cqi, 36cqb); }
 }

@@ -10,7 +10,7 @@
     <meta property="og:description" content="Questions about cyber defence in Google Kubernetes Engine, with technical references from Kubernetes and Google Cloud.">
     <title>Quodlibet Cyber — Research</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
-    <link rel="stylesheet" href="../styles.css?v=9ecff06a5f6d">
+    <link rel="stylesheet" href="../styles.css?v=8753b4b62ad3">
   </head>
   <body>
     <nav aria-label="Main">
@@ -25,46 +25,22 @@
 
       <section class="theme" id="persistence-and-recovery">
         <h2>Persistence and Recovery</h2>
-        <article class="property" id="self-healing-persistence">
-          <h3>Self-Healing Persistence</h3>
-          <p>Can destroying the last running copy of an attacker’s cryptominer cause the next one to appear?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
-        </article>
-        <article class="property" id="inverted-remediation">
-          <h3>Inverted Remediation</h3>
-          <p>Can a system recognise a defender’s repair as corruption and restore the attacker’s change?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
-        </article>
-        <article class="property" id="faithful-recovery">
-          <h3>Faithful Recovery</h3>
-          <p>Can a backup that an attacker never touched faithfully restore the attacker’s changes?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
-        </article>
+        <p id="self-healing-persistence">Can destroying the last running copy of an attacker’s cryptominer cause the next one to appear?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+        <p id="inverted-remediation">Can a system recognise a defender’s repair as corruption and restore the attacker’s change?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+        <p id="faithful-recovery">Can a backup that an attacker never touched faithfully restore the attacker’s changes?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
       </section>
 
       <section class="theme" id="identity-and-access">
         <h2>Identity and Access</h2>
-        <article class="property" id="shared-identity">
-          <h3>Shared Identity</h3>
-          <p>Can a compromised test workload exercise production authority while truthfully identifying itself?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
-        </article>
-        <article class="property" id="surviving-secrets">
-          <h3>Surviving Secrets</h3>
-          <p>Can a compromised workload still read a secret after the key protecting it has been destroyed?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
-        </article>
-        <article class="property" id="forbidden-execution">
-          <h3>Forbidden Execution</h3>
-          <p>Can a backdoor continue to run where it is forbidden to start?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
-        </article>
+        <p id="shared-identity">Can a compromised test workload exercise production authority while truthfully identifying itself?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+        <p id="surviving-secrets">Can a compromised workload still read a secret after the key protecting it has been destroyed?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+        <p id="forbidden-execution">Can a backdoor continue to run where it is forbidden to start?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
       </section>
 
       <section class="theme" id="isolation-and-data-loss">
         <h2>Isolation and Data Loss</h2>
-        <article class="property" id="contained-disruption">
-          <h3>Contained Disruption</h3>
-          <p>Can a malicious workload starve its neighbours without ever escaping its sandbox?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
-        </article>
-        <article class="property" id="outbound-disclosure">
-          <h3>Outbound Disclosure</h3>
-          <p>Can stolen data leave a private network through a boundary that admits no unsolicited connection?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
-        </article>
+        <p id="contained-disruption">Can a malicious workload starve its neighbours without ever escaping its sandbox?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+        <p id="outbound-disclosure">Can stolen data leave a private network through a boundary that admits no unsolicited connection?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
       </section>
 
       <h2 id="technical-references">Technical References</h2>

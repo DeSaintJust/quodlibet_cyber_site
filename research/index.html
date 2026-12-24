@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Questions about cyber defence in Google Kubernetes Engine, with technical references from Kubernetes and Google Cloud.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quodlibet Cyber — Research">
+    <meta property="og:description" content="Questions about cyber defence in Google Kubernetes Engine, with technical references from Kubernetes and Google Cloud.">
+    <title>Quodlibet Cyber — Research</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
+    <link rel="stylesheet" href="../styles.css?v=9ecff06a5f6d">
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+    </nav>
+    <main class="collection">
+      <header>
+        <h1>Research</h1>
+        <div class="subject">Google Kubernetes Engine</div>
+        <p>Can a system defend an attacker against the defender by doing exactly what it was designed to do?<sup><a class="noteref" id="ref-1" href="#note-1" role="doc-noteref" aria-label="Footnote 1">1</a></sup></p>
+      </header>
+
+      <section class="theme" id="persistence-and-recovery">
+        <h2>Persistence and Recovery</h2>
+        <article class="property" id="self-healing-persistence">
+          <h3>Self-Healing Persistence</h3>
+          <p>Can destroying the last running copy of an attacker’s cryptominer cause the next one to appear?<sup><a class="noteref" id="ref-2" href="#note-2" role="doc-noteref" aria-label="Footnote 2">2</a></sup></p>
+        </article>
+        <article class="property" id="inverted-remediation">
+          <h3>Inverted Remediation</h3>
+          <p>Can a system recognise a defender’s repair as corruption and restore the attacker’s change?<sup><a class="noteref" id="ref-3" href="#note-3" role="doc-noteref" aria-label="Footnote 3">3</a></sup></p>
+        </article>
+        <article class="property" id="faithful-recovery">
+          <h3>Faithful Recovery</h3>
+          <p>Can a backup that an attacker never touched faithfully restore the attacker’s changes?<sup><a class="noteref" id="ref-4" href="#note-4" role="doc-noteref" aria-label="Footnote 4">4</a></sup></p>
+        </article>
+      </section>
+
+      <section class="theme" id="identity-and-access">
+        <h2>Identity and Access</h2>
+        <article class="property" id="shared-identity">
+          <h3>Shared Identity</h3>
+          <p>Can a compromised test workload exercise production authority while truthfully identifying itself?<sup><a class="noteref" id="ref-5" href="#note-5" role="doc-noteref" aria-label="Footnote 5">5</a></sup></p>
+        </article>
+        <article class="property" id="surviving-secrets">
+          <h3>Surviving Secrets</h3>
+          <p>Can a compromised workload still read a secret after the key protecting it has been destroyed?<sup><a class="noteref" id="ref-6" href="#note-6" role="doc-noteref" aria-label="Footnote 6">6</a></sup></p>
+        </article>
+        <article class="property" id="forbidden-execution">
+          <h3>Forbidden Execution</h3>
+          <p>Can a backdoor continue to run where it is forbidden to start?<sup><a class="noteref" id="ref-7" href="#note-7" role="doc-noteref" aria-label="Footnote 7">7</a></sup></p>
+        </article>
+      </section>
+
+      <section class="theme" id="isolation-and-data-loss">
+        <h2>Isolation and Data Loss</h2>
+        <article class="property" id="contained-disruption">
+          <h3>Contained Disruption</h3>
+          <p>Can a malicious workload starve its neighbours without ever escaping its sandbox?<sup><a class="noteref" id="ref-8" href="#note-8" role="doc-noteref" aria-label="Footnote 8">8</a></sup></p>
+        </article>
+        <article class="property" id="outbound-disclosure">
+          <h3>Outbound Disclosure</h3>
+          <p>Can stolen data leave a private network through a boundary that admits no unsolicited connection?<sup><a class="noteref" id="ref-9" href="#note-9" role="doc-noteref" aria-label="Footnote 9">9</a></sup></p>
+        </article>
+      </section>
+
+      <h2 id="technical-references">Technical References</h2>
+      <ol class="footnotes" aria-label="Technical references">
+        <li id="note-1" tabindex="-1">
+          <a class="reference" href="https://kubernetes.io/docs/concepts/architecture/controller/#controller-pattern" rel="noreferrer">Kubernetes — Controller pattern</a>
+          <a class="backlink" href="#ref-1" aria-label="Back to question 1">↩</a>
+        </li>
+        <li id="note-2" tabindex="-1">
+          <a class="reference" href="https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#how-a-replicaset-works" rel="noreferrer">Kubernetes — How a ReplicaSet works</a>
+          <a class="backlink" href="#ref-2" aria-label="Back to question 2">↩</a>
+        </li>
+        <li id="note-3" tabindex="-1">
+          <a class="reference" href="https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/concepts/architecture#admission_webhook" rel="noreferrer">Google Cloud — Config Sync and drift remediation</a>
+          <a class="backlink" href="#ref-3" aria-label="Back to question 3">↩</a>
+        </li>
+        <li id="note-4" tabindex="-1">
+          <a class="reference" href="https://docs.cloud.google.com/kubernetes-engine/docs/add-on/backup-for-gke/concepts/backup-for-gke#workload_backup_and_restore_capabilities" rel="noreferrer">Google Cloud — Workload backup and restore capabilities</a>
+          <a class="backlink" href="#ref-4" aria-label="Back to question 4">↩</a>
+        </li>
+        <li id="note-5" tabindex="-1">
+          <a class="reference" href="https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity#identity_sameness" rel="noreferrer">Google Cloud — Identity sameness</a>
+          <a class="backlink" href="#ref-5" aria-label="Back to question 5">↩</a>
+        </li>
+        <li id="note-6" tabindex="-1">
+          <a class="reference" href="https://docs.cloud.google.com/kubernetes-engine/docs/how-to/encrypting-secrets#what_happens_when_you_destroy_a_key" rel="noreferrer">Google Cloud — What happens when you destroy a key</a>
+          <a class="backlink" href="#ref-6" aria-label="Back to question 6">↩</a>
+        </li>
+        <li id="note-7" tabindex="-1">
+          <a class="reference" href="https://docs.cloud.google.com/binary-authorization/docs/overview-cv#why" rel="noreferrer">Google Cloud — Continuous validation and policy changes</a>
+          <a class="backlink" href="#ref-7" aria-label="Back to question 7">↩</a>
+        </li>
+        <li id="note-8" tabindex="-1">
+          <a class="reference" href="https://docs.cloud.google.com/kubernetes-engine/docs/concepts/sandbox-pods#additional_security_recommendations" rel="noreferrer">Google Cloud — GKE Sandbox additional security recommendations</a>
+          <a class="backlink" href="#ref-8" aria-label="Back to question 8">↩</a>
+        </li>
+        <li id="note-9" tabindex="-1">
+          <a class="reference" href="https://docs.cloud.google.com/nat/docs/public-nat#specs-gen-pub-nat" rel="noreferrer">Google Cloud — Public NAT general specifications</a>
+          <a class="backlink" href="#ref-9" aria-label="Back to question 9">↩</a>
+        </li>
+      </ol>
+    </main>
+    <footer>
+      <a href="mailto:accelerate@quodlibetcyber.com">accelerate@quodlibetcyber.com</a>
+    </footer>
+  </body>
+</html>

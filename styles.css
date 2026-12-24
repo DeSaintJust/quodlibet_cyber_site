@@ -139,7 +139,7 @@ a:focus-visible {
 }
 
 .collection {
-  width: min(100%, 104ch);
+  width: min(100%, 110ch);
   margin-inline: auto;
   padding-block: clamp(2rem, 6svh, 4.5rem);
   text-align: center;
@@ -154,9 +154,16 @@ a:focus-visible {
 }
 
 .collection h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
-.collection .subject { margin-block: .5rem 2rem; color: #ccc; }
+.collection .subject {
+  margin-block: .5rem 2rem;
+  color: #ccc;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
 
-.collection h2 {
+.collection h2.subject { margin-top: clamp(5rem, 12svh, 8rem); }
+
+.collection h2:not(.subject) {
   display: flex;
   align-items: center;
   gap: 1.5ch;
@@ -165,7 +172,7 @@ a:focus-visible {
   font-size: 1rem;
 }
 
-.collection h2::before, .collection h2::after {
+.collection h2:not(.subject)::before, .collection h2:not(.subject)::after {
   content: "";
   flex: 1;
   border-top: 1px solid #555;

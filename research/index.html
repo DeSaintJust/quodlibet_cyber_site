@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
-    <meta name="description" content="Questions about cyber defence in Google Kubernetes Engine and Cisco Catalyst SD-WAN, with technical references.">
+    <meta name="description" content="Questions about cyber defence in Google Kubernetes Engine, Cisco Catalyst SD-WAN and Microsoft Entra ID, with technical references.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Quodlibet Cyber — Research">
-    <meta property="og:description" content="Questions about cyber defence in Google Kubernetes Engine and Cisco Catalyst SD-WAN, with technical references.">
+    <meta property="og:description" content="Questions about cyber defence in Google Kubernetes Engine, Cisco Catalyst SD-WAN and Microsoft Entra ID, with technical references.">
     <title>Quodlibet Cyber — Research</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
-    <link rel="stylesheet" href="../styles.css?v=b0cbf420da85">
+    <link rel="stylesheet" href="../styles.css?v=b1fc38dd5471">
   </head>
   <body>
     <nav aria-label="Main">
@@ -71,6 +71,32 @@
         <p id="indistinguishable-intent">Can a log faithfully record an attack in exactly the same words it uses to record legitimate maintenance?<sup><a class="noteref" id="ref-17" href="#note-17" role="doc-noteref" aria-label="Footnote 17">17</a></sup></p>
         <p id="remote-silence">Can an attacker silence a remote witness without ever touching the machine that keeps its testimony?<sup><a class="noteref" id="ref-18" href="#note-18" role="doc-noteref" aria-label="Footnote 18">18</a></sup></p>
         <p id="self-recording-erasure">Can an attacker leave a record of a rogue peer’s address by searching for every record of it to erase?<sup><a class="noteref" id="ref-19" href="#note-19" role="doc-noteref" aria-label="Footnote 19">19</a></sup></p>
+      </section>
+
+      <section class="theme" id="microsoft-entra-id">
+        <h2 class="subject">Microsoft Entra ID</h2>
+        <p id="authenticated-identity">Can a system establish beyond doubt who has authenticated while remaining mistaken about whom it has admitted?<sup><a class="noteref" id="ref-20" href="#note-20" role="doc-noteref" aria-label="Footnote 20">20</a></sup></p>
+      </section>
+
+      <section class="theme" id="authentication-and-identity">
+        <h2>Authentication and Identity</h2>
+        <p id="genuine-deception">Can a user sign an attacker in by signing in to the genuine website?<sup><a class="noteref" id="ref-21" href="#note-21" role="doc-noteref" aria-label="Footnote 21">21</a></sup></p>
+        <p id="stolen-proof">Can an attacker steal the proof of two authentication factors without stealing either one?<sup><a class="noteref" id="ref-22" href="#note-22" role="doc-noteref" aria-label="Footnote 22">22</a></sup></p>
+        <p id="resolved-threat">Can the very act that admits an attacker cause the system to declare the risk of admitting that attacker remediated?<sup><a class="noteref" id="ref-23" href="#note-23" role="doc-noteref" aria-label="Footnote 23">23</a></sup></p>
+        <p id="protected-intruder">Can an attacker restore multifactor authentication to protect a stolen account from its rightful owner?<sup><a class="noteref" id="ref-24" href="#note-24" role="doc-noteref" aria-label="Footnote 24">24</a></sup></p>
+      </section>
+
+      <section class="theme" id="consent-and-authority">
+        <h2>Consent and Authority</h2>
+        <p id="faithful-refusal">Can refusing an attacker’s request for access deliver the user to the attacker’s next phishing page?<sup><a class="noteref" id="ref-25" href="#note-25" role="doc-noteref" aria-label="Footnote 25">25</a></sup></p>
+        <p id="borrowed-authority">Can a compromised administrator exercise, by impersonating an application, a permission that administrator cannot grant?<sup><a class="noteref" id="ref-26" href="#note-26" role="doc-noteref" aria-label="Footnote 26">26</a></sup></p>
+        <p id="enduring-consent">Can a defender change the password an attacker never knew while leaving intact the permission the attacker tricked the user into granting?<sup><a class="noteref" id="ref-27" href="#note-27" role="doc-noteref" aria-label="Footnote 27">27</a></sup></p>
+      </section>
+
+      <section class="theme" id="persistence-and-revocation">
+        <h2>Persistence and Revocation</h2>
+        <p id="unspent-token">Can the same refresh token be replaced twice, once for its rightful holder and once for its thief?<sup><a class="noteref" id="ref-28" href="#note-28" role="doc-noteref" aria-label="Footnote 28">28</a></sup></p>
+        <p id="departed-user">Can an attacker remain signed in to an application as a user who can no longer sign in?<sup><a class="noteref" id="ref-29" href="#note-29" role="doc-noteref" aria-label="Footnote 29">29</a></sup></p>
       </section>
 
       <h2 id="technical-references">Technical References</h2>
@@ -150,6 +176,46 @@
         <li id="note-19" tabindex="-1">
           <a class="reference" href="https://www.cyber.gov.au/sites/default/files/2026-02/ACSC-led%20Cisco%20SD-WAN%20Hunt%20Guide.pdf#page=32" rel="noreferrer">Australian Signals Directorate — Searches for a rogue peer’s address in local logs (p.&nbsp;32)</a>
           <a class="backlink" href="#ref-19" aria-label="Back to question 19">↩</a>
+        </li>
+        <li id="note-20" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/entra/fundamentals/zero-trust-protect-identities#token-protection-policies-are-configured" rel="noreferrer">Microsoft Entra — Token protection and sign-in session replay</a>
+          <a class="backlink" href="#ref-20" aria-label="Back to question 20">↩</a>
+        </li>
+        <li id="note-21" tabindex="-1">
+          <a class="reference" href="https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/#how-does-device-code-phishing-work" rel="noreferrer">Microsoft Threat Intelligence — Device code phishing by Storm-2372</a>
+          <a class="backlink" href="#ref-21" aria-label="Back to question 21">↩</a>
+        </li>
+        <li id="note-22" tabindex="-1">
+          <a class="reference" href="https://www.microsoft.com/en-us/security/blog/2022/11/16/token-tactics-how-to-prevent-detect-and-respond-to-cloud-token-theft/#pass-the-cookie-attack" rel="noreferrer">Microsoft Incident Response — Pass-the-cookie attacks</a>
+          <a class="backlink" href="#ref-22" aria-label="Back to question 22">↩</a>
+        </li>
+        <li id="note-23" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-remediate-unblock#self-remediation-of-sign-in-risk" rel="noreferrer">Microsoft Entra ID Protection — Self-remediation of sign-in risk</a>
+          <a class="backlink" href="#ref-23" aria-label="Back to question 23">↩</a>
+        </li>
+        <li id="note-24" tabindex="-1">
+          <a class="reference" href="https://www.microsoft.com/en-us/security/blog/2026/05/18/storm-2949-turned-compromised-identity-into-cloud-wide-breach/#initial-access-and-persistence-through-targeted-social-engineering-and-sspr-abuse" rel="noreferrer">Microsoft Threat Intelligence — Storm-2949 and self-service password reset abuse</a>
+          <a class="backlink" href="#ref-24" aria-label="Back to question 24">↩</a>
+        </li>
+        <li id="note-25" tabindex="-1">
+          <a class="reference" href="https://www.microsoft.com/en-us/security/blog/2025/05/29/defending-against-evolving-identity-attack-techniques/#oauth-consent-phishing" rel="noreferrer">Microsoft Security — OAuth consent phishing</a>
+          <a class="backlink" href="#ref-25" aria-label="Back to question 25">↩</a>
+        </li>
+        <li id="note-26" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator" rel="noreferrer">Microsoft Entra — Application Administrator permissions and application impersonation</a>
+          <a class="backlink" href="#ref-26" aria-label="Back to question 26">↩</a>
+        </li>
+        <li id="note-27" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/defender-office-365/detect-and-remediate-illicit-consent-grants#detect-and-remediate-illicit-consent-grants-in-microsoft-365" rel="noreferrer">Microsoft Learn — Illicit consent grants in Microsoft 365</a>
+          <a class="backlink" href="#ref-27" aria-label="Back to question 27">↩</a>
+        </li>
+        <li id="note-28" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens#token-lifetime" rel="noreferrer">Microsoft identity platform — Refresh token lifetime and replacement</a>
+          <a class="backlink" href="#ref-28" aria-label="Back to question 28">↩</a>
+        </li>
+        <li id="note-29" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access#session-tokens-cookies" rel="noreferrer">Microsoft Entra — Application session tokens and revocation</a>
+          <a class="backlink" href="#ref-29" aria-label="Back to question 29">↩</a>
         </li>
       </ol>
     </main>

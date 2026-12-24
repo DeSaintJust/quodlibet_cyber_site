@@ -139,7 +139,7 @@ a:focus-visible {
 }
 
 .collection {
-  width: min(100%, 110ch);
+  width: min(100%, 142ch);
   margin-inline: auto;
   padding-block: clamp(2rem, 6svh, 4.5rem);
   text-align: center;

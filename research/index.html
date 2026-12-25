@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
-    <meta name="description" content="Cyber defence questions and technical references covering Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID, Amazon Bedrock AgentCore, Schneider Electric EcoStruxure, Scattered Spider and TeamTNT.">
+    <meta name="description" content="Cyber defence questions and technical references covering Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID, Amazon Bedrock AgentCore, Schneider Electric EcoStruxure, Scattered Spider, TeamTNT and TeamPCP.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Quodlibet Cyber — Research">
-    <meta property="og:description" content="Cyber defence questions and technical references covering Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID, Amazon Bedrock AgentCore, Schneider Electric EcoStruxure, Scattered Spider and TeamTNT.">
+    <meta property="og:description" content="Cyber defence questions and technical references covering Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID, Amazon Bedrock AgentCore, Schneider Electric EcoStruxure, Scattered Spider, TeamTNT and TeamPCP.">
     <title>Quodlibet Cyber — Research</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
     <link rel="stylesheet" href="../styles.css?v=95b100cd9cfe">
@@ -193,6 +193,31 @@
         <h2>Propagation and Control</h2>
         <p id="the-waiting-worm">Can a worm spread by itself while every copy must ask the same machine where to go next?<sup><a class="noteref" id="ref-60" href="#note-60" role="doc-noteref" aria-label="Footnote 60">60</a></sup></p>
         <p id="the-unwilling-publisher">Can the publisher whose account was stolen stop the thief’s next delivery without touching a single infected machine?<sup><a class="noteref" id="ref-61" href="#note-61" role="doc-noteref" aria-label="Footnote 61">61</a></sup></p>
+      </section>
+
+      <section class="theme" id="teampcp">
+        <h2 class="subject">TeamPCP</h2>
+        <p id="reliability-and-disclosure">Can an attacker make an operation more reliable by making it easier for a defender to discover?<sup><a class="noteref" id="ref-62" href="#note-62" role="doc-noteref" aria-label="Footnote 62">62</a></sup></p>
+      </section>
+
+      <section class="theme" id="teampcp-deception-and-trust">
+        <h2>Deception and Trust</h2>
+        <p id="the-older-child">Can a forged commit betray itself by faithfully preserving the date of the original?<sup><a class="noteref" id="ref-63" href="#note-63" role="doc-noteref" aria-label="Footnote 63">63</a></sup></p>
+        <p id="the-skipped-release">Can a workflow truthfully be identified as the publisher of a package when it skipped its publishing step?<sup><a class="noteref" id="ref-64" href="#note-64" role="doc-noteref" aria-label="Footnote 64">64</a></sup></p>
+      </section>
+
+      <section class="theme" id="teampcp-theft-and-disclosure">
+        <h2>Theft and Disclosure</h2>
+        <p id="the-powerless-key">Can testing a stolen key that opens nothing tell its owner exactly where it was stolen?<sup><a class="noteref" id="ref-65" href="#note-65" role="doc-noteref" aria-label="Footnote 65">65</a></sup></p>
+        <p id="the-return-address">Can blocking a thief’s escape cause the thief to deposit the stolen goods in the victim’s own account?<sup><a class="noteref" id="ref-66" href="#note-66" role="doc-noteref" aria-label="Footnote 66">66</a></sup></p>
+        <p id="the-telltale-seal">Can the key that conceals what was stolen reveal which thefts belong together?<sup><a class="noteref" id="ref-67" href="#note-67" role="doc-noteref" aria-label="Footnote 67">67</a></sup></p>
+      </section>
+
+      <section class="theme" id="teampcp-persistence-and-control">
+        <h2>Persistence and Control</h2>
+        <p id="the-solitary-worm">Can a worm reveal exactly which process it inhabits by insisting on running alone?<sup><a class="noteref" id="ref-68" href="#note-68" role="doc-noteref" aria-label="Footnote 68">68</a></sup></p>
+        <p id="the-last-address">Can a backdoor tell a defender where it went by remembering where it need not go twice?<sup><a class="noteref" id="ref-69" href="#note-69" role="doc-noteref" aria-label="Footnote 69">69</a></sup></p>
+        <p id="the-signed-order">Can an attacker teach a defender to recognise genuine orders by teaching a worm to reject forged ones?<sup><a class="noteref" id="ref-70" href="#note-70" role="doc-noteref" aria-label="Footnote 70">70</a></sup></p>
       </section>
 
       <h2 id="technical-references">Technical References</h2>
@@ -440,6 +465,42 @@
         <li id="note-61" tabindex="-1">
           <a class="reference" href="https://www.fortinet.com/resources/articles/teamtnt-docker-images#:~:text=FortiCNAPP%20notified%20Docker%20Security" rel="noreferrer">Fortinet — Removal of TeamTNT’s malicious images from Docker Hub</a>
           <a class="backlink" href="#ref-61" aria-label="Back to question 61">↩</a>
+        </li>
+        <li id="note-62" tabindex="-1">
+          <a class="reference" href="https://www.wiz.io/blog/trivy-compromised-teampcp-supply-chain-attack#which-actions-should-security-teams-take-19" rel="noreferrer">Wiz — Detecting Trivy’s fallback upload through repository creation</a>
+          <a class="backlink" href="#ref-62" aria-label="Back to question 62">↩</a>
+        </li>
+        <li id="note-63" tabindex="-1">
+          <a class="reference" href="https://snyk.io/articles/trivy-github-actions-supply-chain-compromise/#detection-indicators" rel="noreferrer">Snyk — Dates of forged Trivy commits and their parents</a>
+          <a class="backlink" href="#ref-63" aria-label="Back to question 63">↩</a>
+        </li>
+        <li id="note-64" tabindex="-1">
+          <a class="reference" href="https://tanstack.com/blog/npm-supply-chain-compromise-postmortem#detonation-publish-phase" rel="noreferrer">TanStack — Package publication from a workflow that skipped its publishing step</a>
+          <a class="backlink" href="#ref-64" aria-label="Back to question 64">↩</a>
+        </li>
+        <li id="note-65" tabindex="-1">
+          <a class="reference" href="https://tracebit.com/blog/detecting-cicd-supply-chain-attacks-with-canary-credentials#detection-coverage-against-teampcp-techniques" rel="noreferrer">Tracebit — Tracing canary credentials to a workflow run in a Trivy attack simulation</a>
+          <a class="backlink" href="#ref-65" aria-label="Back to question 65">↩</a>
+        </li>
+        <li id="note-66" tabindex="-1">
+          <a class="reference" href="https://www.wiz.io/blog/teampcp-attack-kics-github-action#initialization-data-theft-and-exfiltration-18" rel="noreferrer">Wiz — The KICS payload’s fallback upload to the victim’s GitHub account</a>
+          <a class="backlink" href="#ref-66" aria-label="Back to question 66">↩</a>
+        </li>
+        <li id="note-67" tabindex="-1">
+          <a class="reference" href="https://www.endorlabs.com/learn/teampcp-strikes-again-telnyx-compromised-three-days-after-litellm#:~:text=Figure%209%3A%20Side%2Dby%2Dside%20diff" rel="noreferrer">Endor Labs — Identical public keys in the Telnyx and LiteLLM payloads (Figure 9)</a>
+          <a class="backlink" href="#ref-67" aria-label="Back to question 67">↩</a>
+        </li>
+        <li id="note-68" tabindex="-1">
+          <a class="reference" href="https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/#post-179395-_65ywl252e2oe" rel="noreferrer">Unit 42 — The process identifier in the Bitwarden worm’s lock file</a>
+          <a class="backlink" href="#ref-68" aria-label="Back to question 68">↩</a>
+        </li>
+        <li id="note-69" tabindex="-1">
+          <a class="reference" href="https://www.aikido.dev/blog/teampcp-deploys-worm-npm-trivy-compromise#:~:text=Payload%20%2D%20Python%20Backdoor" rel="noreferrer">Aikido Security — How CanisterWorm records the last payload URL</a>
+          <a class="backlink" href="#ref-69" aria-label="Back to question 69">↩</a>
+        </li>
+        <li id="note-70" tabindex="-1">
+          <a class="reference" href="https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/#post-179395-_g4og4xqhehvm" rel="noreferrer">Unit 42 — Signature verification for fallback instructions in public GitHub commits</a>
+          <a class="backlink" href="#ref-70" aria-label="Back to question 70">↩</a>
         </li>
       </ol>
     </main>

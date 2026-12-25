@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
-    <meta name="description" content="Cyber defence questions and technical references covering Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID, Amazon Bedrock AgentCore, Schneider Electric EcoStruxure and Scattered Spider.">
+    <meta name="description" content="Cyber defence questions and technical references covering Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID, Amazon Bedrock AgentCore, Schneider Electric EcoStruxure, Scattered Spider and TeamTNT.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Quodlibet Cyber — Research">
-    <meta property="og:description" content="Cyber defence questions and technical references covering Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID, Amazon Bedrock AgentCore, Schneider Electric EcoStruxure and Scattered Spider.">
+    <meta property="og:description" content="Cyber defence questions and technical references covering Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID, Amazon Bedrock AgentCore, Schneider Electric EcoStruxure, Scattered Spider and TeamTNT.">
     <title>Quodlibet Cyber — Research</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
     <link rel="stylesheet" href="../styles.css?v=95b100cd9cfe">
@@ -169,6 +169,30 @@
         <p id="the-second-alarm">Can a rule written to silence security warnings raise a warning it cannot silence?<sup><a class="noteref" id="ref-51" href="#note-51" role="doc-noteref" aria-label="Footnote 51">51</a></sup></p>
         <p id="the-thiefs-receipt">Can the service that carries stolen records away leave their owner a receipt naming the destination?<sup><a class="noteref" id="ref-52" href="#note-52" role="doc-noteref" aria-label="Footnote 52">52</a></sup></p>
         <p id="the-silent-listener">Can an intruder reveal which account to investigate without saying a word at the meeting called to find them?<sup><a class="noteref" id="ref-53" href="#note-53" role="doc-noteref" aria-label="Footnote 53">53</a></sup></p>
+      </section>
+
+      <section class="theme" id="teamtnt">
+        <h2 class="subject">TeamTNT</h2>
+        <p id="operational-disclosure">Can an attacker be made to betray an operation simply by satisfying the conditions necessary to conduct it?<sup><a class="noteref" id="ref-54" href="#note-54" role="doc-noteref" aria-label="Footnote 54">54</a></sup></p>
+      </section>
+
+      <section class="theme" id="teamtnt-access-and-persistence">
+        <h2>Access and Persistence</h2>
+        <p id="the-unasked-password">Can an intruder surrender the password to one service by entering another without one?<sup><a class="noteref" id="ref-55" href="#note-55" role="doc-noteref" aria-label="Footnote 55">55</a></sup></p>
+        <p id="the-closed-door">Can an intruder reveal the way in by closing it behind them?<sup><a class="noteref" id="ref-56" href="#note-56" role="doc-noteref" aria-label="Footnote 56">56</a></sup></p>
+      </section>
+
+      <section class="theme" id="teamtnt-visibility-and-evidence">
+        <h2>Visibility and Evidence</h2>
+        <p id="the-hidden-list">Can the code that makes a process invisible tell the defender its name?<sup><a class="noteref" id="ref-57" href="#note-57" role="doc-noteref" aria-label="Footnote 57">57</a></sup></p>
+        <p id="the-empty-trail">Can an intruder leave an audit trail by discovering that no audit trail was configured?<sup><a class="noteref" id="ref-58" href="#note-58" role="doc-noteref" aria-label="Footnote 58">58</a></sup></p>
+        <p id="the-common-purse">Can two miners be linked by a payment that neither has yet received?<sup><a class="noteref" id="ref-59" href="#note-59" role="doc-noteref" aria-label="Footnote 59">59</a></sup></p>
+      </section>
+
+      <section class="theme" id="teamtnt-propagation-and-control">
+        <h2>Propagation and Control</h2>
+        <p id="the-waiting-worm">Can a worm spread by itself while every copy must ask the same machine where to go next?<sup><a class="noteref" id="ref-60" href="#note-60" role="doc-noteref" aria-label="Footnote 60">60</a></sup></p>
+        <p id="the-unwilling-publisher">Can the publisher whose account was stolen stop the thief’s next delivery without touching a single infected machine?<sup><a class="noteref" id="ref-61" href="#note-61" role="doc-noteref" aria-label="Footnote 61">61</a></sup></p>
       </section>
 
       <h2 id="technical-references">Technical References</h2>
@@ -384,6 +408,38 @@
         <li id="note-53" tabindex="-1">
           <a class="reference" href="https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/meeting-attendance-report#manage-attendance-report-policies-in-teams-admin-center" rel="noreferrer">Microsoft Teams — Meeting attendance records and participant inclusion policies</a>
           <a class="backlink" href="#ref-53" aria-label="Back to question 53">↩</a>
+        </li>
+        <li id="note-54" tabindex="-1">
+          <a class="reference" href="https://unit42.paloaltonetworks.com/teamtnt-operations-cloud-environments/#post-119106-_hta6dcm3rdwe" rel="noreferrer">Unit 42 — Local records of TeamTNT’s cloud reconnaissance (Figure 2) and queries about audit trails (Table 6)</a>
+          <a class="backlink" href="#ref-54" aria-label="Back to question 54">↩</a>
+        </li>
+        <li id="note-55" tabindex="-1">
+          <a class="reference" href="https://www.trendmicro.com/en_us/research/22/i/security-breaks-teamtnts-dockerhub-credentials-leak.html#:~:text=Credential%20leak%20scenarios" rel="noreferrer">Trend Micro — TeamTNT’s Docker Hub credential leak (Figure 12)</a>
+          <a class="backlink" href="#ref-55" aria-label="Back to question 55">↩</a>
+        </li>
+        <li id="note-56" tabindex="-1">
+          <a class="reference" href="https://www.aquasec.com/blog/teamtnt-reemerged-with-new-aggressive-cloud-campaign/#:~:text=Figure%2015%3A%20Changing%20runc" rel="noreferrer">Aqua Security — Disabling the container runtime to block rival intruders (Figure 15)</a>
+          <a class="backlink" href="#ref-56" aria-label="Back to question 56">↩</a>
+        </li>
+        <li id="note-57" tabindex="-1">
+          <a class="reference" href="https://unit42.paloaltonetworks.com/hildegard-malware-teamtnt/#post-116861-_o64p75lyq4z7" rel="noreferrer">Unit 42 — Process names in Hildegard’s injected library (Figure 3)</a>
+          <a class="backlink" href="#ref-57" aria-label="Back to question 57">↩</a>
+        </li>
+        <li id="note-58" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html" rel="noreferrer">AWS — CloudTrail event history and its independence from configured trails</a>
+          <a class="backlink" href="#ref-58" aria-label="Back to question 58">↩</a>
+        </li>
+        <li id="note-59" tabindex="-1">
+          <a class="reference" href="https://www.sysdig.com/blog/real-cost-cryptomining-teamtnt#:~:text=Sometimes%20a%20discovered%20wallet" rel="noreferrer">Sysdig — Linking TeamTNT mining tools through shared wallet addresses</a>
+          <a class="backlink" href="#ref-59" aria-label="Back to question 59">↩</a>
+        </li>
+        <li id="note-60" tabindex="-1">
+          <a class="reference" href="https://www.aquasec.com/blog/teamtnt-reemerged-with-new-aggressive-cloud-campaign/#:~:text=The%20scanning%20mechanism" rel="noreferrer">Aqua Security — Central allocation of scanning ranges to infected machines</a>
+          <a class="backlink" href="#ref-60" aria-label="Back to question 60">↩</a>
+        </li>
+        <li id="note-61" tabindex="-1">
+          <a class="reference" href="https://www.fortinet.com/resources/articles/teamtnt-docker-images#:~:text=FortiCNAPP%20notified%20Docker%20Security" rel="noreferrer">Fortinet — Removal of TeamTNT’s malicious images from Docker Hub</a>
+          <a class="backlink" href="#ref-61" aria-label="Back to question 61">↩</a>
         </li>
       </ol>
     </main>

@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
-    <meta name="description" content="Questions about cyber defence in Google Kubernetes Engine, Cisco Catalyst SD-WAN and Microsoft Entra ID, with technical references.">
+    <meta name="description" content="Questions about cyber defence in Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID and Amazon Bedrock AgentCore, with technical references.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Quodlibet Cyber — Research">
-    <meta property="og:description" content="Questions about cyber defence in Google Kubernetes Engine, Cisco Catalyst SD-WAN and Microsoft Entra ID, with technical references.">
+    <meta property="og:description" content="Questions about cyber defence in Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID and Amazon Bedrock AgentCore, with technical references.">
     <title>Quodlibet Cyber — Research</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
     <link rel="stylesheet" href="../styles.css?v=b1fc38dd5471">
@@ -97,6 +97,30 @@
         <h2>Persistence and Revocation</h2>
         <p id="unspent-token">Can the same refresh token be replaced twice, once for its rightful holder and once for its thief?<sup><a class="noteref" id="ref-28" href="#note-28" role="doc-noteref" aria-label="Footnote 28">28</a></sup></p>
         <p id="departed-user">Can an attacker remain signed in to an application as a user who can no longer sign in?<sup><a class="noteref" id="ref-29" href="#note-29" role="doc-noteref" aria-label="Footnote 29">29</a></sup></p>
+      </section>
+
+      <section class="theme" id="amazon-bedrock-agentcore">
+        <h2 class="subject">Amazon Bedrock AgentCore</h2>
+        <p id="the-obedient-reader">Can an agent take orders from the very document it was ordered to read?<sup><a class="noteref" id="ref-30" href="#note-30" role="doc-noteref" aria-label="Footnote 30">30</a></sup></p>
+      </section>
+
+      <section class="theme" id="instructions-and-memory">
+        <h2>Instructions and Memory</h2>
+        <p id="inherited-memory">Can an agent remember instructions from an attacker it has never spoken to?<sup><a class="noteref" id="ref-31" href="#note-31" role="doc-noteref" aria-label="Footnote 31">31</a></sup></p>
+        <p id="selective-forgetting">Can an agent remember an attacker’s lie after a defender has deleted the message that taught it?<sup><a class="noteref" id="ref-32" href="#note-32" role="doc-noteref" aria-label="Footnote 32">32</a></sup></p>
+      </section>
+
+      <section class="theme" id="identity-and-authority">
+        <h2>Identity and Authority</h2>
+        <p id="shared-solitude">Can a system keep every session isolated while allowing two users to inhabit the same one?<sup><a class="noteref" id="ref-33" href="#note-33" role="doc-noteref" aria-label="Footnote 33">33</a></sup></p>
+        <p id="greater-authority">Can an agent acting on behalf of a user exercise authority that the user has never possessed?<sup><a class="noteref" id="ref-34" href="#note-34" role="doc-noteref" aria-label="Footnote 34">34</a></sup></p>
+        <p id="anonymous-consent">Can a payment system establish exactly what was approved without establishing who approved it?<sup><a class="noteref" id="ref-35" href="#note-35" role="doc-noteref" aria-label="Footnote 35">35</a></sup></p>
+      </section>
+
+      <section class="theme" id="policy-and-enforcement">
+        <h2>Policy and Enforcement</h2>
+        <p id="the-powerless-prohibition">Can an active security policy refuse every request it receives and prevent none of them?<sup><a class="noteref" id="ref-36" href="#note-36" role="doc-noteref" aria-label="Footnote 36">36</a></sup></p>
+        <p id="the-interrupted-disclosure">Can a reader retain the beginning of an answer that a security control has refused to deliver?<sup><a class="noteref" id="ref-37" href="#note-37" role="doc-noteref" aria-label="Footnote 37">37</a></sup></p>
       </section>
 
       <h2 id="technical-references">Technical References</h2>
@@ -216,6 +240,38 @@
         <li id="note-29" tabindex="-1">
           <a class="reference" href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access#session-tokens-cookies" rel="noreferrer">Microsoft Entra — Application session tokens and revocation</a>
           <a class="backlink" href="#ref-29" aria-label="Back to question 29">↩</a>
+        </li>
+        <li id="note-30" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/read-only-tool-access.html#discovery-and-tool-contracts" rel="noreferrer">AWS — Discovery and tool contracts</a>
+          <a class="backlink" href="#ref-30" aria-label="Back to question 30">↩</a>
+        </li>
+        <li id="note-31" tabindex="-1">
+          <a class="reference" href="https://aws.amazon.com/blogs/security/help-defend-against-memory-poisoning-in-amazon-bedrock-agentcore-with-multi-layer-write-validation/#:~:text=Shared%20namespaces" rel="noreferrer">AWS Security Blog — Memory poisoning and shared namespaces</a>
+          <a class="backlink" href="#ref-31" aria-label="Back to question 31">↩</a>
+        </li>
+        <li id="note-32" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/short-term-delete-event.html" rel="noreferrer">Amazon Bedrock AgentCore — Delete an event</a>
+          <a class="backlink" href="#ref-32" aria-label="Back to question 32">↩</a>
+        </li>
+        <li id="note-33" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-security-best-practices.html#security-bp-session-isolation" rel="noreferrer">Amazon Bedrock AgentCore — Session isolation and data protection</a>
+          <a class="backlink" href="#ref-33" aria-label="Back to question 33">↩</a>
+        </li>
+        <li id="note-34" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/ai-application-access.html#custom-applications-preserve-user-authority-through-tools" rel="noreferrer">AWS — Preserve user authority through tools</a>
+          <a class="backlink" href="#ref-34" aria-label="Back to question 34">↩</a>
+        </li>
+        <li id="note-35" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-buyer-approval.html#payments-buyer-approval-trust" rel="noreferrer">Amazon Bedrock AgentCore — What buyer approval covers</a>
+          <a class="backlink" href="#ref-35" aria-label="Back to question 35">↩</a>
+        </li>
+        <li id="note-36" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-test-a-policy.html#log-only-policies-and-log-only-policy-engines" rel="noreferrer">Amazon Bedrock AgentCore — Policy and policy engine enforcement modes</a>
+          <a class="backlink" href="#ref-36" aria-label="Back to question 36">↩</a>
+        </li>
+        <li id="note-37" tabindex="-1">
+          <a class="reference" href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-streaming.html#policy-guardrails-streaming-interrupt" rel="noreferrer">Amazon Bedrock AgentCore — What you receive when a response is interrupted</a>
+          <a class="backlink" href="#ref-37" aria-label="Back to question 37">↩</a>
         </li>
       </ol>
     </main>

@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
-    <meta name="description" content="Questions about cyber defence in Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID, Amazon Bedrock AgentCore and Schneider Electric EcoStruxure, with technical references.">
+    <meta name="description" content="Cyber defence questions and technical references covering Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID, Amazon Bedrock AgentCore, Schneider Electric EcoStruxure and Scattered Spider.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Quodlibet Cyber — Research">
-    <meta property="og:description" content="Questions about cyber defence in Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID, Amazon Bedrock AgentCore and Schneider Electric EcoStruxure, with technical references.">
+    <meta property="og:description" content="Cyber defence questions and technical references covering Google Kubernetes Engine, Cisco Catalyst SD-WAN, Microsoft Entra ID, Amazon Bedrock AgentCore, Schneider Electric EcoStruxure and Scattered Spider.">
     <title>Quodlibet Cyber — Research</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=362eb7678f50">
-    <link rel="stylesheet" href="../styles.css?v=b1fc38dd5471">
+    <link rel="stylesheet" href="../styles.css?v=95b100cd9cfe">
   </head>
   <body>
     <nav aria-label="Main">
@@ -145,6 +145,30 @@
         <p id="the-inherited-clock">Can a standby controller inherit its predecessor’s clock without inheriting its history?<sup><a class="noteref" id="ref-43" href="#note-43" role="doc-noteref" aria-label="Footnote 43">43</a></sup></p>
         <p id="the-relative-present">Can two displays agree on the age of a measurement and disagree on whether it is stale?<sup><a class="noteref" id="ref-44" href="#note-44" role="doc-noteref" aria-label="Footnote 44">44</a></sup></p>
         <p id="the-unresolved-acknowledgement">Can the last alarm be acknowledged before the first fault has been corrected?<sup><a class="noteref" id="ref-45" href="#note-45" role="doc-noteref" aria-label="Footnote 45">45</a></sup></p>
+      </section>
+
+      <section class="theme" id="scattered-spider">
+        <h2 class="subject">Scattered Spider</h2>
+        <p id="control-and-evidence">Can an intruder take control of everything needed to conduct an attack while leaving the defender in control of everything needed to expose it?<sup><a class="noteref" id="ref-46" href="#note-46" role="doc-noteref" aria-label="Footnote 46">46</a></sup></p>
+      </section>
+
+      <section class="theme" id="identity-and-trust">
+        <h2>Identity and Trust</h2>
+        <p id="the-second-voice">Can one intruder satisfy a two-person rule by requesting a password reset as an employee and approving it as the manager?<sup><a class="noteref" id="ref-47" href="#note-47" role="doc-noteref" aria-label="Footnote 47">47</a></sup></p>
+        <p id="the-common-witness">Can an intruder change names at every sign-in and still be recognised by who vouches for them?<sup><a class="noteref" id="ref-48" href="#note-48" role="doc-noteref" aria-label="Footnote 48">48</a></sup></p>
+      </section>
+
+      <section class="theme" id="virtual-infrastructure">
+        <h2>Virtual Infrastructure</h2>
+        <p id="the-borrowed-workstation">Can an intruder conceal their whereabouts by placing their own workstation in the defender’s custody?<sup><a class="noteref" id="ref-49" href="#note-49" role="doc-noteref" aria-label="Footnote 49">49</a></sup></p>
+        <p id="the-sleeping-witness">Can an intruder silence a server by switching it off and still leave a record of where its disk went?<sup><a class="noteref" id="ref-50" href="#note-50" role="doc-noteref" aria-label="Footnote 50">50</a></sup></p>
+      </section>
+
+      <section class="theme" id="scattered-spider-visibility-and-evidence">
+        <h2>Visibility and Evidence</h2>
+        <p id="the-second-alarm">Can a rule written to silence security warnings raise a warning it cannot silence?<sup><a class="noteref" id="ref-51" href="#note-51" role="doc-noteref" aria-label="Footnote 51">51</a></sup></p>
+        <p id="the-thiefs-receipt">Can the service that carries stolen records away leave their owner a receipt naming the destination?<sup><a class="noteref" id="ref-52" href="#note-52" role="doc-noteref" aria-label="Footnote 52">52</a></sup></p>
+        <p id="the-silent-listener">Can an intruder reveal which account to investigate without saying a word at the meeting called to find them?<sup><a class="noteref" id="ref-53" href="#note-53" role="doc-noteref" aria-label="Footnote 53">53</a></sup></p>
       </section>
 
       <h2 id="technical-references">Technical References</h2>
@@ -328,6 +352,38 @@
         <li id="note-45" tabindex="-1">
           <a class="reference" href="https://ecostruxure-building-help.se.com/bms/topics/show?id=14269&amp;locale=en-US&amp;prerelease=false&amp;productversion=7.1#section__57914842" rel="noreferrer">EcoStruxure Building Operation — Alarm indications on the Operator Display</a>
           <a class="backlink" href="#ref-45" aria-label="Back to question 45">↩</a>
+        </li>
+        <li id="note-46" tabindex="-1">
+          <a class="reference" href="https://cloud.google.com/blog/topics/threat-intelligence/defending-vsphere-from-unc3944#:~:text=Phase%202%3A%20The%20Pivot%20to%20vCenter" rel="noreferrer">Mandiant — vCenter control plane compromise and remote logging</a>
+          <a class="backlink" href="#ref-46" aria-label="Back to question 46">↩</a>
+        </li>
+        <li id="note-47" tabindex="-1">
+          <a class="reference" href="https://www.microsoft.com/en-us/security/blog/2023/10/25/octo-tempest-crosses-boundaries-to-facilitate-extortion-encryption-and-destruction/#further-masquerading-and-collection-for-escalation" rel="noreferrer">Microsoft Threat Intelligence — Password reset approvals through compromised managers’ accounts</a>
+          <a class="backlink" href="#ref-47" aria-label="Back to question 47">↩</a>
+        </li>
+        <li id="note-48" tabindex="-1">
+          <a class="reference" href="https://reliaquest.com/blog/scattered-spider-attack-analysis-account-compromise/#okta-and-azure-ad-abuse" rel="noreferrer">ReliaQuest — Tracing impersonated sign-ins to an external identity provider</a>
+          <a class="backlink" href="#ref-48" aria-label="Back to question 48">↩</a>
+        </li>
+        <li id="note-49" tabindex="-1">
+          <a class="reference" href="https://cloud.google.com/blog/topics/threat-intelligence/unc3944-targets-saas-applications#:~:text=Virtual%20Machine%20Compromise" rel="noreferrer">Mandiant — Virtual machine compromise and forensic evidence</a>
+          <a class="backlink" href="#ref-49" aria-label="Back to question 49">↩</a>
+        </li>
+        <li id="note-50" tabindex="-1">
+          <a class="reference" href="https://cloud.google.com/blog/topics/threat-intelligence/defending-vsphere-from-unc3944#:~:text=Table%204%3A%20Virtual%20machine%20data%20exfiltration" rel="noreferrer">Mandiant — Offline credential theft and virtual disk evidence (Table 4)</a>
+          <a class="backlink" href="#ref-50" aria-label="Back to question 50">↩</a>
+        </li>
+        <li id="note-51" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/defender-xdr/alert-grading-playbook-inbox-manipulation-rules#1-review-the-alerts" rel="noreferrer">Microsoft Defender — Alerts triggered by malicious inbox rules</a>
+          <a class="backlink" href="#ref-51" aria-label="Back to question 51">↩</a>
+        </li>
+        <li id="note-52" tabindex="-1">
+          <a class="reference" href="https://cloud.google.com/blog/topics/threat-intelligence/unc3944-targets-saas-applications#:~:text=Figure%204%3A%20Excerpt%20of%20Airbyte%20logs" rel="noreferrer">Mandiant — Cloud synchronisation logs from a data theft incident (Figure 4)</a>
+          <a class="backlink" href="#ref-52" aria-label="Back to question 52">↩</a>
+        </li>
+        <li id="note-53" tabindex="-1">
+          <a class="reference" href="https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/meeting-attendance-report#manage-attendance-report-policies-in-teams-admin-center" rel="noreferrer">Microsoft Teams — Meeting attendance records and participant inclusion policies</a>
+          <a class="backlink" href="#ref-53" aria-label="Back to question 53">↩</a>
         </li>
       </ol>
     </main>

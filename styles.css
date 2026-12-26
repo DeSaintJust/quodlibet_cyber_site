@@ -109,11 +109,11 @@ body {
 }
 
 .services-page h1 {
-  max-width: 27ch;
+  max-width: 52ch;
   margin: 0;
-  font-size: clamp(1.25rem, min(6.4vw, 9svh), 4rem);
+  font-size: clamp(1rem, 3vw, 3rem);
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.35;
   text-align: center;
   text-wrap: balance;
   overflow-wrap: anywhere;

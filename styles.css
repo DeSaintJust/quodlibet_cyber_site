@@ -103,6 +103,22 @@ body {
   50%, 100% { width: 0; border-right-color: transparent; }
 }
 
+.services-page {
+  grid-row: 2;
+  place-self: center;
+}
+
+.services-page h1 {
+  max-width: 27ch;
+  margin: 0;
+  font-size: clamp(1.25rem, min(6.4vw, 9svh), 4rem);
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
 footer { grid-row: 3; }
 
 nav, footer {

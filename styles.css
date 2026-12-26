@@ -138,23 +138,24 @@ a:focus-visible {
   outline-offset: .2em;
 }
 
-.collection, .values {
+.collection {
+  width: min(100%, 146ch);
   margin-inline: auto;
   padding-block: clamp(2rem, 6svh, 4.5rem);
   text-align: center;
   overflow-wrap: anywhere;
 }
 
-:is(.collection, .values) :is(h1, h2) {
+.collection :is(h1, h2) {
   margin: 0;
   font-weight: 400;
   line-height: 1.25;
   text-wrap: balance;
 }
 
-:is(.collection, .values) h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.collection h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
 
-:is(.collection, .values) p {
+.collection p {
   margin: 0;
   color: #fff;
   font-size: 1rem;
@@ -162,29 +163,6 @@ a:focus-visible {
   text-align: left;
   text-wrap: balance;
 }
-
-.values {
-  display: grid;
-  align-self: center;
-  width: min(100%, 110ch);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 36ch), 1fr));
-  gap: clamp(2rem, 5svh, 4rem) 8ch;
-}
-
-.values h1 { grid-column: 1 / -1; }
-
-.values section {
-  border-top: 1px solid #555;
-  padding-top: 1rem;
-  text-align: left;
-}
-
-.values h2 {
-  margin-bottom: .625rem;
-  font-size: clamp(1.25rem, 2vw, 1.625rem);
-}
-
-.collection { width: min(100%, 146ch); }
 
 .collection .subject {
   margin-block: .5rem 2rem;

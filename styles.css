@@ -7,18 +7,19 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: only light;
   font-family: "Ubuntu Sans Mono", ui-monospace, monospace;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
-  color: #f80000;
-  background: #000000;
+  color: #000000;
+  background: #ffffff;
 }
 
 * { box-sizing: border-box; }
-::selection { color: #000000; background: #f80000; }
+::selection { color: #ffffff; background: #000000; }
 
 body {
+  --inset-y: clamp(.625rem, 2svh, 1.5rem);
   --link-height: clamp(1.875rem, 4svh, 2.75rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -28,7 +29,7 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   margin: 0;
-  padding: clamp(.625rem, 2svh, 1.5rem) clamp(1rem, 4vw, 6rem);
+  padding: var(--inset-y) clamp(1rem, 4vw, 6rem);
 }
 
 .statement-page {
@@ -128,6 +129,7 @@ body {
 footer { grid-row: 3; }
 
 nav, footer {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -136,6 +138,18 @@ nav, footer {
   font-size: clamp(.875rem, 1.25vw, 1.125rem);
   line-height: 1.4;
 }
+
+/* Mirror the outer spacing inside each link without moving the heading. */
+nav::after, footer::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid currentColor;
+  pointer-events: none;
+}
+
+nav::after { top: calc(100% + var(--inset-y)); }
+footer::before { bottom: calc(100% + var(--inset-y)); }
 
 nav a, footer a {
   display: grid;
@@ -159,101 +173,3 @@ a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: .2em;
 }
-
-.collection {
-  width: min(100%, 146ch);
-  margin-inline: auto;
-  padding-block: clamp(2rem, 6svh, 4.5rem);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.collection :is(h1, h2) {
-  margin: 0;
-  font-weight: 400;
-  line-height: 1.25;
-  text-wrap: balance;
-}
-
-.collection h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
-
-.collection p {
-  margin: 0;
-  color: #fff;
-  font-size: 1rem;
-  line-height: 1.5;
-  text-align: left;
-  text-wrap: balance;
-}
-
-.collection .subject {
-  margin-block: .5rem 2rem;
-  color: #ccc;
-  font-size: 1.25rem;
-  line-height: 1.25;
-}
-
-.collection h2.subject { margin-top: clamp(5rem, 12svh, 8rem); }
-
-.collection h2:not(.subject) {
-  display: flex;
-  align-items: center;
-  gap: 1.5ch;
-  margin-block: clamp(3.5rem, 9svh, 6rem) 2.25rem;
-  color: #fff;
-  font-size: 1rem;
-}
-
-.collection h2:not(.subject)::before, .collection h2:not(.subject)::after {
-  content: "";
-  flex: 1;
-  border-top: 1px solid #555;
-}
-
-.collection p + p { margin-top: 1.75rem; }
-
-.collection sup { line-height: 0; }
-.collection .noteref {
-  padding: .25em .4em;
-  color: #f80000;
-  scroll-margin-block: min(8rem, 35svh);
-}
-
-.collection .footnotes {
-  padding-left: 3ch;
-  margin: 0;
-  text-align: left;
-  font-size: .9375rem;
-  line-height: 1.6;
-}
-
-.collection li {
-  position: relative;
-  padding-right: 2rem;
-  scroll-margin-block: 3rem;
-}
-
-.collection li + li { margin-top: 1rem; }
-.collection .reference { color: #ddd; }
-.collection :is(.reference, .noteref) {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
-.collection .reference:is(:hover, :focus-visible) { color: #fff; }
-.collection .backlink {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 1.75rem;
-  font-size: 1.25rem;
-  line-height: 1.2;
-  text-align: center;
-}
-
-.collection :is(li, .noteref):target {
-  outline: 1px solid #f80000;
-  outline-offset: .25rem;
-}
-
-.collection :is(h2, section, p) { scroll-margin-block-start: 3rem; }

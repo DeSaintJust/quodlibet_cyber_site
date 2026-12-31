@@ -121,31 +121,8 @@ body {
   text-wrap: balance;
 }
 
-.services-page h1::after {
-  content: "";
-  display: block;
-  width: 3ch;
-  border-top: 1px solid;
-  margin: 1.25em auto;
-}
-
-.services-page ul {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: .65em 4ch;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: clamp(1rem, 1.7vw, 1.75rem);
-  line-height: 1.3;
-}
-
-.services-page li:nth-child(odd) { text-align: right; }
-
 @media (max-width: 31rem) {
   .services-page h1 { font-size: 1.15rem; }
-  .services-page ul { grid-template-columns: 1fr; text-align: center; }
-  .services-page li:nth-child(odd) { text-align: inherit; }
 }
 
 footer { grid-row: 3; }

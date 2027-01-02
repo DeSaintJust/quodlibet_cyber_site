@@ -108,7 +108,7 @@ body {
   grid-row: 2;
   place-self: center;
   display: grid;
-  grid-template-columns: 55fr 45fr;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
   place-items: center;
   width: 100%;
   min-width: 0;
@@ -129,16 +129,63 @@ body {
 
 .services-page ul {
   justify-self: start;
-  max-width: 100%;
+  width: 92%;
+  min-width: 0;
   margin: 0 0 0 8%;
   padding: .65em 0 .65em 5vw;
   border-left: 1px solid;
   list-style: none;
   font-size: clamp(1rem, min(2.05vw, 4.2svh), 2.5rem);
-  line-height: 1.85;
 }
 
-.services-page li { text-wrap: balance; }
+/* Focus keeps the selected category available to restore the list. */
+.services-page ul:has(details[open]) li:not(:has(details[open])) { display: none; }
+
+.services-page summary {
+  display: flex;
+  align-items: center;
+  gap: .8ch;
+  min-height: max(2.5rem, 1.85em);
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+
+.services-page summary::-webkit-details-marker { display: none; }
+
+/* Draw the plus and minus without adding a symbol to the accessible name. */
+.services-page summary::before {
+  content: "";
+  flex: none;
+  width: .72em;
+  height: .72em;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% .075em no-repeat,
+    linear-gradient(currentColor, currentColor) center / .075em 100% no-repeat;
+}
+
+.services-page details[open] summary::before { background-size: 100% .075em, 0 0; }
+
+.services-page details[open] summary span {
+  color: #ffffff;
+  background: #000000;
+  box-shadow: .2ch 0 #000000, -.2ch 0 #000000;
+}
+
+@media (hover: hover) {
+  .services-page summary:hover span { text-decoration: underline; text-underline-offset: .16em; }
+}
+
+.services-page summary:focus-visible { outline: 2px solid; outline-offset: 2px; }
+
+.services-page details p {
+  max-width: 54ch;
+  margin: 0;
+  padding-top: .65em;
+  font-size: clamp(1rem, 1.42vw, 1.625rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
 
 @media (max-width: 43rem) {
   .services-page {
@@ -153,35 +200,36 @@ body {
 
   .services-page ul {
     justify-self: center;
+    width: min(100%, 31ch);
     margin-left: 0;
     padding: .12em 0 .12em 2.2ch;
   }
+
+  .services-page summary { min-height: 2.75rem; }
 }
 
 @media (max-height: 40rem) {
   .services-page { padding-block: 1.25rem; row-gap: 1.25rem; }
 }
 
-@media (max-height: 40rem) and (max-width: 43rem) {
-  .services-page h1 { font-size: 1.125rem; }
+@media (max-height: 27rem) and (min-width: 30.0625rem) {
+  .services-page { padding-block: 1.1rem; gap: 1rem; }
+  .services-page ul { padding-block: .1em; }
 }
 
-/* Keep both columns in view on short landscape screens. */
-@media (max-height: 27rem) and (min-width: 30.0625rem) {
-  .services-page {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-block: 1.1rem;
-    gap: 1rem;
-  }
-
+/* Keep both columns in view when the longest category and its sign fit. */
+@media (max-height: 27rem) and (min-width: 34rem) {
+  .services-page { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .services-page h1 { max-width: 51ch; font-size: 1rem; }
 
   .services-page ul {
-    padding-block: .1rem;
+    margin-left: 0;
+    width: 100%;
     padding-left: 1ch;
     font-size: 1rem;
-    line-height: 1.48;
   }
+
+  .services-page summary { min-height: 1.65rem; }
 }
 
 footer { grid-row: 3; }

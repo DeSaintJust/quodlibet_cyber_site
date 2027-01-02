@@ -107,23 +107,81 @@ body {
 .services-page {
   grid-row: 2;
   place-self: center;
-  margin-inline: auto;
-  padding-block: clamp(1rem, 3svh, 3rem);
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  padding-block: clamp(1.25rem, 4svh, 4rem);
   overflow-wrap: anywhere;
 }
 
 .services-page h1 {
-  max-width: 52ch;
+  max-width: 23ch;
   margin: 0;
-  font-size: clamp(1rem, 3vw, 3rem);
+  font-size: clamp(1.3rem, 3.3vw, 4.25rem);
   font-weight: 400;
-  line-height: 1.35;
-  text-align: center;
+  line-height: 1.28;
+  text-align: left;
   text-wrap: balance;
+  text-wrap: pretty;
 }
 
-@media (max-width: 31rem) {
-  .services-page h1 { font-size: 1.15rem; }
+.services-page ul {
+  justify-self: start;
+  max-width: 100%;
+  margin: 0 0 0 8%;
+  padding: .65em 0 .65em 5vw;
+  border-left: 1px solid;
+  list-style: none;
+  font-size: clamp(1rem, min(2.05vw, 4.2svh), 2.5rem);
+  line-height: 1.85;
+}
+
+.services-page li { text-wrap: balance; }
+
+@media (max-width: 43rem) {
+  .services-page {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(1.25rem, 4.8svh, 3.25rem);
+  }
+
+  .services-page h1 {
+    max-width: 33ch;
+    font-size: clamp(1.125rem, 5.1vw, 1.5rem);
+  }
+
+  .services-page ul {
+    justify-self: center;
+    margin-left: 0;
+    padding: .12em 0 .12em 2.2ch;
+  }
+}
+
+@media (max-height: 40rem) {
+  .services-page { padding-block: 1.25rem; row-gap: 1.25rem; }
+}
+
+@media (max-height: 40rem) and (max-width: 43rem) {
+  .services-page h1 { font-size: 1.125rem; }
+}
+
+/* Keep both columns in view on short landscape screens. */
+@media (max-height: 27rem) and (min-width: 30.0625rem) {
+  .services-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 1.1rem;
+    gap: 1rem;
+  }
+
+  .services-page h1 { max-width: 51ch; font-size: 1rem; }
+
+  .services-page ul {
+    padding-block: .1rem;
+    padding-left: 1ch;
+    font-size: 1rem;
+    line-height: 1.48;
+  }
 }
 
 footer { grid-row: 3; }
